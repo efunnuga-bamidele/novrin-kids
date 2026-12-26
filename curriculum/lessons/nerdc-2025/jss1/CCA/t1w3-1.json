@@ -210,7 +210,7 @@
   "topic_test": [
     {
       "kind": "objective",
-      "body": "Tick the activity that is a craft.",
+      "body": "Choose the activity that is a craft.",
       "options": [
         "A weaving a raffia mat",
         "B acting in a play",
@@ -262,15 +262,15 @@
     },
     {
       "kind": "objective",
-      "body": "A pencil sketch of a fisherman at work, made only to be looked at and admired, is an example of",
+      "body": "Sule has worked under a master leatherworker in Kano for three years. He watches, helps and practises until he can work alone. This way of learning a craft is called",
       "options": [
-        "A craft",
-        "B pottery",
-        "C a performing art",
-        "D fine art"
+        "A tourism",
+        "B art appreciation",
+        "C a festival",
+        "D apprenticeship"
       ],
       "answer": "D",
-      "explanation": "Its main purpose is to be looked at and admired, not used, so it is fine art.",
+      "explanation": "Learning a trade by working under a master for some years is apprenticeship. Tourism is travelling for pleasure, art appreciation is studying a work of art, and a festival is a celebration.",
       "difficulty": 1
     },
     {
