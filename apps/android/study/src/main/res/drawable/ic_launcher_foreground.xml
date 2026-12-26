@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The white open book and yellow star of study/icon/ic_launcher.svg (512 units). Android 8+ always uses this adaptive icon, and minSdk is 29, so no legacy PNGs are needed. The 512-unit drawing keeps everything inside a circle of radius 204.8 around its centre; scaling by 0.1611 maps
+     that circle onto the adaptive icon's 33dp safe zone, centred in the 108dp canvas (offset 54 - 256 * 0.1611 = 12.75). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.1611"
+        android:scaleY="0.1611"
+        android:translateX="12.75"
+        android:translateY="12.75">
+        <path
+            android:pathData="M256,196 Q200,166 136,176 V356 Q200,346 256,376 Q312,346 376,356 V176 Q312,166 256,196 Z M256,196 V376"
+            android:strokeColor="#ffffff"
+            android:strokeWidth="32"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#f5c542"
+            android:pathData="M256,92 Q261,124 292,130 Q261,136 256,168 Q251,136 220,130 Q251,124 256,92 Z" />
+    </group>
+</vector>

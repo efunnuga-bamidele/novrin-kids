@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch background (values-night has the dark one). -->
+    <color name="splash_background">#f7f7f4</color>
+    <!-- Adaptive icon background (icon/ic_launcher.svg). -->
+    <color name="ic_launcher_background">#12724a</color>
+</resources>
