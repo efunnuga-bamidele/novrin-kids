@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 4,
+  "ord": 1,
+  "topic_title": "Network topologies",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Bus, star, ring and mesh",
+      "body": "# Bus, star, ring and mesh\n\n## Before you start\n\n1. What does a network interface card (NIC) let a device do?\n2. Which cable, with an RJ45 plug, is the usual network cable in a LAN?\n\n## What is a network topology?\n\nA **network topology** is the way the devices in a network are **arranged and connected** to each other. Remember that each device on a network, such as a computer, printer or phone, is called a **node**.\n\nThere are four basic topologies: **bus**, **star**, **ring** and **mesh**.\n\n## Bus topology\n\n- All the nodes are connected to **one main cable** called the **backbone** (or bus).\n- At each end of the backbone there is a **terminator**. It absorbs the signal so that it does not bounce back along the cable.\n- When a node sends data, the data travels along the whole backbone. Every node receives it, but only the node it is meant for accepts it.\n\n## Star topology\n\n- Each node has **its own cable** to a **central device**, usually a **switch** (older networks used a hub).\n- All data passes through the central device. The switch sends the data only to the node it is meant for.\n- This is the most common topology in schools and offices today.\n\n## Ring topology\n\n- Each node is connected to exactly **two neighbours**, so the cables form a **closed circle**, for example PC1 to PC2 to PC3 to PC4 and back to PC1.\n- Data travels round the ring in **one direction**, passing from node to node until it reaches the node it is meant for.\n- Some ring networks pass a special signal called a **token** round the ring. Only the node holding the token can send data, so two nodes never send at the same time.\n\n## Mesh topology\n\n- Each node is connected **directly to several other nodes**.\n- In a **full mesh**, every node is connected to **every other** node. In a **partial mesh**, only some nodes are joined to each other.\n- Data can travel by **more than one route**.\n\n**Counting the cables in a full mesh.** Each node needs a cable to every other node. With **n** nodes:\n\n```\nnumber of cables = n x (n - 1) / 2\n4 computers:       4 x 3 / 2 = 6 cables\n```\n\nWe divide by 2 because each cable joins **two** computers, so n x (n - 1) counts every cable twice.\n\n## Summary\n\n| Topology | How the nodes are connected |\n|---|---|\n| Bus | All share one backbone cable |\n| Star | Each node to a central switch |\n| Ring | Each node to two neighbours, in a circle |\n| Mesh | Each node to several or all the others |\n\n## Answers to Before you start\n\n1. Connect to a network. 2. Twisted pair cable (the Ethernet cable)."
+    },
+    {
+      "ord": 2,
+      "title": "Advantages and disadvantages of each",
+      "body": "# Advantages and disadvantages of each\n\n## Before you start\n\n1. Which protocol is used to send email?\n2. In which topology is every node joined to two neighbours in a circle?\n\n## Bus topology\n\n**Advantages**\n\n- Uses the **least cable**, so it is the **cheapest** to set up.\n- Easy to set up for a small number of computers.\n\n**Disadvantages**\n\n- If the **backbone breaks**, the **whole network stops**.\n- If two nodes send data at the same time, the data clashes. This is called a **collision**, and the data must be sent again. More nodes mean more collisions, so the network becomes **slower**.\n- Faults are **hard to find**, because every node shares the same cable.\n\n## Star topology\n\n**Advantages**\n\n- If **one cable or one computer fails**, only that computer is affected. The **rest keep working**.\n- **Easy to add or remove** a computer: just plug its cable into the switch or unplug it.\n- **Easy to find faults**, because each computer has its own cable.\n- Fast, because the switch sends data only to the right node.\n\n**Disadvantages**\n\n- Uses **more cable** than a bus, and needs a switch, so it **costs more**.\n- If the **central switch fails**, the **whole network stops**.\n- The number of computers is limited by the number of **ports** (sockets) on the switch, unless another switch is added.\n\n## Ring topology\n\n**Advantages**\n\n- Data flows in one direction (and, with a token, only one node sends at a time), so there are **no collisions**.\n- It works **evenly even when the network is busy**.\n- No central device is needed.\n\n**Disadvantages**\n\n- In a simple ring, **one broken cable or one faulty node can stop the whole ring**.\n- **Adding or removing a node** means opening the ring, which **disturbs the network**.\n- In a big ring, data may pass through many nodes, which makes it slower.\n\n## Mesh topology\n\n**Advantages**\n\n- The **most reliable** topology: if one link fails, data takes **another route**.\n- There is **no single point of failure**, that is, no one part whose failure stops the whole network.\n- Direct links between nodes are fast.\n\n**Disadvantages**\n\n- The **most expensive**: it needs a lot of cable, and each node needs many connections.\n- **Hard to set up and manage**.\n- The number of cables grows very fast: a full mesh of 4 computers needs 6 cables, but 10 computers need 45.\n\n## Comparing the four\n\n| Topology | Main advantage | Main disadvantage |\n|---|---|---|\n| Bus | Cheapest, least cable | A backbone break stops everything |\n| Star | A cable fault affects one node only | A switch failure stops everything |\n| Ring | No collisions | One break can stop the ring |\n| Mesh | Most reliable, many routes | Most expensive |\n\n## Answers to Before you start\n\n1. SMTP (Simple Mail Transfer Protocol). 2. Ring topology."
+    },
+    {
+      "ord": 3,
+      "title": "Choosing a topology for a school",
+      "body": "# Choosing a topology for a school\n\n## Before you start\n\n1. What is the difference between a LAN and a WAN?\n2. Which cable is best for a very fast link over a long distance?\n\n## Things to think about\n\nWhen a school plans a network, it should think about these **factors**:\n\n1. **Cost (budget):** cables, switches and the workers who fit them.\n2. **Number of computers**, and whether more will be **added later**.\n3. **Reliability:** how serious is it if the network stops?\n4. **Finding and fixing faults:** many schools do not have a network engineer every day, so faults should be easy to find.\n5. **Size and layout of the buildings:** how far apart the rooms and blocks are.\n6. **Speed** needed for the work.\n\n## The usual choice: star\n\nMost school computer labs use a **star topology**, with every computer cabled to a **switch**. The reasons are:\n\n- A faulty computer or cable does **not stop the whole lab**.\n- New computers are **easy to add**: plug them into a free port on the switch.\n- Faults are **easy to find**, because each computer has its own cable.\n- Switches and twisted pair cables are **affordable**.\n\nThe school must keep the switch in a safe place and protect it from power problems, because if the switch fails, the whole lab loses the network.\n\n## Joining several buildings\n\nA school may have a lab, a library and an office block. Each building can be its own star, with its own switch. The switches are then joined by cable to a **main switch** near the router.\n\nWhen several stars, or different topologies, are joined together, the result is called a **hybrid topology** (a mixed topology). For long distances between blocks, **fibre optic cable** can be used.\n\n## Where the other topologies fit\n\n- **Bus:** only for a very small, cheap or temporary network. It is rarely used today.\n- **Ring:** rarely used for new school networks, because one break can stop it and adding a computer disturbs it.\n- **Mesh:** used where links must **never fail**, such as the links between a bank's main offices, and the large links that make up the internet, where there are many routes between places. A school might add a **second cable** between its most important switches, so that data has another route if one cable is cut. This is a small partial mesh.\n\n## Answers to Before you start\n\n1. A LAN covers a small area, such as a school or an office; a WAN covers a large area, such as a country. 2. Fibre optic cable."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Name two transmission media.\n2. What is a hybrid topology?\n\nThese model answers show you how to answer typical exam questions on network topologies.\n\n## Example 1: describing a topology\n\n**Question:** Describe a star topology. Give two advantages and two disadvantages.\n\n**Model answer:** In a star topology, each node has its own cable to a central device, usually a switch. All data passes through the switch.\n\n**Advantages:** (1) If one cable or computer fails, the others keep working. (2) It is easy to add a new computer by plugging it into the switch.\n\n**Disadvantages:** (1) If the switch fails, the whole network stops. (2) It uses more cable than a bus, so it costs more.\n\n**Tip:** Start with how the nodes are connected, then give the points in a clear numbered list.\n\n## Example 2: counting cables\n\n**Question:** A small office has 5 computers. How many cables are needed to join them in (a) a full mesh, (b) a star, (c) a ring?\n\n**Model answer:**\n\n(a) Full mesh: every computer is joined to every other one.\n\n```\nn = 5\ncables = n x (n - 1) / 2\n       = 5 x 4 / 2\n       = 20 / 2\n       = 10 cables\n```\n\n(b) Star: each computer has one cable to the switch, so **5 cables** (plus 1 switch).\n\n(c) Ring: each computer is joined to the next one, and the last is joined back to the first, so **5 cables**.\n\n**Conclusion:** the full mesh needs twice as many cables as the star, even for only 5 computers. This is why a full mesh is so expensive.\n\n## Example 3: case study\n\n**Question:** A school in Enugu is setting up a new lab with 20 computers and a printer. It has a small budget and plans to add 10 more computers next year. Which topology should it use? Give three reasons.\n\n**Model answer:** The school should use a **star topology**, with all the computers and the printer cabled to a switch.\n\n1. **Easy to expand:** the 10 new computers can be plugged into free ports on the switch (or a second switch) without disturbing the others.\n2. **Reliable for a lab:** if one computer or cable fails, the other computers keep working.\n3. **Affordable:** a switch and twisted pair cables cost far less than the cables a full mesh would need.\n\n## Example 4: comparing two topologies\n\n**Question:** State two differences between a bus topology and a ring topology.\n\n**Model answer:**\n\n| Point | Bus | Ring |\n|---|---|---|\n| Layout | All nodes share one backbone cable with a terminator at each end | Each node joins two neighbours, forming a closed circle |\n| Collisions | Data can collide when two nodes send together | Data flows one way, so there are no collisions |\n\n## Answers to Before you start\n\n1. Any two of: twisted pair cable, coaxial cable, fibre optic cable, radio waves, microwaves, infrared, satellite. 2. A network made by joining several stars, or different topologies, together."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "The way the devices in a network are arranged and connected is called the network",
+      "options": [
+        "A protocol",
+        "B topology",
+        "C medium",
+        "D server"
+      ],
+      "answer": "B",
+      "explanation": "A topology is the arrangement of the nodes and their connections. A protocol is a set of rules, a medium is the path data travels along, and a server provides services.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In which topology are all the nodes connected to one main cable called the backbone?",
+      "options": [
+        "A Bus",
+        "B Star",
+        "C Ring",
+        "D Mesh"
+      ],
+      "answer": "A",
+      "explanation": "In a bus topology every node is joined to a single backbone cable. A star uses a central switch, a ring forms a circle and a mesh joins each node to several others.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In a star topology, each node is connected to",
+      "options": [
+        "A two neighbours in a circle",
+        "B one main backbone cable",
+        "C every other node",
+        "D a central device such as a switch"
+      ],
+      "answer": "D",
+      "explanation": "A star has a central device, usually a switch, and each node has its own cable to it. Two neighbours in a circle is a ring, one backbone is a bus, and every other node is a full mesh.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the job of a terminator in a bus topology?",
+      "options": [
+        "A It absorbs the signal at the end of the backbone so it does not bounce back",
+        "B It gives each node an IP address",
+        "C It joins the network to the internet",
+        "D It stores files for the clients"
+      ],
+      "answer": "A",
+      "explanation": "A terminator sits at each end of the backbone and absorbs the signal. Joining to the internet is the router's job, and storing files is a file server's job.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In which topology does data travel round a closed circle, passing from one node to the next?",
+      "options": [
+        "A Star",
+        "B Bus",
+        "C Ring",
+        "D Mesh"
+      ],
+      "answer": "C",
+      "explanation": "In a ring each node is joined to two neighbours, forming a circle, and data passes round it from node to node. A bus is one straight backbone and a star has a central switch.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which topology is the most reliable, because data can take another route if one link fails?",
+      "options": [
+        "A Bus",
+        "B Ring",
+        "C Star",
+        "D Mesh"
+      ],
+      "answer": "D",
+      "explanation": "In a mesh each node is joined to several others, so there is more than one route. In a bus or a simple ring one break can stop everything, and in a star the switch is a single point of failure.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A big disadvantage of a bus topology is that",
+      "options": [
+        "A it uses a lot of cable",
+        "B if the backbone breaks, the whole network stops",
+        "C every node needs a token before it can switch on",
+        "D it needs a central switch"
+      ],
+      "answer": "B",
+      "explanation": "All nodes share the backbone, so a break in it stops the whole network. A bus actually uses the least cable and has no central switch.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In a star network, the central switch stops working. What happens?",
+      "options": [
+        "A Only one computer stops",
+        "B Nothing, because data takes another route",
+        "C The whole network stops",
+        "D The network becomes faster"
+      ],
+      "answer": "C",
+      "explanation": "All data in a star passes through the switch, so when it fails no node can reach another. Another route exists only in a mesh.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Why is a mesh topology expensive?",
+      "options": [
+        "A It needs a lot of cable and many connections for each node",
+        "B It uses only one cable",
+        "C It has no network interface cards",
+        "D It works without electricity"
+      ],
+      "answer": "A",
+      "explanation": "Each node in a mesh is joined to several or all of the others, so it needs many cables and many connections. Using one cable describes a bus, which is cheap.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How many cables are needed to join 7 computers in a full mesh?",
+      "options": [
+        "A 7",
+        "B 14",
+        "C 21",
+        "D 42"
+      ],
+      "answer": "C",
+      "explanation": "Cables = n x (n - 1) / 2 = 7 x 6 / 2 = 42 / 2 = 21. The answer 42 forgets to divide by 2, and 7 is the number of cables in a star or ring.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is an advantage of a ring topology?",
+      "options": [
+        "A Adding a node never disturbs the network",
+        "B A broken cable affects only one node",
+        "C It is the most reliable topology",
+        "D Data flows in one direction, so collisions do not happen"
+      ],
+      "answer": "D",
+      "explanation": "In a ring data flows one way (often with a token), so there are no collisions. Adding a node opens the ring and disturbs it, one break can stop a simple ring, and mesh is the most reliable.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A school wants to add new computers to its lab without disturbing the others, and to find faults easily. Which topology is best?",
+      "options": [
+        "A Ring",
+        "B Star",
+        "C Bus",
+        "D Full mesh"
+      ],
+      "answer": "B",
+      "explanation": "In a star a new computer is simply plugged into the switch, and each computer has its own cable, so faults are easy to find. Adding to a ring disturbs it, bus faults are hard to find, and a full mesh is costly and hard to manage.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Name the four basic network topologies and state how the nodes are connected in each.",
+      "answer": "1. Bus: all nodes are connected to one main cable (the backbone), with a terminator at each end.\n2. Star: each node has its own cable to a central device, usually a switch.\n3. Ring: each node is connected to two neighbours, forming a closed circle.\n4. Mesh: each node is connected directly to several other nodes (in a full mesh, to every other node).",
+      "explanation": "For each topology, name it and say what each node is joined to: one shared cable, a central switch, two neighbours, or several other nodes.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "Give two advantages and two disadvantages of a bus topology.",
+      "answer": "Advantages (any two): it uses the least cable; it is the cheapest to set up; it is easy to set up for a few computers.\nDisadvantages (any two): if the backbone breaks the whole network stops; collisions happen and it slows down as more nodes are added; faults are hard to find.",
+      "explanation": "The advantages all come from sharing one cable, which makes it cheap. The disadvantages also come from sharing that cable: a break or heavy use affects every node.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A company has 8 computers.\n(a) How many cables are needed to join them in a full mesh?\n(b) How many cables are needed to join them in a star (not counting the switch)?\n(c) Use your answers to explain why a full mesh is rarely used for a whole office.",
+      "answer": "(a) Cables = n x (n - 1) / 2 = 8 x 7 / 2 = 56 / 2 = 28 cables.\n(b) One cable from each computer to the switch: 8 cables.\n(c) The full mesh needs 28 cables instead of 8, more than three times as many, and each computer needs 7 connections. This makes it very expensive and hard to set up and manage, so most offices use a star instead.",
+      "explanation": "Put n = 8 into the full mesh formula and remember to divide by 2, because each cable joins two computers. A star needs only one cable per computer.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Fatima draws a network in which every computer is joined to exactly two others and the cables form a closed loop. Which topology has she drawn?",
+      "options": [
+        "A Mesh",
+        "B Star",
+        "C Bus",
+        "D Ring"
+      ],
+      "answer": "D",
+      "explanation": "Each node joined to two neighbours in a closed loop is a ring. A star has a central device, a bus has one backbone, and in a mesh nodes have several links.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which device is usually found at the centre of a star network?",
+      "options": [
+        "A Switch",
+        "B Terminator",
+        "C Scanner",
+        "D Printer"
+      ],
+      "answer": "A",
+      "explanation": "In a star every node is cabled to a central switch. A terminator belongs at the ends of a bus backbone, and a scanner or printer is just a node or a device attached to a computer.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In which topology does every node have a direct cable to every other node?",
+      "options": [
+        "A Full mesh",
+        "B Ring",
+        "C Star",
+        "D Bus"
+      ],
+      "answer": "A",
+      "explanation": "That is the meaning of a full mesh. In a ring each node has only two links, in a star one link to the switch, and in a bus one link to the backbone.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In a simple ring network in an insurance office, the cable between two of the computers is cut. What is most likely to happen?",
+      "options": [
+        "A Nothing changes at all",
+        "B The whole ring can stop working",
+        "C The network turns into a star",
+        "D Only the printer stops"
+      ],
+      "answer": "B",
+      "explanation": "In a simple ring, data must pass round the circle from node to node, so one cut cable breaks the circle and can stop the whole network.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these layouts uses the least cable?",
+      "options": [
+        "A Full mesh",
+        "B Bus",
+        "C Star",
+        "D Several stars joined together"
+      ],
+      "answer": "B",
+      "explanation": "A bus uses one shared backbone, so it needs the least cable. A star needs one cable per node, several stars need even more, and a full mesh needs the most.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi learns that when two computers on a shared cable send data at the same moment, the data clashes and must be sent again. What is this clash called?",
+      "options": [
+        "A A token",
+        "B A collision",
+        "C A topology",
+        "D A terminator"
+      ],
+      "answer": "B",
+      "explanation": "A clash of data from two nodes sending together is a collision. A token is the signal that gives one node in a ring the right to send, which stops collisions.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A company wants each of its 9 branch offices to have its own direct link to every other branch. How many links are needed?",
+      "options": [
+        "A 18",
+        "B 72",
+        "C 36",
+        "D 9"
+      ],
+      "answer": "C",
+      "explanation": "Every branch links directly to every other branch, which is a full mesh. Links = n x (n - 1) / 2 = 9 x 8 / 2 = 72 / 2 = 36. The answer 72 forgets to divide by 2, 18 is 9 x 2, and 9 is one link per branch.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A hospital links its emergency rooms by network. Every room must stay connected even if any one cable is damaged, and cost is not a problem. Which topology is best?",
+      "options": [
+        "A Bus",
+        "B Ring",
+        "C Mesh",
+        "D Star"
+      ],
+      "answer": "C",
+      "explanation": "In a mesh there is more than one route, so data goes another way if a cable is damaged. In a star, a damaged cable cuts off that room; a bus or simple ring can stop completely.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In which topology must every new computer's cable go to one central device, so that the number of computers is limited by that device's ports?",
+      "options": [
+        "A Bus",
+        "B Ring",
+        "C Mesh",
+        "D Star"
+      ],
+      "answer": "D",
+      "explanation": "Only a star has one central device, the switch, with a port for each computer. When its ports are full, another switch must be added.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which is a disadvantage of a star topology compared with a bus topology?",
+      "options": [
+        "A A star uses more cable, so it costs more",
+        "B A star stops if any one cable breaks",
+        "C A star has more collisions",
+        "D A star cannot have new computers added"
+      ],
+      "answer": "A",
+      "explanation": "Each node in a star needs its own cable to the switch, which uses more cable than one shared backbone. A broken cable in a star affects only one node, the switch reduces collisions, and adding computers is easy.",
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 3,
+  "ord": 1,
+  "topic_title": "Career opportunities in information technology",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Information technology careers: programmer and network engineer",
+      "body": "# Information technology careers: programmer and network engineer\n\n## Before you start\n\n1. Who is often called the first computer programmer?\n2. What is digital literacy?\n\n## What is information technology?\n\n**Information technology (IT)** is the use of computers, phones and other digital devices to store, process, find and share information.\n\nA **career** is the work a person trains for and does for a long time. People who work in IT are called **IT professionals**.\n\n## Programmer\n\n- A **programmer** (also called a **software developer**) writes **programs**: sets of instructions that tell a computer or phone what to do.\n- Programmers make apps, games, websites and the systems that banks and shops use.\n- They write the instructions in **programming languages**, special languages that computers can follow, such as Python and JavaScript.\n- Where they work: software companies, banks, new tech companies, or for themselves.\n\n**Example:** the banking app on your parent's phone was written by programmers.\n\n## Network engineer\n\n- A **network** is a group of computers and devices linked together, by cables or without wires, so they can share information. (You will learn more about networks later.)\n- A **network engineer** plans and sets up networks, keeps them working, and fixes them when they fail.\n- Where they work: phone network companies, internet providers, banks, universities, hospitals and big offices.\n\n**Example:** when all the computers in a school's computer room are linked so they can share one printer, a network engineer sets it up.\n\n## Answers to Before you start\n\n1. Ada Lovelace. 2. The ability to use digital devices and the internet to find, understand, create and share information safely and responsibly."
+    },
+    {
+      "ord": 2,
+      "title": "More IT careers: graphic designer, data analyst and others",
+      "body": "# More IT careers: graphic designer, data analyst and others\n\n## Before you start\n\n1. What does a programmer write?\n2. What is a network?\n\n## Graphic designer\n\n- **Graphic design** means putting pictures, colours, shapes and words together to pass a message.\n- A **graphic designer** uses computers and design apps to create logos, posters, flyers, book covers, adverts and pictures for websites and social media.\n- Needs: creativity, a good eye for colour, and drawing skills.\n\n**Example:** the logo and the colourful poster for a school's inter-house sports.\n\n## Data analyst\n\n- A **data analyst** collects data (facts and figures), arranges it and studies it to find patterns. He or she then explains what the data means, often with charts, so that people can make good decisions.\n- Needs: Mathematics, careful attention to detail, and computer skills.\n\n**Example:** a supermarket's data analyst finds that more bread is sold on Saturday mornings, so the supermarket orders extra bread for Saturdays.\n\n## Other IT careers\n\n| Career | Main work |\n|---|---|\n| Computer technician | Repairs and looks after computers and phones |\n| Web designer | Plans and builds websites |\n| Cybersecurity specialist | Protects computers and data from hackers (people who break into computers without permission) |\n| Computer teacher | Teaches computer and digital skills |\n\n## Matching careers to interests\n\n- Likes puzzles and logic: **programmer**.\n- Likes drawing and colours: **graphic designer**.\n- Likes numbers and finding patterns: **data analyst**.\n- Likes fixing and connecting things: **computer technician** or **network engineer**.\n\n## Answers to Before you start\n\n1. Programs: sets of instructions that tell a computer what to do. 2. A group of computers and devices linked together so they can share information."
+    },
+    {
+      "ord": 3,
+      "title": "The Nigerian tech industry and start-ups",
+      "body": "# The Nigerian tech industry and start-ups\n\n## Before you start\n\n1. Which IT professional creates logos and posters?\n2. What does a data analyst study?\n\n## The tech industry in Nigeria\n\nThe **tech industry** is made up of all the companies and people who make and sell digital products and services: apps, websites, payment systems and internet services.\n\nNigeria's tech industry is one of the largest in Africa.\n\n- **Lagos** is the main tech centre. The Yaba area of Lagos has so many tech companies that it is nicknamed **Yabacon Valley**, after Silicon Valley, a famous tech area in the USA.\n- A **tech hub** is a place where young tech workers and new companies share offices, internet and ideas. An example is the **Co-Creation Hub (CcHub)** in Yaba, Lagos. Tech hubs are also found in Abuja and other cities.\n- **NITDA** (National Information Technology Development Agency) is the federal government agency that plans and guides the development of IT in Nigeria.\n\n## What is a start-up?\n\nA **start-up** is a new company, usually started by a small team, that uses a new idea (often technology) to solve a problem and plans to grow quickly.\n\n## Nigerian tech companies that began as start-ups\n\n| Company | What it does |\n|---|---|\n| Paystack | Helps businesses receive payments online |\n| Flutterwave | Helps businesses receive and send payments in Nigeria and other countries |\n| Andela | Connects African software developers to jobs with companies around the world |\n| Interswitch | Runs payment services such as Verve cards and Quickteller |\n\n## How the tech industry helps Nigeria\n\n- It creates jobs for young people.\n- It makes payments easy: transfers, POS terminals and online shopping.\n- It brings money into the country from investors and customers abroad.\n- It solves local problems, for example apps for buying airtime, booking bus tickets and paying school fees.\n\n## Problems the industry faces\n\n- Unstable electricity supply.\n- Internet that is slow or costly in some areas.\n- Not enough trained workers.\n- Fraud and scams by dishonest people.\n\n## Answers to Before you start\n\n1. A graphic designer. 2. Data (facts and figures), to find patterns."
+    },
+    {
+      "ord": 4,
+      "title": "Skills needed for IT careers",
+      "body": "# Skills needed for IT careers\n\n## Before you start\n\n1. What is a start-up?\n2. Which area of Lagos is nicknamed Yabacon Valley?\n\n## Two kinds of skills\n\n1. **Technical skills** (also called hard skills): skills for using technology to do a job.\n2. **Soft skills**: personal qualities that help you work well with other people.\n\n## Technical skills\n\n- Using a computer, and typing quickly and correctly.\n- Using common apps for typing documents, working with tables of numbers and making slides.\n- Coding (writing programs).\n- Mathematics and logical thinking.\n- Design skills, for designers.\n- Knowing how to stay safe online.\n\n## Soft skills\n\n- **Problem solving**: finding out what is wrong and fixing it.\n- **Creativity**: coming up with new ideas.\n- **Communication**: speaking and writing clearly. Good English helps.\n- **Teamwork**: working well with others.\n- **Patience and hard work**: a program rarely works the first time.\n- **Honesty**: IT workers often handle people's money and private information.\n- **Willingness to keep learning**: technology changes very fast.\n\n## Skills for each career\n\n| Career | Technical skills | Soft skills |\n|---|---|---|\n| Programmer | Coding, Mathematics | Patience, problem solving |\n| Network engineer | Setting up and fixing networks | Care, problem solving |\n| Graphic designer | Design apps, drawing | Creativity |\n| Data analyst | Mathematics, charts | Attention to detail, communication |\n\n## How you can start now\n\n- Work hard at Mathematics, English and Digital Technologies.\n- Practise typing.\n- Join a computer or coding club in school.\n- Use safe learning apps, with a parent's permission.\n- Make small projects, such as a poster or a short story typed on a computer.\n\n## Answers to Before you start\n\n1. A new company that uses a new idea to solve a problem and plans to grow quickly. 2. Yaba."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Give one technical skill and one soft skill.\n2. Name one Nigerian tech company that helps businesses receive payments.\n\n## Example 1: a 'describe' question\n\n**Question:** Describe the work of (a) a programmer (b) a network engineer.\n\n**How to answer:** 'Describe' means say what the person does and, if you can, give an example. Two or three sentences for each part are enough.\n\n**Model answer:**\n\n(a) A programmer writes programs, which are sets of instructions that tell a computer or phone what to do. Programmers make apps, games and websites, for example a bank's mobile app.\n\n(b) A network engineer plans, sets up and looks after networks, which are computers linked together to share information. He or she also fixes the network when it fails, for example in a hospital or a bank.\n\n## Example 2: a career advice case study\n\n**Question:** Ifeoma is in JSS1. She loves drawing and colours, and she designs birthday cards for her friends.\n\n(a) Suggest a suitable IT career for her.\n(b) Give two skills she should build for that career.\n\n**How to answer:** Find the clues in the story (drawing, colours, designing cards), match them to a career, then list skills for that career.\n\n**Model answer:**\n\n(a) Graphic designer.\n\n(b) 1. Using design apps on a computer (a technical skill). 2. Creativity: coming up with new ideas for designs (a soft skill).\n\n## Example 3: a three-part question on the tech industry\n\n**Question:** (a) What is a start-up? (b) Name two Nigerian tech companies and say what each does. (c) State one problem facing the tech industry in Nigeria.\n\n**How to answer:** Answer each part separately and label it (a), (b), (c). In part (b), each company needs its own job.\n\n**Model answer:**\n\n(a) A start-up is a new company, usually started by a small team, that uses a new idea to solve a problem and plans to grow quickly.\n\n(b) Paystack helps businesses receive payments online. Andela connects African software developers to jobs with companies around the world.\n\n(c) Unstable electricity supply.\n\n## Answers to Before you start\n\n1. For example, coding (technical) and teamwork (soft). 2. Paystack or Flutterwave."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In computing, the letters IT stand for",
+      "options": [
+        "A Internet Teaching",
+        "B International Telephone",
+        "C Information Technology",
+        "D Important Tools"
+      ],
+      "answer": "C",
+      "explanation": "IT means Information Technology: the use of computers, phones and other digital devices to store, process, find and share information.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A person who writes instructions that tell a computer what to do is a",
+      "options": [
+        "A programmer",
+        "B graphic designer",
+        "C computer teacher",
+        "D data analyst"
+      ],
+      "answer": "A",
+      "explanation": "A set of instructions for a computer is a program, and the person who writes it is a programmer (software developer).",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which IT professional sets up and looks after computer networks?",
+      "options": [
+        "A Graphic designer",
+        "B Data analyst",
+        "C Web designer",
+        "D Network engineer"
+      ],
+      "answer": "D",
+      "explanation": "A network engineer plans, sets up, maintains and fixes networks. A web designer builds websites, which is different.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which area of Lagos is nicknamed Yabacon Valley because of its many tech companies?",
+      "options": [
+        "A Ikeja",
+        "B Yaba",
+        "C Lekki",
+        "D Surulere"
+      ],
+      "answer": "B",
+      "explanation": "'Yabacon' joins Yaba with Silicon (Valley), the famous tech area in the USA.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a soft skill?",
+      "options": [
+        "A Coding",
+        "B Teamwork",
+        "C Typing",
+        "D Using design apps"
+      ],
+      "answer": "B",
+      "explanation": "Soft skills are personal qualities for working with people, such as teamwork. Coding, typing and using design apps are technical skills.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A graphic designer is most likely to",
+      "options": [
+        "A repair a broken laptop",
+        "B study sales figures",
+        "C set up a network for a bank",
+        "D design a logo for a bakery"
+      ],
+      "answer": "D",
+      "explanation": "Graphic designers create logos, posters and adverts. Repairing laptops is a technician's work, studying figures is a data analyst's, and networks are a network engineer's.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A start-up is",
+      "options": [
+        "A a new company that uses a new idea to solve a problem and plans to grow quickly",
+        "B a very old government ministry",
+        "C the button that switches on a computer",
+        "D a type of programming language"
+      ],
+      "answer": "A",
+      "explanation": "A start-up is a new company, usually with a small team, using a new idea (often technology) and planning to grow quickly.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Paystack, a tech company started in Lagos, is known for",
+      "options": [
+        "A training graphic designers",
+        "B building roads",
+        "C helping businesses receive payments online",
+        "D making television programmes"
+      ],
+      "answer": "C",
+      "explanation": "Paystack began as a start-up in Lagos and helps businesses receive payments online.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A data analyst is best described as a person who",
+      "options": [
+        "A designs posters",
+        "B repairs phones",
+        "C studies data to find patterns and help people make decisions",
+        "D lays network cables"
+      ],
+      "answer": "C",
+      "explanation": "A data analyst collects, arranges and studies facts and figures to find patterns, then explains them so people can decide well.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "NITDA is",
+      "options": [
+        "A a Nigerian start-up that sells food",
+        "B the federal government agency that plans and guides IT development in Nigeria",
+        "C a programming language",
+        "D a type of smartphone"
+      ],
+      "answer": "B",
+      "explanation": "NITDA stands for National Information Technology Development Agency, a federal government agency.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa likes Mathematics, puzzles and logical thinking, and he wants to build mobile apps. Which career suits him best?",
+      "options": [
+        "A Graphic designer",
+        "B Computer teacher",
+        "C Network engineer",
+        "D Programmer"
+      ],
+      "answer": "D",
+      "explanation": "Apps are made by programmers, and programming needs logic and Mathematics. A graphic designer makes pictures, and a network engineer links computers.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Why is honesty an important quality for IT workers?",
+      "options": [
+        "A They often handle people's money and private information",
+        "B It helps them type faster",
+        "C It makes computers cheaper",
+        "D It is needed to switch on a computer"
+      ],
+      "answer": "A",
+      "explanation": "IT workers often work on payment systems and private records, so people must be able to trust them. Honesty does not change typing speed or the price of computers.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Name three IT careers and state the main work of each.",
+      "answer": "1. Programmer: writes programs (instructions) for computers and phones.\n2. Graphic designer: creates logos, posters and adverts with computers.\n3. Data analyst: studies data to find patterns and help people make decisions.",
+      "explanation": "Any three careers with correct work are accepted. Others: network engineer, sets up and looks after networks; computer technician, repairs computers and phones; web designer, builds websites; cybersecurity specialist, protects computers from hackers.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a tech hub?\n(b) Give two ways the tech industry helps Nigeria.",
+      "answer": "(a) A tech hub is a place where young tech workers and new companies share offices, internet and ideas.\n(b) Any two: it creates jobs for young people; it makes payments easy; it brings money into the country; it solves local problems with apps.",
+      "explanation": "(a) The key idea is a shared place for tech workers and start-ups, for example CcHub in Yaba, Lagos.\n\n(b) Each point must be a different way of helping. 'Creates jobs' and 'gives work to young people' count as the same point.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Explain the difference between technical skills and soft skills, and give two examples of each.",
+      "answer": "Technical skills are skills for using technology to do a job, for example coding and typing. Soft skills are personal qualities that help a person work well with others, for example teamwork and communication.",
+      "explanation": "First explain each kind of skill, then give examples that clearly belong to it. Other technical skills: using design apps, Mathematics. Other soft skills: patience, honesty, problem solving, creativity.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "A hospital wants to link all its computers so that doctors can share patients' records. Whom should it employ?",
+      "options": [
+        "A A graphic designer",
+        "B A data analyst",
+        "C A computer teacher",
+        "D A network engineer"
+      ],
+      "answer": "D",
+      "explanation": "Linking computers so they can share information means building a network, which is the work of a network engineer.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Typing quickly and correctly on a computer is an example of a",
+      "options": [
+        "A soft skill",
+        "B technical skill",
+        "C hobby",
+        "D start-up"
+      ],
+      "answer": "B",
+      "explanation": "Typing is a skill for using technology, so it is a technical skill. Soft skills are personal qualities such as teamwork and honesty.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The work a person trains for and does for a long time is called a",
+      "options": [
+        "A hobby",
+        "B start-up",
+        "C career",
+        "D network"
+      ],
+      "answer": "C",
+      "explanation": "A career is long-term work a person trains for. A hobby is done for fun in free time.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Flutterwave is mainly known for",
+      "options": [
+        "A helping businesses receive and send payments",
+        "B building computers",
+        "C training teachers",
+        "D designing posters"
+      ],
+      "answer": "A",
+      "explanation": "Flutterwave, founded by Nigerians, helps businesses receive and send payments in Nigeria and other countries.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A fashion shop in Aba wants a new logo and bright adverts for its social media pages. Which IT professional should it hire?",
+      "options": [
+        "A A network engineer",
+        "B A programmer",
+        "C A graphic designer",
+        "D A computer technician"
+      ],
+      "answer": "C",
+      "explanation": "Logos and adverts are designed by graphic designers. A programmer writes programs, a network engineer links computers and a technician repairs devices.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The main work of a computer technician is to",
+      "options": [
+        "A make laws about IT",
+        "B design logos",
+        "C study sales data",
+        "D repair and look after computers and phones"
+      ],
+      "answer": "D",
+      "explanation": "A computer technician repairs and maintains computers and phones. Logos are a designer's work and data is an analyst's work.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a problem facing the tech industry in Nigeria?",
+      "options": [
+        "A Unstable electricity supply",
+        "B Too many trained workers",
+        "C Free internet everywhere",
+        "D No need for payments"
+      ],
+      "answer": "A",
+      "explanation": "Unstable power makes it hard to run computers and offices. The real problems include too few trained workers and costly internet in some areas, which is the opposite of options B and C.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A cybersecurity specialist protects computers and data from",
+      "options": [
+        "A rain",
+        "B hackers and attacks",
+        "C dust only",
+        "D slow typing"
+      ],
+      "answer": "B",
+      "explanation": "Hackers are people who break into computers without permission. Cybersecurity specialists protect computers and data from them.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A transport company in Jos studies its ticket records and finds that most passengers travel on Friday evenings, so it adds more buses at that time. Which IT professional most likely found this pattern?",
+      "options": [
+        "A A graphic designer",
+        "B A network engineer",
+        "C A computer technician",
+        "D A data analyst"
+      ],
+      "answer": "D",
+      "explanation": "Studying records (data) to find a pattern that helps a company decide is the work of a data analyst.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Chinedu wants to become a programmer. Which plan would help him most while he is in JSS1?",
+      "options": [
+        "A Avoiding Mathematics",
+        "B Playing games all day",
+        "C Joining the school coding club and working hard at Mathematics",
+        "D Never asking questions"
+      ],
+      "answer": "C",
+      "explanation": "Programming needs coding practice and logical thinking, which a coding club and Mathematics build. Avoiding Mathematics or never asking questions would hold him back.",
+      "difficulty": 3
+    }
+  ]
+}

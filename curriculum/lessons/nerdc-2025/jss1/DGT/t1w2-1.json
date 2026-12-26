@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 2,
+  "ord": 1,
+  "topic_title": "Historical development of digital devices",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Early counting devices",
+      "body": "# Early counting devices\n\n## Before you start\n\n1. What does the word 'digital' come from?\n2. Give one example of a digital device used at work.\n\n## Why people needed counting devices\n\nLong ago, people needed to count their animals, their harvest and their goods for trade. As the numbers grew bigger, counting in the head became hard, so people made tools to help. These tools led, step by step, to the computers and phones we use today.\n\n## Fingers, stones and sticks\n\n- **Fingers and toes**: the first counting tools everybody carried.\n- **Stones and pebbles**: one stone for each animal or item.\n- **Sticks and tally marks**: cuts on a stick or marks on a wall, like the tallies you draw in class.\n- **Knots on ropes**: one knot for each item.\n\n**Problems:** these methods were slow, the stones or sticks could get lost, and they were hard to use for big numbers.\n\n## The abacus\n\nThe **abacus** is one of the oldest counting devices. It is a frame with rods (or wires) and **beads** that slide up and down. Each rod stands for a place value: units, tens, hundreds, and so on.\n\nIt was used for thousands of years in places such as China, and some children still use it today to learn arithmetic. It is mainly used for **adding and subtracting**.\n\n## Napier's bones\n\nIn **1617**, **John Napier**, a Scottish mathematician, made a set of numbered rods called **Napier's bones**. They were often made of bone or wood. They helped people **multiply and divide** large numbers by reading answers off the rods.\n\n## The slide rule\n\nIn the **1620s**, **William Oughtred**, an English mathematician, made the **slide rule**: two rulers with special number scales that slide against each other. It was used for **multiplying, dividing** and other calculations. Engineers used slide rules for over 300 years, until pocket electronic calculators replaced them in the 1970s.\n\n## Summary\n\n| Device | Inventor | Main use |\n|---|---|---|\n| Abacus | Unknown (very ancient) | Adding and subtracting with beads |\n| Napier's bones | John Napier (1617) | Multiplying and dividing |\n| Slide rule | William Oughtred (1620s) | Multiplying and dividing |\n\n## Answers to Before you start\n\n1. Digit, which means a number. 2. For example, an ATM or a POS terminal."
+    },
+    {
+      "ord": 2,
+      "title": "Mechanical calculators and early machines",
+      "body": "# Mechanical calculators and early machines\n\n## Before you start\n\n1. Who invented Napier's bones?\n2. What are the moving parts of an abacus called?\n\n## What is a mechanical calculator?\n\nA **mechanical calculator** is a machine that does calculations with moving parts such as **gears** (wheels with teeth), turned by hand. It does not use electricity.\n\n## The Pascaline (1642)\n\n**Blaise Pascal**, a French mathematician, built the **Pascaline** in 1642, when he was about 19 years old, to help his father, a tax officer, with long sums. It used gears and could **add and subtract**.\n\n## Leibniz's stepped reckoner\n\nLater, **Gottfried Wilhelm Leibniz**, a German mathematician, built a machine called the **stepped reckoner**. It could add and subtract, and it could also **multiply and divide**.\n\n## The Jacquard loom\n\nIn the early 1800s, **Joseph Marie Jacquard**, a French weaver, made a weaving machine (loom) controlled by **punched cards**: stiff cards with holes in them. The pattern of holes told the loom which threads to lift, so it wove patterns by itself. Later machines used the same idea of giving instructions on punched cards.\n\n## Charles Babbage: father of the computer\n\n**Charles Babbage**, an English mathematician, designed two machines:\n\n- the **Difference Engine** (1820s): a machine to calculate and print tables of numbers;\n- the **Analytical Engine** (1830s): a machine that could take different instructions on punched cards, store numbers and do many kinds of calculations.\n\nHe was not able to finish building them, but the Analytical Engine had the main parts of a modern computer. That is why Babbage is called the **father of the computer**.\n\n## Ada Lovelace: the first programmer\n\n**Ada Lovelace**, an English mathematician, worked with Babbage. She wrote a set of steps for the Analytical Engine to work out a series of numbers. A set of instructions that tells a machine what to do is called a **program**, so she is often called **the first computer programmer**.\n\n## Herman Hollerith's tabulating machine (1890)\n\n**Herman Hollerith**, an American, built an electric **tabulating machine** that read **punched cards**. It was used to count the results of the **1890 United States census** (the counting of all the people in a country). It finished the work much faster than counting by hand. His company later became part of **IBM**, a famous computer company.\n\n## Summary\n\n| Machine | Inventor | When | Main idea |\n|---|---|---|---|\n| Pascaline | Blaise Pascal | 1642 | Adds and subtracts with gears |\n| Stepped reckoner | G. W. Leibniz | After Pascal | Also multiplies and divides |\n| Analytical Engine | Charles Babbage | 1830s | Plan for a computer |\n| Tabulating machine | Herman Hollerith | 1890 | Reads punched cards for a census |\n\n## Answers to Before you start\n\n1. John Napier. 2. Beads."
+    },
+    {
+      "ord": 3,
+      "title": "Generations of computers",
+      "body": "# Generations of computers\n\n## Before you start\n\n1. Who is called the father of the computer?\n2. What did the Jacquard loom use to control its patterns?\n\n## What is a generation of computers?\n\nA **generation** of computers is a stage in the history of electronic computers, named after the main electronic part used to build them. Each new generation was smaller, faster, cheaper and more reliable than the one before.\n\n**Note:** the years differ a little from one textbook to another. Learn the main part of each generation first.\n\n## First generation (about 1940 to 1956): vacuum tubes\n\n- Main part: **vacuum tubes**, glass tubes that looked like large light bulbs and controlled electricity.\n- Very big: one computer could fill a whole room.\n- Used a lot of electricity and produced a lot of heat. The tubes often burned out, so the computers broke down often.\n- Examples: **ENIAC** and **UNIVAC**.\n\n## Second generation (about 1956 to 1963): transistors\n\n- Main part: **transistors**, small parts that did the same job as vacuum tubes.\n- Smaller, faster and cheaper; used less electricity and produced less heat.\n- Example: IBM 1401.\n\n## Third generation (about 1964 to 1971): integrated circuits\n\n- Main part: **integrated circuits (ICs)**, also called **chips**: many tiny transistors on one small piece of silicon (a material made from sand).\n- Even smaller and faster. People typed on keyboards and saw results on screens.\n- Example: IBM System/360.\n\n## Fourth generation (about 1971 to today): microprocessors\n\n- Main part: the **microprocessor**, one chip that holds the whole thinking part (the 'brain') of a computer. The first one was made in 1971.\n- This made **personal computers (PCs)**, laptops and, later, smartphones possible.\n- Very small, fast and cheap, and uses little electricity.\n\n## Fifth generation (today and the future): artificial intelligence\n\n- Main idea: **artificial intelligence (AI)**, computers that can learn, understand speech, recognise faces and help make decisions.\n- Examples: voice assistants that answer spoken questions, translation apps, and face unlock on phones.\n\n## Summary\n\n| Generation | Main part | Example |\n|---|---|---|\n| First | Vacuum tubes | ENIAC |\n| Second | Transistors | IBM 1401 |\n| Third | Integrated circuits | IBM System/360 |\n| Fourth | Microprocessors | Personal computers |\n| Fifth | Artificial intelligence | Voice assistants |\n\n## A memory trick\n\n**V**ery **T**ired **I**brahim **M**issed **A**buja: **V**acuum tubes, **T**ransistors, **I**ntegrated circuits, **M**icroprocessors, **A**rtificial intelligence.\n\n## Answers to Before you start\n\n1. Charles Babbage. 2. Punched cards."
+    },
+    {
+      "ord": 4,
+      "title": "From computers to smartphones and tablets",
+      "body": "# From computers to smartphones and tablets\n\n## Before you start\n\n1. What was the main part of first-generation computers?\n2. What is a microprocessor?\n\n## From room-sized computers to personal computers\n\n- Early computers were huge and very expensive. Only governments, universities and big companies could own one, and many people shared it.\n- After the microprocessor came in 1971, computers became small enough to sit on a desk. These **personal computers (PCs)** were made for one person to use at home or in an office.\n- **Laptops** came next: small computers that fold up, run on a battery and can be carried around.\n\n## Mobile phones\n\n- Early mobile phones were large and could only make calls.\n- Later phones could also send **text messages** and had small screens.\n- In Nigeria, GSM mobile phone service started in **2001**. Before then, very few people had a phone.\n\n## Smartphones\n\nA **smartphone** is a mobile phone that can also do many things a computer does. It has:\n\n- a **touch screen** that you control with your fingers;\n- **apps** (applications): programs for jobs such as banking, learning, maps and games;\n- a camera, internet access and space to store many files.\n\n## Tablets\n\nA **tablet** is a flat, portable computer with a large touch screen. It is bigger than a phone but lighter than a laptop, and it usually has no attached keyboard. Tablets are good for reading e-books, watching lessons and drawing.\n\n## The pattern over time\n\n| Then | Now |\n|---|---|\n| Filled a room | Fits in a pocket |\n| Very expensive | Much cheaper |\n| Slow | Very fast |\n| Used a lot of electricity | Runs on a small battery |\n| Only a few people had one | Millions of Nigerians use one every day |\n\n## Answers to Before you start\n\n1. Vacuum tubes. 2. One chip that holds the whole thinking part (the 'brain') of a computer."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Which portable device has a large touch screen and is bigger than a phone but lighter than a laptop?\n2. In which year did GSM mobile phone service start in Nigeria?\n\n## Example 1: a matching question\n\n**Question:** Match each inventor with the device he made.\n\n| Inventor | Device |\n|---|---|\n| (i) John Napier | Tabulating machine |\n| (ii) Blaise Pascal | Napier's bones |\n| (iii) Herman Hollerith | Pascaline |\n\n**How to answer:** Take one inventor at a time. Some names give a clue: Napier's bones carry Napier's name, and the Pascaline carries Pascal's name. The one left goes with Hollerith.\n\n**Model answer:** (i) John Napier: Napier's bones. (ii) Blaise Pascal: Pascaline. (iii) Herman Hollerith: tabulating machine.\n\n## Example 2: a generations question\n\n**Question:** State the main electronic part of each of the first four generations of computers and give one feature of each.\n\n**How to answer:** Four generations means four rows. For each row give the part, then one feature that matches that part. A table is neat and clear.\n\n**Model answer:**\n\n| Generation | Main part | One feature |\n|---|---|---|\n| First | Vacuum tubes | Filled a whole room |\n| Second | Transistors | Produced less heat than the first |\n| Third | Integrated circuits | Many transistors on one chip |\n| Fourth | Microprocessors | Made personal computers possible |\n\n## Example 3: a 'differences' question\n\n**Question:** Give three differences between first-generation computers and today's smartphones.\n\n**How to answer:** A difference compares the **same** feature on both sides: size with size, cost with cost. Writing 'computers were big but phones are fast' is not a difference, because it compares two different features.\n\n**Model answer:**\n\n| Feature | First-generation computer | Smartphone |\n|---|---|---|\n| Size | Filled a whole room | Fits in a pocket |\n| Power | Used a lot of electricity | Runs on a small battery |\n| Owners | Only big organisations | Millions of ordinary people |\n\n## Answers to Before you start\n\n1. A tablet. 2. 2001."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which is one of the oldest counting devices, made of beads that slide on rods?",
+      "options": [
+        "A Abacus",
+        "B Pascaline",
+        "C Slide rule",
+        "D Smartphone"
+      ],
+      "answer": "A",
+      "explanation": "The abacus has beads on rods and is one of the oldest counting devices. The Pascaline uses gears, the slide rule uses sliding scales, and the smartphone is modern.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Napier's bones were invented by",
+      "options": [
+        "A Blaise Pascal",
+        "B Charles Babbage",
+        "C Herman Hollerith",
+        "D John Napier"
+      ],
+      "answer": "D",
+      "explanation": "John Napier, a Scottish mathematician, made Napier's bones in 1617. The device carries his name.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The main electronic part of first-generation computers was the",
+      "options": [
+        "A transistor",
+        "B vacuum tube",
+        "C microprocessor",
+        "D integrated circuit"
+      ],
+      "answer": "B",
+      "explanation": "First-generation computers used vacuum tubes. Transistors came in the second generation, integrated circuits in the third and microprocessors in the fourth.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Who is called the father of the computer?",
+      "options": [
+        "A John Napier",
+        "B Herman Hollerith",
+        "C Charles Babbage",
+        "D Blaise Pascal"
+      ],
+      "answer": "C",
+      "explanation": "Charles Babbage designed the Analytical Engine, which had the main parts of a modern computer, so he is called the father of the computer.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The Pascaline could",
+      "options": [
+        "A multiply only",
+        "B store photos",
+        "C make phone calls",
+        "D add and subtract"
+      ],
+      "answer": "D",
+      "explanation": "Pascal's machine used gears to add and subtract. Leibniz's stepped reckoner, built later, could also multiply and divide.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which generation of computers used integrated circuits (chips) as its main part?",
+      "options": [
+        "A Third",
+        "B First",
+        "C Second",
+        "D Fifth"
+      ],
+      "answer": "A",
+      "explanation": "Order of main parts: first, vacuum tubes; second, transistors; third, integrated circuits; fourth, microprocessors; fifth, artificial intelligence.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ada Lovelace is often called the first computer programmer because she",
+      "options": [
+        "A built the first abacus",
+        "B wrote instructions for Babbage's Analytical Engine",
+        "C invented the transistor",
+        "D sold the first smartphone"
+      ],
+      "answer": "B",
+      "explanation": "A program is a set of instructions for a machine. Ada Lovelace wrote such a set of steps for the Analytical Engine, so she is called the first programmer.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Herman Hollerith's tabulating machine was first used to",
+      "options": [
+        "A weave cloth",
+        "B send text messages",
+        "C count the 1890 United States census",
+        "D make the first laptop"
+      ],
+      "answer": "C",
+      "explanation": "Hollerith's machine read punched cards to count the 1890 US census. Weaving with punched cards was the Jacquard loom, which came earlier.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Artificial intelligence is the main idea of the",
+      "options": [
+        "A fifth generation",
+        "B first generation",
+        "C second generation",
+        "D third generation"
+      ],
+      "answer": "A",
+      "explanation": "The fifth generation (today and the future) is about artificial intelligence: computers that can learn, understand speech and recognise faces.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is true of a smartphone but NOT of an early mobile phone?",
+      "options": [
+        "A It can make calls",
+        "B It needs a battery",
+        "C It has apps and a touch screen",
+        "D It can be carried around"
+      ],
+      "answer": "C",
+      "explanation": "Early mobile phones could make calls, needed a battery and could be carried. Apps and a touch screen are what make a phone a smartphone.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Arrange these computer parts from oldest to newest: (i) microprocessor (ii) vacuum tube (iii) transistor (iv) integrated circuit",
+      "options": [
+        "A i, ii, iii, iv",
+        "B iii, ii, iv, i",
+        "C ii, iv, iii, i",
+        "D ii, iii, iv, i"
+      ],
+      "answer": "D",
+      "explanation": "Vacuum tube (first generation), transistor (second), integrated circuit (third), microprocessor (fourth). That is ii, iii, iv, i.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Why were second-generation computers better than first-generation computers?",
+      "options": [
+        "A Transistors were bigger than vacuum tubes",
+        "B Transistors were smaller and produced less heat than vacuum tubes",
+        "C Second-generation computers used artificial intelligence",
+        "D Second-generation computers did not need electricity"
+      ],
+      "answer": "B",
+      "explanation": "Transistors did the job of vacuum tubes but were smaller, used less electricity and produced less heat, so the computers were smaller, faster and broke down less. Artificial intelligence belongs to the fifth generation, and all electronic computers need electricity.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Name two early counting devices and state one use of each.",
+      "answer": "1. Abacus: for adding and subtracting with beads.\n2. Napier's bones: for multiplying and dividing large numbers.",
+      "explanation": "Any two early devices with a correct use are accepted. Others: slide rule, for multiplying and dividing; stones or tally sticks, for counting items one by one.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a tablet?\n(b) State two ways computers have changed from the first generation to today.",
+      "answer": "(a) A tablet is a flat, portable computer with a large touch screen, bigger than a phone but lighter than a laptop.\n(b) Any two: they have become much smaller; much faster; much cheaper; they use far less electricity.",
+      "explanation": "(a) The key ideas are 'portable' and 'large touch screen'.\n\n(b) Each change compares then and now. For example, a first-generation computer filled a room, but a computer today can fit in a pocket.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "State the main electronic part of the second, third and fourth generations of computers, and give one advantage each had over the generation before it.",
+      "answer": "Second: transistors. They were smaller and produced less heat than vacuum tubes.\nThird: integrated circuits. Many transistors fitted on one chip, so computers became even smaller and faster.\nFourth: microprocessors. The whole thinking part fitted on one chip, which made personal computers possible.",
+      "explanation": "Each answer needs two things: the correct part and an advantage over the generation just before it. The general pattern is that each generation was smaller, faster, cheaper and more reliable than the one before.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Long ago, a herder dropped one pebble into a bag for each goat that came home. This is an example of",
+      "options": [
+        "A a mechanical calculator",
+        "B counting with stones",
+        "C a punched card",
+        "D a microprocessor"
+      ],
+      "answer": "B",
+      "explanation": "Using one pebble for each item is counting with stones, one of the earliest ways of counting. It has no gears, cards or chips.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Who designed the Analytical Engine?",
+      "options": [
+        "A Herman Hollerith",
+        "B John Napier",
+        "C Blaise Pascal",
+        "D Charles Babbage"
+      ],
+      "answer": "D",
+      "explanation": "Charles Babbage designed both the Difference Engine and the Analytical Engine.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Transistors replaced vacuum tubes in the",
+      "options": [
+        "A second generation",
+        "B first generation",
+        "C fourth generation",
+        "D fifth generation"
+      ],
+      "answer": "A",
+      "explanation": "The first generation used vacuum tubes. The second generation replaced them with transistors.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Zainab wants a device she can carry in her school bag and use to read e-books on a large touch screen. Which is the best choice?",
+      "options": [
+        "A ENIAC",
+        "B A slide rule",
+        "C A tablet",
+        "D A tabulating machine"
+      ],
+      "answer": "C",
+      "explanation": "A tablet is portable and has a large touch screen for reading. ENIAC filled a room, a slide rule has no screen, and a tabulating machine was a large machine for counting punched cards.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these could multiply and divide as well as add and subtract?",
+      "options": [
+        "A The Pascaline",
+        "B Leibniz's stepped reckoner",
+        "C Tally sticks",
+        "D Knots on a rope"
+      ],
+      "answer": "B",
+      "explanation": "Leibniz's stepped reckoner could do all four operations. The Pascaline could only add and subtract, and tally sticks and knots only record a count.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The microprocessor is the main part of which generation of computers?",
+      "options": [
+        "A Fourth",
+        "B Second",
+        "C Third",
+        "D First"
+      ],
+      "answer": "A",
+      "explanation": "The fourth generation (from about 1971) is built on the microprocessor, one chip holding the whole thinking part of the computer.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which early machine used punched cards to control the patterns it wove?",
+      "options": [
+        "A The smartphone",
+        "B The abacus",
+        "C Napier's bones",
+        "D The Jacquard loom"
+      ],
+      "answer": "D",
+      "explanation": "The Jacquard loom read holes in punched cards to decide which threads to lift. The abacus and Napier's bones are counting devices, and the smartphone is modern.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Why did first-generation computers break down often?",
+      "options": [
+        "A They used microprocessors",
+        "B They were too small",
+        "C Their vacuum tubes produced a lot of heat and often burned out",
+        "D They used artificial intelligence"
+      ],
+      "answer": "C",
+      "explanation": "Vacuum tubes got very hot and burned out often, so the computers stopped working. Microprocessors and artificial intelligence came much later, and these computers were very large, not small.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An app listens to a question spoken in Hausa and replies with a spoken answer. This is an example of",
+      "options": [
+        "A artificial intelligence (fifth generation)",
+        "B vacuum tubes (first generation)",
+        "C punched cards",
+        "D a mechanical calculator"
+      ],
+      "answer": "A",
+      "explanation": "Understanding speech and answering is artificial intelligence, the main idea of the fifth generation. The other options are old technologies that cannot understand speech.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which list shows the devices in the order they appeared, oldest first?",
+      "options": [
+        "A Smartphone, personal computer, abacus, Pascaline",
+        "B Abacus, Pascaline, personal computer, smartphone",
+        "C Pascaline, abacus, smartphone, personal computer",
+        "D Personal computer, smartphone, Pascaline, abacus"
+      ],
+      "answer": "B",
+      "explanation": "The abacus is very ancient, the Pascaline came in 1642, personal computers came after the microprocessor (1971), and smartphones came after personal computers.",
+      "difficulty": 3
+    }
+  ]
+}
