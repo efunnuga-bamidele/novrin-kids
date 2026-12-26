@@ -601,10 +601,17 @@ jobs:
           # Inno Setup 6.3 or later, wherever the runner image put it (newer versions install under Program Files
           # instead of Program Files (x86)); the pinned Chocolatey package only when none is found.
           function Find-Iscc {
-            $candidates = @(${env:ProgramFiles(x86)}, $env:ProgramFiles) | Where-Object { $_ } | ForEach-Object {
+            $roots = @(${env:ProgramFiles(x86)}, $env:ProgramFiles, (Join-Path $env:LOCALAPPDATA 'Programs')) | Where-Object { $_ }
+            $candidates = @($roots | ForEach-Object {
               Get-ChildItem -Path $_ -Filter 'Inno Setup *' -Directory -ErrorAction SilentlyContinue |
                 ForEach-Object { Join-Path $_.FullName 'ISCC.exe' }
-            }
+            })
+            # The installer records its folder under the uninstall key, machine-wide or per user.
+            $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup *_is1',
+                    'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup *_is1',
+                    'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup *_is1'
+            $candidates += @(Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue |
+              Where-Object { $_.InstallLocation } | ForEach-Object { Join-Path $_.InstallLocation 'ISCC.exe' })
             $onPath = Get-Command ISCC.exe -ErrorAction SilentlyContinue
             if ($onPath) { $candidates += $onPath.Source }
             $candidates | Where-Object { Test-Path $_ } | Where-Object {
@@ -617,7 +624,11 @@ jobs:
             Write-Host 'Inno Setup 6.3+ is not preinstalled; installing the pinned version 6.4.3'
             choco install innosetup --version=6.4.3 -y --no-progress
             $iscc = Find-Iscc
-            if (-not $iscc) { throw 'Could not find or install Inno Setup 6.3 or later' }
+            if (-not $iscc) {
+              Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
+                Where-Object { $_.DisplayName -like 'Inno Setup*' } | ForEach-Object { Write-Host "Registered: $($_.DisplayName) at '$($_.InstallLocation)'" }
+              throw 'Could not find or install Inno Setup 6.3 or later'
+            }
           }
           Write-Host "Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion) at $iscc"
           "ISCC=$iscc" >> $env:GITHUB_ENV
