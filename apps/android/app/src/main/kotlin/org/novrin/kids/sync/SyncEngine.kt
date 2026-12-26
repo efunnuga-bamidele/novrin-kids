@@ -2,7 +2,6 @@ package org.novrin.kids.sync
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -94,7 +93,7 @@ class SyncEngine(
     }
 
     private fun heartbeat() {
-        val body = buildJsonObject { put("p_battery", battery()); put("p_push_token", JsonNull); put("p_protected", isProtected()) }
+        val body = buildJsonObject { put("p_battery", battery()); put("p_push_token", settings.pushToken); put("p_protected", isProtected()) }
         backend.rest("POST", "/rest/v1/rpc/device_heartbeat", body.toString())
     }
 
