@@ -95,10 +95,12 @@ async function enrol(code: string, platform: "android" | "windows", model: strin
   // A used code may only resume a device whose auth user has never signed in (the device signs in before its
   // first heartbeat), so look that up whenever a used code points at a device with a user.
   let lastSignInAt: string | null = null;
+  let existingEmail: string | null = null;
   if (row && dev && row.used_at !== null && dev.auth_user_id !== null) {
     const { data, error } = await admin.auth.admin.getUserById(dev.auth_user_id);
     if (error || !data.user) return SERVER_ERROR();
     lastSignInAt = data.user.last_sign_in_at ?? null;
+    existingEmail = data.user.email ?? null;
   }
   const decision = decide(row && dev ? {
     expiresAt: row.expires_at, usedAt: row.used_at, ownerStatus: dev.owner_status,
@@ -119,7 +121,9 @@ async function enrol(code: string, platform: "android" | "windows", model: strin
   ]);
   if (sErr || !sec || nErr) return SERVER_ERROR();
 
-  const email = deviceEmail(deviceId, crypto.getRandomValues(new Uint8Array(4)));
+  // "resume" keeps the device's existing auth user, so it must be given that user's email, not a new one.
+  if (decision === "resume" && !existingEmail) return SERVER_ERROR();
+  const email = decision === "resume" ? existingEmail! : deviceEmail(deviceId, crypto.getRandomValues(new Uint8Array(4)));
   const password = randomPassword();
 
   if (decision === "enrol") {
