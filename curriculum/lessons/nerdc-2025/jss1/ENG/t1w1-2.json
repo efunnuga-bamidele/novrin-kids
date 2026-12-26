@@ -223,7 +223,7 @@
     },
     {
       "kind": "objective",
-      "body": "What type of composition is \"A football match I watched last Saturday\"?",
+      "body": "What type of composition is \"The night a thief entered our compound\"?",
       "options": [
         "A Narrative",
         "B Expository",
@@ -231,7 +231,7 @@
         "D Descriptive"
       ],
       "answer": "A",
-      "explanation": "The writer tells what happened at the match, event after event. That is a story, so it is narrative.",
+      "explanation": "The writer tells what happened that night, one event after another: the noise, waking up, the thief running away. That is a story, so it is narrative.",
       "difficulty": 1
     },
     {
