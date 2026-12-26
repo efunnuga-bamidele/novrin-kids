@@ -124,16 +124,27 @@ public sealed class StudyBundleTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task A_missing_or_broken_bundle_gives_no_topics_and_a_clear_warning_not_a_crash(bool broken)
+    public async Task A_missing_or_broken_bundle_keeps_the_last_good_cache_with_a_clear_warning_not_a_crash(bool broken)
     {
         _topics = """[{"id":"t1","subject_id":"s1","term":1,"week":1,"ord":1,"title":"Whole numbers"}]""";
-        var path = StudyCache.BundlePath(Path.Combine(_dir, "agent"));
-        if (broken) { Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, "{\"topics\":[{"); }
-        var c = await Refresh(path);
-        Assert.Equal("e1", c.EnrolmentId);
-        Assert.Equal("MTH", c.Subjects.Single().Code);
-        Assert.Empty(c.Topics);
-        Assert.Empty(c.Questions);
+        var path = WriteBundle(Topic("JSS1", "MTH", 1, 1, 1, "Whole numbers"));
+        var store = new MemoryStudyStore();
+        var cache = new StudyCache(store, path);
+        cache.BundleWarning += _warnings.Add;
+        Assert.True(await cache.RefreshAsync(Get, "c1", "d1", CancellationToken.None));
+        var good = store.Content!;
+        Assert.Equal("t1", good.Topics.Single().Id);
+
+        // Quarantined by antivirus, or a damaged version folder.
+        if (broken) File.WriteAllText(path, "{\"topics\":[{");
+        else File.Delete(path);
+        _paths.Clear();
+        Assert.False(await cache.RefreshAsync(Get, "c1", "d1", CancellationToken.None));
+        Assert.Same(good, store.Content);
+        Assert.Same(good, cache.Content);
+        Assert.Equal("t1", cache.Content!.Topics.Single().Id);
+        Assert.Equal(3, cache.Content.Questions.Count);
+        Assert.Empty(_paths);   // nothing fetched
         Assert.Contains("bundled lessons file", Assert.Single(_warnings));
     }
 }

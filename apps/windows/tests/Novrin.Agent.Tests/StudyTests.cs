@@ -407,8 +407,9 @@ public class StudyServiceTests
     }
 }
 
-public class StudySyncTests
+public class StudySyncTests : IDisposable
 {
+    private readonly string _dir = Path.Combine(Path.GetTempPath(), "novrin-studysync-" + Guid.NewGuid().ToString("N"));
     private const string DeviceId = "11111111-1111-4111-8111-111111111111";
     private const string ChildId = "22222222-2222-4222-8222-222222222222";
     private static readonly DateTimeOffset T0 = new(2027, 3, 10, 10, 0, 0, TimeSpan.Zero);
@@ -440,10 +441,21 @@ public class StudySyncTests
 
     private int Downloads() => _server.To("/rest/v1/child").Count();
 
+    public void Dispose() { if (Directory.Exists(_dir)) Directory.Delete(_dir, recursive: true); }
+
+    /// <summary>A bundled lessons file with no topics; <paramref name="curriculum"/> changes its content.</summary>
+    private string WriteBundle(string curriculum = "NERDC-2025")
+    {
+        var path = StudyCache.BundlePath(_dir);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, JsonSerializer.Serialize(new { format = 1, curriculum, topics = Array.Empty<object>() }));
+        return path;
+    }
+
     [Fact]
     public async Task Study_content_downloads_when_empty_then_at_most_every_6_hours_or_on_class_change()
     {
-        var cache = new StudyCache(new MemoryStudyStore());
+        var cache = new StudyCache(new MemoryStudyStore(), WriteBundle());
         using var sync = new SyncEngine(_engine, _syncStore, _server, _time, null, cache);
         Assert.Equal(SyncOutcome.Done, await sync.RunCycleAsync());
         Assert.Equal(1, Downloads());
@@ -464,6 +476,35 @@ public class StudySyncTests
         await sync.RunCycleAsync();
         Assert.Equal(3, Downloads());
         Assert.Equal("JSS2", cache.Content!.ClassLevel);
+    }
+
+    [Fact]
+    public async Task A_new_bundled_lessons_file_is_picked_up_on_the_next_sync_not_after_6_hours()
+    {
+        var path = WriteBundle();
+        var cache = new StudyCache(new MemoryStudyStore(), path);
+        using var sync = new SyncEngine(_engine, _syncStore, _server, _time, null, cache);
+        await sync.RunCycleAsync();
+        Assert.Equal(1, Downloads());
+        var first = cache.Content!.BundleSha256;
+        Assert.Equal(64, first?.Length);
+
+        _time.Now = T0.AddMinutes(30);
+        await sync.RunCycleAsync();
+        Assert.Equal(1, Downloads());
+
+        // An app update replaces the file (same length, a later write time, different lessons).
+        WriteBundle("NERDC-2026");
+        File.SetLastWriteTimeUtc(path, File.GetLastWriteTimeUtc(path).AddMinutes(1));
+        _time.Now = T0.AddMinutes(40);
+        await sync.RunCycleAsync();
+        Assert.Equal(2, Downloads());
+        Assert.NotEqual(first, cache.Content!.BundleSha256);
+        Assert.Equal(cache.BundleFingerprint(), cache.Content.BundleSha256);
+
+        _time.Now = T0.AddMinutes(50);
+        await sync.RunCycleAsync();
+        Assert.Equal(2, Downloads());
     }
 
     [Fact]

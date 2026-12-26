@@ -319,8 +319,8 @@ public sealed class SyncEngine : IDisposable
     }
 
     /// <summary>
-    /// Downloads the study content at most every <see cref="StudyRefreshInterval"/>; sooner when the cache is empty or
-    /// one small enrolment query shows the child has a different enrolment or class. A failed download keeps the last
+    /// Downloads the study content at most every <see cref="StudyRefreshInterval"/>; sooner when the cache is empty, was
+    /// built from another bundled lessons file, or one small enrolment query shows the child has a different enrolment or class. A failed download keeps the last
     /// good content and is not tried again for <see cref="StudyRetryInterval"/>.
     /// </summary>
     private async Task StudyAsync(CancellationToken ct)
@@ -331,7 +331,9 @@ public sealed class SyncEngine : IDisposable
         var s = _secrets!;
         var content = _study.Content;
         bool due = content is null || content.ChildId != s.ChildId || _state.StudyRefreshedAt is not { } last
-            || now - last >= StudyRefreshInterval || now < last;
+            || now - last >= StudyRefreshInterval || now < last
+            // A new bundled lessons file (an app update) is shown at once, not after the interval.
+            || _study.BundleFingerprint() is { } bundle && bundle != content.BundleSha256;
         if (!due)
         {
             var body = await GetJsonAsync($"rest/v1/enrolment?child_id=eq.{Uri.EscapeDataString(s.ChildId)}&status=eq.active&select=id,class_level&order=created_at.desc&limit=1", ct);
