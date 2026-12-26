@@ -306,15 +306,15 @@
     },
     {
       "kind": "objective",
-      "body": "Which ayah reminds a Muslim that everyone will be repaid for their deeds?",
+      "body": "Which name of Allah in Suratul-Fatihah means 'the Especially Merciful'?",
       "options": [
-        "A Maliki yawmid-din",
-        "B Ar-Rahmanir-Rahim",
-        "C Ihdinas-siratal-mustaqim",
-        "D Bismillahir-Rahmanir-Rahim"
+        "A Rabb",
+        "B Malik",
+        "C Ar-Rahim",
+        "D Ar-Rahman"
       ],
-      "answer": "A",
-      "explanation": "Maliki yawmid-din means \"Sovereign of the Day of Recompense\". Recompense means repayment, so this ayah reminds us of the Day of Judgement.",
+      "answer": "C",
+      "explanation": "Ar-Rahim means the Especially Merciful. Ar-Rahman means the Entirely Merciful, Rabb means Lord and Malik means Sovereign.",
       "difficulty": 3
     },
     {
@@ -332,15 +332,15 @@
     },
     {
       "kind": "objective",
-      "body": "The surah says \"Guide us\", not \"Guide me\". What does this teach?",
+      "body": "Before asking Allah for success in his exams, Usman first praises Allah. Which lesson of Suratul-Fatihah is he following?",
       "options": [
-        "A Only adults may ask Allah for guidance",
-        "B Guidance is needed only once in life",
-        "C Children should not recite the surah",
-        "D Muslims pray for one another, not only for themselves"
+        "A Guidance is needed only once in life",
+        "B Only adults may make du'a",
+        "C Say Amin before Bismillah",
+        "D Praise Allah first, then make your request"
       ],
       "answer": "D",
-      "explanation": "\"Us\" includes other people. A Muslim asks Allah to guide all the believers together, not only himself or herself.",
+      "explanation": "The surah praises Allah first and asks for guidance only at the end. This teaches good manners in du'a.",
       "difficulty": 3
     }
   ]
