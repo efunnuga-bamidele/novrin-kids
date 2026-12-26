@@ -135,6 +135,7 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         rows.Add(Upload(StudyUpload.RecordTopicProgress, new
         {
             p_child = c.ChildId, p_enrolment = c.EnrolmentId, p_topic = session.TopicId, p_minutes = active, p_score = score, p_mastered = mastered,
+            p_session = session.Id,   // the server records each session once, so a resent call adds nothing
         }, Guid.NewGuid()));
         Persist(() => cache.Enqueue(rows));
         // For display only: the server copy comes back with the next refresh.

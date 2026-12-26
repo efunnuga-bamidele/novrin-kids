@@ -234,6 +234,7 @@ class StudyLogic(
         enqueue(RECORD_TOPIC_PROGRESS, buildJsonObject {
             put("p_child", childId()); put("p_enrolment", c.enrolmentId); put("p_topic", s.topicId)
             put("p_minutes", active); put("p_score", score); put("p_mastered", mastered)
+            put("p_session", req.sessionId) // the server records each session once, so a resent call adds nothing
         })
         // For display only, best effort: the server copy comes back with the next refresh.
         try {

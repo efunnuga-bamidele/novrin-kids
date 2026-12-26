@@ -147,9 +147,9 @@ session open:
 
 Phones and laptops can study the same topic, and a device's cache may be hours old, so a device never
 writes `topic_progress` directly. It queues a call to `record_topic_progress(p_child, p_enrolment, p_topic,
-p_minutes, p_score, p_mastered)` (in the content_review migration). The server adds the minutes, keeps the
-best score, and keeps the first mastery date. A retried call may count the same minutes twice; minutes are
-for reports only and do not affect earned time.
+p_minutes, p_score, p_mastered, p_session)` (in the content_review migration). The server adds the minutes, keeps
+the best score, and keeps the first mastery date. `p_session` is the study session id: the server records each
+session once, so a call resent after a lost reply adds nothing.
 
 ## 6a. Windows version
 
