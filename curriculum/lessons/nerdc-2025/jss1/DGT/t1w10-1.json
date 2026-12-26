@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 10,
+  "ord": 1,
+  "topic_title": "MS Word: formatting",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Font, size and colour",
+      "body": "# Font, size and colour\n\n## Before you start\n\n1. On which Ribbon tab is the **Clipboard** group (Cut, Copy and Paste)?\n2. How do you quickly select one word?\n\n## What is formatting?\n\n**Formatting** means changing how text **looks**, without changing the words. Typing is *what* you say. Formatting is *how* it looks on the page.\n\nGood formatting makes a document neat and easy to read. A heading that is big and bold stands out, so the reader knows what each part is about.\n\n## Select first\n\nTo format text you have already typed, **select it first**. Then click the formatting button.\n\nIf nothing is selected, the formatting starts at the insertion point and works on the new text you type next.\n\n## The Font group\n\nMost formatting buttons are in the **Font group** on the **Home** tab.\n\n| Button | What it does | Shortcut |\n|---|---|---|\n| Font box | changes the design of the letters | |\n| Font Size box | makes letters bigger or smaller | |\n| **B** (Bold) | makes letters thick and dark | Ctrl + B |\n| *I* (Italic) | makes letters slope to the right | Ctrl + I |\n| U (Underline) | puts a line under the letters | Ctrl + U |\n| Font Color (letter A with a coloured bar) | changes the colour of the letters | |\n| Text Highlight Color (a marker pen) | colours the background behind the letters | |\n\nClick Bold, Italic or Underline a second time to switch it off.\n\n## Font\n\nA **font** is a design for letters. Examples are **Calibri**, **Arial** and **Times New Roman**. Click the arrow beside the Font box and choose one.\n\nFor school work, choose a clear, plain font. Fancy fonts may look nice, but they are hard to read in a long essay.\n\n## Font size\n\nFont size is measured in **points (pt)**. The **bigger** the number, the **bigger** the letters.\n\n- Normal text: about 11 or 12.\n- Headings: bigger, for example 16 to 20.\n\nClick the arrow beside the Font Size box and choose a size, or type a number in the box and press **Enter**.\n\n## Font colour and highlight\n\n- **Font Color** changes the colour of the **letters** themselves.\n- **Text Highlight Color** leaves the letters as they are and colours the **background** behind them, like a highlighter pen on paper.\n\nTo choose a colour, click the small arrow beside the button. Use dark letters on a white page. Yellow letters on white are very hard to read.\n\n## Example\n\nChidi typed the title *Our School Cultural Day*. To make it stand out he:\n\n1. Triple-clicked the title to select it.\n2. Chose **Arial** in the Font box.\n3. Chose **20** in the Font Size box.\n4. Pressed **Ctrl + B** to make it bold.\n5. Clicked the arrow beside **Font Color** and chose dark blue.\n\nThe words did not change. Only their look changed.\n\n## Answers to Before you start\n\n1. The Home tab. 2. Double-click the word."
+    },
+    {
+      "ord": 2,
+      "title": "Alignment",
+      "body": "# Alignment\n\n## Before you start\n\n1. Which shortcut makes selected text bold?\n2. Which button colours the background behind text: Font Color or Text Highlight Color?\n\n## What is alignment?\n\n**Alignment** is how the lines of a paragraph line up on the page: on the left, in the middle, on the right, or on both sides.\n\nTwo words you need:\n\n- **Margin:** the empty space around the edges of the page. Text sits between the left and right margins.\n- **Paragraph:** in Word, a paragraph is all the text up to where you pressed **Enter**. A one-line title is also a paragraph.\n\n## The four alignments\n\nThe alignment buttons are in the **Paragraph group** on the **Home** tab.\n\n| Button | What it does | Shortcut | Good for |\n|---|---|---|---|\n| Align Left | lines start at the left margin | Ctrl + L | normal paragraphs |\n| Center | lines sit in the middle | Ctrl + E | titles and headings |\n| Align Right | lines end at the right margin | Ctrl + R | address and date in a letter |\n| Justify | both edges are straight | Ctrl + J | newspapers and books |\n\n**Note:** Word uses American spelling on its buttons, so you will see **Center** and **Color**. In your own writing, use *centre* and *colour*.\n\n## Looking closely\n\n- **Align Left** is what Word uses when you start. The left edge is straight, but the right edge is uneven (ragged).\n- **Justify** makes both edges straight. Word does this by adding small extra spaces between words.\n\n## Aligning a paragraph\n\nAlignment works on the **whole paragraph**. You do not need to select it:\n\n1. Click anywhere inside the paragraph.\n2. Click the alignment button, or press its shortcut.\n\nTo align several paragraphs at once, select them all first.\n\n## Example\n\nAisha is writing a letter to her uncle in Kano.\n\n- Her address and the date go at the top right, so she clicks in them and presses **Ctrl + R**.\n- The greeting *Dear Uncle Sani,* stays on the left, so she presses **Ctrl + L**.\n- She wants the paragraphs of her letter to look neat on both sides, so she selects them and presses **Ctrl + J**.\n\n## Answers to Before you start\n\n1. Ctrl + B. 2. Text Highlight Color."
+    },
+    {
+      "ord": 3,
+      "title": "Bullets, numbering and spacing",
+      "body": "# Bullets, numbering and spacing\n\n## Before you start\n\n1. Which alignment makes both the left and the right edges straight?\n2. What is the shortcut for Center?\n\n## Lists\n\nA list puts each item on its own line, so it is easy to read. Word has two kinds of list. Both buttons are in the **Paragraph group** on the **Home** tab.\n\n| List | What it looks like | Use it when |\n|---|---|---|\n| **Bullets** | a dot or symbol before each item | the order does **not** matter |\n| **Numbering** | 1, 2, 3 or a, b, c before each item | the order **does** matter |\n\n- A shopping list is best with **bullets**: you can buy the items in any order.\n- Steps for a task are best with **numbering**: step 1 must come before step 2.\n\n## Making a list\n\n**Way 1:** type the items, one per line. Select them all. Click **Bullets** or **Numbering**.\n\n**Way 2:** click **Bullets** or **Numbering** first, then type. Each time you press **Enter**, Word starts a new item.\n\n**To stop the list:** press **Enter** twice at the end, or click the same button again.\n\n## More about lists\n\n- Click the small **arrow** beside the button to choose a different style, for example ticks, squares, *i, ii, iii* or *A, B, C*.\n- If you type **1.** and a space at the start of a line, Word usually starts a numbered list for you.\n- If you add or delete an item in a numbered list, Word **renumbers** the other items by itself.\n\n## Line spacing\n\n**Line spacing** is the space between the lines **inside** a paragraph.\n\nClick in the paragraph (or select several), then click the **Line and Paragraph Spacing** button in the Paragraph group. Choose a number:\n\n- **1.0** is single spacing (lines close together).\n- **1.5** is one-and-a-half spacing.\n- **2.0** is double spacing (a blank line's worth of space between lines).\n\nTeachers sometimes ask for 1.5 or 2.0 so there is room to write corrections.\n\n## Paragraph spacing\n\n**Paragraph spacing** is the space **before** or **after** a whole paragraph. Use it instead of pressing Enter many times.\n\n- In the **Line and Paragraph Spacing** menu, choose **Add Space Before Paragraph** or **Add Space After Paragraph**.\n- Or, on the **Layout** tab, change the **Before** and **After** boxes. These are measured in points.\n\n## Example\n\nNgozi typed things to pack for a school excursion: *water bottle, sun hat, notebook, pen*. The order does not matter, so she selected the four lines and clicked **Bullets**. She then chose **1.5** line spacing so the list was easy to read.\n\n## Answers to Before you start\n\n1. Justify. 2. Ctrl + E."
+    },
+    {
+      "ord": 4,
+      "title": "Spell check",
+      "body": "# Spell check\n\n## Before you start\n\n1. In week 9 you saw a red wavy line under a word. What does it mean?\n2. Which kind of list should you use for steps that must be done in order?\n\n## What is spell check?\n\n**Spell check** is a Word tool that finds words that may be spelt wrongly and suggests the right spelling. Word also checks **grammar**: the rules for putting words together into correct sentences.\n\n## The coloured lines\n\nWord marks possible mistakes while you type.\n\n| Line | What it means |\n|---|---|\n| red wavy line | possible **spelling** mistake |\n| blue double line | possible **grammar** mistake (older versions use a green or blue wavy line) |\n\n## Fixing one word\n\n1. **Right-click** the underlined word.\n2. A list of suggestions appears.\n3. Click the right one. Word changes the word for you.\n\n## Checking the whole document\n\n1. Press **Ctrl + Home** to go to the start of the document.\n2. Click the **Review** tab, then **Spelling & Grammar** (called **Editor** in some newer versions). Or press **F7**.\n3. Word stops at each possible mistake and shows suggestions in a pane.\n\nThe main choices are:\n\n| Choice | What it does |\n|---|---|\n| Change | replaces this word with the suggestion you picked |\n| Change All | replaces the word everywhere it appears in the document |\n| Ignore Once | leaves this one as it is and moves on |\n| Ignore All | leaves every copy of this word in this document |\n| Add to Dictionary | teaches Word the word, so it is never marked again |\n\nThe buttons may look a little different in newer versions, but the ideas are the same.\n\n**Add to Dictionary** is useful for correct names Word does not know, such as *Ifeoma* or *Ilorin*.\n\n## Spell check is not perfect\n\nSpell check only knows whether a word **exists**. It cannot always tell if it is the **right word** for the sentence.\n\n*I will meat you at the gate.*\n\n*Meat* is a real word, so Word may not mark it, even though the writer meant *meet*.\n\nSo after spell check, always **proofread**: read your work slowly yourself to find mistakes.\n\n## Language tip\n\nIn Nigeria we use British spelling, such as *colour* and *centre*. If Word is set to English (United States), it may mark *colour* as wrong. To fix this, click **Review**, then **Language**, then **Set Proofing Language**, and choose **English (United Kingdom)**.\n\n## Answers to Before you start\n\n1. Word thinks the word may be spelt wrongly. 2. A numbered list (Numbering)."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Which key starts a spell check of the whole document?\n2. What is the line spacing number for double spacing?\n\n## How to answer\n\n- **Define:** give the meaning with the key words, then an example.\n- **Steps:** number them in order, one action per line, and name the exact tab and button.\n- **Choose and explain:** name the tool, then give the reason with *because*.\n\n## Example 1: definition\n\n**Question:** (a) What is formatting? (b) Name four buttons in the Font group.\n\n**Model answer:**\n\n(a) Formatting means changing how text looks without changing the words, for example making a heading bold.\n\n(b) Bold, Italic, Font Size and Font Color.\n\n**Why this answer is good:** part (a) uses the key words *how text looks* and gives an example. Part (b) gives exactly four buttons.\n\n## Example 2: steps\n\n**Question:** Bisi has typed the heading *Inter-House Sports Day*. List the steps to make it bold, size 18 and centred.\n\n**Model answer:**\n\n1. Select the heading (triple-click it).\n2. On the Home tab, press **Ctrl + B** or click **Bold**.\n3. Click the arrow beside the **Font Size** box and choose **18**.\n4. Press **Ctrl + E** or click **Center** in the Paragraph group.\n\n**Why this answer is good:** the text is selected first, each step is one action, and the exact button names are used.\n\n## Example 3: choose the tool\n\n**Question:** Say which formatting tool is best for each job and why.\n\n**Model answer:**\n\n| Job | Tool | Reason |\n|---|---|---|\n| steps for making zobo | Numbering | the order matters |\n| names of club members | Bullets | the order does not matter |\n| date at the top of a letter | Align Right | dates go on the right |\n| a long paragraph with neat edges | Justify | both edges become straight |\n\n**Why this answer is good:** each tool is matched to a reason, not just named.\n\n## Example 4: spell check\n\n**Question:** Yusuf wrote: *I was late becaus their was traffic.* Word put a red wavy line under *becaus*, but nothing under *their*.\n\n(a) What does the red line mean? (b) Why did Word not mark *their*? (c) What should Yusuf do?\n\n**Model answer:**\n\n(a) Word thinks *becaus* is spelt wrongly. The right spelling is *because*.\n\n(b) *Their* is a real word, so spell check does not see it as a spelling mistake. The right word here is *there*.\n\n(c) He should right-click *becaus* and choose *because*, then proofread the sentence and change *their* to *there*.\n\n**Why this answer is good:** it explains that spell check finds words that do not exist, but cannot always find a real word used in the wrong place.\n\n## Answers to Before you start\n\n1. F7. 2. 2.0."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In MS Word, formatting means",
+      "options": [
+        "A typing new words into a document",
+        "B saving a document with a new name",
+        "C changing how the text looks",
+        "D deleting words you do not need"
+      ],
+      "answer": "C",
+      "explanation": "Formatting changes the look of text (font, size, colour, alignment and so on) without changing the words. Typing adds words, deleting removes them, and saving with a new name is Save As.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Musa wants the letters of his heading to turn green. Which button should he use?",
+      "options": [
+        "A Text Highlight Color",
+        "B Font Color",
+        "C Bold",
+        "D Font Size"
+      ],
+      "answer": "B",
+      "explanation": "Font Color changes the colour of the letters themselves. Text Highlight Color would colour the background behind the letters, not the letters.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which shortcut makes selected text italic?",
+      "options": [
+        "A Ctrl + I",
+        "B Ctrl + T",
+        "C Ctrl + U",
+        "D Ctrl + B"
+      ],
+      "answer": "A",
+      "explanation": "Ctrl + I is Italic. Ctrl + U is Underline and Ctrl + B is Bold.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Font size in MS Word is measured in",
+      "options": [
+        "A inches",
+        "B lines",
+        "C kilobytes",
+        "D points"
+      ],
+      "answer": "D",
+      "explanation": "Font size is measured in points (pt). The bigger the number of points, the bigger the letters. Kilobytes measure storage, not letter size.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which alignment makes both the left and right edges of a paragraph straight?",
+      "options": [
+        "A Align Left",
+        "B Center",
+        "C Align Right",
+        "D Justify"
+      ],
+      "answer": "D",
+      "explanation": "Justify lines the text up with both margins by adding small spaces between words. Align Left keeps only the left edge straight and Align Right keeps only the right edge straight.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde wants the date to sit on the right side of the page at the top of his letter. Which button should he click?",
+      "options": [
+        "A Align Right",
+        "B Justify",
+        "C Center",
+        "D Align Left"
+      ],
+      "answer": "A",
+      "explanation": "Align Right makes the line end at the right margin, so the date sits on the right side. Center would put it in the middle.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka is typing the steps for making jollof rice. Which list should he use?",
+      "options": [
+        "A Bullets, because the order does not matter",
+        "B Numbering, because the order matters",
+        "C Bullets, because the steps are short",
+        "D Numbering, because it makes text bigger"
+      ],
+      "answer": "B",
+      "explanation": "Steps must be done in order, so a numbered list is best. Bullets are for items whose order does not matter. Numbering does not change the size of the text.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A line spacing of 2.0 is called",
+      "options": [
+        "A single spacing",
+        "B one-and-a-half spacing",
+        "C double spacing",
+        "D paragraph spacing"
+      ],
+      "answer": "C",
+      "explanation": "1.0 is single spacing, 1.5 is one-and-a-half spacing and 2.0 is double spacing. Paragraph spacing is a different thing: the space before or after a whole paragraph.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In newer versions of Word, what does a blue double line under some words usually mean?",
+      "options": [
+        "A a possible spelling mistake",
+        "B a possible grammar mistake",
+        "C the words have been made bold",
+        "D the words have been highlighted"
+      ],
+      "answer": "B",
+      "explanation": "A blue double line marks a possible grammar mistake. A red wavy line marks a possible spelling mistake. Bold and highlight do not put lines under words.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which key starts a spelling and grammar check of the whole document?",
+      "options": [
+        "A F1",
+        "B F5",
+        "C F12",
+        "D F7"
+      ],
+      "answer": "D",
+      "explanation": "F7 opens Spelling & Grammar (Editor in some newer versions). You can also click the Review tab and then Spelling & Grammar.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi typed: \"I want to by a new school bag.\" Word did not mark \"by\" as a spelling mistake. Why?",
+      "options": [
+        "A \"by\" is a real English word",
+        "B the sentence is too short",
+        "C spell check only checks names",
+        "D the word \"by\" was in bold"
+      ],
+      "answer": "A",
+      "explanation": "Spell check only checks whether a word exists. \"By\" is a real word, so it is not marked, even though the right word here is \"buy\". This is why you must proofread your work yourself.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Word keeps marking the correct name \"Ifeoma\" with a red wavy line in all her documents. Which spell check choice stops this for good?",
+      "options": [
+        "A Ignore Once",
+        "B Change",
+        "C Add to Dictionary",
+        "D Change All"
+      ],
+      "answer": "C",
+      "explanation": "Add to Dictionary teaches Word the name, so it is never marked again. Ignore Once only skips this one copy, and Change or Change All would replace the correct name with a wrong one.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Name the four types of alignment in MS Word and give one good use for each.",
+      "answer": "Align Left: normal paragraphs.\nCenter: titles and headings.\nAlign Right: the address or date at the top of a letter.\nJustify: paragraphs with straight edges on both sides, as in newspapers and books.",
+      "explanation": "Alignment is how the lines of a paragraph line up on the page. Left lines start at the left margin, Center puts lines in the middle, Right ends lines at the right margin, and Justify makes both edges straight. Any sensible use for each is correct, for example Center for the title of a class programme.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Ngozi has typed five items for a class party on five lines: rice, chicken, drinks, plates and cups. List the steps to turn the five lines into a bulleted list and then give it 1.5 line spacing.",
+      "answer": "1. Select the five lines.\n2. On the Home tab, click Bullets in the Paragraph group.\n3. With the lines still selected, click Line and Paragraph Spacing.\n4. Choose 1.5.",
+      "explanation": "Text must be selected before it is formatted. Bullets is right because the order of the items does not matter. Line spacing is the space between lines, and it is set from the Line and Paragraph Spacing button in the same Paragraph group.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is spell check?\n(b) Give one example of a mistake spell check may miss, and explain why it misses it.",
+      "answer": "(a) Spell check is a Word tool that finds words that may be spelt wrongly and suggests the right spelling.\n(b) Example: \"We sat on the flaw\" instead of \"floor\". Spell check misses it because \"flaw\" is a real word; it only checks that a word exists, not that it is the right word.",
+      "explanation": "(a) The key words are finds words spelt wrongly and suggests corrections.\n\n(b) Any real word used in the wrong place is a good example (there/their, from/form, meet/meat). Because the word exists, spell check may not mark it. That is why you should always proofread your work yourself.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Ifeanyi wants a line beneath the title of his essay. Which keys should he press?",
+      "options": [
+        "A Ctrl + U",
+        "B Ctrl + D",
+        "C Ctrl + L",
+        "D Ctrl + N"
+      ],
+      "answer": "A",
+      "explanation": "Ctrl + U is Underline. Ctrl + L is Align Left, not a line under the text.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The paragraphs in Fatima's story have a straight left edge and an uneven right edge. She wants both edges straight. Which button should she click?",
+      "options": [
+        "A Align Left",
+        "B Center",
+        "C Justify",
+        "D Align Right"
+      ],
+      "answer": "C",
+      "explanation": "Justify makes both edges straight. Her text is already Align Left (straight left, uneven right). Align Right would make the left edge uneven instead.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ada is typing a bulleted list. After the last item, how can she stop the bullets?",
+      "options": [
+        "A press Enter twice",
+        "B press Ctrl + B",
+        "C press F7 once",
+        "D press Ctrl + E"
+      ],
+      "answer": "A",
+      "explanation": "Pressing Enter twice at the end of the list (or clicking Bullets again) stops it. Ctrl + B is Bold, F7 is spell check and Ctrl + E is Center.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which button changes only the background colour behind text and leaves the letters the same?",
+      "options": [
+        "A Font Color (letter A)",
+        "B Text Highlight Color",
+        "C Underline (Ctrl + U)",
+        "D Font Size (number box)"
+      ],
+      "answer": "B",
+      "explanation": "Text Highlight Color works like a highlighter pen: it colours the background. Font Color changes the colour of the letters themselves.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Kemi wants the photo caption \"Class photo, JSS1 Gold\" to sit in the middle of the line. Which shortcut should she press?",
+      "options": [
+        "A Ctrl + R",
+        "B Ctrl + E",
+        "C Ctrl + J",
+        "D Ctrl + M"
+      ],
+      "answer": "B",
+      "explanation": "Ctrl + E is Center, which puts the line in the middle. Ctrl + R is Align Right and Ctrl + J is Justify.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these font sizes gives the biggest letters?",
+      "options": [
+        "A 9",
+        "B 14",
+        "C 22",
+        "D 36"
+      ],
+      "answer": "D",
+      "explanation": "Font size is measured in points, and the bigger the number, the bigger the letters. 36 is the biggest number here.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Femi spelt \"recieve\" wrongly six times in his essay. In the spell check pane, which choice corrects all six at once?",
+      "options": [
+        "A Ignore All",
+        "B Change",
+        "C Change All",
+        "D Add to Dictionary"
+      ],
+      "answer": "C",
+      "explanation": "Change All replaces the word everywhere it appears in the document. Change fixes only the one Word has stopped at. Ignore All and Add to Dictionary would leave the wrong spelling.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima is listing the colours of her school uniform. The order does not matter. Which button is best?",
+      "options": [
+        "A Bullets",
+        "B Numbering",
+        "C Justify",
+        "D Italic"
+      ],
+      "answer": "A",
+      "explanation": "Bullets are used when the order of the items does not matter. Numbering is for items in a set order, such as steps.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Sola's essay looks crowded because the lines in each paragraph are too close together. Which setting will spread those lines out?",
+      "options": [
+        "A Space After Paragraph",
+        "B Line spacing",
+        "C Font size",
+        "D Text Highlight Color"
+      ],
+      "answer": "B",
+      "explanation": "Line spacing is the space between lines inside a paragraph. Space After Paragraph adds space after the whole paragraph, not between its lines.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Uche clicks once inside a long paragraph, without selecting anything, and presses Ctrl + R. What happens?",
+      "options": [
+        "A only the word he clicked moves right",
+        "B the whole document moves to the right",
+        "C nothing, as he selected no text first",
+        "D the whole paragraph is aligned right"
+      ],
+      "answer": "D",
+      "explanation": "Alignment works on the whole paragraph, so clicking anywhere inside it is enough. Only that paragraph changes, not the whole document, and not just one word.",
+      "difficulty": 3
+    }
+  ]
+}
