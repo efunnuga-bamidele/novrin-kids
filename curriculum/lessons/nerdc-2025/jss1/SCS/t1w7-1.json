@@ -270,12 +270,12 @@
       "body": "Which language is Nigeria's official language, used in schools and offices by people of all ethnic groups?",
       "options": [
         "A English",
-        "B French",
-        "C Spanish",
-        "D German"
+        "B Hausa",
+        "C Yoruba",
+        "D Igbo"
       ],
       "answer": "A",
-      "explanation": "English is Nigeria's official language. Because there are so many Nigerian languages, English helps people from different groups understand one another.",
+      "explanation": "English is Nigeria's official language. Because there are so many Nigerian languages, English helps people from different groups understand one another. Hausa, Yoruba and Igbo are major Nigerian languages, but none of them is the official language.",
       "difficulty": 1
     },
     {
