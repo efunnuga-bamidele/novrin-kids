@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 9,
+  "ord": 1,
+  "topic_title": "MS Word: introduction",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Opening and saving a document",
+      "body": "# Opening and saving a document\n\n## Before you start\n\n1. Is Microsoft Word system software or application software?\n2. In the file name `story.docx`, what is the extension?\n\n## What is MS Word?\n\n**Microsoft Word** (MS Word) is a **word processor**. A word processor is application software for typing, changing, saving and printing documents.\n\nA **document** is any work you type in Word, for example a letter, a class note, a story or a report.\n\nMS Word is made by the company **Microsoft**. It comes in the **Microsoft Office** (Microsoft 365) package. Other word processors are **Google Docs** and **LibreOffice Writer** (which is free).\n\n## Starting Word\n\n1. Click the **Start** button at the bottom of the screen.\n2. Type **Word**.\n3. Click **Word** in the list.\n\nYou can also double-click the Word icon on the desktop if there is one.\n\nWord opens with a start screen. Click **Blank document** to get a clean white page. A new document is called **Document1** until you save it with your own name. To start another new document later, press **Ctrl + N**.\n\n## Opening a saved document\n\nThe **File tab** is the word *File* at the top left of the Word window.\n\n1. Click the **File** tab, then click **Open** (or press **Ctrl + O**).\n2. Click **Browse**.\n3. Go to the folder that holds the document and click the document.\n4. Click **Open**.\n\nAnother way: open **File Explorer**, find the `.docx` file and double-click it. Word starts and opens it.\n\n## Saving a document for the first time\n\n1. Click the **File** tab, then click **Save As**.\n2. Click **Browse**.\n3. Choose the folder, for example **Documents**.\n4. Type a name in the **File name** box, for example *Class notes*.\n5. Click **Save**.\n\nWord adds the extension **.docx** by itself. The new name now shows at the top of the window instead of Document1.\n\nIf you press **Ctrl + S** for a document that has never been saved, Word also asks you for a name and a folder.\n\n## Save and Save As\n\n| Command | What it does |\n|---|---|\n| Save (Ctrl + S) | Keeps your changes in the same file, with the same name, in the same place |\n| Save As | Makes a new copy with a new name or in a new place; the old file stays as it was |\n\n## Save often\n\nIf the light goes off and the computer goes off suddenly, any work you have not saved is lost. Press **Ctrl + S** every few minutes while you type.\n\n## Closing a document\n\nClick the **File** tab, then **Close**, or click the **X** at the top right. If you have changes that are not saved, Word asks if you want to save them:\n\n- **Save** keeps your changes.\n- **Don't Save** closes the document and your new changes are lost.\n- **Cancel** takes you back to the document.\n\n## Answers to Before you start\n\n1. Application software. 2. .docx"
+    },
+    {
+      "ord": 2,
+      "title": "Typing and editing text",
+      "body": "# Typing and editing text\n\n## Before you start\n\n1. Which keys do you press to save a document quickly?\n2. What name does Word give a new document before you save it?\n\n## The insertion point\n\nWhen you type, a small **blinking vertical line** shows where the next letter will appear. It is called the **insertion point** (some people call it the cursor).\n\nTo move it, click where you want it, or use the **arrow keys**.\n\n## Keys for typing\n\n| Key | What it does |\n|---|---|\n| Shift + a letter | Types one capital letter |\n| Caps Lock | Types all capital letters until you press it again |\n| Space bar | Puts a space between words |\n| Enter | Starts a new paragraph |\n| Backspace | Deletes the character to the **left** of the insertion point |\n| Delete | Deletes the character to the **right** of the insertion point |\n\n## Word wrap\n\nYou do **not** press Enter at the end of every line. When a line is full, Word moves the next word to a new line by itself. This is called **word wrap**. Press Enter only when you want to start a new paragraph.\n\n## Moving around the document\n\n- **Arrow keys:** move one character left or right, or one line up or down.\n- **Home:** moves to the start of the line.\n- **End:** moves to the end of the line.\n- **Ctrl + Home:** moves to the very start of the document.\n- **Ctrl + End:** moves to the very end of the document.\n\n## Selecting text\n\nTo **select** text means to highlight it so that you can change it. Selected text has a grey or blue shade behind it.\n\n- **Drag** the mouse over the text.\n- **Double-click** a word to select that word.\n- **Triple-click** (click three times quickly) inside a paragraph to select the whole paragraph.\n- Press **Ctrl + A** to select everything in the document.\n- Hold **Shift** and press the arrow keys.\n\nIf you type while text is selected, your typing **replaces** the selected text.\n\n## Cut, copy and paste\n\nThese work just like they do for files and folders:\n\n- **Copy:** select the text and press **Ctrl + C**. The text stays where it is.\n- **Cut:** select the text and press **Ctrl + X**. The text is removed from its place.\n- **Paste:** click where you want the text and press **Ctrl + V**.\n\nSo to **move** a sentence, you cut it and paste it. To have it in **two** places, you copy it and paste it.\n\n## Undo and redo\n\n- **Ctrl + Z (Undo)** takes away your last action. If you delete something by mistake, press Ctrl + Z at once to bring it back.\n- **Ctrl + Y (Redo)** puts back the action you just undid.\n\n## Help with spelling\n\nA **red wavy line** under a word means Word thinks it is spelt wrongly. Right-click the word to see suggestions, then click the right spelling.\n\nWord may also put a red line under names it does not know, such as *Ngozi* or *Oshogbo*. These are not mistakes, so you can leave them.\n\n## Answers to Before you start\n\n1. Ctrl + S. 2. Document1."
+    },
+    {
+      "ord": 3,
+      "title": "Parts of the Word window",
+      "body": "# Parts of the Word window\n\n## Before you start\n\n1. Which key deletes the character to the left of the insertion point?\n2. Which keys undo your last action?\n\n## The Word window\n\nThis simple map shows where the main parts are on a computer screen:\n\n```\n+------------------------------------------+\n| Quick Access   Title bar        _  []  X |\n| File  Home  Insert  Layout  Review  View |\n| [ Ribbon: groups of commands ]           |\n| Ruler                                    |\n|                                        ^ |\n|   Document area (the white page)       | |\n|   |  <- insertion point                v |\n| Page 1 of 1  12 words      views - + zoom|\n+------------------------------------------+\n```\n\nWord on a phone or tablet looks a little different, but it has the same main ideas.\n\n## Parts at the top\n\n- **Title bar:** the long bar at the very top. It shows the name of the document and the program, for example *Document1 - Word*.\n- **Window buttons:** at the top right. **Minimise** ( _ ) hides the window on the taskbar, **Maximise/Restore** ( [] ) makes it fill the screen or smaller, and **Close** ( X ) closes it.\n- **Quick Access Toolbar:** a small row of buttons at the top left, usually **Save**, **Undo** and **Redo**, so you can use them with one click. (In some newer versions it is hidden until you switch it on.)\n\n## The Ribbon\n\nThe **Ribbon** is the wide strip of buttons under the title bar. It has three levels:\n\n1. **Tabs:** the names along the top, such as **File**, **Home**, **Insert**, **Layout**, **Review** and **View**. Click a tab to see its buttons.\n2. **Groups:** each tab puts its buttons into named groups. For example, the **Home** tab has the **Clipboard** group (Cut, Copy and Paste) and the **Font** group.\n3. **Commands:** the buttons you click to do a job.\n\nThe **File** tab is different: it opens a menu with **New**, **Open**, **Save**, **Save As** and **Close**.\n\n**Tip:** if the Ribbon disappears, double-click any tab to show it again.\n\n## Parts in the middle\n\n- **Ruler:** a measuring strip above the page. If you cannot see it, click the **View** tab and tick **Ruler**.\n- **Document area** (work area): the white page where you type.\n- **Insertion point:** the blinking line in the document area.\n- **Scroll bar:** the bar on the right side. Drag it, or use the mouse wheel, to move up and down a long document.\n\n## Parts at the bottom\n\n- **Status bar:** the thin bar at the very bottom. It shows the page you are on (for example *Page 2 of 5*) and the number of words in the document.\n- **View buttons:** at the bottom right. They change how the page is shown on the screen.\n- **Zoom slider:** also at the bottom right. Drag it, or click **+** and **-**, to make the page **look** bigger or smaller on the screen. Zoom does not change the real size of the letters.\n\n## Answers to Before you start\n\n1. Backspace. 2. Ctrl + Z."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Name two things the status bar shows.\n2. What does Ctrl + A do?\n\n## How to answer theory questions\n\n- **Define:** give the meaning with the key words, then an example.\n- **List the steps:** number them in the right order, one step per line.\n- **Name the part:** give the exact name, for example *status bar*, not just \"the bottom\".\n- Give exactly as many points as the question asks for.\n\n## Example 1: definition\n\n**Question:** (a) What is a word processor? (b) Name two word processors. (c) State two things you can do with MS Word.\n\n**Model answer:**\n\n(a) A word processor is application software used to type, edit, save and print documents.\n\n(b) Microsoft Word and Google Docs.\n\n(c)\n1. Type a letter or a story.\n2. Correct mistakes in the text and save the document.\n\n**Why this answer is good:** part (a) uses the key words *application software* and *documents*. Parts (b) and (c) give exactly two points each.\n\n## Example 2: steps for saving\n\n**Question:** Aisha has typed her essay *My visit to Yankari Game Reserve* in a new document. List, in order, the steps to save it in the Documents folder with the name *Yankari trip*.\n\n**Model answer:**\n\n1. Click the **File** tab.\n2. Click **Save As**.\n3. Click **Browse**.\n4. Open the **Documents** folder.\n5. Type *Yankari trip* in the **File name** box.\n6. Click **Save**.\n\n**Why this answer is good:** the steps are numbered and in the right order, and they use the exact names of the buttons. After this first save, Aisha only needs **Ctrl + S** to save new changes.\n\n## Example 3: editing keys\n\n**Question:** Emeka is typing a report on his school's inter-house sports. Say which key or keys he should use to:\n(a) remove the extra letter just **after** the insertion point;\n(b) type one capital letter;\n(c) move a sentence to the end of the report;\n(d) highlight every word in the report.\n\n**Model answer:**\n\n| Task | Key or keys |\n|---|---|\n| (a) | Delete |\n| (b) | Shift + the letter |\n| (c) | Select the sentence, Ctrl + X, click at the end, Ctrl + V |\n| (d) | Ctrl + A |\n\n**Why this answer is good:** in (a), the letter is to the **right** of the insertion point, so Delete is correct, not Backspace. In (c), the sentence must leave its first place, so it is **cut**, not copied.\n\n## Example 4: parts of the window\n\n**Question:** Name the part of the Word window that:\n(a) shows the words *Document1 - Word*;\n(b) holds tabs such as Home and Insert;\n(c) is the white page where you type;\n(d) shows *Page 3 of 4*.\n\n**Model answer:**\n\n(a) Title bar. (b) Ribbon. (c) Document area. (d) Status bar.\n\n**Why this answer is good:** each answer is the exact name of the part, with no extra words.\n\n## Answers to Before you start\n\n1. The page you are on and the number of words. 2. It selects everything in the document."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "MS Word is an example of",
+      "options": [
+        "A an operating system",
+        "B a word processor",
+        "C a utility program",
+        "D a device driver"
+      ],
+      "answer": "B",
+      "explanation": "MS Word is a word processor, which is a type of application software used to type, edit and save documents. Windows is an operating system, and utility programs and device drivers help to look after the computer.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which keys save a document quickly?",
+      "options": [
+        "A Ctrl + V",
+        "B Ctrl + Z",
+        "C Ctrl + A",
+        "D Ctrl + S"
+      ],
+      "answer": "D",
+      "explanation": "Ctrl + S saves. Ctrl + V pastes, Ctrl + Z undoes and Ctrl + A selects everything.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The small blinking vertical line that shows where the next letter will appear is called the",
+      "options": [
+        "A insertion point",
+        "B Minimise button",
+        "C status bar",
+        "D scroll bar"
+      ],
+      "answer": "A",
+      "explanation": "The blinking line in the document area is the insertion point (cursor). The status bar and scroll bar are bars at the edges of the window, and the Minimise button hides the window.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Musa saves his work with the name Science notes. In which part of the Word window will he now see this name?",
+      "options": [
+        "A Status bar",
+        "B Zoom slider",
+        "C Title bar",
+        "D Ruler"
+      ],
+      "answer": "C",
+      "explanation": "The title bar at the very top shows the name of the document and the program. Before saving it showed Document1; now it shows Science notes.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which key deletes the character to the RIGHT of the insertion point?",
+      "options": [
+        "A Delete",
+        "B Backspace",
+        "C Enter",
+        "D Shift"
+      ],
+      "answer": "A",
+      "explanation": "Delete removes the character to the right. Backspace removes the character to the left, which is the common mix-up. Enter starts a new paragraph and Shift types a capital letter.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What does Word do when a line of typing is full?",
+      "options": [
+        "A It stops you from typing",
+        "B It waits until you press the Enter key",
+        "C It moves the next word to a new line",
+        "D It starts a new page at once"
+      ],
+      "answer": "C",
+      "explanation": "This is word wrap: Word moves the next word to a new line by itself. You press Enter only to start a new paragraph.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which tab of the Ribbon opens a menu with Open, Save As and Close?",
+      "options": [
+        "A Home",
+        "B File",
+        "C Insert",
+        "D View"
+      ],
+      "answer": "B",
+      "explanation": "The File tab opens a menu with New, Open, Save, Save As and Close. The Home tab has groups such as Clipboard and Font.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde double-clicks a word in his document. What happens?",
+      "options": [
+        "A The whole document is selected",
+        "B The word is deleted at once",
+        "C The whole paragraph is selected",
+        "D Only that word is selected"
+      ],
+      "answer": "D",
+      "explanation": "A double-click selects one word. A triple-click selects the paragraph, and Ctrl + A selects the whole document. Clicking does not delete anything.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima has a document saved as Poem. She wants a second copy called Poem 2 and wants the first file to stay as it is. What should she use?",
+      "options": [
+        "A Save",
+        "B Undo",
+        "C Save As",
+        "D Close"
+      ],
+      "answer": "C",
+      "explanation": "Save As makes a new copy with a new name and leaves the old file as it was. Save would only keep the changes in the same file called Poem.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi deleted a paragraph by mistake. What should she press at once to bring it back?",
+      "options": [
+        "A Ctrl + Z",
+        "B Ctrl + Y",
+        "C Ctrl + X",
+        "D Ctrl + O"
+      ],
+      "answer": "A",
+      "explanation": "Ctrl + Z (Undo) takes away the last action, so the deleted paragraph comes back. Ctrl + Y redoes an action that was undone, Ctrl + X cuts and Ctrl + O opens a document.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf changed his document but did not save it. When he closes it, Word asks if he wants to save. He clicks Don't Save. What happens?",
+      "options": [
+        "A His changes go into a new file",
+        "B The document stays open",
+        "C Word saves it as Document1",
+        "D His new changes are lost"
+      ],
+      "answer": "D",
+      "explanation": "Don't Save closes the document without saving, so the changes since the last save are lost. Cancel would keep the document open, and Save would keep the changes.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "The insertion point is in the middle of a line. Which key moves it to the start of that line?",
+      "options": [
+        "A End",
+        "B Home",
+        "C Delete",
+        "D Enter"
+      ],
+      "answer": "B",
+      "explanation": "Home moves to the start of the line and End moves to the end of the line. Delete removes a character and Enter starts a new paragraph, so they change the text instead of just moving.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "List, in order, the steps to open a saved document called Inter-house sports from the Documents folder, using the File tab in Word.",
+      "answer": "1. Click the File tab.\n2. Click Open.\n3. Click Browse.\n4. Open the Documents folder.\n5. Click the document Inter-house sports.\n6. Click Open.",
+      "explanation": "The File tab holds the Open command (Ctrl + O does the same). Browse lets you go to the right folder. You then pick the document and click Open. Steps must be numbered and in this order. (Another correct way is to double-click the file in File Explorer, but the question asks for the File tab.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is word wrap?\n(b) When should you press the Enter key while typing in Word?",
+      "answer": "(a) Word wrap is when Word moves the next word to a new line by itself when a line is full.\n(b) Only when you want to start a new paragraph.",
+      "explanation": "(a) You do not need to press any key at the end of a line, because Word does it for you.\n\n(b) The Enter key starts a new paragraph. Pressing it at the end of every line is a common mistake.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Name the part of the Word window you would use to:\n(a) move down to page 5 of a long document;\n(b) see how many words you have typed;\n(c) save, undo or redo with one click;\n(d) hide the Word window on the taskbar.",
+      "answer": "(a) Scroll bar\n(b) Status bar\n(c) Quick Access Toolbar\n(d) Minimise button (at the top right of the title bar)",
+      "explanation": "(a) The scroll bar on the right moves up and down the document.\n\n(b) The status bar at the bottom shows the page number and the number of words.\n\n(c) The Quick Access Toolbar at the top left usually has Save, Undo and Redo.\n\n(d) The Minimise button ( _ ) hides the window on the taskbar; Close ( X ) would close it instead.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a word processor?",
+      "options": [
+        "A Google Docs",
+        "B LibreOffice Writer",
+        "C Windows",
+        "D Microsoft Word"
+      ],
+      "answer": "C",
+      "explanation": "Windows is an operating system, which is system software. Google Docs, LibreOffice Writer and Microsoft Word are all word processors.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which keys open a document that was saved before?",
+      "options": [
+        "A Ctrl + O",
+        "B Ctrl + S",
+        "C Ctrl + N",
+        "D Ctrl + A"
+      ],
+      "answer": "A",
+      "explanation": "Ctrl + O opens a saved document. Ctrl + S saves, Ctrl + N starts a new blank document and Ctrl + A selects everything.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "When you save a document in Word, which extension does Word add to the file name?",
+      "options": [
+        "A .mp3",
+        "B .jpg",
+        "C .pdf",
+        "D .docx"
+      ],
+      "answer": "D",
+      "explanation": "Word saves documents with the extension .docx. .mp3 is for sound, .jpg is for pictures and .pdf is a document that looks the same on any device.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma cannot see the ruler above the page. Which tab should she click so that she can switch the ruler on?",
+      "options": [
+        "A Home",
+        "B View",
+        "C Insert",
+        "D File"
+      ],
+      "answer": "B",
+      "explanation": "The ruler is switched on from the View tab: click View and tick Ruler. The Home tab has groups such as Clipboard and Font, and the File tab opens a menu with Open, Save and Close.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Chinedu types the word kaduna and wants the first letter to be a capital K. Which key should he hold down while he types the k?",
+      "options": [
+        "A Shift",
+        "B Enter",
+        "C Backspace",
+        "D Delete"
+      ],
+      "answer": "A",
+      "explanation": "Holding Shift while pressing a letter types one capital letter. Enter starts a new paragraph, and Backspace and Delete remove characters.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima typed Jos with an extra s at the end, so it reads Joss. The insertion point is right after the last s. Which key removes that s?",
+      "options": [
+        "A Delete",
+        "B Enter",
+        "C Backspace",
+        "D Caps Lock"
+      ],
+      "answer": "C",
+      "explanation": "The extra s is to the left of the insertion point, so Backspace removes it. Delete removes the character to the right, and there is nothing there.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Kunle wants a sentence to appear at the end of his story AND stay where it is now. Which keys should he use after selecting it?",
+      "options": [
+        "A Ctrl + X, then Ctrl + V",
+        "B Ctrl + Z, then Ctrl + Y",
+        "C Ctrl + A, then Ctrl + X",
+        "D Ctrl + C, then Ctrl + V"
+      ],
+      "answer": "D",
+      "explanation": "To keep the sentence in its place and put it in a second place, copy (Ctrl + C) and then paste (Ctrl + V). Ctrl + X would cut it away from its first place.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Amaka starts a new document, types a short poem and presses Ctrl + S for the first time. What happens?",
+      "options": [
+        "A Word closes the document",
+        "B Word asks for a name and a folder",
+        "C Word deletes the poem she typed",
+        "D Word saves it with no name at all"
+      ],
+      "answer": "B",
+      "explanation": "A document that has never been saved has no name or place yet, so Word asks for a file name and a folder, the same as Save As.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "On which tab of the Ribbon is the Clipboard group, with Cut, Copy and Paste?",
+      "options": [
+        "A Home",
+        "B File",
+        "C View",
+        "D Review"
+      ],
+      "answer": "A",
+      "explanation": "The Home tab has the Clipboard group and the Font group. The File tab opens a menu with Open, Save and Close, and the View and Review tabs hold other commands.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "The text in Sadiq's document looks too small on the screen, but he does not want to change the real size of the letters. What should he use?",
+      "options": [
+        "A The Caps Lock key",
+        "B The ruler",
+        "C The zoom slider",
+        "D The Enter key"
+      ],
+      "answer": "C",
+      "explanation": "The zoom slider makes the page look bigger or smaller on the screen without changing the real size of the letters. Caps Lock changes letters to capitals, the ruler is for measuring and Enter starts a new paragraph.",
+      "difficulty": 3
+    }
+  ]
+}
