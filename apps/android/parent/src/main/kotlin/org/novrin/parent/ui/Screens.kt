@@ -70,15 +70,16 @@ import org.novrin.parent.data.ChildRow
 import org.novrin.parent.data.DeviceRow
 import org.novrin.parent.data.HomeData
 import org.novrin.parent.domain.Devices
+import org.novrin.parent.update.Updater
 
 @Composable
-fun NovrinApp(vm: AppViewModel) {
+fun NovrinApp(vm: AppViewModel, updater: Updater) {
     val signedIn by vm.signedIn.collectAsState()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when (signedIn) {
             null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { BrandMark(72.dp) }
             false -> SignInScreen(vm)
-            true -> MainScreen(vm)
+            true -> MainScreen(vm, updater)
         }
     }
 }
@@ -137,7 +138,7 @@ private fun SignInScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun MainScreen(vm: AppViewModel) {
+private fun MainScreen(vm: AppViewModel, updater: Updater) {
     val tab by vm.tab.collectAsState()
     val device by vm.device.collectAsState()
     val schedule by vm.schedule.collectAsState()
@@ -178,7 +179,7 @@ private fun MainScreen(vm: AppViewModel) {
             schedule?.let { ScheduleScreen(it, vm::closeSchedule); return@Box }
             controls?.let { ControlsScreen(it, vm::closeControls); return@Box }
             data?.let { DataScreen(it, vm::closeData); return@Box }
-            morePage?.let { MorePageScreen(it, vm::closeMorePage); return@Box }
+            morePage?.let { MorePageScreen(it, vm::closeMorePage, updater); return@Box }
             when (tab) {
                 Tab.HOME -> HomeScreen(vm)
                 Tab.DEVICES -> DevicesScreen(vm.devices, { vm.openDevice(it) }, vm::closeAdd, openStep = { id, step -> vm.openDevice(id, step = step) })
@@ -410,7 +411,7 @@ private fun MoreScreen(vm: AppViewModel) {
         Triple("Data limits", "Mobile data allowance per child", { vm.openData() }),
         Triple("Phone controls", "Apps, installing, camera and safe browsing", { vm.openControls() }),
         Triple("Schedule and apps", "Bedtime, school times, fun time and app categories", { vm.openSchedule() }),
-        Triple("Settings", "Parent numbers and SMS commands", { vm.openSettings() }),
+        Triple("Settings", "Parent numbers, SMS commands and app updates", { vm.openSettings() }),
     )
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("More", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)

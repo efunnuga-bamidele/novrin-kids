@@ -4,20 +4,32 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 
 ## v0.4.1 (unreleased)
 
-### Child's phone (Novrin Kids)
-- Updates on any network, Wi-Fi or mobile data: the phone checks for a new release every hour (was once a day, on
-  Wi-Fi only), after each restart or enrolment, and on every pull down of the status screen. Phones that already had
-  the daily Wi-Fi check move to the hourly one by themselves. The SHA-256 check and the Device Owner silent install
-  are unchanged.
-
-## v0.4.0 (unreleased)
-
 ### Parents
 - Website: **Invite a parent**. Settings lists the family's parents and makes a one-time 8-digit code (24 hours, used
   once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
   see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries; a child device's sign-in can never join. Database checks:
   `supabase/tests/parent_invite.sql`. See
   `docs/ADR/0001-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
+- Novrin Parent (Android): **Invite a parent** in Settings (Share or Copy the code) and **Join a family** on the
+  first screen for a parent who has no family yet.
+
+### Novrin Parent updates
+- Novrin Parent (Android) checks for an update every time it opens or comes back to the front, on any network
+  including mobile data (no Wi-Fi-only rule, no once-a-day limit). Automatic checks are at most one every 10 minutes,
+  to stay under GitHub's limit of 60 unauthenticated requests an hour. Settings has **Check for updates**, which checks
+  at once and says "Checking…", "You have the latest version (vX.Y.Z)", "Update vX.Y.Z available" (then the usual
+  download and install), or "Couldn't check — no internet". The checksum check and Android's install confirmation are
+  unchanged. Checks: `apps/android/parent/src/test/kotlin/org/novrin/parent/update/UpdateLogicTest.kt`.
+
+### Child's phone (Novrin Kids)
+- Pull down the status screen to check for the parent's commands now; it shows "Last checked HH:mm" and "Up to date"
+  or "No internet — try again". No push: see `docs/ADR/0002-no-push-manual-check.md`.
+- Updates on any network, Wi-Fi or mobile data: the phone checks for a new release every hour (was once a day, on
+  Wi-Fi only), after each restart or enrolment, and on every pull down of the status screen. Phones that already had
+  the daily Wi-Fi check move to the hourly one by themselves. The SHA-256 check and the Device Owner silent install
+  are unchanged.
+
+## v0.4.0 (2026-12-26)
 
 ### Linking a device
 - Website and Novrin Parent: "Add a device" reuses a device that is still waiting and renews its code. The code is shown as
@@ -36,8 +48,6 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   say when they happened.
 - Mobile-data warning at 80% and when used up, saying when data comes back.
 - Ask to install: the child asks for an app; a parent's approval lets the child install one new app within the hour.
-- Pull down the status screen to check for the parent's commands now; it shows "Last checked HH:mm" and "Up to date"
-  or "No internet — try again". No push: see `docs/ADR/0002-no-push-manual-check.md`.
 
 ### Windows
 - Bedtime and parent-lock screen in the child's session; while locked, every program except always-allowed ones is

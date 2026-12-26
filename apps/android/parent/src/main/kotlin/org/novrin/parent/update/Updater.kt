@@ -22,20 +22,24 @@ import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.UnknownHostException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * In-app update from this repository's GitHub releases. On launch, at most once a day and only on an unmetered
- * network, asks GitHub for the latest release; if it is newer and has the Novrin Parent APK, offers it. On yes,
- * downloads the APK, checks it against SHA256SUMS-android.txt and hands it to Android's package installer, which
- * asks the user to confirm and only accepts an APK signed with this app's key.
+ * In-app update from this repository's GitHub releases, on any network (Wi-Fi or mobile data). Each time the app
+ * opens or comes back to the front it asks GitHub for the latest release, at most once every 10 minutes
+ * ([AUTO_CHECK_INTERVAL_MS]); Settings' "Check for updates" asks at once ([checkNow]). If the release is newer and has
+ * the Novrin Parent APK, offers it. On yes, downloads the APK, checks it against SHA256SUMS-android.txt and hands it
+ * to Android's package installer, which asks the user to confirm and only accepts an APK signed with this app's key.
  */
 class Updater(private val activity: Activity) {
     private companion object {
         const val TAG = "NovrinParentUpdate"
         const val LATEST_RELEASE_URL = "https://api.github.com/repos/efunnuga-bamidele/novrin-kids/releases/latest"
-        const val CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000
         const val PREFS = "updater"
         const val KEY_LAST_CHECK = "last_check_millis"
         const val MAX_TEXT_BYTES = 1 shl 20
@@ -43,32 +47,27 @@ class Updater(private val activity: Activity) {
 
     private val executor: ExecutorService = Executors.newSingleThreadExecutor()
 
+    private val _check = MutableStateFlow<UpdateCheck>(if (BuildConfig.SELF_UPDATE) UpdateCheck.Idle else UpdateCheck.Off)
+
+    /** Where the last check started from Settings ([checkNow]) has got to. */
+    val check: StateFlow<UpdateCheck> = _check.asStateFlow()
+
     /** Accepted, waiting for the user to allow "Install unknown apps" in Settings. */
     private var waitingForPermission: AvailableUpdate? = null
     private var downloading = false
+    private var checking = false
+    private var offering = false
 
-    fun checkOnLaunch() {
-        if (!BuildConfig.SELF_UPDATE) return
-        val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val now = System.currentTimeMillis()
-        val since = now - prefs.getLong(KEY_LAST_CHECK, 0)
-        if (since in 0 until CHECK_INTERVAL_MS) return
-        if (!onUnmeteredNetwork()) return
-        prefs.edit().putLong(KEY_LAST_CHECK, now).apply()
-        executor.execute {
-            val update = try {
-                findUpdate(fetchText(LATEST_RELEASE_URL), BuildConfig.VERSION_NAME)
-            } catch (e: Exception) {
-                Log.i(TAG, "Update check failed", e)
-                null
-            }
-            if (update != null) onUi { offer(update) }
-        }
-    }
-
-    /** Called from the activity's onResume: continues an accepted update once installing apps is allowed. */
+    /**
+     * Called from the activity's onResume, so on launch and whenever the app comes back to the front. Continues an
+     * accepted update once installing apps is allowed; otherwise checks for an update if one is due.
+     */
     fun onResume() {
-        val update = waitingForPermission ?: return
+        val update = waitingForPermission
+        if (update == null) {
+            checkIfDue()
+            return
+        }
         waitingForPermission = null
         if (activity.packageManager.canRequestPackageInstalls()) {
             download(update)
@@ -77,16 +76,64 @@ class Updater(private val activity: Activity) {
         }
     }
 
+    /** Settings' "Check for updates": checks now, however recently it last did, and reports the outcome in [check]. */
+    fun checkNow() {
+        if (!BuildConfig.SELF_UPDATE) {
+            _check.value = UpdateCheck.Off
+            return
+        }
+        if (_check.value == UpdateCheck.Checking) return
+        if (!hasInternet()) {
+            _check.value = UpdateCheck.NoInternet
+            return
+        }
+        _check.value = UpdateCheck.Checking
+        startCheck(fromSettings = true)
+    }
+
+    private fun checkIfDue() {
+        if (!BuildConfig.SELF_UPDATE || checking || offering || downloading || !hasInternet()) return
+        val last = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(KEY_LAST_CHECK, 0)
+        if (!autoCheckDue(System.currentTimeMillis(), last)) return
+        startCheck(fromSettings = false)
+    }
+
+    private fun startCheck(fromSettings: Boolean) {
+        checking = true
+        activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putLong(KEY_LAST_CHECK, System.currentTimeMillis()).apply()
+        executor.execute {
+            val result = runCatching { findUpdate(fetchText(LATEST_RELEASE_URL), BuildConfig.VERSION_NAME) }
+            result.exceptionOrNull()?.let { Log.i(TAG, "Update check failed", it) }
+            onUi {
+                checking = false
+                val update = result.getOrNull()
+                if (fromSettings) {
+                    _check.value = when {
+                        result.exceptionOrNull() is UnknownHostException -> UpdateCheck.NoInternet
+                        result.isFailure -> UpdateCheck.Failed
+                        update != null -> UpdateCheck.Available(update.tag)
+                        else -> UpdateCheck.UpToDate
+                    }
+                }
+                if (update != null) offer(update)
+            }
+        }
+    }
+
     fun cancel() {
         executor.shutdownNow()
     }
 
     private fun offer(update: AvailableUpdate) {
+        if (offering || downloading) return
+        offering = true
         AlertDialog.Builder(activity)
             .setTitle(R.string.update_title)
             .setMessage(activity.getString(R.string.update_message, update.tag.removePrefix("v"), BuildConfig.VERSION_NAME))
             .setPositiveButton(R.string.update_install) { _, _ -> accept(update) }
             .setNegativeButton(R.string.update_later, null)
+            .setOnDismissListener { offering = false }
             .show()
     }
 
@@ -159,11 +206,10 @@ class Updater(private val activity: Activity) {
         }
     }
 
-    private fun onUnmeteredNetwork(): Boolean {
+    private fun hasInternet(): Boolean {
         val cm = activity.getSystemService(ConnectivityManager::class.java) ?: return false
         val caps = cm.getNetworkCapabilities(cm.activeNetwork ?: return false) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private fun fetchText(url: String): String = open(url).use { input ->
