@@ -11,8 +11,8 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 - **Lessons for JSS1 and JSS2**, term 1 weeks 1-5, in every subject (120 topics: notes, worked examples, 15 practice
   questions and a 10-question topic test each), following the NERDC 2025 curriculum. Every topic was checked by a
   separate reviewer for wrong answers, facts, safety and fairness to every religion and region. A child sees a topic
-  only after a parent approves it on the **Review** page. **Needs applying once**: migration `20261227100000_content_review.sql`, then
-  the topic and lesson seeds in `supabase/seed/`.
+  only after a parent approves it on the **Review** page. Migration `20261227100000_content_review.sql` was applied on 26 December 2026; load
+  the topic and lesson seeds in `supabase/seed/` once.
 - Earning screen time by studying: minutes studied on the first pass of the day, +10 the first time a topic is mastered
   (score 60 or more), at most 3 topic-test tries a day, one open study session per child. The same rules on Android
   and Windows, with topic progress merged on the server.
@@ -22,7 +22,7 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
   see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries; a child device's sign-in can never join. Database checks:
   `supabase/tests/parent_invite.sql`. See
-  `docs/ADR/0001-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
+  `docs/ADR/0001-parent-invite.md`. Migration `20261226120000_parent_invite.sql` was applied on 26 December 2026.
 - Novrin Parent (phone): the same **Invite a parent** in Settings and **Join a family** on the first screen.
 
 ### Linking a device
