@@ -25,12 +25,11 @@ JSS1 and JSS2 (`curriculum/nerdc-2025/jss3/*.json`).
 ```mermaid
 flowchart LR
   subgraph Repo["GitHub repo (public)"]
-    J["curriculum/lessons/**.json<br/>drafted lessons"] --> S["scripts/build-lesson-seed.mjs"]
-    S --> SQL["supabase/seed/lessons/*.sql"]
+    J["curriculum/lessons/**.json<br/>reviewed lessons"] --> S["scripts/build-study-bundle.mjs"]
+    S --> B["apps/study-bundle/study-lessons.json<br/>shipped inside Novrin Kids"]
   end
-  SQL -->|"loaded once per batch<br/>status = draft"| DB[("Supabase<br/>topic · lesson · question")]
-  W["Parent website<br/>Review page"] -->|"approve / reject"| DB
-  DB -->|"approved rows only (RLS)"| K["Novrin Kids<br/>Device Owner"]
+  B -->|"bundled in the app,<br/>offline"| K["Novrin Kids<br/>Device Owner"]
+  DB[("Supabase<br/>subjects · topics · progress")] -->|"topic ids, chosen subjects"| K
   K -->|"installs, updates,<br/>blocks uninstall"| ST["Novrin Study"]
   ST <-->|"bound service,<br/>signature permission"| K
   K -->|"attempts, progress,<br/>sessions, reports"| DB
@@ -140,15 +139,15 @@ Bound service `org.novrin.kids.study.StudyService`, permission `org.novrin.kids.
 |---|---|
 | `apiVersion()` | `1` |
 | `profile()` | first name, class level, chosen subject codes, term-1 start date |
-| `topics(subjectCode)` | approved topics for the child's class: id, term, week, title, mastered, best score |
-| `topic(topicId)` | approved lessons and practice questions (with answers and explanations) and the topic-test questions **without answers** |
+| `topics(subjectCode)` | bundled topics for the child's class (joined to server topic rows): id, term, week, title, mastered, best score |
+| `topic(topicId)` | bundled lessons and practice questions (with answers and explanations) and the topic-test questions **without answers** |
 | `startSession(topicId)` | session id; the service notes the start time itself |
-| `recordAttempt(sessionId, questionId, chosen)` | practice: returns correct/explanation; queued `attempt` row |
-| `submitTest(sessionId, answers[10])` | **the service grades** against answers only it holds; queued `attempt` rows, `study_session`, `topic_progress`; returns score, mastered, earned minutes (§2) |
+| `recordAttempt(sessionId, questionId, chosen)` | practice: returns correct/explanation (no `attempt` row: bundled question ids are not database rows) |
+| `submitTest(sessionId, answers[10])` | **the service grades** against answers only it holds; queued `study_session` and `record_topic_progress`; returns score, mastered, earned minutes (§2) |
 | `reportProblem(topicId, questionId?, note)` | queued `request` of kind `content_report` |
 
-Novrin Kids caches approved content in its own Room database so everything works offline; it refreshes
-on each sync. Active minutes are measured by the service between `startSession` and `submitTest` (capped
+Lessons and questions ship inside Novrin Kids (section "Bundled lessons"), so they work offline from the first
+install; each sync refreshes only the child's class, chosen subjects, topic ids and progress. Active minutes are measured by the service between `startSession` and `submitTest` (capped
 at 60 per session), never taken from the client, so neither score nor time can be made up by the study app.
 
 ### 6.1 Earning rules for study (both platforms)
@@ -243,7 +242,7 @@ docs/ADR/0001-novrin-study-separate-app.md, PROJECT_STATE.md, CHANGELOG.md
 
 ## 9. Acceptance criteria
 
-- A topic that is not approved never appears in Novrin Study (tested on the service and by RLS).
+- Only bundled topics of the child's class and chosen (not hidden) subjects appear in Novrin Study.
 - Novrin Study works with no internet once Novrin Kids has synced once.
 - A topic test ≥ 60% marks the topic mastered and adds earned minutes; < 60% adds none.
 - The child cannot uninstall Novrin Study; an app with another signature cannot call the service.
