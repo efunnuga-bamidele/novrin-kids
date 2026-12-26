@@ -130,7 +130,7 @@ public sealed class StudyCache
         var subjectIds = chosen.Select(x => Str(x, "subject_id")).Where(x => x.Length > 0).ToList();
         if (subjectIds.Count > 0)
         {
-            var subjects = await PagesAsync(getJson, $"rest/v1/subject?id=in.({In(subjectIds)})&select=id,code,name&order=code", ct);
+            var subjects = await PagesAsync(getJson, $"rest/v1/subject?id=in.({In(subjectIds)})&select=id,code,name&order=code,id", ct);
             if (subjects is null) return false;
             content.Subjects = subjects.Select(x => new CachedSubject(Str(x, "id"), Str(x, "code"), Str(x, "name"))).ToList();
         }
@@ -138,14 +138,14 @@ public sealed class StudyCache
         // Per subject, so the topic id lists in the lesson and question queries stay short.
         foreach (var subject in content.Subjects)
         {
-            var topics = await PagesAsync(getJson, $"rest/v1/topic?subject_id=eq.{Uri.EscapeDataString(subject.Id)}&status=eq.approved&select=id,subject_id,term,week,ord,title&order=term,week,ord", ct);
+            var topics = await PagesAsync(getJson, $"rest/v1/topic?subject_id=eq.{Uri.EscapeDataString(subject.Id)}&status=eq.approved&select=id,subject_id,term,week,ord,title&order=term,week,ord,id", ct);
             if (topics is null) return false;
             var cached = topics.Select(x => new CachedTopic(Str(x, "id"), Str(x, "subject_id"), Int(x, "term"), Int(x, "week"), Int(x, "ord"), Str(x, "title"))).ToList();
             if (cached.Count == 0) continue;
             content.Topics.AddRange(cached);
             string ids = In(cached.Select(t => t.Id));
-            var lessons = await PagesAsync(getJson, $"rest/v1/lesson?topic_id=in.({ids})&status=eq.approved&select=topic_id,ord,title,body&order=topic_id,ord", ct);
-            var questions = await PagesAsync(getJson, $"rest/v1/question?topic_id=in.({ids})&status=eq.approved&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test,ord&order=topic_id,is_topic_test,ord", ct);
+            var lessons = await PagesAsync(getJson, $"rest/v1/lesson?topic_id=in.({ids})&status=eq.approved&select=topic_id,ord,title,body&order=topic_id,ord,id", ct);
+            var questions = await PagesAsync(getJson, $"rest/v1/question?topic_id=in.({ids})&status=eq.approved&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test,ord&order=topic_id,is_topic_test,ord,id", ct);
             if (lessons is null || questions is null) return false;
             content.Lessons.AddRange(lessons.Select(x => new CachedLesson(Str(x, "topic_id"), Int(x, "ord"), Str(x, "title"), Str(x, "body"))));
             content.Questions.AddRange(questions.Select(x => new CachedQuestion(Str(x, "id"), Str(x, "topic_id"), Str(x, "kind"), Str(x, "body"),

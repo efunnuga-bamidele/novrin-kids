@@ -118,7 +118,7 @@ class StudyCache(private val file: TextFile) {
         val topicIds = topics.mapNotNull { it.text("id") }
         val lessons = chunked(topicIds) { ids ->
             paged(backend, "/rest/v1/lesson?topic_id=in.(${ids.joinToString(",")})&status=eq.approved" +
-                "&select=id,topic_id,ord,title,body&order=topic_id,ord")
+                "&select=id,topic_id,ord,title,body&order=topic_id,ord,id")
         }
         // Practice first, then the test, each in the author's order (ord), id breaking ties so it is stable across syncs.
         val questions = chunked(topicIds) { ids ->

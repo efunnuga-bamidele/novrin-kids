@@ -284,6 +284,45 @@ public class ViewModelTests
         Assert.Equal(0, topic.AnsweredCount);
     }
 
+    [Fact]
+    public async Task Opening_a_topic_starts_the_session_before_fetching_the_questions()
+    {
+        var (_, _, client) = await OpenTopic();
+        var ops = client.Sent.Select(r => r.Op).ToList();
+        Assert.True(ops.LastIndexOf("start_session") < ops.LastIndexOf("topic"));
+    }
+
+    [Fact]
+    public async Task Practice_again_shows_the_test_questions_of_the_new_session()
+    {
+        int topics = 0;
+        var refreshed = Topic with { Test = Enumerable.Range(1, 10).Select(i => TestQ($"r{i}")).ToList() };
+        var (_, topic, client) = await OpenTopic(r => r.Op switch
+        {
+            "topic" => new StudyResponse(true, Topic: ++topics == 1 ? Topic : refreshed),
+            "submit_test" => new StudyResponse(true, Score: 50, Mastered: false, EarnedMinutes: 0),
+            _ => null,
+        });
+        topic.NextLessonCommand.Execute(null);
+        topic.NextLessonCommand.Execute(null);
+        await topic.ChooseAsync(1);
+        topic.NextQuestion();
+        topic.ShowAnswer();
+        topic.NextQuestion();
+        for (int i = 0; i < 10; i++) { topic.SelectTestOption(0); topic.TestNextCommand.Execute(null); }
+        await topic.SubmitAsync();
+
+        await topic.PracticeAgainAsync();
+        var ops = client.Sent.Select(r => r.Op).ToList();
+        Assert.True(ops.LastIndexOf("start_session") < ops.LastIndexOf("topic"));
+        await topic.ChooseAsync(1);
+        topic.NextQuestion();
+        topic.ShowAnswer();
+        topic.NextQuestion();
+        Assert.True(topic.IsTest);
+        Assert.Equal("r1", topic.Question!.Id);
+    }
+
     [Theory]
     [InlineData(80, true, 12, "You scored 80% — topic learnt! +12 minutes of fun time")]
     [InlineData(60, true, 1, "You scored 60% — topic learnt! +1 minute of fun time")]

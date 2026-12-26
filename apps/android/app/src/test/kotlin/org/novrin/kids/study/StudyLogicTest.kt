@@ -173,6 +173,26 @@ class StudyLogicTest {
         assertTrue(http.paths("GET").any { it.startsWith("/rest/v1/question?topic_id=in.(t9)&status=eq.approved") && it.endsWith("&limit=1000&offset=0") })
     }
 
+    @Test fun `a refresh between start and submit does not change the test being graded`() {
+        val sid = session()
+        // The cache refresh adds an eleventh test question the child was never served.
+        val q11 = """{"id":"q11","topic_id":"t1","kind":"objective","body":"Q11?","options":["A","B","C","D"],"answer":"C","explanation":"x","is_topic_test":true}"""
+        file.text = content.replace("],\n        \"progress\"", ",$q11],\n        \"progress\"")
+        check(file.text!!.contains("\"q11\""))
+        now = start + 20 * 60_000L
+        assertEquals(100, submit(sid, 10).score)
+        assertEquals((1..10).map { "q$it" }, queued.filter { it.first == StudyLogic.ATTEMPT }.map { it.second.text("question_id") })
+    }
+
+    @Test fun `a pinned test question gone from the cache is refused and credits nothing`() {
+        val sid = session()
+        file.text = content.replace("""{"id":"q10",""", """{"id":"q10x",""")
+        check(!file.text!!.contains("\"q10\""))
+        now = start + 20 * 60_000L
+        assertEquals("unknown question", logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(10)}}""").error)
+        assertEquals(emptyList<Int>(), credited)
+    }
+
     @Test fun `a topic-test question cannot be answered as practice and its answer is never returned`() {
         val r = logic.handle(Op.RECORD_ATTEMPT, """{"sessionId":"${session()}","questionId":"q1","chosen":"C"}""")
         assertEquals("unknown question", r.error)

@@ -21,8 +21,8 @@ public sealed class OptionItem(int index, string text, ICommand choose) : Observ
 public sealed class TopicViewModel : ObservableObject
 {
     private readonly AppViewModel _app;
-    private readonly StudyTopic _topic;
-    private readonly string?[] _testAnswers;
+    private StudyTopic _topic;
+    private string?[] _testAnswers;
     private string _session;
     private TopicPhase _phase;
     private int _lesson, _practice, _test;
@@ -221,13 +221,19 @@ public sealed class TopicViewModel : ObservableObject
         }
     }
 
-    /// <summary>The submitted session is closed by the agent, so practice again starts a new one.</summary>
+    /// <summary>
+    /// The submitted session is closed by the agent, so practice again starts a new one. The agent pins the test
+    /// questions when the session starts, so the topic is fetched again after that: the questions shown are the ones
+    /// that will be graded, even if the lessons were refreshed since the topic was opened.
+    /// </summary>
     public async Task PracticeAgainAsync()
     {
         if (!IsResult) return;
         if (await _app.CallAsync(new StudyRequest("start_session", TopicId: _topic.Id)) is not { SessionId: { } session }) return;
+        if (await _app.CallAsync(new StudyRequest("topic", TopicId: _topic.Id)) is not { Topic: { } topic }) return;
         _session = session;
-        Array.Clear(_testAnswers);
+        _topic = topic;
+        _testAnswers = new string?[topic.Test.Count];
         StartPractice();
     }
 
