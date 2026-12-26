@@ -7,7 +7,8 @@ export type Database = {
   public: {
     Tables: {
       family: Table<{ id: string; name: string; created_at: string }>;
-      parent: Table<{ id: string; family_id: string; auth_user_id: string; name: string; created_at: string }>;
+      // can_review is changed only by the project owner (a trigger refuses it from the app).
+      parent: Table<{ id: string; family_id: string; auth_user_id: string; name: string; created_at: string; can_review: boolean }>;
       child: Table<
         { id: string; family_id: string; name: string; birth_year: number | null; profile_type: string; current_class_level: string; curriculum_id: string; created_at: string },
         { family_id: string; name: string; birth_year?: number | null; profile_type: string; current_class_level: string; curriculum_id?: string }
@@ -21,6 +22,12 @@ export type Database = {
       subject: Table<{ id: string; curriculum_id: string; class_level: string; code: string; name: string; category: string; choose_group: string | null }>;
       curriculum_week: Table<{ subject_id: string; term: number; week: number; kind: string }>;
       topic: Table<{ id: string; subject_id: string; term: number; week: number; ord: number; title: string; subtopics: string[]; status: string }>;
+      // Reviewers (parent.can_review) read every status; others read only 'approved'. Changed only through review_topic.
+      lesson: Table<{ id: string; topic_id: string; ord: number; title: string; body: string; media: Json; status: string; review_note: string | null }>;
+      question: Table<{
+        id: string; topic_id: string; kind: string; body: string; options: string[] | null; answer: string; explanation: string | null;
+        difficulty: number; is_topic_test: boolean; status: string; review_note: string | null;
+      }>;
       device: Table<
         { id: string; child_id: string; auth_user_id: string | null; platform: string; model: string | null; push_token: string | null; owner_status: string; last_seen: string | null; battery: number | null; protected: boolean | null; created_at: string },
         { child_id: string; platform: string }
@@ -31,6 +38,7 @@ export type Database = {
         { id: string; device_id: string; kind: string; payload: Json; signature: string; status: string; created_at: string; done_at: string | null },
         { id: string; device_id: string; kind: string; payload: Json; signature: string }
       >;
+      // kind: more_time | install_app | skip_topic | more_data | reply_whatsapp | content_report
       request: Table<{ id: string; child_id: string; kind: string; detail: Record<string, unknown>; status: string; decided_by: string | null; created_at: string; decided_at: string | null }>;
       data_rule: Table<
         { id: string; child_id: string; kind: string; network: string; app: string | null; on_date: string | null; weekday: number | null; limit_mb: number | null; time_window: { from: string; to: string } | null },
@@ -61,6 +69,7 @@ export type Database = {
       create_enrolment_code: { Args: { p_child_id: string; p_platform: string }; Returns: { device_id: string; code: string; expires_at: string }[] };
       renew_enrolment_code: { Args: { p_device_id: string }; Returns: { code: string; expires_at: string }[] };
       next_sms_counter: { Args: { p_device_id: string }; Returns: number };
+      review_topic: { Args: { p_topic: string; p_decision: 'approved' | 'rejected'; p_note: string | null }; Returns: undefined };
     };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };

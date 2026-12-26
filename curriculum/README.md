@@ -58,3 +58,22 @@ Rules (checked by `node scripts/validate-curriculum.mjs`):
 - At least one `sources` URL.
 
 All files start as **drafts**. They must be checked against the child's school scheme of work before lessons are written.
+
+## Lessons
+
+Lessons, practice questions and the topic test for one topic live in one file (format in `docs/specs/STUDY_APP.md` section 3):
+
+```
+curriculum/lessons/nerdc-2025/<class>/<CODE>/t<term>w<week>-<ord>.json    e.g. lessons/nerdc-2025/jss1/MTH/t1w1-1.json
+```
+
+`ord` is the topic's position in that week of the topic list (1 for the first topic). The file's `class_level`, `subject_code`, `term`, `week` and `ord` must agree with its path, and `topic_title` must equal the title in `curriculum/nerdc-2025/<class>/<CODE>.json`.
+
+```
+node scripts/check-lessons.mjs            # must print ALL VALID (<n> topics); also runs in CI
+node scripts/build-lesson-seed.mjs        # writes supabase/seed/lessons/nerdc-2025/<class>-<CODE>.sql and expected.json
+```
+
+Rules checked by `check-lessons.mjs`: at least 1 lesson, each with a title and a non-empty body; 12–30 practice questions; exactly 10 topic test questions, all objective; objective questions have exactly 4 options starting `A `, `B `, `C `, `D ` and an answer from A–D; theory questions have a model answer; every question has an explanation; `difficulty` is 1–3 if given; no question appears twice in a topic. Nigerian names, Naira and local examples are checked by the reviewer, not by code.
+
+Load the topic list seed first, then the lesson seed. Every lesson and question loads as a **draft**; re-running the seed replaces only drafts, skips any topic that already has approved content, and never changes approved or rejected rows. Children see a topic only after a parent marked as a reviewer approves or rejects it, a whole topic at a time, on the parent website.
