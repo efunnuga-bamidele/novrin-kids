@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 1,
+  "ord": 1,
+  "topic_title": "Whole numbers and decimals",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Place value of whole numbers and decimals",
+      "body": "# Place value of whole numbers and decimals\n\n## Place value\n\nIn JSS1 you learnt that every digit in a number has a **place**, and the place gives the digit its **value**. Each place is 10 times the place on its right.\n\nA **decimal point** separates the whole number part from the part that is less than 1.\n\n| Place | Value of 1 in that place |\n|---|---|\n| Thousands | 1,000 |\n| Hundreds | 100 |\n| Tens | 10 |\n| Units | 1 |\n| Tenths | 1/10 = 0.1 |\n| Hundredths | 1/100 = 0.01 |\n| Thousandths | 1/1000 = 0.001 |\n\nThe places after the point are **tenths, hundredths, thousandths**, in that order. There is no \"oneths\".\n\n## Value of a digit\n\nLook at **2,615.473**:\n\n| Digit | Place | Value |\n|---|---|---|\n| 2 | Thousands | 2,000 |\n| 6 | Hundreds | 600 |\n| 4 | Tenths | 4/10 = 0.4 |\n| 7 | Hundredths | 7/100 = 0.07 |\n| 3 | Thousandths | 3/1000 = 0.003 |\n\n(The 1 is in the tens place, value 10, and the 5 is in the units place, value 5.)\n\n## Expanded form\n\nWriting a number in **expanded form** means writing it as the sum of the values of its digits.\n\n- 46.25 = 40 + 6 + 0.2 + 0.05\n- 703.08 = 700 + 3 + 0.08 (the zeros add nothing, so we leave them out)\n\n## Comparing decimals\n\nTo compare decimals, line up the points. Fill empty places with zeros so the numbers have the same number of decimal places. Then compare from the left.\n\n**Example:** Which is bigger, 0.62 or 0.608?\n\n```\n0.620\n0.608\n```\n\nUnits: both 0. Tenths: both 6. Hundredths: 2 is bigger than 0. So **0.62 is bigger**.\n\n**Warning:** a longer decimal is not always bigger. 0.608 has more digits, but it is smaller than 0.62.\n\n## Quick check\n\n1. What is the value of the digit 9 in 3.291?\n2. Which is bigger, 0.5 or 0.45?\n\n**Answers:** 1. 9/100 = 0.09 (9 is in the hundredths place). 2. 0.5, because 0.50 is bigger than 0.45."
+    },
+    {
+      "ord": 2,
+      "title": "Adding, subtracting and multiplying decimals",
+      "body": "# Adding, subtracting and multiplying decimals\n\n## Adding and subtracting\n\n**Line up the decimal points**, one under the other. Fill empty places with zeros. Then add or subtract as you do with whole numbers, and put the point in the answer directly under the other points.\n\n**Example:** 12.5 + 3.476\n\n```\n  12.500\n+  3.476\n--------\n  15.976\n```\n\n**Example:** 20 − 7.35. Write 20 as 20.00 first.\n\n```\n  20.00\n−  7.35\n-------\n  12.65\n```\n\n**Check:** 12.65 + 7.35 = 20.00. Correct.\n\n## Multiplying by 10, 100 and 1,000\n\nMove the decimal point to the **right**: 1 place for 10, 2 places for 100, 3 places for 1,000.\n\n- 3.457 × 10 = 34.57\n- 3.457 × 100 = 345.7\n- 0.8 × 1,000 = 800 (add zeros to fill the places: 0.800 → 800)\n\n## Multiplying two decimals\n\n1. Ignore the points and multiply as whole numbers.\n2. Count the **total** number of decimal places in the two numbers.\n3. Give the answer that same number of decimal places.\n\n**Example:** 2.4 × 0.3\n\n- 24 × 3 = 72\n- 2.4 has 1 decimal place and 0.3 has 1, so the answer needs 1 + 1 = 2 decimal places.\n- Answer: **0.72**\n\n**Example:** 1.25 × 1.6\n\n- 125 × 16 = 2,000\n- Decimal places: 2 + 1 = 3, so count 3 places from the right of 2000: 2.000\n- Answer: **2**\n\n**Does it make sense?** 2.4 × 0.3 is about 2 × a third, so the answer should be less than 1. 0.72 makes sense.\n\n## Quick check\n\n1. 4.6 + 0.75 = ?\n2. 0.6 × 0.2 = ?\n\n**Answers:** 1. 5.35. 2. 0.12 (6 × 2 = 12, then 2 decimal places)."
+    },
+    {
+      "ord": 3,
+      "title": "Dividing decimals",
+      "body": "# Dividing decimals\n\n## Dividing by 10, 100 and 1,000\n\nMove the decimal point to the **left**: 1 place for 10, 2 places for 100, 3 places for 1,000.\n\n- 56.2 ÷ 10 = 5.62\n- 56.2 ÷ 100 = 0.562\n- 4.5 ÷ 1,000 = 0.0045 (fill the empty places with zeros)\n\n## Dividing a decimal by a whole number\n\nDivide as usual and keep the point in the same place.\n\n**Example:** 7.35 ÷ 5\n\n- 7 ÷ 5 = 1 remainder 2. Write 1, then the point.\n- Bring down 3: 23 ÷ 5 = 4 remainder 3.\n- Bring down 5: 35 ÷ 5 = 7.\n- Answer: **1.47**\n\n**Check:** 1.47 × 5 = 7.35. Correct.\n\n## Dividing by a decimal\n\nMake the number you are dividing **by** a whole number first. Multiply **both** numbers by the same 10, 100 or 1,000. The answer does not change.\n\n**Example:** 4.8 ÷ 0.6\n\n- Multiply both by 10: 48 ÷ 6\n- Answer: **8**\n\n**Example:** 0.756 ÷ 0.12\n\n- 0.12 has 2 decimal places, so multiply both by 100: 75.6 ÷ 12\n- 75 ÷ 12 = 6 remainder 3. Bring down 6: 36 ÷ 12 = 3.\n- Answer: **6.3**\n\n**Check:** 6.3 × 0.12 = 0.756. Correct.\n\n## Does it make sense?\n\nDividing by a number **less than 1** gives a **bigger** answer. For example, 4.8 ÷ 0.6 = 8, which is bigger than 4.8. Think of it as \"how many 0.6s fit into 4.8?\"\n\n## Quick check\n\n1. 9.3 ÷ 100 = ?\n2. 2.4 ÷ 0.4 = ?\n\n**Answers:** 1. 0.093. 2. 6 (multiply both by 10: 24 ÷ 4 = 6)."
+    },
+    {
+      "ord": 4,
+      "title": "Converting between fractions and decimals",
+      "body": "# Converting between fractions and decimals\n\n## Decimal to fraction\n\n1. Write the digits after the point over 10, 100 or 1,000: one decimal place over 10, two over 100, three over 1,000.\n2. Simplify by dividing the top and bottom by their HCF.\n\n| Decimal | Fraction | Lowest terms |\n|---|---|---|\n| 0.6 | 6/10 | 3/5 |\n| 0.45 | 45/100 | 9/20 |\n| 0.125 | 125/1000 | 1/8 |\n| 2.75 | 2 75/100 | 2 3/4 |\n\nFor 2.75, the whole number 2 stays in front, giving a mixed fraction.\n\n## Fraction to decimal: method 1\n\nFind an equivalent fraction with 10, 100 or 1,000 at the bottom.\n\n- 3/4 = 75/100 = **0.75** (multiply top and bottom by 25)\n- 7/20 = 35/100 = **0.35** (multiply top and bottom by 5)\n\n## Fraction to decimal: method 2\n\nDivide the top by the bottom. This always works.\n\n**Example:** 5/8 = 5 ÷ 8\n\n- 8 does not go into 5, so write 0. and treat 5 as 5.000.\n- 50 ÷ 8 = 6 remainder 2\n- 20 ÷ 8 = 2 remainder 4\n- 40 ÷ 8 = 5 remainder 0\n- Answer: **0.625**\n\n## Recurring decimals\n\nSometimes the division never ends. 1/3 = 1 ÷ 3 = 0.3333… The 3 repeats forever. This is a **recurring decimal**. We say \"nought point three recurring\". Some books show it with a dot over the repeating digit.\n\n- 1/3 = 0.333…\n- 2/3 = 0.666…, which is **0.67** correct to 2 decimal places.\n\nTo round to 2 decimal places, look at the 3rd decimal digit. If it is 5 or more, add 1 to the 2nd digit. If it is less than 5, leave the 2nd digit as it is. 0.666… → 0.67; 0.333… → 0.33.\n\nA decimal that stops, like 0.625, is called a **terminating decimal**.\n\n## Useful ones to remember\n\n- 1/2 = 0.5\n- 1/4 = 0.25\n- 3/4 = 0.75\n- 1/5 = 0.2\n- 1/10 = 0.1\n\n## Quick check\n\n1. Write 0.4 as a fraction in its lowest terms.\n2. Write 1/4 as a decimal.\n\n**Answers:** 1. 4/10 = 2/5. 2. 0.25."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Example 1: place value\n\nIn 507.392, find (a) the digit in the hundredths place and (b) the value of the digit 2.\n\n**Step 1:** After the point the places are tenths (3), hundredths (9), thousandths (2).\n**(a)** The digit in the hundredths place is **9**.\n**(b)** 2 is in the thousandths place, so its value is 2/1000 = **0.002**.\n\n## Example 2: buying beans\n\nEmeka buys 2.5 kg of beans at ₦1,500.80 per kg. How much does he pay?\n\n**Step 1:** Ignore the points and multiply: 150080 × 25 = 3,752,000.\n**Step 2:** Decimal places: 1,500.80 has 2 and 2.5 has 1, so 3 in all. Count 3 places from the right of 3752000: 3,752.000.\n**Answer:** ₦3,752.\n\n**Check:** 1,500.80 × 2 = 3,001.60 and half of 1,500.80 is 750.40. 3,001.60 + 750.40 = 3,752.00. Correct.\n\n## Example 3: cutting rope\n\nA rope is 7.2 m long. How many pieces of length 0.45 m can be cut from it?\n\n**Step 1:** \"How many pieces\" means divide: 7.2 ÷ 0.45.\n**Step 2:** 0.45 has 2 decimal places, so multiply both by 100: 720 ÷ 45.\n**Step 3:** 720 ÷ 45 = **16 pieces**.\n\n**Check:** 16 × 0.45 = 7.2. Correct.\n\n## Example 4: compare a fraction and a decimal\n\nWhich is bigger, 5/8 or 0.6?\n\n**Step 1:** Change the fraction to a decimal: 5/8 = 0.625.\n**Step 2:** Line up: 0.625 and 0.600. Hundredths: 2 is bigger than 0.\n**Answer:** **5/8 is bigger.**"
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In 3.672, the digit 7 is in which place?",
+      "options": [
+        "A tenths",
+        "B thousandths",
+        "C hundredths",
+        "D tens"
+      ],
+      "answer": "C",
+      "explanation": "After the point the places are tenths, hundredths, thousandths. In 3.672: 6 is tenths, 7 is hundredths, 2 is thousandths.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the value of the digit 5 in 48.053?",
+      "options": [
+        "A 5",
+        "B 0.5",
+        "C 0.005",
+        "D 0.05"
+      ],
+      "answer": "D",
+      "explanation": "In 48.053, 0 is in the tenths place and 5 is in the hundredths place. Its value is 5/100 = 0.05.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "6.3 + 2.48 = ?",
+      "options": [
+        "A 8.78",
+        "B 3.11",
+        "C 8.51",
+        "D 87.8"
+      ],
+      "answer": "A",
+      "explanation": "Line up the points and write 6.3 as 6.30. Then 6.30 + 2.48 = 8.78. (3.11 comes from wrongly lining up the last digits, and 8.51 from adding 3 to 48.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "4.25 × 100 = ?",
+      "options": [
+        "A 42.5",
+        "B 425",
+        "C 4,250",
+        "D 0.0425"
+      ],
+      "answer": "B",
+      "explanation": "Multiplying by 100 moves the point 2 places to the right: 4.25 becomes 425.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "10 − 3.64 = ?",
+      "options": [
+        "A 7.36",
+        "B 6.46",
+        "C 6.36",
+        "D 13.64"
+      ],
+      "answer": "C",
+      "explanation": "Write 10 as 10.00 and line up the points: 10.00 − 3.64 = 6.36. Check: 6.36 + 3.64 = 10.00.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "0.4 × 0.7 = ?",
+      "options": [
+        "A 0.28",
+        "B 2.8",
+        "C 0.028",
+        "D 1.1"
+      ],
+      "answer": "A",
+      "explanation": "4 × 7 = 28. There is 1 decimal place in 0.4 and 1 in 0.7, so the answer has 2 decimal places: 0.28.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "9.6 ÷ 0.3 = ?",
+      "options": [
+        "A 3.2",
+        "B 32",
+        "C 0.32",
+        "D 320"
+      ],
+      "answer": "B",
+      "explanation": "Multiply both numbers by 10 to make 0.3 a whole number: 96 ÷ 3 = 32. Check: 32 × 0.3 = 9.6.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Write 0.35 as a fraction in its lowest terms.",
+      "options": [
+        "A 35/10",
+        "B 3/5",
+        "C 7/2",
+        "D 7/20"
+      ],
+      "answer": "D",
+      "explanation": "0.35 has 2 decimal places, so 0.35 = 35/100. The HCF of 35 and 100 is 5: 35 ÷ 5 = 7 and 100 ÷ 5 = 20, giving 7/20.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Write 7/8 as a decimal.",
+      "options": [
+        "A 0.78",
+        "B 0.87",
+        "C 0.875",
+        "D 1.142"
+      ],
+      "answer": "C",
+      "explanation": "Divide 7 by 8: 70 ÷ 8 = 8 remainder 6, 60 ÷ 8 = 7 remainder 4, 40 ÷ 8 = 5 remainder 0. So 7/8 = 0.875.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these numbers is the largest?",
+      "options": [
+        "A 0.7",
+        "B 0.705",
+        "C 0.68",
+        "D 0.075"
+      ],
+      "answer": "B",
+      "explanation": "Write them all with 3 decimal places: 0.700, 0.705, 0.680, 0.075. Compare tenths, then hundredths, then thousandths. 0.705 is the largest.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Mama Bisi cuts 6.4 m of Ankara fabric into pieces that are each 0.8 m long. How many pieces does she get?",
+      "options": [
+        "A 8",
+        "B 80",
+        "C 0.8",
+        "D 5.12"
+      ],
+      "answer": "A",
+      "explanation": "\"How many pieces\" means divide: 6.4 ÷ 0.8. Multiply both by 10: 64 ÷ 8 = 8 pieces. (5.12 is 6.4 × 0.8, which is the wrong operation.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Write 1/3 as a decimal correct to 2 decimal places.",
+      "options": [
+        "A 0.13",
+        "B 0.34",
+        "C 3.0",
+        "D 0.33"
+      ],
+      "answer": "D",
+      "explanation": "1 ÷ 3 = 0.333… (the 3 recurs). To 2 decimal places, look at the third decimal digit: it is 3, which is less than 5, so we round down to 0.33.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Write 15.204 in expanded form.\n(b) What is the value of the digit 4 in 15.204?",
+      "answer": "(a) 10 + 5 + 0.2 + 0.004\n(b) 4/1000 = 0.004",
+      "explanation": "(a) 1 is in the tens place (10), 5 in the units (5), 2 in the tenths (0.2), 0 in the hundredths (adds nothing, so leave it out) and 4 in the thousandths (0.004).\n\n(b) 4 is in the thousandths place, so its value is 4/1000 = 0.004.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Aisha buys 1.5 kg of tomatoes at ₦1,200 per kg and 0.5 kg of pepper at ₦2,400 per kg.\n\n(a) How much does she spend altogether?\n(b) She pays with ₦5,000. How much change does she get?",
+      "answer": "(a) ₦3,000\n(b) ₦2,000",
+      "explanation": "(a) Tomatoes: 1.5 × 1,200 = 1,800 (15 × 1,200 = 18,000, then 1 decimal place). Pepper: 0.5 × 2,400 = 1,200. Total: 1,800 + 1,200 = ₦3,000.\n\n(b) 5,000 − 3,000 = ₦2,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Write 0.625 as a fraction in its lowest terms.\n(b) Write 3/16 as a decimal.\n(c) Arrange 3/16, 0.2 and 0.18 from the smallest to the largest.",
+      "answer": "(a) 5/8\n(b) 0.1875\n(c) 0.18, 3/16, 0.2",
+      "explanation": "(a) 0.625 = 625/1000. The HCF of 625 and 1000 is 125: 625 ÷ 125 = 5 and 1000 ÷ 125 = 8, so 5/8.\n\n(b) 3 ÷ 16: 30 ÷ 16 = 1 r 14, 140 ÷ 16 = 8 r 12, 120 ÷ 16 = 7 r 8, 80 ÷ 16 = 5 r 0. So 3/16 = 0.1875.\n\n(c) Write all with 4 decimal places: 0.1875, 0.2000, 0.1800. In order: 0.1800, 0.1875, 0.2000, which is 0.18, 3/16, 0.2.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "What is the value of the digit 8 in 0.385?",
+      "options": [
+        "A 8",
+        "B 0.8",
+        "C 0.08",
+        "D 0.008"
+      ],
+      "answer": "C",
+      "explanation": "In 0.385, 3 is in the tenths place, 8 in the hundredths place and 5 in the thousandths place. The value of 8 is 8/100 = 0.08.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "5.07 + 12.6 = ?",
+      "options": [
+        "A 17.67",
+        "B 6.33",
+        "C 17.13",
+        "D 18.67"
+      ],
+      "answer": "A",
+      "explanation": "Line up the points and write 12.6 as 12.60: 5.07 + 12.60 = 17.67. (6.33 comes from lining up the last digits instead of the points.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "0.92 ÷ 10 = ?",
+      "options": [
+        "A 9.2",
+        "B 0.092",
+        "C 0.92",
+        "D 0.0092"
+      ],
+      "answer": "B",
+      "explanation": "Dividing by 10 moves the point 1 place to the left: 0.92 becomes 0.092.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 3/50 as a decimal.",
+      "options": [
+        "A 0.6",
+        "B 0.006",
+        "C 16.7",
+        "D 0.06"
+      ],
+      "answer": "D",
+      "explanation": "Multiply the top and bottom by 2 to get a bottom of 100: 3/50 = 6/100 = 0.06. (0.6 would be 6/10, not 6/100.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "1.2 × 0.04 = ?",
+      "options": [
+        "A 0.048",
+        "B 0.48",
+        "C 0.0048",
+        "D 4.8"
+      ],
+      "answer": "A",
+      "explanation": "12 × 4 = 48. There is 1 decimal place in 1.2 and 2 in 0.04, so the answer has 3 decimal places: 0.048.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "3.15 ÷ 0.9 = ?",
+      "options": [
+        "A 0.35",
+        "B 35",
+        "C 3.5",
+        "D 2.835"
+      ],
+      "answer": "C",
+      "explanation": "Multiply both numbers by 10: 31.5 ÷ 9. 31 ÷ 9 = 3 remainder 4, then 45 ÷ 9 = 5. So the answer is 3.5. Check: 3.5 × 0.9 = 3.15. (2.835 is 3.15 × 0.9, the wrong operation.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Write 0.48 as a fraction in its lowest terms.",
+      "options": [
+        "A 48/10",
+        "B 12/25",
+        "C 24/50",
+        "D 6/5"
+      ],
+      "answer": "B",
+      "explanation": "0.48 = 48/100. The HCF of 48 and 100 is 4: 48 ÷ 4 = 12 and 100 ÷ 4 = 25, giving 12/25. (24/50 is equal, but not in its lowest terms.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which is the smallest: 0.209, 0.29, 0.092 or 0.9?",
+      "options": [
+        "A 0.092",
+        "B 0.209",
+        "C 0.29",
+        "D 0.9"
+      ],
+      "answer": "A",
+      "explanation": "Write them with 3 decimal places: 0.209, 0.290, 0.092, 0.900. 0.092 has 0 tenths, so it is the smallest.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa pays ₦4,200 for 3.5 litres of kerosene. What is the price of 1 litre?",
+      "options": [
+        "A ₦14,700",
+        "B ₦120",
+        "C ₦1,400",
+        "D ₦1,200"
+      ],
+      "answer": "D",
+      "explanation": "Price of 1 litre = 4,200 ÷ 3.5. Multiply both by 10: 42,000 ÷ 35 = 1,200. Check: 1,200 × 3.5 = 4,200. (₦14,700 is 4,200 × 3.5, the wrong operation, and ₦1,400 comes from dividing by 3 instead of 3.5.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Write 5/6 as a decimal correct to 2 decimal places.",
+      "options": [
+        "A 0.84",
+        "B 0.83",
+        "C 0.56",
+        "D 1.2"
+      ],
+      "answer": "B",
+      "explanation": "5 ÷ 6: 50 ÷ 6 = 8 remainder 2, 20 ÷ 6 = 3 remainder 2, 20 ÷ 6 = 3 remainder 2, … so 5/6 = 0.8333… The third decimal digit is 3, less than 5, so round down: 0.83. (1.2 is 6 ÷ 5.)",
+      "difficulty": 3
+    }
+  ]
+}
