@@ -197,6 +197,19 @@ public sealed class AgentEngine
         }
     }
 
+    /// <summary>Minutes earned in a topic test (SHARED_RULES.md section 2): added to fun minutes as a ledger "earn" entry.</summary>
+    public void AddEarned(int minutes, DateTimeOffset now)
+    {
+        lock (_lock)
+        {
+            RollDayCore(now);
+            Ledger.Balance += minutes;
+            Ledger.Entries.Add(new(now, "earn", minutes, "topic_test"));
+            _ledgerDirty = true;
+            Flush();
+        }
+    }
+
     /// <summary>Ledger entries and "ask for more time" requests not yet uploaded, oldest first.</summary>
     public (IReadOnlyList<LedgerEntry> Ledger, IReadOnlyList<TimeRequest> Requests) PendingUploads()
     {
