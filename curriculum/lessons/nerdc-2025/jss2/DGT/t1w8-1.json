@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 8,
+  "ord": 1,
+  "topic_title": "Cybersecurity awareness",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Cybersecurity, phishing and scams",
+      "body": "# Cybersecurity, phishing and scams\n\n## Before you start\n\n1. What is cloud computing?\n2. What does OTP stand for?\n\n## Meaning of cybersecurity\n\n**Cybersecurity** means protecting computers, phones, networks and the data on them from attack, damage or theft.\n\nA **cyber attack** is an attempt to break into, damage or steal from a computer, phone, network or online account. The person who does it is called a **cybercriminal** or an **attacker**.\n\nWhy does it matter? Today we bank, learn, chat and store files online (remember cloud storage from last week). One attack can empty a bank account, lock important files or leak private messages and photos.\n\n## Phishing\n\n**Phishing** (said like \"fishing\") is when an attacker sends a **fake message** that looks as if it comes from a trusted person or organisation. The aim is to trick you into giving away secret information or clicking a harmful link. A fisherman uses bait to catch fish; the attacker uses an exciting or frightening message as bait.\n\nPhishing can come through:\n\n- **Email**\n- **SMS (text message)**: this is called **smishing**\n- **Phone call**: this is called **vishing** (voice phishing)\n- **WhatsApp and other social media** messages\n\n**Example:** An SMS says: \"Your BVN has been blocked. Click this link and enter your account number and PIN within 24 hours to unblock it.\" This is phishing. A real bank will **never** ask for your PIN, password or OTP by SMS, phone call or link.\n\n## Signs of a phishing message\n\n| Sign | What it looks like |\n|---|---|\n| Hurry or fear | \"Act now or your account will be closed\" |\n| Too good to be true | \"You have won ₦500,000! Pay ₦5,000 to collect it\" |\n| Asks for secrets | PIN, password, OTP or card number |\n| Strange sender or link | An unknown number, or an odd web address like mybank-verify-now.xyz |\n| Poor spelling | \"Dear costumer, you account is suspend\" |\n\n## Social engineering\n\n**Social engineering** means tricking **people**, instead of breaking machines, to get information or money. Phishing is one type of social engineering. Others are:\n\n- **Pretending to be someone else:** a stranger says he is a bank worker, customer care agent or relative. For example: \"Hello, it is your uncle. I am using a friend's phone. Please send me ₦10,000 urgently.\"\n- **Fake prizes and promos:** \"You have won a car. Pay a processing fee to collect it.\"\n- **Fake online shops:** they collect your money and never send the goods.\n\n## The golden rule\n\nIf a message asks for **secret information or money in a hurry**, stop. Do not click and do not reply. Check with a parent or guardian, or contact the real organisation using a number you already know.\n\n## Answers to Before you start\n\n1. Cloud computing means using computing services, such as storage and apps, over the internet instead of only on your own device. 2. One-Time Password."
+    },
+    {
+      "ord": 2,
+      "title": "Malware, hacking and other attacks",
+      "body": "# Malware, hacking and other attacks\n\n## Before you start\n\n1. What is phishing?\n2. On a network, what is the job of a router?\n\n## Malware\n\n**Malware** is short for **mal**icious soft**ware**. Malicious means \"meant to do harm\". Malware is software made to damage a device, steal data or spy on the user.\n\n| Type of malware | What it does |\n|---|---|\n| Virus | Attaches itself to a file or program. It spreads when the infected file is opened or shared. |\n| Worm | Copies itself and spreads across a network **on its own**, without anyone opening a file. |\n| Trojan horse | Pretends to be useful, such as a free game, but hides harmful code inside. |\n| Ransomware | Locks or scrambles your files and demands payment (a **ransom**) to unlock them. |\n| Spyware | Secretly watches what you do and sends your information to the attacker. |\n\nA **keylogger** is a type of spyware that records every key you press, so it can capture your passwords.\n\nThe trojan horse is named after an old Greek story in which soldiers hid inside a large wooden horse that was given as a gift.\n\n## How malware gets in\n\n- Downloading apps from unknown websites instead of official app stores such as Google Play Store or Apple App Store\n- Opening email attachments from strangers\n- Plugging in a flash drive you do not know\n- Clicking links in phishing messages\n- Using old software that has not been updated\n\n## Signs that a device may have malware\n\n- It becomes very slow, or the battery runs down fast.\n- Strange pop-up adverts keep appearing.\n- Apps appear that you did not install.\n- Your data bundle finishes much faster than usual.\n- Files are locked or renamed and will not open.\n\n## Hacking\n\n**Hacking** means getting into a computer, network or account **without permission**. This is also called **unauthorised access**. Attackers may guess weak passwords, use passwords stolen through phishing, or use spyware.\n\nWhen a hacker takes control of someone's WhatsApp or email account, they often message the person's friends and family asking for money.\n\n## Identity theft\n\n**Identity theft** is using another person's details, such as name, photo, date of birth, BVN or NIN, to pretend to be that person. (NIN is the **National Identification Number** that every Nigerian can register for.) A thief may use stolen details to open accounts or borrow money in the victim's name.\n\n## Denial of service (DoS)\n\nA **denial of service (DoS)** attack floods a website or server with so many fake requests that it slows down or stops working for real users. When many computers attack at the same time, it is called a **distributed denial of service (DDoS)** attack.\n\nFor example, if a school's result-checking website is flooded with fake visits, parents cannot open it to check results.\n\n## Answers to Before you start\n\n1. Phishing is sending a fake message that looks as if it comes from a trusted person or organisation, to trick someone into giving away secret information or clicking a harmful link. 2. A router connects a network to other networks, such as the internet, and directs data between them."
+    },
+    {
+      "ord": 3,
+      "title": "Strong passwords and safe habits",
+      "body": "# Strong passwords and safe habits\n\n## Before you start\n\n1. What is ransomware?\n2. Name one cloud storage service.\n\n## What makes a password strong?\n\nA **password** is a secret set of characters that proves an account belongs to you. A **strong** password is hard for a person to guess and hard for a computer program to crack.\n\nA strong password:\n\n- is **long**: at least 12 characters\n- **mixes** capital letters, small letters, numbers and symbols (such as ! ? # @ %)\n- is **not** your name, nickname, birthday, phone number, school or pet's name\n- is **not** a common password such as 123456, password or qwerty\n- is **different** for each account, so one stolen password does not open all your accounts\n\n| Password | Strong or weak? | Why |\n|---|---|---|\n| tunde2012 | Weak | A name and a year are easy to guess |\n| 123456 | Weak | One of the most common passwords |\n| Kp9! | Weak | Far too short |\n| Ogbono!Rain7Bicycle# | Strong | Long, random words, numbers and symbols |\n\n## The passphrase trick\n\nPick three or four **random words** that do not normally go together, then add numbers and symbols. For example, the words mango, drum and cloud can become `Mango7!Drum#Cloud`. It is long, but easy for you to remember. (Never use an example password from a book or website.)\n\n## Keep your passwords secret\n\n- Do not share your passwords with friends. Only your parent or guardian should help you look after them.\n- Do not write them on paper stuck to the computer.\n- Do not let a shared computer, such as one in a cybercafé, save your password.\n- A **password manager** is an app that stores all your passwords safely behind one strong main password.\n- If you think someone knows your password, change it at once.\n\n## Two-factor authentication (2FA)\n\n**Two-factor authentication** means you need **two different proofs** to log in:\n\n1. something you **know**, such as your password, and\n2. something you **have**, such as your phone receiving an OTP, or something you **are**, such as your fingerprint or face.\n\nEven if a hacker steals your password, they cannot log in without the second proof. It is also called **two-step verification**. WhatsApp's version asks for a six-digit PIN that you choose.\n\n## Safe habits\n\n1. **Update** your apps and operating system. Updates fix security holes that attackers use.\n2. **Install antivirus software** and keep it updated. Antivirus software scans for malware and removes it.\n3. **Download apps only from official app stores.**\n4. **Lock your phone** with a PIN, pattern, fingerprint or face.\n5. **Back up** important files to cloud storage or an external drive. If ransomware locks your files, you still have copies.\n6. **Be careful on public Wi-Fi.** Do not log in to bank accounts on free Wi-Fi in public places.\n7. **Check the address bar** for https and a padlock before typing information. The padlock means the connection is **encrypted** (scrambled so that others cannot read it). It does **not** prove the website is honest, so also check the spelling of the address.\n8. **Log out** of your accounts when you use a shared computer.\n9. **Think before you click.** Do not open attachments or links from strangers.\n10. **Do not overshare.** Keep your home address, phone number and school off public posts.\n11. **Never meet someone you only know online.** If an online friend asks to meet you, or asks for photos or secrets, tell a parent or guardian at once.\n\n## Answers to Before you start\n\n1. Ransomware is malware that locks or scrambles your files and demands payment to unlock them. 2. Any one: Google Drive, OneDrive, Dropbox, iCloud."
+    },
+    {
+      "ord": 4,
+      "title": "Reporting cybercrime",
+      "body": "# Reporting cybercrime\n\n## Before you start\n\n1. Give two features of a strong password.\n2. What does BVN stand for?\n\n## What is cybercrime?\n\nA **cybercrime** is a crime carried out using a computer, phone, network or the internet. Examples are:\n\n- internet fraud (online scams)\n- hacking into other people's accounts\n- identity theft\n- spreading malware\n- **cyberstalking**: repeatedly following, threatening or troubling a person online\n- posting someone's private photos or information without permission\n\nIn Nigeria, the main law against cybercrime is the **Cybercrimes (Prohibition, Prevention, etc.) Act, 2015**. Under this law, crimes such as hacking, computer fraud, identity theft and cyberstalking can be punished.\n\n## Why report?\n\n- It helps to **stop the criminal** before they harm other people.\n- The sooner you report, the better the chance that **money can be traced** or an account blocked.\n- It gives the police and other agencies the **information** they need.\n- **You get help** and support.\n\n## What to do if it happens to you\n\n1. **Stay calm. Do not reply** to the attacker and do not send any money.\n2. **Tell a trusted adult** at once: a parent, guardian or teacher. Being tricked is not your fault, and telling is the right thing to do.\n3. **Keep evidence.** Take screenshots. Write down phone numbers, usernames, email addresses, web addresses, dates, times and payment details. Do not delete the messages.\n4. **Secure your accounts.** Change your passwords, turn on two-factor authentication and run an antivirus scan.\n5. **Report** to the right place (see the table).\n6. **Block** the person, but only after saving your evidence.\n\nAs a young person, always report together with your parent or guardian. If you live outside Nigeria, your parent or guardian can report to the police or cybercrime agency of the country where you live; the bank, app and teacher steps in the table work anywhere.\n\n## Where to report in Nigeria\n\n| Problem | Where to report |\n|---|---|\n| Money taken from a bank account or card, or a PIN or OTP was shared | Your **bank**, through its official customer care, at once |\n| Internet fraud and scams | The **EFCC** (Economic and Financial Crimes Commission) and the **Nigeria Police Force** |\n| Hacking, threats or cyberstalking | The **Nigeria Police Force**, which has a special cybercrime unit |\n| Bullying, fake accounts or harmful posts on social media | The app's **Report** button, and a trusted adult |\n| A lost or stolen SIM card | Your **mobile network** provider, so it can block the SIM |\n| A problem with a school account or school computer | Your **teacher** or the school's ICT staff |\n\n## Cyberbullying\n\n**Cyberbullying** is using phones or the internet to hurt, threaten or embarrass someone again and again. If it happens to you:\n\n- Do not reply or fight back.\n- Save the evidence.\n- Report the posts in the app, then block the bully.\n- Tell a trusted adult.\n\nIf a friend is being bullied online, support them and help them tell an adult.\n\n## Helping to stop cybercrime\n\n- Warn your family, especially older relatives, about common scams.\n- Do not forward scam messages to others.\n- Never join anyone in online fraud. It is a crime and it harms real people.\n\n## Answers to Before you start\n\n1. Any two: it has at least 12 characters; it mixes capital letters, small letters, numbers and symbols; it does not contain personal details; it is not a common password; it is different for each account. 2. Bank Verification Number."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What does EFCC stand for?\n2. What is two-factor authentication?\n\nThese model answers show you how to answer typical exam questions on cybersecurity.\n\n## Example 1: define and describe\n\n**Question:** (a) What is cybersecurity? (b) Name and describe three common cyber attacks.\n\n**Model answer:**\n\n(a) Cybersecurity is the protection of computers, phones, networks and the data on them from attack, damage or theft.\n\n(b)\n\n1. **Phishing:** a fake email, SMS or call that pretends to come from a trusted organisation, to trick people into giving away passwords, PINs or OTPs, or into clicking harmful links.\n2. **Ransomware:** malware that locks or scrambles a person's files and demands payment to unlock them.\n3. **Hacking:** getting into a computer, network or account without permission.\n\n**Tip:** For \"name and describe\", give the name **and** one clear sentence saying what it does. A name alone earns only half the marks.\n\n## Example 2: a case study\n\n**Question:** Musa, aged 13, gets a WhatsApp message from his aunt's number: \"I am stuck at the airport. Please send ₦20,000 to this account quickly and do not tell anyone.\" Later, his aunt calls to say her WhatsApp was hacked.\n\n(a) What type of attack is this? (b) Give two signs that the message was not real. (c) What should Musa have done? (d) What should his aunt do now?\n\n**Model answer:**\n\n(a) It is a **scam using a hacked account**: the attacker hacked the aunt's WhatsApp and is pretending to be her to get money. It is a type of social engineering.\n\n(b) Any two:\n\n- It asks for money **in a hurry**.\n- It says **\"do not tell anyone\"**, which stops him from checking.\n- It asks him to send money to an account that is not his aunt's.\n\n(c) He should not send money. He should tell his parent and **call his aunt on her normal phone number** to check before doing anything.\n\n(d) She should get her WhatsApp account back, change her passwords and turn on two-step verification. She should warn her contacts and report the hacking to WhatsApp and to the Nigeria Police Force.\n\n**Tip:** In a case study, use the facts in the story (\"in a hurry\", \"do not tell anyone\") as your evidence.\n\n## Example 3: judge the passwords\n\n**Question:** Ngozi wants a new password for her email. She thinks of: (i) ngozi2011 (ii) N@goz (iii) Yam?Kite42!Ocean%Blue. Which is the strongest? Explain why the other two are weak.\n\n**Model answer:**\n\n(iii) **Yam?Kite42!Ocean%Blue** is the strongest. It is long (21 characters) and mixes capital letters, small letters, numbers and symbols. It uses random words that are not about Ngozi.\n\n- (i) ngozi2011 is weak because it uses her **name and a year**, which are easy to guess.\n- (ii) N@goz is weak because it is **too short** (5 characters) and is still based on her name.\n\n## Example 4: compare two terms\n\n**Question:** State one difference between a virus and a worm.\n\n**Model answer:** A virus needs a person to open or share an infected file before it can spread, but a worm spreads across a network on its own.\n\n**Tip:** For \"state one difference\", talk about **both** things in one sentence, joined with \"but\" or \"while\".\n\n## Answers to Before you start\n\n1. Economic and Financial Crimes Commission. 2. Two-factor authentication means you need two different proofs to log in, such as a password and an OTP sent to your phone."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "What does cybersecurity mean?",
+      "options": [
+        "A Protecting computers, phones, networks and data from attack, damage or theft",
+        "B Building faster computers and phones",
+        "C Designing colourful websites",
+        "D Repairing broken phone screens"
+      ],
+      "answer": "A",
+      "explanation": "Cybersecurity is about protection: keeping devices, networks and data safe from attack, damage or theft. The other options are about making, designing or repairing things, not protecting them.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A fake message that pretends to come from a trusted organisation, to trick people into giving away passwords or clicking harmful links, is called",
+      "options": [
+        "A streaming",
+        "B phishing",
+        "C backing up",
+        "D updating"
+      ],
+      "answer": "B",
+      "explanation": "Phishing uses a fake message as 'bait' to trick people into giving away secrets or clicking harmful links. Streaming, backing up and updating are normal, safe activities.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Phishing that is carried out through SMS (text messages) is called",
+      "options": [
+        "A vishing",
+        "B hacking",
+        "C smishing",
+        "D ransomware"
+      ],
+      "answer": "C",
+      "explanation": "SMS phishing is called smishing. Vishing is phishing by voice (phone call). Hacking is getting into an account without permission, and ransomware is a type of malware.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which type of malware locks or scrambles your files and demands payment to unlock them?",
+      "options": [
+        "A Worm",
+        "B Spyware",
+        "C Trojan horse",
+        "D Ransomware"
+      ],
+      "answer": "D",
+      "explanation": "Ransomware demands a 'ransom' (payment) to unlock your files. A worm spreads by itself, spyware secretly watches you, and a trojan horse pretends to be useful.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is the strongest password?",
+      "options": [
+        "A Bus!Garden48#Cocoa",
+        "B amaka2010",
+        "C 12345678",
+        "D Qw3!"
+      ],
+      "answer": "A",
+      "explanation": "Bus!Garden48#Cocoa is long (18 characters), uses random words and mixes capital letters, small letters, numbers and symbols. amaka2010 is a name and a year, 12345678 is a very common password, and Qw3! is far too short.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How is a worm different from a virus?",
+      "options": [
+        "A A worm needs a person to open an infected file before it spreads",
+        "B A worm spreads across a network on its own",
+        "C A worm can only attack printers",
+        "D A worm is useful software that protects your files"
+      ],
+      "answer": "B",
+      "explanation": "A worm copies itself and spreads across a network without anyone opening a file. Option A describes a virus, which needs an infected file to be opened or shared. Worms are harmful, not protective.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A program pretends to be useful, such as a free photo-editing app, but hides harmful code inside. This is called",
+      "options": [
+        "A a worm",
+        "B an antivirus",
+        "C a trojan horse",
+        "D a backup"
+      ],
+      "answer": "C",
+      "explanation": "A trojan horse looks useful or harmless but hides harmful code, just like the wooden horse in the old story. An antivirus removes malware and a backup is a safe copy of files, so they are not harmful.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is an example of two-factor authentication?",
+      "options": [
+        "A Typing the same password twice",
+        "B Using one password for two accounts",
+        "C Telling two friends your password",
+        "D Entering your password and then a code sent to your phone"
+      ],
+      "answer": "D",
+      "explanation": "Two-factor authentication needs two different proofs: something you know (the password) and something you have (your phone, which receives the code). Typing a password twice is still only one proof, and options B and C are unsafe habits.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha told a caller her OTP, and money then left her bank account. What should she do FIRST?",
+      "options": [
+        "A Call her bank's official customer care at once so it can block the account",
+        "B Call the scammer back and beg for the money",
+        "C Wait one week to see if the money returns",
+        "D Post her account details online to warn her friends"
+      ],
+      "answer": "A",
+      "explanation": "When money is taken from a bank account, the bank should be told at once so it can block the account and try to trace the money. Waiting gives the criminal more time, and posting account details online makes things worse.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima's laptop has become very slow. Strange pop-up adverts keep appearing, and there are apps on it that she did not install. What is the most likely cause?",
+      "options": [
+        "A A full cloud storage account",
+        "B Malware",
+        "C A strong password",
+        "D A new laptop bag"
+      ],
+      "answer": "B",
+      "explanation": "Slowness, strange pop-up adverts and apps you did not install are all signs of malware. A strong password or a laptop bag cannot cause these, and full cloud storage would not create pop-ups or install apps.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi lost money to an online scam and feels embarrassed. Why should she still report it quickly?",
+      "options": [
+        "A Reporting makes the scam her own fault",
+        "B Reporting is only useful if more than ₦1,000,000 was lost",
+        "C Reporting quickly gives her bank and the police a better chance to stop the criminal and trace the money",
+        "D Reporting automatically deletes all her online accounts"
+      ],
+      "answer": "C",
+      "explanation": "The sooner a crime is reported, the better the chance of blocking accounts, tracing money and stopping the criminal from harming others. Being tricked is not the victim's fault, and any amount can be reported.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A website address begins with https and shows a padlock. What does this tell you?",
+      "options": [
+        "A The website is certainly honest",
+        "B The website can never contain malware",
+        "C The website belongs to the government",
+        "D The connection is encrypted, so others cannot easily read the information sent"
+      ],
+      "answer": "D",
+      "explanation": "The padlock means the connection is encrypted (scrambled). It does not prove that the website is honest or safe, because criminals can also set up padlocked sites. You should still check the spelling of the address.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is phishing?\n(b) State three signs of a phishing message.",
+      "answer": "(a) Phishing is sending a fake message that looks as if it comes from a trusted person or organisation, to trick someone into giving away secret information or clicking a harmful link.\n(b) Any three: it creates hurry or fear; it is too good to be true (for example, a big prize); it asks for secrets such as a PIN, password or OTP; it comes from a strange sender or contains an odd link; it has poor spelling and grammar.",
+      "explanation": "(a) A good definition says what is sent (a fake message), who it pretends to be from (a trusted person or organisation) and the aim (to trick you into giving away secrets or clicking a link).\n\n(b) Each sign is a clue that the message is not real. Real banks and companies do not rush you, ask for your PIN or OTP, or promise free money.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "State four habits that help to keep your phone and online accounts safe.",
+      "answer": "Any four: use a strong, different password for each account; turn on two-factor authentication; update apps and the operating system; install antivirus software; download apps only from official app stores; lock the phone with a PIN, pattern, fingerprint or face; back up important files; avoid logging in to bank accounts on public Wi-Fi; check for https and the padlock and the correct spelling of web addresses; log out on shared computers; do not open links or attachments from strangers; do not overshare personal details.",
+      "explanation": "Each habit blocks a different kind of attack. Strong passwords and two-factor authentication stop hacking, updates and antivirus software stop malware, backups protect against ransomware, and thinking before you click stops phishing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Ifeoma, aged 13, receives an email saying she has won a scholarship. To collect it, she must pay a ₦15,000 'processing fee' and send her mother's bank card number.\n\n(a) What type of attack is this?\n(b) Give two reasons why the email is suspicious.\n(c) State three things Ifeoma should do.",
+      "answer": "(a) Phishing (a scam). Social engineering is also accepted, because phishing is a type of social engineering.\n(b) Any two: it is too good to be true (a scholarship won out of the blue by email); it asks for money to collect a prize; it asks for secret bank card details.\n(c) Any three: do not reply, click any link or pay; tell her parent or guardian at once; keep the email as evidence (take a screenshot); report it with her parent, for example to the EFCC or the Nigeria Police Force; report it as phishing or spam in her email app and then block the sender.",
+      "explanation": "(a) The email pretends to be from a trusted organisation and tries to trick her into giving money and card details, which is phishing.\n\n(b) Real scholarships do not ask winners to pay fees or send bank card numbers by email.\n\n(c) The safe steps are: stop, tell an adult, keep evidence, report, then block.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Software that is designed to harm a device, steal data or spy on the user is called",
+      "options": [
+        "A malware",
+        "B hardware",
+        "C a web browser",
+        "D cloud storage"
+      ],
+      "answer": "A",
+      "explanation": "Malware is short for malicious software, meaning software made to do harm. Hardware is the physical parts of a computer, and a web browser and cloud storage are useful, normal tools.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A caller pretends to work for a bank and tries to get a customer's PIN during the phone call. What is this kind of phishing called?",
+      "options": [
+        "A Smishing",
+        "B Vishing",
+        "C A worm",
+        "D A backup"
+      ],
+      "answer": "B",
+      "explanation": "Vishing means voice phishing, so it happens through phone calls. Smishing is phishing by SMS, a worm is malware that spreads by itself, and a backup is a safe copy of files.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A classmate keeps posting unkind comments about Amaka in the class WhatsApp group. What is the BEST thing for Amaka to do?",
+      "options": [
+        "A Reply with even worse comments",
+        "B Post the classmate's home address online",
+        "C Save screenshots, tell a trusted adult, then report and block the classmate",
+        "D Delete all the messages and tell no one"
+      ],
+      "answer": "C",
+      "explanation": "This is cyberbullying. The safe steps are to keep evidence, tell a trusted adult, and report and block. Fighting back makes it worse, posting someone's address is wrong, and deleting the messages destroys the evidence.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A hidden program on Kemi's computer records every key she types, including her passwords. What is this program called?",
+      "options": [
+        "A Ransomware",
+        "B An antivirus",
+        "C A backup",
+        "D A keylogger"
+      ],
+      "answer": "D",
+      "explanation": "A keylogger is a type of spyware that records every key pressed, so it can capture passwords. Ransomware locks files and asks for payment, while antivirus software and backups protect you.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Someone used Chinedu's name, photo and date of birth to open a fake social media account and pretend to be him. This is an example of",
+      "options": [
+        "A identity theft",
+        "B a denial of service attack",
+        "C a worm",
+        "D backing up"
+      ],
+      "answer": "A",
+      "explanation": "Identity theft is using another person's personal details to pretend to be that person. A denial of service attack floods a website, a worm is malware that spreads by itself, and backing up is a safe habit.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ibrahim is choosing a password for his school email. Which choice would be the EASIEST for someone to guess?",
+      "options": [
+        "A Kettle%Moon72!Garri",
+        "B ibrahim2009",
+        "C Orange$Pillow63!Bell",
+        "D Lagos#Tiger19!Pen?"
+      ],
+      "answer": "B",
+      "explanation": "ibrahim2009 is a name and a year, which are easy to guess, and it has no capital letters or symbols. The other three are long and mix capital letters, small letters, numbers and symbols.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf is waiting at a busy motor park and connects his phone to free public Wi-Fi. What is the safest thing for him to do?",
+      "options": [
+        "A Log in to his father's mobile banking app",
+        "B Turn off the lock on his phone",
+        "C Read the news, but avoid logging in to bank or other important accounts",
+        "D Tell the Wi-Fi owner his email password"
+      ],
+      "answer": "C",
+      "explanation": "Public Wi-Fi may not be safe, so you should not log in to bank or important accounts on it. Turning off the phone lock and sharing a password are unsafe habits.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ransomware locked all the files on a school's office computers. Which earlier action would have helped the school get its files back without paying?",
+      "options": [
+        "A Using shorter passwords",
+        "B Turning off all software updates",
+        "C Opening every email attachment quickly",
+        "D Keeping regular backups of the files in another place"
+      ],
+      "answer": "D",
+      "explanation": "Backups are copies of files kept somewhere else, such as cloud storage or an external drive. If ransomware locks the files, the school can use the copies. The other options make attacks more likely, not less.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Mr Adewale paid ₦85,000 to a fake 'investment' website that promised to double his money in one week. Apart from his bank and the police, which Nigerian agency investigates this kind of financial crime?",
+      "options": [
+        "A The EFCC",
+        "B The Federal Road Safety Corps (FRSC)",
+        "C The National Youth Service Corps (NYSC)",
+        "D The Nigerian Meteorological Agency (NiMet)"
+      ],
+      "answer": "A",
+      "explanation": "The EFCC (Economic and Financial Crimes Commission) investigates financial crimes such as internet fraud. The FRSC works on road safety, the NYSC runs the youth service scheme, and NiMet gives weather information.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Thousands of computers send fake requests to a bank's website at the same time, until real customers cannot use it. This is called",
+      "options": [
+        "A phishing",
+        "B a distributed denial of service (DDoS) attack",
+        "C a trojan horse",
+        "D a password manager"
+      ],
+      "answer": "B",
+      "explanation": "A denial of service attack floods a website with fake requests so real users cannot use it. When many computers attack together, it is a distributed denial of service (DDoS) attack. Phishing tricks people with fake messages, and a password manager is a safe tool.",
+      "difficulty": 3
+    }
+  ]
+}
