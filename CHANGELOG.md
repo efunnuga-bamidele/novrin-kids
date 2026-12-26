@@ -8,7 +8,7 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 - **Novrin Study** is a separate app for lessons, practice and topic tests, installed and protected by Novrin Kids on
   Android and shipped with Novrin Kids for Windows (opened from the tray: right-click, **Study**). Design:
   `docs/ADR/0001-novrin-study-separate-app.md` and `docs/specs/STUDY_APP.md`.
-- **Lessons for JSS1 and JSS2**, term 1 weeks 1-5, in every subject (115 topics: notes, worked examples, 15 practice
+- **Lessons for JSS1 and JSS2**, term 1 weeks 1-5, in every subject (120 topics: notes, worked examples, 15 practice
   questions and a 10-question topic test each), following the NERDC 2025 curriculum. Every topic was checked by a
   separate reviewer for wrong answers, facts, safety and fairness to every religion and region. A child sees a topic
   only after a parent approves it on the **Review** page. **Needs applying once**: migration `20261227100000_content_review.sql`, then
