@@ -109,15 +109,15 @@
     },
     {
       "kind": "objective",
-      "body": "Convert 25 to base two.",
+      "body": "Convert 26 to base two.",
       "options": [
-        "A 10011₂",
-        "B 11001₂",
-        "C 11010₂",
-        "D 10101₂"
+        "A 10110₂",
+        "B 11010₂",
+        "C 1011₂",
+        "D 11100₂"
       ],
       "answer": "B",
-      "explanation": "25 ÷ 2 = 12 r 1; 12 ÷ 2 = 6 r 0; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Bottom up: 11001₂. Check: 16 + 8 + 1 = 25. (10011₂ comes from reading top down.)",
+      "explanation": "26 ÷ 2 = 13 r 0; 13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Bottom up: 11010₂. Check: 16 + 8 + 2 = 26. (Reading top down gives 01011₂ = 11.)",
       "difficulty": 2
     },
     {
