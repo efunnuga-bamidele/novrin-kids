@@ -1,0 +1,504 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "PHE",
+  "subject_name": "Physical & Health Education",
+  "status": "draft",
+  "sources": [
+    "https://classbasic.com/first-term-second-term-and-third-term-physical-and-health-education-scheme-of-work-for-jss-3",
+    "https://schoolings.org/scheme-of-work-for-physical-and-health-education-phe-jss-3/",
+    "https://syllabus.ng/jss3-scheme-of-work/physical-health-education/",
+    "https://schemeofwork.com/?p=18046",
+    "https://classhall.com/lesson/phe-scheme-of-work-for-jss3-second-term/",
+    "https://www.scribd.com/document/594661224/1st-Term-Jss3-Phe"
+  ],
+  "notes": "Search summaries of old JSS3 PHE schemes list pole vault and javelin, physical fitness, gymnastics, violence in sport, HIV and AIDS education and communicable diseases (term 1), family life education, PHE agencies and career opportunities, ageing and death education and combined events (term 2), and nutrition for special groups, taekwondo, boxing, wushu (kung fu) and swimming strokes (term 3). The sources disagree on which term some topics belong to; I followed the most common placement. Shot put and discus (JSS1), sports injuries, first aid, drug abuse, non-communicable diseases, basketball, tennis and computer games (JSS2) are left out to avoid repeats. Jumping events, handball, hockey, badminton, consumer health, mental and emotional health, nutritional deficiency diseases, the Olympic movement and physical activity for life are my additions to fill 10 lesson weeks per term. Term 3 week 11 is BECE revision, which is my addition. The scheme pages could not be opened from this session because the network blocked the education sites. Topics were drafted from search-result summaries of the schemes listed in sources, plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not checked against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Athletics: pole vault",
+              "subtopics": [
+                "History and equipment of the pole vault",
+                "Grip, run-up and pole plant",
+                "Take-off, swing and bar clearance",
+                "Rules and safety in the pole vault"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Athletics: javelin throw",
+              "subtopics": [
+                "Grip and carry of the javelin",
+                "Approach run and cross-over steps",
+                "Release and follow-through",
+                "Rules and safety in the javelin throw"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Athletics: high jump and long jump",
+              "subtopics": [
+                "High jump: approach, take-off and clearance",
+                "Long jump: run-up, take-off, flight and landing",
+                "Measuring and rules in jumping events"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Combined events: pentathlon, heptathlon and decathlon",
+              "subtopics": [
+                "Meaning of combined events",
+                "Events in the pentathlon, heptathlon and decathlon",
+                "Scoring in combined events"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Health-related and skill-related fitness",
+              "subtopics": [
+                "Components of health-related fitness",
+                "Components of skill-related fitness",
+                "Simple tests for each component"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Gymnastics: apparatus work",
+              "subtopics": [
+                "Vaulting box and springboard",
+                "Balance beam activities",
+                "Spotting and safety in gymnastics"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Violence in sport",
+              "subtopics": [
+                "Meaning and forms of violence in sport",
+                "Causes of violence in sport",
+                "Preventing violence in sport"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Communicable diseases",
+              "subtopics": [
+                "Meaning and examples of communicable diseases",
+                "Modes of transmission",
+                "Signs and symptoms of common communicable diseases"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Prevention and control of communicable diseases",
+              "subtopics": [
+                "Immunisation",
+                "Sanitation and personal hygiene",
+                "Isolation and treatment",
+                "Roles of the individual and the community"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "HIV and AIDS education",
+              "subtopics": [
+                "Meaning of HIV and AIDS",
+                "How HIV is and is not spread",
+                "Prevention, testing and care",
+                "Avoiding stigma and supporting affected people"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Family life education",
+              "subtopics": [
+                "Meaning and importance of family life education",
+                "Changes during adolescence",
+                "Responsible behaviour and decision-making"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Ageing",
+              "subtopics": [
+                "Meaning and stages of ageing",
+                "Physical and social changes in old age",
+                "Caring for older people"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Death education",
+              "subtopics": [
+                "Meaning of death education",
+                "Coping with grief and loss",
+                "Supporting bereaved friends and family"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Physical and health education agencies",
+              "subtopics": [
+                "National sports bodies",
+                "International sports bodies",
+                "Health agencies in Nigeria and the world",
+                "Functions of these agencies"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Career opportunities in physical and health education",
+              "subtopics": [
+                "Careers in sport: coaching, officiating and management",
+                "Careers in health education and health services",
+                "Qualities and training needed"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Swimming: water safety and basic strokes",
+              "subtopics": [
+                "Water safety rules",
+                "Floating and gliding",
+                "Front crawl and breaststroke"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Swimming: further strokes and water rescue",
+              "subtopics": [
+                "Backstroke and butterfly",
+                "Simple water rescue methods",
+                "Swimming competitions and rules"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Handball",
+              "subtopics": [
+                "Passing, catching and dribbling",
+                "Shooting and goalkeeping",
+                "Rules and officials in handball"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hockey",
+              "subtopics": [
+                "Equipment and the field",
+                "Grip, dribbling, push and hit",
+                "Rules and officials in hockey"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Badminton",
+              "subtopics": [
+                "Equipment and the court",
+                "Serves and basic strokes",
+                "Scoring and rules in badminton"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Martial arts: taekwondo",
+              "subtopics": [
+                "Origin and meaning of taekwondo",
+                "Basic stances, blocks and kicks",
+                "Rules, belts and safety"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Martial arts: judo and wushu (kung fu)",
+              "subtopics": [
+                "Origin of judo and wushu",
+                "Basic falls, holds and movements",
+                "Discipline and safety in martial arts"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Boxing",
+              "subtopics": [
+                "Equipment and the ring",
+                "Stance, guard and basic punches",
+                "Rules, scoring and safety in boxing"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Nutrition for special groups",
+              "subtopics": [
+                "Nutrition for pregnant and nursing mothers",
+                "Nutrition for infants and older people",
+                "Nutrition for athletes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Nutritional deficiency diseases",
+              "subtopics": [
+                "Kwashiorkor and marasmus",
+                "Anaemia, goitre and rickets",
+                "Preventing deficiency diseases"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Consumer health",
+              "subtopics": [
+                "Meaning of consumer health",
+                "Choosing health products and services",
+                "Fake and substandard drugs",
+                "Consumer protection agencies"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Mental and emotional health",
+              "subtopics": [
+                "Meaning of mental and emotional health",
+                "Signs of stress and anxiety",
+                "Healthy ways to manage stress"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The Olympic movement",
+              "subtopics": [
+                "Ancient and modern Olympic Games",
+                "Olympic symbols, motto and values",
+                "Nigeria at the Olympic and Commonwealth Games"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Physical activity for life",
+              "subtopics": [
+                "Benefits of lifelong physical activity",
+                "Planning a weekly exercise routine",
+                "Recreation for adults and older people"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision: physical and health education",
+              "subtopics": [
+                "Key topics from JSS1 to JSS3",
+                "Past question practice",
+                "Review of practical skills"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

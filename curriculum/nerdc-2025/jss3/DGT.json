@@ -1,0 +1,499 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "DGT",
+  "subject_name": "Digital Technologies",
+  "status": "draft",
+  "sources": [
+    "https://classbasic.com/first-term-second-term-and-third-term-computer-studies-information-technology-scheme-of-work-for-junior-secondary-school-jss-3",
+    "https://schoolings.org/scheme-of-work-for-computer-jss-3/",
+    "https://syllabus.ng/jss3-scheme-of-work/computer-studies/",
+    "https://www.tansicollege.edu.ng/content/scheme-work-computer-studies-jss3-3rd-term"
+  ],
+  "notes": "Search summaries of the old JSS3 Computer Studies schemes list search engines, the digital divide, programming languages, spreadsheet graphs (line, histogram, pie), computer games, computer viruses, data collection stages and network systems, with the BECE in mid third term. Translators, flowcharts, logic gates, cybersecurity threats, digital citizenship and emerging technologies come from the usual JSS3 syllabus and the parent's hints. JSS2 already covered block coding, algorithms, spreadsheet formulas, networks, cloud and AI, so JSS3 moves to text-based programming. Python as the language, databases, HTML web pages, cyber laws, digital entrepreneurship, the capstone project and the two BECE revision weeks are my own choices. JSS1 Canva, PowerPoint and portfolio work is not repeated. The scheme pages could not be opened from this session because the network blocked the education sites. Topics were drafted from search-result summaries of the schemes listed in sources, plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not checked against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Internet search engines",
+              "subtopics": [
+                "How search engines work",
+                "Using Google, Bing and other engines",
+                "Keywords and search operators",
+                "Judging search results"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The digital divide",
+              "subtopics": [
+                "Meaning of the digital divide",
+                "Causes in Nigeria and Africa",
+                "Ways to bridge the gap"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Programming languages",
+              "subtopics": [
+                "Machine and assembly languages",
+                "High-level languages and examples",
+                "Advantages and disadvantages of each level"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Language translators",
+              "subtopics": [
+                "Compilers",
+                "Interpreters",
+                "Assemblers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Problem solving with flowcharts",
+              "subtopics": [
+                "Flowchart symbols",
+                "From algorithm to flowchart",
+                "Flowcharts for simple problems"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Text-based programming: Python basics",
+              "subtopics": [
+                "Writing and running a first program",
+                "Input and output",
+                "Variables and data types"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Text-based programming: operators and expressions",
+              "subtopics": [
+                "Arithmetic operators",
+                "Comparison and logical operators",
+                "Programs that calculate"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Text-based programming: making decisions",
+              "subtopics": [
+                "if, elif and else",
+                "Nested conditions",
+                "A grading program"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Text-based programming: repetition",
+              "subtopics": [
+                "for loops",
+                "while loops",
+                "Programs that repeat tasks"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Text-based programming: lists and functions",
+              "subtopics": [
+                "Lists",
+                "Defining and calling functions",
+                "Mini programming project"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Data representation in computers",
+              "subtopics": [
+                "Bits, bytes and storage units",
+                "Representing numbers in binary",
+                "Representing text, images and sound"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Logic gates I",
+              "subtopics": [
+                "Boolean logic",
+                "AND, OR and NOT gates",
+                "Truth tables"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Logic gates II",
+              "subtopics": [
+                "NAND and NOR gates",
+                "Combining logic gates",
+                "Logic in everyday devices"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Spreadsheets: functions and data analysis",
+              "subtopics": [
+                "SUM, AVERAGE, MAX, MIN and IF",
+                "Sorting and filtering data",
+                "Conditional formatting"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Data visualisation with spreadsheets",
+              "subtopics": [
+                "Line graphs",
+                "Bar charts and histograms",
+                "Pie charts",
+                "Reading and interpreting charts"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Data collection and processing",
+              "subtopics": [
+                "Methods of data collection",
+                "Stages of data processing",
+                "Data validation and verification"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Introduction to databases",
+              "subtopics": [
+                "Meaning and uses of databases",
+                "Tables, records and fields",
+                "Simple queries"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Computer viruses and malware",
+              "subtopics": [
+                "Types of malware",
+                "Signs of infection",
+                "Antivirus software and prevention"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Cybersecurity threats",
+              "subtopics": [
+                "Phishing and social engineering",
+                "Hacking and identity theft",
+                "Strong passwords and two-factor authentication"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Digital citizenship",
+              "subtopics": [
+                "Elements of digital citizenship",
+                "Digital footprint and reputation",
+                "Rights and responsibilities online"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Cyber laws and computer ethics",
+              "subtopics": [
+                "Overview of the Cybercrimes Act",
+                "Software piracy and licensing",
+                "Ethical use of computers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Computer games: benefits and risks",
+              "subtopics": [
+                "Types of computer games",
+                "Benefits of games",
+                "Disadvantages and healthy gaming habits"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Web design I: HTML basics",
+              "subtopics": [
+                "Structure of a web page",
+                "Common HTML tags",
+                "Building a simple page"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Web design II: links, images and style",
+              "subtopics": [
+                "Adding links and images",
+                "Basic CSS styling",
+                "How websites are hosted"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Emerging technologies",
+              "subtopics": [
+                "Internet of Things",
+                "Virtual and augmented reality",
+                "Blockchain basics",
+                "3D printing and drones"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Computer maintenance and troubleshooting",
+              "subtopics": [
+                "Care of hardware",
+                "Software updates and backups",
+                "Solving common problems"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Digital entrepreneurship",
+              "subtopics": [
+                "Online business opportunities",
+                "E-commerce and digital payments",
+                "Skills for technology careers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Capstone digital project",
+              "subtopics": [
+                "Planning a digital solution",
+                "Building and testing",
+                "Presenting the project"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision I: hardware, software and networks",
+              "subtopics": [
+                "Computer hardware and software",
+                "Networks and the internet",
+                "Past question practice"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision II: programming, data and safety",
+              "subtopics": [
+                "Programming and logic",
+                "Spreadsheets and data",
+                "Online safety and cybersecurity"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

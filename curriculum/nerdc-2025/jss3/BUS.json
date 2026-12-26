@@ -1,0 +1,495 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "BUS",
+  "subject_name": "Business Studies",
+  "status": "draft",
+  "sources": [
+    "https://classhall.com/lesson/first-term-scheme-of-work-for-jss3-business-studies/",
+    "https://syllabus.ng/jss3-scheme-of-work/business-studies/",
+    "https://seyidipo.org/new-scheme-work-business-studies-jss-3/",
+    "https://schoolings.org/scheme-of-work-for-business-studies-jss-3-1st-term-2nd-term-3rd-term/"
+  ],
+  "notes": "Term 1 and term 2 follow search-result summaries of the JSS3 schemes (office procedures, stock taking, advertising, transportation, communication; consumer protection, personal finance, trial balance and final accounts). Term 3 sources disagreed or were mostly revision, so term 3 (business goals and plans, finance, keyboarding display, filing, ethics, careers, BECE practice) is my own selection. Agency names (FCCPC, NAFDAC, SON) are as of 2026 and should be checked. Pages could not be opened from this session (the education sites were blocked by the network); topics were drafted from search-result summaries of the schemes listed in sources plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not verified against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Office procedures I: business documents",
+              "subtopics": [
+                "Bills, invoices and receipts",
+                "Delivery notes and credit notes",
+                "Uses of business documents"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Office procedures II: methods of payment",
+              "subtopics": [
+                "Cash, cheques and bank transfers",
+                "Electronic payments (POS, mobile money, USSD)",
+                "Choosing a payment method"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Store and stock taking",
+              "subtopics": [
+                "Meaning and types of store records",
+                "Stock taking and stock cards",
+                "Importance of stock control"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Advertising",
+              "subtopics": [
+                "Meaning and purpose of advertising",
+                "Types of advertising",
+                "Advertising media"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Advertising II: effects and ethics",
+              "subtopics": [
+                "Advantages and disadvantages of advertising",
+                "Advertising ethics and false claims",
+                "Designing a simple advert"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Transportation",
+              "subtopics": [
+                "Meaning and importance of transport",
+                "Modes of transport (road, rail, water, air, pipeline)",
+                "Advantages and disadvantages of each mode"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Transportation II: choosing a mode",
+              "subtopics": [
+                "Factors that affect the choice of transport",
+                "Transport documents (waybill, bill of lading)",
+                "Transport in Nigeria today"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Communication",
+              "subtopics": [
+                "Meaning and importance of communication in business",
+                "Types of communication (oral, written, visual)",
+                "Barriers to communication"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Modern communication services",
+              "subtopics": [
+                "Postal and courier services",
+                "Telephone, GSM and the internet",
+                "Business use of email and social media"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Keyboarding: tabulation",
+              "subtopics": [
+                "Setting tab stops",
+                "Typing simple tables",
+                "Centring headings"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Consumer protection",
+              "subtopics": [
+                "Meaning of consumer protection",
+                "Why consumers need protection",
+                "Consumer rights review"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Consumer protection agencies",
+              "subtopics": [
+                "FCCPC, NAFDAC and SON",
+                "Functions of each agency",
+                "Consumer associations"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Making complaints and seeking redress",
+              "subtopics": [
+                "How to make a complaint",
+                "Steps in seeking redress",
+                "Writing a letter of complaint"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Personal finance I: budgeting",
+              "subtopics": [
+                "Meaning of personal finance",
+                "Making a personal budget",
+                "Needs and wants"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Personal finance II: saving and investment",
+              "subtopics": [
+                "Reasons for saving",
+                "Ways of saving and investing",
+                "Avoiding financial scams"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Trial balance",
+              "subtopics": [
+                "Meaning and purpose of a trial balance",
+                "Balancing ledger accounts",
+                "Preparing a simple trial balance"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Trial balance II: errors",
+              "subtopics": [
+                "Errors revealed by a trial balance",
+                "Errors not revealed by a trial balance",
+                "Correcting simple errors"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Final accounts: trading account",
+              "subtopics": [
+                "Meaning of final accounts",
+                "Cost of goods sold",
+                "Preparing a simple trading account"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Profit and loss account",
+              "subtopics": [
+                "Expenses and incomes",
+                "Gross and net profit",
+                "Preparing a simple profit and loss account"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Balance sheet",
+              "subtopics": [
+                "Assets and liabilities",
+                "Capital",
+                "Preparing a simple balance sheet"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Setting business goals",
+              "subtopics": [
+                "Meaning of business goals",
+                "Short-term and long-term goals",
+                "SMART goals"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The business plan",
+              "subtopics": [
+                "Meaning and importance of a business plan",
+                "Parts of a business plan",
+                "Writing a simple business plan"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Sources of business finance",
+              "subtopics": [
+                "Personal savings and family",
+                "Banks and cooperatives",
+                "Government and microfinance schemes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Keyboarding: erasing and correction techniques",
+              "subtopics": [
+                "Correction methods on paper and screen",
+                "Proofreading",
+                "Printer's correction signs review"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Display and tabulation",
+              "subtopics": [
+                "Display of notices and menus",
+                "Ruled and unruled tables",
+                "Typing a business letter with a table"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Filing and records management",
+              "subtopics": [
+                "Meaning and importance of filing",
+                "Methods of filing",
+                "Electronic filing"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Business ethics and social responsibility",
+              "subtopics": [
+                "Meaning of business ethics",
+                "Social responsibility of businesses",
+                "Examples of good and bad practice"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Careers in business",
+              "subtopics": [
+                "Careers in commerce, accounting and office work",
+                "Skills employers want",
+                "Writing a simple job application"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: commerce, office practice and entrepreneurship",
+              "subtopics": [
+                "Mixed questions",
+                "Exam techniques"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: bookkeeping and keyboarding",
+              "subtopics": [
+                "Bookkeeping practice questions",
+                "Keyboarding practice",
+                "Reviewing common mistakes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

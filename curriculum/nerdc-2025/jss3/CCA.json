@@ -1,0 +1,493 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "CCA",
+  "subject_name": "Cultural & Creative Arts",
+  "status": "draft",
+  "sources": [
+    "https://schemeofwork.com/cultural-and-creative-arts-scheme-of-work-for-jss-3-federal/",
+    "https://classhall.com/lesson/first-term-scheme-of-work-for-jss3-cca/",
+    "https://syllabus.ng/jss3-scheme-of-work/cultural-and-creative-arts/",
+    "https://learnstack.ng/learn/jss3/cca/scheme-of-work"
+  ],
+  "notes": "Search-result summaries agreed on term 1 (traditional arts, contemporary artists, exhibition, embroidery, knitting and crocheting, batik) and term 2 (marketing art work, funding an art business, dance and choreography); term 3 sources disagreed, so term 3 (unity, festivals, tourism, careers, portfolio, souvenir project) is mostly my own. Perspective drawing, lettering and posters, package design, copyright, music theory, popular music, play production and the practical weeks are my additions to reach 10 weeks. Pages could not be opened from this session (the education sites were blocked by the network); topics were drafted from search-result summaries of the schemes listed in sources plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not verified against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Traditional art centres of Nigeria",
+              "subtopics": [
+                "Nok, Ife, Benin and Igbo-Ukwu art",
+                "Materials and styles",
+                "Functions of traditional art"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Contemporary Nigerian artists",
+              "subtopics": [
+                "Pioneer modern artists",
+                "Present-day artists and their works",
+                "Art schools and workshops in Nigeria"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Perspective drawing",
+              "subtopics": [
+                "One-point perspective",
+                "Two-point perspective",
+                "Drawing a street or room"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Lettering and poster design",
+              "subtopics": [
+                "Styles of lettering",
+                "Layout of a poster",
+                "Designing a poster for a school event"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Package design",
+              "subtopics": [
+                "Purpose of packaging",
+                "Elements of a good package",
+                "Designing a simple package"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Embroidery",
+              "subtopics": [
+                "Tools and materials",
+                "Basic embroidery stitches",
+                "Making a simple embroidered item"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Knitting and crocheting",
+              "subtopics": [
+                "Tools and materials",
+                "Basic knitting stitches",
+                "Basic crochet stitches"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Batik",
+              "subtopics": [
+                "Meaning and history of batik",
+                "Materials and process",
+                "Making a simple batik"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Exhibition and display techniques",
+              "subtopics": [
+                "Types of exhibitions",
+                "Mounting and labelling work",
+                "Planning a display"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Class exhibition practical",
+              "subtopics": [
+                "Selecting work",
+                "Setting up the exhibition",
+                "Reviewing the exhibition"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Marketing art work",
+              "subtopics": [
+                "Meaning of marketing in art",
+                "Pricing art work",
+                "Places and platforms to sell art"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Funding an art business",
+              "subtopics": [
+                "Sources of funds",
+                "Simple costing and records",
+                "Running a small art business"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Copyright and creative work",
+              "subtopics": [
+                "Meaning of copyright",
+                "Protecting your own work",
+                "Respecting other artists' work"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Music theory: scales and key signatures",
+              "subtopics": [
+                "The major scale",
+                "Key signatures",
+                "Intervals"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Nigerian popular music",
+              "subtopics": [
+                "Highlife, juju, fuji and Afrobeat",
+                "Modern Nigerian popular music",
+                "Music and society"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Careers in music",
+              "subtopics": [
+                "Performing careers",
+                "Music production and business",
+                "Training paths"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Dance: the process of choreography",
+              "subtopics": [
+                "Meaning of choreography",
+                "Stages of creating a dance",
+                "Creating a short group dance"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Prospects of dance in Nigeria",
+              "subtopics": [
+                "Dance as a profession",
+                "Dance companies and festivals",
+                "Studying dance"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Play production: directing and stage management",
+              "subtopics": [
+                "Roles in play production",
+                "Stage management",
+                "Preparing a production schedule"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Drama performance practical",
+              "subtopics": [
+                "Choosing and casting a short play",
+                "Rehearsing",
+                "Performing and reviewing"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Unity through the arts",
+              "subtopics": [
+                "Arts that bring Nigerians together",
+                "National festivals of arts and culture",
+                "Art for peace"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Nigerian festivals and their art forms",
+              "subtopics": [
+                "Major Nigerian festivals",
+                "Costumes, masks and music in festivals",
+                "Festivals as living heritage"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Arts, culture and tourism",
+              "subtopics": [
+                "Cultural sites and museums",
+                "Arts and tourism income",
+                "Preserving cultural heritage"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Careers in visual arts",
+              "subtopics": [
+                "Graphic design, fashion and photography",
+                "Fine arts and crafts careers",
+                "Training paths"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Portfolio preparation",
+              "subtopics": [
+                "What a portfolio is",
+                "Selecting and arranging work",
+                "Presenting a portfolio"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: visual arts",
+              "subtopics": [
+                "Mixed visual arts questions",
+                "Drawing and design practice"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: music, drama and dance",
+              "subtopics": [
+                "Mixed music questions",
+                "Mixed drama and dance questions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Craft project: planning a souvenir",
+              "subtopics": [
+                "Choosing a craft item to make",
+                "Materials and costing",
+                "Design sketches"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Craft project: making the souvenir",
+              "subtopics": [
+                "Making the item",
+                "Finishing and packaging"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Project presentation and review",
+              "subtopics": [
+                "Presenting the project",
+                "Peer review",
+                "Pricing for sale"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

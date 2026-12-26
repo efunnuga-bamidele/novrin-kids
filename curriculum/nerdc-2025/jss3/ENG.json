@@ -1,0 +1,729 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "ENG",
+  "subject_name": "English Studies",
+  "status": "draft",
+  "sources": [
+    "https://schemeofwork.com/english-studies-scheme-of-work-jss3-lagos-state/",
+    "https://classhall.com/lesson/english-studies-scheme-of-work-for-jss3-first-term/",
+    "https://examquestions.ng/english-studies-scheme-of-work/",
+    "https://edujects.com/lagos-state-jss3-english-scheme-of-work-for-first-term/"
+  ],
+  "notes": "Each lesson week has 2 topics (language; reading, writing and literature) as in JSS1/JSS2. Search-result summaries gave only the strands and a few week-1 items (vowel contrasts, adjectives, narrative outline, schwa, story writing), so most of the sequence is my own, built to avoid repeating JSS2 grammar (voice, tenses, reported speech, punctuation, question tags, affixes, synonyms). Sounds are described with example words instead of phonetic symbols. Term 3 is mostly BECE review because JSS3 ends with the BECE; consolidation weeks (week 11 each term) are my own. Literature texts are not named. Pages could not be opened from this session (the education sites were blocked by the network); topics were drafted from search-result summaries of the schemes listed in sources plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not verified against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and review of JSS2 grammar",
+              "subtopics": [
+                "Revision of vowels and consonants",
+                "Revision of parts of speech and tenses"
+              ]
+            },
+            {
+              "title": "Main ideas, narrative essay and prose",
+              "subtopics": [
+                "Finding main and supporting ideas",
+                "Planning and writing a narrative essay",
+                "Elements of prose: plot, setting and character"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and the order of adjectives",
+              "subtopics": [
+                "Long and short vowel contrasts (ship/sheep, full/fool)",
+                "Order of adjectives before a noun",
+                "Adjectives of colour, size and origin"
+              ]
+            },
+            {
+              "title": "Words in context, informal letter and poetry",
+              "subtopics": [
+                "Working out word meanings from context",
+                "Informal letter to a friend: format and tone",
+                "What a poem is: stanza and rhyme scheme"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and comparison of adjectives and adverbs",
+              "subtopics": [
+                "The weak vowel in unstressed syllables (as in 'about')",
+                "Comparative and superlative forms",
+                "Irregular comparison (good, better, best)"
+              ]
+            },
+            {
+              "title": "Summary skills, formal letter and prose",
+              "subtopics": [
+                "Picking key points from a passage",
+                "Formal letter of application",
+                "Prose: characterisation"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and phrases",
+              "subtopics": [
+                "Diphthongs (as in 'day', 'go', 'my')",
+                "Noun phrases",
+                "Verb, adjectival and adverbial phrases"
+              ]
+            },
+            {
+              "title": "Inference, expository essay and drama",
+              "subtopics": [
+                "Reading between the lines",
+                "Expository essay explaining a process",
+                "Types of drama: tragedy and comedy"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and clauses I",
+              "subtopics": [
+                "The 'th' sounds (think, this)",
+                "Main and subordinate clauses",
+                "Noun clauses"
+              ]
+            },
+            {
+              "title": "Note-taking, speech writing and poetry",
+              "subtopics": [
+                "Making notes from a passage",
+                "Writing a speech for a school occasion",
+                "Imagery, simile and metaphor in poems"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and clauses II",
+              "subtopics": [
+                "The 'sh' and 'ch' sounds (ship, chip)",
+                "Adjectival clauses with who, which and that",
+                "Adverbial clauses of time, reason and condition"
+              ]
+            },
+            {
+              "title": "Reading for detail, article writing and drama",
+              "subtopics": [
+                "Answering detail questions",
+                "Article for a school magazine",
+                "Plot, conflict and dialogue in drama"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and sentence types",
+              "subtopics": [
+                "Word stress in two-syllable words",
+                "Simple, compound and complex sentences",
+                "Joining sentences with conjunctions and relative pronouns"
+              ]
+            },
+            {
+              "title": "Comprehension, argumentative essay and prose",
+              "subtopics": [
+                "Comprehension passage practice",
+                "Argumentative essay for or against a motion",
+                "Themes in prose"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and concord",
+              "subtopics": [
+                "Word stress in longer words",
+                "Subject-verb agreement",
+                "Concord with collective nouns, either and neither"
+              ]
+            },
+            {
+              "title": "Tone, report writing and poetry",
+              "subtopics": [
+                "The writer's tone and mood",
+                "Report of a school event",
+                "Personification, hyperbole and alliteration"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and modal verbs",
+              "subtopics": [
+                "Sentence stress",
+                "Can, could, may, might, must and should",
+                "Modals for permission, possibility and obligation"
+              ]
+            },
+            {
+              "title": "Summary practice, debate and set prose text",
+              "subtopics": [
+                "Summarising in a given number of sentences",
+                "Writing for a debate",
+                "Setting and plot of the recommended prose text"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Consolidation: speech work and grammar",
+              "subtopics": [
+                "Revision of sounds and stress",
+                "Revision of phrases, clauses and concord"
+              ]
+            },
+            {
+              "title": "Consolidation: reading, writing and literature",
+              "subtopics": [
+                "BECE-style comprehension and summary",
+                "Timed essay practice",
+                "Review of literary terms"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and conditional sentences",
+              "subtopics": [
+                "Falling intonation in statements and commands",
+                "Open conditions (if + present)",
+                "Unlikely and impossible conditions"
+              ]
+            },
+            {
+              "title": "Main ideas, descriptive essay and prose",
+              "subtopics": [
+                "Topic sentences",
+                "Descriptive essay about a person or place",
+                "Point of view in prose (first and third person)"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and phrasal verbs",
+              "subtopics": [
+                "Rising intonation in yes/no questions",
+                "Common phrasal verbs (look after, give up, put off)",
+                "Using phrasal verbs in sentences"
+              ]
+            },
+            {
+              "title": "Vocabulary of fields, letter of complaint and drama",
+              "subtopics": [
+                "Words used in medicine, law and banking",
+                "Formal letter of complaint",
+                "Characterisation and stage directions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and idioms",
+              "subtopics": [
+                "Emphatic stress",
+                "Common English idioms and their meanings",
+                "Using idioms correctly"
+              ]
+            },
+            {
+              "title": "Inference, narrative essay and poetry",
+              "subtopics": [
+                "Drawing conclusions from a passage",
+                "Narrative essay about a memorable experience",
+                "Types of poetry: lyric, narrative, ballad and elegy"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and gerunds and participles",
+              "subtopics": [
+                "Consonant clusters at the end of words (asked, texts)",
+                "Gerunds used as nouns",
+                "Present and past participles used as adjectives"
+              ]
+            },
+            {
+              "title": "Note-making, minutes of a meeting and prose",
+              "subtopics": [
+                "Note-making with headings",
+                "Writing minutes of a club meeting",
+                "Setting and plot in the recommended novel"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and pronouns II",
+              "subtopics": [
+                "Silent letters (knife, debt)",
+                "Reflexive and emphatic pronouns",
+                "Relative and demonstrative pronouns"
+              ]
+            },
+            {
+              "title": "Comprehension, occasion speech and drama",
+              "subtopics": [
+                "Comprehension passage practice",
+                "Welcome address or farewell speech",
+                "Themes of the recommended play"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and the infinitive",
+              "subtopics": [
+                "Homophones (pair, pear)",
+                "The infinitive with and without 'to'",
+                "Verbs followed by an infinitive or a gerund"
+              ]
+            },
+            {
+              "title": "Writer's purpose, expository essay and poetry",
+              "subtopics": [
+                "Identifying the writer's purpose",
+                "Expository essay on a social issue",
+                "Tone, mood and theme in poems"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and question forms",
+              "subtopics": [
+                "Intonation in wh- questions",
+                "Wh- and yes/no questions",
+                "Indirect questions"
+              ]
+            },
+            {
+              "title": "Summary writing, letter of advice and oral literature",
+              "subtopics": [
+                "One-paragraph summary",
+                "Informal letter giving advice",
+                "Proverbs, riddles and folk songs"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and articles and determiners",
+              "subtopics": [
+                "Stress shift (PHOtograph, phoTOgraphy)",
+                "Definite and indefinite articles",
+                "Quantifiers: much, many, few and little"
+              ]
+            },
+            {
+              "title": "Tables and charts, incident report and drama",
+              "subtopics": [
+                "Reading tables, charts and notices",
+                "Report of an accident or incident",
+                "Character study in the recommended play"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and auxiliary verbs",
+              "subtopics": [
+                "Rhyming words",
+                "Primary auxiliaries be, have and do",
+                "Auxiliaries in negatives and questions"
+              ]
+            },
+            {
+              "title": "Comprehension, argumentative essay and literary devices",
+              "subtopics": [
+                "Comprehension passage practice",
+                "Argumentative essay on a debate topic",
+                "Irony, satire, flashback and suspense"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Consolidation: speech work and grammar",
+              "subtopics": [
+                "Revision of intonation and stress",
+                "Revision of conditionals, phrasal verbs and idioms"
+              ]
+            },
+            {
+              "title": "Consolidation: reading, writing and literature",
+              "subtopics": [
+                "BECE-style comprehension and summary",
+                "Timed letter and essay practice",
+                "Review of set texts"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and sentence patterns",
+              "subtopics": [
+                "Revision of vowel sounds",
+                "Basic sentence patterns (subject, verb, object, complement)",
+                "Identifying parts of a sentence"
+              ]
+            },
+            {
+              "title": "Main ideas review, letter writing review and prose",
+              "subtopics": [
+                "Main and supporting ideas practice",
+                "Formal and informal letters compared",
+                "Revision of prose elements"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and common errors in English",
+              "subtopics": [
+                "Revision of consonant sounds",
+                "Common errors (borrow/lend, advice/advise)",
+                "Nigerian expressions and standard English"
+              ]
+            },
+            {
+              "title": "Vocabulary building, speech writing review and poetry",
+              "subtopics": [
+                "Words nearest and opposite in meaning",
+                "Speech and address writing practice",
+                "Revision of poetic devices"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and lexis and structure practice",
+              "subtopics": [
+                "Revision of stress and intonation",
+                "BECE lexis and structure questions",
+                "Choosing the right word in context"
+              ]
+            },
+            {
+              "title": "Comprehension and summary practice and drama",
+              "subtopics": [
+                "Timed comprehension practice",
+                "Summary practice",
+                "Revision of drama terms"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and tense review",
+              "subtopics": [
+                "Rhymes and sound discrimination",
+                "Revision of tenses",
+                "Sequence of tenses"
+              ]
+            },
+            {
+              "title": "Narrative and descriptive essays and prose review",
+              "subtopics": [
+                "Planning in five minutes",
+                "Writing a narrative or descriptive essay",
+                "Prose set text review"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and register",
+              "subtopics": [
+                "Revision of diphthongs",
+                "Register of sports, banking and agriculture",
+                "Formal and informal language"
+              ]
+            },
+            {
+              "title": "Argumentative and expository essays and poetry review",
+              "subtopics": [
+                "Paragraphing and linking words",
+                "Writing an argumentative or expository essay",
+                "Poetry review"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and clause and phrase review",
+              "subtopics": [
+                "Revision of consonant clusters",
+                "Identifying phrases and clauses",
+                "Functions of clauses"
+              ]
+            },
+            {
+              "title": "Articles, reports and oral literature review",
+              "subtopics": [
+                "Article writing practice",
+                "Report writing practice",
+                "Oral literature review"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Speech work and figures of speech in everyday language",
+              "subtopics": [
+                "Emphatic stress practice",
+                "Common figures of speech in daily speech",
+                "Explaining figures of speech"
+              ]
+            },
+            {
+              "title": "Reports and set texts review",
+              "subtopics": [
+                "Writing a report from notes",
+                "Set prose and drama texts review",
+                "Answering literature questions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Oral English practice for the BECE",
+              "subtopics": [
+                "Sound discrimination questions",
+                "Stress and intonation questions"
+              ]
+            },
+            {
+              "title": "Timed reading, writing and literature practice",
+              "subtopics": [
+                "Timed comprehension",
+                "Timed composition",
+                "Literature objective questions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: grammar and vocabulary",
+              "subtopics": [
+                "Mixed grammar questions",
+                "Mixed vocabulary questions"
+              ]
+            },
+            {
+              "title": "BECE practice: composition and literature",
+              "subtopics": [
+                "Full composition practice",
+                "Literature practice questions",
+                "Marking and feedback"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Consolidation: speech work and grammar",
+              "subtopics": [
+                "Review of all speech work",
+                "Review of all grammar"
+              ]
+            },
+            {
+              "title": "Consolidation: reading, writing and literature",
+              "subtopics": [
+                "Review of reading and summary skills",
+                "Review of writing and literature"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

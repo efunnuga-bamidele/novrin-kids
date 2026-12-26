@@ -1,0 +1,498 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "SCS",
+  "subject_name": "Social and Citizenship Studies",
+  "status": "draft",
+  "sources": [
+    "https://schoolings.org/social-studies-scheme-of-work-for-jss-3/",
+    "https://schoolings.org/civic-education-scheme-of-work-for-jss-3/",
+    "https://syllabus.ng/jss3-scheme-of-work/civic-education/",
+    "https://classhall.com/lesson/civic-education-scheme-of-work-for-jss3-first-term/",
+    "https://classhall.com/lesson/social-studies-scheme-of-work-for-jss3-first-term/",
+    "https://res.cloudinary.com/akadalearn/image/upload/v1640230375/ebooks/books/socialstudy_jss3_ebook.pdf"
+  ],
+  "notes": "Social and Citizenship Studies merges the old Social Studies and Civic Education. Search summaries of the old JSS3 schemes list law, the National Population Commission, rule of law, voter education and elections, illiteracy, national economy, water supply, decision making and goal setting. Trafficking, conflict and harmful practices also appear there, but JSS1/JSS2 already covered them, so they are left out. Values, separation of powers, political parties, good governance, digital citizenship, the African Charter and the SDGs come from the parent's hints. Pressure groups, cultism, gender equality, health and social welfare, leadership and followership, community projects and the two BECE revision weeks are my additions. The constitution, rule of law and elections bodies were in JSS2, so JSS3 covers separation of powers, the legislature, and elections and voting instead. The scheme pages could not be opened from this session because the network blocked the education sites. Topics were drafted from search-result summaries of the schemes listed in sources, plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not checked against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Values and value systems",
+              "subtopics": [
+                "Meaning and types of values",
+                "Nigerian core values",
+                "How values shape behaviour"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Decision making",
+              "subtopics": [
+                "Steps in making decisions",
+                "Peer pressure and decisions",
+                "Consequences of decisions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Goal setting and life planning",
+              "subtopics": [
+                "Setting SMART goals",
+                "Choosing subjects and careers after JSS3",
+                "Planning for senior school"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Illiteracy",
+              "subtopics": [
+                "Causes of illiteracy",
+                "Consequences for the individual and society",
+                "Solutions and adult literacy programmes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Drug abuse and society",
+              "subtopics": [
+                "Effects of drug abuse on the community",
+                "Laws and agencies such as NDLEA",
+                "Rehabilitation and support"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Law and order",
+              "subtopics": [
+                "Meaning and sources of law",
+                "Types of law",
+                "Why we obey laws"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Separation of powers",
+              "subtopics": [
+                "Legislature, executive and judiciary",
+                "Checks and balances",
+                "Examples from Nigeria"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The legislature at work",
+              "subtopics": [
+                "Functions of the National Assembly",
+                "How a bill becomes law",
+                "State Houses of Assembly"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Political parties",
+              "subtopics": [
+                "Meaning and functions of political parties",
+                "Features of a political party",
+                "Party systems"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Pressure groups and public opinion",
+              "subtopics": [
+                "Types of pressure groups",
+                "Methods pressure groups use",
+                "How public opinion is formed"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Good governance",
+              "subtopics": [
+                "Features of good governance",
+                "Transparency and accountability",
+                "Citizen participation"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Elections and voting",
+              "subtopics": [
+                "Types of elections",
+                "Voting procedure",
+                "Free and fair elections"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The National Population Commission and the census",
+              "subtopics": [
+                "Functions of the NPC",
+                "Importance of a census",
+                "Problems of census taking"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The national economy",
+              "subtopics": [
+                "Sectors of the economy",
+                "Agriculture, industry and services",
+                "How citizens contribute"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Entrepreneurship and self-reliance",
+              "subtopics": [
+                "Meaning of entrepreneurship",
+                "Starting a small business",
+                "Government support schemes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Water supply and management",
+              "subtopics": [
+                "Sources of water",
+                "Safe water and sanitation",
+                "Conserving water"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Transport and communication in national development",
+              "subtopics": [
+                "Modes of transport and communication",
+                "Role in national development",
+                "Problems and solutions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Responsible citizenship in the digital age",
+              "subtopics": [
+                "Rights and responsibilities online",
+                "Misinformation and fact-checking",
+                "Respectful online communication"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Cultism and youth violence",
+              "subtopics": [
+                "Meaning of cultism",
+                "Dangers of cultism",
+                "Prevention and safe choices"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Gender equality",
+              "subtopics": [
+                "Gender roles in society",
+                "Gender discrimination",
+                "Promoting equality"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The African Charter on Human and Peoples' Rights",
+              "subtopics": [
+                "Origin of the African Charter",
+                "Rights and duties in the Charter",
+                "The African Commission and Court"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The Universal Declaration of Human Rights",
+              "subtopics": [
+                "History of the UDHR",
+                "Key rights in the Declaration",
+                "The UDHR and the Nigerian Constitution"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Regional cooperation: the AU and ECOWAS",
+              "subtopics": [
+                "Aims of the AU and ECOWAS",
+                "Main organs",
+                "Benefits to Nigerians"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Sustainable Development Goals I",
+              "subtopics": [
+                "What the SDGs are",
+                "Goals on people and well-being",
+                "Nigeria's progress"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Sustainable Development Goals II",
+              "subtopics": [
+                "Goals on planet, prosperity and peace",
+                "Role of young people",
+                "A school SDG project"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Health and social welfare",
+              "subtopics": [
+                "Primary health care",
+                "Health insurance",
+                "Social welfare programmes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Leadership and followership",
+              "subtopics": [
+                "Qualities of a good leader",
+                "Responsibilities of followers",
+                "Leadership in school"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Community development projects",
+              "subtopics": [
+                "Identifying community needs",
+                "Self-help projects",
+                "Planning a class project"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision I: values, governance and citizenship",
+              "subtopics": [
+                "Values and citizenship",
+                "Government and elections",
+                "Past question practice"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision II: economy and global issues",
+              "subtopics": [
+                "Economy and social issues",
+                "Human rights and international cooperation",
+                "Past question practice"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}
