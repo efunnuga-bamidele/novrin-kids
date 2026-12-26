@@ -142,10 +142,10 @@
       "kind": "objective",
       "body": "Which of these is a SMART goal?",
       "options": [
-        "A I want to become very, very fit this year.",
+        "A I want to become very, very fit and strong by the end of this year.",
         "B I will run faster than my friends one day.",
         "C I will do 25 sit-ups in 1 minute, up from 20, in 6 weeks.",
-        "D I will try harder in PE lessons from now."
+        "D I will try much harder in all my PE lessons from now on, every week."
       ],
       "answer": "C",
       "explanation": "Option C is specific (sit-ups), measurable (from 20 to 25), achievable (5 more), relevant and time-bound (6 weeks). The others do not say how much or by when, and B compares with friends instead of yourself.",
@@ -280,41 +280,41 @@
     },
     {
       "kind": "objective",
-      "body": "Obinna's three standing long jumps were 152 cm, 147 cm and 155 cm. Which score should he record?",
+      "body": "Ngozi wrote only \"35\" for her vertical jump on her record card. What is missing?",
       "options": [
-        "A 147 cm",
-        "B 152 cm",
-        "C 454 cm",
-        "D 155 cm"
-      ],
-      "answer": "D",
-      "explanation": "Record only the best try. For a jump the longest is best, and the longest is 155 cm. (454 cm comes from adding the three jumps.)",
-      "difficulty": 2
-    },
-    {
-      "kind": "objective",
-      "body": "A class will do the 600 m run on a hot day. Which is the most sensible plan?",
-      "options": [
-        "A Run without water to become tougher",
-        "B Have water ready and run in the cool morning",
-        "C Skip the warm-up to save their energy",
-        "D Wear jeans and sandals for the run"
-      ],
-      "answer": "B",
-      "explanation": "Heat makes the body lose water in sweat. Having drinking water ready and testing in the cooler morning helps prevent dehydration. Skipping the warm-up or wearing unsuitable clothes makes injury more likely.",
-      "difficulty": 2
-    },
-    {
-      "kind": "objective",
-      "body": "Halima's sprint and sit-ups scores are good, but her sit-and-reach score is low. Which goal suits her best?",
-      "options": [
-        "A Stretch regularly to raise her sit-and-reach score",
-        "B Do extra sprints to raise her sprint score",
-        "C Do extra sit-ups to raise her sit-ups score",
-        "D Stop all exercise so that her body can rest"
+        "A The unit, cm",
+        "B Her friend's score",
+        "C Her shoe size",
+        "D The weather that day"
       ],
       "answer": "A",
-      "explanation": "A personal goal should target the weakest component. Her low sit-and-reach score shows that flexibility needs work, and regular stretching improves flexibility.",
+      "explanation": "Every result needs its unit. \"35\" could mean anything; \"35 cm\" shows it is a distance in centimetres. A friend's score and shoe size do not belong on her card, and notes on the weather are extra, not the missing part.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa wants to do the vertical jump test at home during the holiday. What is the best advice?",
+      "options": [
+        "A Do it alone so nobody sees his score",
+        "B Do it only with an adult watching",
+        "C Do it right after a large meal",
+        "D Do it ten times without resting"
+      ],
+      "answer": "B",
+      "explanation": "An adult must supervise fitness tests; never do a hard test alone. A large meal before hard exercise makes you feel unwell, and resting between tries keeps the test safe and fair.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In September Tunde's sit-and-reach was 16 cm and his 600 m time was 3 minutes 40 seconds. In November his sit-and-reach was 19 cm and his 600 m time was 3 minutes 52 seconds. Which test should his next goal be about?",
+      "options": [
+        "A Sit-and-reach",
+        "B 600 m run",
+        "C Vertical jump",
+        "D Shuttle run"
+      ],
+      "answer": "B",
+      "explanation": "A goal should target the weakest result. His sit-and-reach went up, so it improved. His 600 m time went up too, but for a time a bigger score is worse, so his endurance got weaker. He did not take the other two tests.",
       "difficulty": 3
     },
     {
