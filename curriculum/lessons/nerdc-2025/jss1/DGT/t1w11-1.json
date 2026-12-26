@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 11,
+  "ord": 1,
+  "topic_title": "MS Word: tables, pictures and printing",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Inserting tables",
+      "body": "# Inserting tables\n\n## Before you start\n\n1. Which alignment button is best for a title?\n2. Which shortcut saves your document?\n\n## What is a table?\n\nA **table** arranges information in **rows** and **columns**. Tables make timetables, score sheets and price lists easy to read.\n\n- **Row:** a line of boxes going **across**, from left to right.\n- **Column:** a line of boxes going **down**, from top to bottom.\n- **Cell:** one box, where a row and a column meet.\n\n**Memory tip:** columns stand up like the pillars of a building. Rows lie across like the lines in your exercise book.\n\n## Inserting a table\n\n1. Click where you want the table to go.\n2. Click the **Insert** tab.\n3. In the **Tables** group, click **Table**. A grid of small squares appears.\n4. Move the mouse across and down the grid. The label at the top shows the size, for example **3x4 Table**.\n5. Click to put the table in your document.\n\nIn **3x4 Table**, the first number is the **columns** and the second number is the **rows**. So 3x4 means 3 columns and 4 rows. That makes 3 × 4 = 12 cells.\n\n**Another way:** Insert tab → **Table** → **Insert Table…**. A box opens. Type the **Number of columns** and the **Number of rows**, then click **OK**.\n\n## Typing in a table\n\n| Key | What it does |\n|---|---|\n| Tab | moves to the next cell |\n| Shift + Tab | moves back to the cell before |\n| Arrow keys | move up, down, left or right |\n\n- If you press **Tab** in the **last cell** of the table, Word adds a new row.\n- Do not press **Enter** to move to the next cell. Enter starts a new line **inside the same cell**.\n\n## Changing a table\n\nWhen you click inside a table, two extra tabs appear on the Ribbon: **Table Design** and **Layout**. (In some older versions they sit under the heading **Table Tools**.)\n\n**On the Layout tab:**\n\n- **Insert Above** and **Insert Below** add a row.\n- **Insert Left** and **Insert Right** add a column.\n- **Delete** removes cells, rows, columns or the whole table.\n- **Merge Cells** joins two or more selected cells into one cell. This is useful for a title across the top of a table.\n\n**On the Table Design tab:**\n\n- **Table Styles** give your table ready-made colours and borders. A **border** is the line around a cell.\n\nYou can still use the **Home** tab on text inside a table: bold, font size, alignment and so on.\n\n## Example\n\nNgozi makes a score sheet for her class quiz. She needs 3 columns (Name, Team, Score) and 5 rows (1 heading row and 4 pupils), so she chooses **3x5 Table**. She types *Name*, presses **Tab**, types *Team*, presses **Tab**, then types *Score*. Then she makes the heading row bold.\n\n| Name | Team | Score |\n|---|---|---|\n| Ifeoma | Red | 8 |\n| Yusuf | Blue | 7 |\n| Tunde | Red | 9 |\n| Aisha | Blue | 10 |\n\n## Answers to Before you start\n\n1. Center (Ctrl + E). 2. Ctrl + S."
+    },
+    {
+      "ord": 2,
+      "title": "Inserting pictures",
+      "body": "# Inserting pictures\n\n## Before you start\n\n1. What do we call the empty space around the edges of a page?\n2. Which shortcut undoes your last action?\n\n## Why add pictures?\n\nA picture can make a document clearer and more interesting. For example, a school logo at the top of a letter, or a photo of a plant in a science project.\n\n## Inserting a picture from your computer\n\n1. Click where you want the picture to go.\n2. Click the **Insert** tab.\n3. In the **Illustrations** group, click **Pictures**. (In newer versions a small menu opens. Choose **This Device…**.)\n4. A box opens. Find the folder where the picture is saved, for example the **Pictures** folder or your flash drive.\n5. Click the picture once, then click **Insert**.\n\n## Selecting a picture\n\nClick the picture once to select it. Small circles appear on its edges and corners. These are **sizing handles**.\n\nA new tab called **Picture Format** appears on the Ribbon. (In some older versions it is under **Picture Tools**.)\n\n## Changing the size\n\n- Drag a **corner handle** to make the picture bigger or smaller. The picture **keeps its shape**.\n- Drag a **side handle** and the picture gets stretched or squashed. People and objects then look wrong.\n- The **rotation handle** is the curved arrow at the top. Drag it to turn the picture.\n\n## Moving a picture: Wrap Text\n\nA new picture is put **In Line with Text**. It sits on a line like one big letter, so you cannot drag it freely. To move it freely, change how the text wraps around it:\n\nClick the picture → **Picture Format** tab → **Wrap Text**. (You can also click the small **Layout Options** button beside the picture.)\n\n| Option | What happens |\n|---|---|\n| In Line with Text | picture sits on a line, like a letter |\n| Square | text goes around a square box around the picture |\n| Tight | text follows the edges of the picture closely |\n| Behind Text | picture is behind the words, like a background |\n| In Front of Text | picture covers the words |\n\nAfter you choose a wrap option, drag the picture to where you want it.\n\n## Deleting a picture\n\nClick the picture to select it, then press **Delete**. If you delete it by mistake, press **Ctrl + Z**.\n\n## Choose pictures wisely\n\n- Use pictures you drew or took yourself, or pictures your teacher gives you.\n- **Ask a parent before you look for pictures on the internet**, and before you share any photo of yourself or your family.\n\n## Example\n\nBisi is writing about the Argungu Fishing Festival in Kebbi State. Her teacher gave her a photo of the festival on a flash drive.\n\n1. She clicks at the start of her second paragraph.\n2. Insert → Pictures → This Device…, finds the photo, and clicks **Insert**.\n3. The photo is too big, so she drags a **corner handle** inwards.\n4. She chooses **Wrap Text → Square** so her words go around the photo, then drags it to the right side of the page.\n\n## Answers to Before you start\n\n1. The margin. 2. Ctrl + Z."
+    },
+    {
+      "ord": 3,
+      "title": "Page setup and print preview",
+      "body": "# Page setup and print preview\n\n## Before you start\n\n1. Which alignment button makes both edges of a paragraph straight?\n2. Name one storage device you can save a Word document on.\n\n## What is page setup?\n\n**Page setup** means choosing how the page will look on paper: its **margins**, its **orientation** and its **paper size**.\n\nYou find these on the **Layout** tab, in the **Page Setup** group. (In some older versions this tab is called **Page Layout**.)\n\n## Margins\n\nClick **Margins** to see a list of choices.\n\n| Choice | Size |\n|---|---|\n| Normal | 2.54 cm on every side |\n| Narrow | 1.27 cm on every side |\n| Wide | 5.08 cm on the left and right |\n\n- **Normal** is what Word uses when you start.\n- **Narrow** margins let more text fit on each page.\n- **Custom Margins…** at the bottom lets you type your own sizes.\n\n## Orientation\n\n**Orientation** is the way the page faces.\n\n- **Portrait:** the page is **taller** than it is wide. Most letters, essays and notes use portrait.\n- **Landscape:** the page is **wider** than it is tall. It is good for wide tables, timetables and certificates.\n\nClick **Orientation**, then choose **Portrait** or **Landscape**.\n\n## Paper size\n\nClick **Size** to choose the paper size.\n\n- **A4** is the paper size used in most Nigerian schools and offices. It is 210 mm wide and 297 mm tall.\n- **Letter** is a size used mainly in America. If Word shows Letter and your printer has A4 paper, change it to A4.\n\n## Print preview\n\n**Print preview** shows how your pages will look on paper **before** you print them.\n\nTo open it, click **File → Print**, or press **Ctrl + P**. The preview is on the right side of the screen.\n\n- Use the arrows at the bottom to see the other pages. Word shows something like **1 of 2**.\n- Use the zoom slider to look more closely.\n- To go back to your document, click the **back arrow** at the top left, or press **Esc**.\n\n## What to check in print preview\n\n- Does a table or picture go past the margin or off the page?\n- Have one or two lines spilled onto a new page?\n- Is the orientation right for the document?\n- Is the title where you want it?\n\nIf something is wrong, go back and fix it first. Print preview saves paper and ink, because you find mistakes **before** printing.\n\n## Answers to Before you start\n\n1. Justify. 2. Any one: hard disk, flash drive (or another storage device you learnt about)."
+    },
+    {
+      "ord": 4,
+      "title": "Printing a short school document",
+      "body": "# Printing a short school document\n\n## Before you start\n\n1. Is a printer an input device or an output device?\n2. Which key checks the spelling of the whole document?\n\n## Before you print: a checklist\n\n1. **Save** your work (Ctrl + S).\n2. **Check spelling** (F7).\n3. **Look at print preview** (File → Print, or Ctrl + P).\n4. **Ask an adult** before you print. Paper and ink cost money, so print only what you need.\n\n## The print settings\n\nWhen you open **File → Print**, the settings are on the left and the preview is on the right.\n\n| Setting | What it does |\n|---|---|\n| Copies | how many copies to print |\n| Printer | which printer to use |\n| Pages | which pages to print |\n| Sides | print on one side or both sides of the paper |\n\nYou can also change the **orientation**, **paper size** and **margins** here.\n\n## Choosing which pages to print\n\nUnder **Settings**, click the first box to choose:\n\n- **Print All Pages:** prints every page.\n- **Print Current Page:** prints only the page where the insertion point is.\n- **Custom Print:** prints only the pages you type in the **Pages** box.\n\nHow to type in the Pages box:\n\n- **1-3** means pages 1, 2 and 3 (from page 1 to page 3).\n- **1,3** means pages 1 and 3 only.\n- You can mix them: **1,4-5** means pages 1, 4 and 5.\n\n## Printing\n\nWhen the settings are right, click the big **Print** button at the top.\n\n## Check the printer\n\n- Is the printer switched on and connected to the computer?\n- Is there paper in the paper tray?\n- If the paper gets stuck (a **paper jam**), do not pull it hard. Call an adult to help.\n\n## Example\n\nMusa's class teacher asks him to type the JSS1 class timetable and print 3 copies.\n\n1. He inserts a table with a column for each school day and puts the school logo at the top.\n2. On the **Layout** tab he chooses **Landscape**, because the table is wide, and checks that the **Size** is **A4**.\n3. He saves the document and presses **F7** to check the spelling.\n4. He presses **Ctrl + P** and looks at the preview. The whole table fits on one page.\n5. He asks his teacher if he may print, types **3** in the **Copies** box, and clicks **Print**.\n\n## Answers to Before you start\n\n1. An output device. 2. F7."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Which tab holds the buttons for bold, font size and font colour?\n2. What does Ctrl + C do?\n\n## How to answer\n\n- **Definitions:** one or two clear sentences. Add a small example if you can.\n- **Steps:** number them in the right order. Name the **tab**, the **group** and the **button**.\n- **\"Which setting\" questions:** name the setting and give a reason.\n\n## Example 1: definitions\n\n**Question:** In a Word table, what is (a) a row, (b) a column, (c) a cell?\n\n**Model answer:**\n\n- (a) A **row** is a line of cells going across the table, from left to right.\n- (b) A **column** is a line of cells going down the table, from top to bottom.\n- (c) A **cell** is one box in a table, where a row and a column meet.\n\n**Tip:** many pupils mix up rows and columns. Remember: columns stand up like pillars.\n\n## Example 2: steps\n\n**Question:** List the steps to insert a table with 4 columns and 6 rows.\n\n**Model answer:**\n\n1. Click where the table should go.\n2. Click the **Insert** tab.\n3. In the **Tables** group, click **Table**.\n4. Move across the grid until the label shows **4x6 Table**, then click.\n\n**Why 4x6 and not 6x4?** Word puts the columns first and the rows second. 6x4 would give 6 columns and 4 rows.\n\n## Example 3: choose the setting\n\n**Question:** Tunde made a table with 9 columns. In print preview, the last columns are cut off at the right edge of the page. What should he change, and why?\n\n**Model answer:** He should change the **orientation** to **Landscape** (Layout tab → Orientation → Landscape). A landscape page is wider than a portrait page, so there is more room for all 9 columns.\n\n**Also accept:** choosing **Narrow** margins, because that also gives the table more room across the page.\n\n## Example 4: printing some pages\n\n**Question:** Aisha's essay has 5 pages. She wants to print only pages 2 and 4, with 2 copies of each. What should she type in the **Pages** box and in the **Copies** box?\n\n**Model answer:**\n\n- Pages box: **2,4**\n- Copies box: **2**\n\n**Why not 2-4?** A dash means \"from … to …\". So 2-4 would print pages 2, 3 and 4, and page 3 is not wanted. A comma lists separate pages.\n\n## Answers to Before you start\n\n1. The Home tab. 2. It copies the selected text."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In a Word table, a line of cells going across from left to right is called a",
+      "options": [
+        "A column",
+        "B row",
+        "C cell",
+        "D border"
+      ],
+      "answer": "B",
+      "explanation": "A row goes across, from left to right. A column goes down. A cell is one box, and a border is the line around a cell.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In a table, the box where a row and a column meet is called a",
+      "options": [
+        "A cell",
+        "B column",
+        "C margin",
+        "D handle"
+      ],
+      "answer": "A",
+      "explanation": "Each single box in a table is a cell. It is found where one row and one column meet.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which tab has the Table button that you use to insert a new table?",
+      "options": [
+        "A Home",
+        "B Layout",
+        "C Insert",
+        "D View"
+      ],
+      "answer": "C",
+      "explanation": "Insert tab → Tables group → Table. The Layout tab only changes a table after it has been inserted.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which orientation makes the page wider than it is tall?",
+      "options": [
+        "A Portrait",
+        "B Landscape",
+        "C Narrow",
+        "D Normal"
+      ],
+      "answer": "B",
+      "explanation": "Landscape pages are wider than they are tall. Portrait pages are taller. Narrow and Normal are margin choices, not orientations.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi clicks \"5x3 Table\" on the table grid. What does he get?",
+      "options": [
+        "A 5 columns and 3 rows",
+        "B 3 columns and 5 rows",
+        "C 5 columns and 5 rows",
+        "D 15 columns and 1 row"
+      ],
+      "answer": "A",
+      "explanation": "Word puts the columns first and the rows second. So 5x3 means 5 columns and 3 rows (15 cells in all).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka is typing in a table. Which key moves him to the next cell?",
+      "options": [
+        "A Enter",
+        "B Tab",
+        "C Space bar",
+        "D Esc"
+      ],
+      "answer": "B",
+      "explanation": "Tab moves to the next cell. Enter only starts a new line inside the same cell, and the Space bar just types a space.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi wants to make a picture bigger without stretching or squashing it. What should she drag?",
+      "options": [
+        "A a side handle",
+        "B the rotation handle",
+        "C a corner handle",
+        "D a cell border"
+      ],
+      "answer": "C",
+      "explanation": "Dragging a corner handle changes the size but keeps the shape. A side handle stretches or squashes the picture, and the rotation handle turns it.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which shortcut opens the Print screen, where you can see print preview?",
+      "options": [
+        "A Ctrl + S",
+        "B Ctrl + E",
+        "C Ctrl + C",
+        "D Ctrl + P"
+      ],
+      "answer": "D",
+      "explanation": "Ctrl + P opens File → Print, which shows the preview. Ctrl + S saves, Ctrl + E centres text and Ctrl + C copies.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the size of each margin when Word uses Normal margins?",
+      "options": [
+        "A 1.27 cm",
+        "B 5.08 cm",
+        "C 0.5 cm",
+        "D 2.54 cm"
+      ],
+      "answer": "D",
+      "explanation": "Normal margins are 2.54 cm on every side. 1.27 cm is the Narrow choice, and 5.08 cm is the left and right margin in Wide.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf's document has 6 pages. He types 2-4 in the Pages box. Which pages will print?",
+      "options": [
+        "A pages 2 and 4 only",
+        "B pages 1 to 4",
+        "C pages 2, 3 and 4",
+        "D pages 4 to 6"
+      ],
+      "answer": "C",
+      "explanation": "A dash means \"from … to …\". So 2-4 means from page 2 to page 4: pages 2, 3 and 4. Pages 2 and 4 only would be typed 2,4.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima inserted a picture, but it sits on a line like a big letter and she cannot drag it freely. What should she change?",
+      "options": [
+        "A Wrap Text to Square",
+        "B Orientation to Landscape",
+        "C the font size of the text",
+        "D the margins to Narrow"
+      ],
+      "answer": "A",
+      "explanation": "A new picture is In Line with Text, so it behaves like a letter. Changing Wrap Text (for example to Square) lets her drag it anywhere. The other choices change the page or text, not the picture.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In print preview, Emeka sees that just two lines of his letter have moved onto page 2. Which change is most likely to bring them back to page 1?",
+      "options": [
+        "A Increase the line spacing",
+        "B Use a smaller paper size",
+        "C Add another picture",
+        "D Change margins to Narrow"
+      ],
+      "answer": "D",
+      "explanation": "Narrow margins leave more room for text on each page, so the two lines can fit on page 1. More line spacing, a smaller paper size or an extra picture would all push even more text onto page 2.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Explain the difference between portrait and landscape orientation. Give one kind of document that suits each.",
+      "answer": "Portrait: the page is taller than it is wide; good for a letter or an essay. Landscape: the page is wider than it is tall; good for a wide table such as a timetable, or a certificate.",
+      "explanation": "Orientation is the way the page faces. Portrait is tall and narrow, which suits ordinary writing. Landscape is wide, which gives more room across the page for wide tables. Any sensible example for each is correct.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "List, in order, the steps to insert a picture that is saved on your computer into a Word document.",
+      "answer": "1. Click where the picture should go. 2. Click the Insert tab. 3. In the Illustrations group, click Pictures (then This Device… if a menu opens). 4. Find the folder with the picture. 5. Click the picture, then click Insert.",
+      "explanation": "The insertion point decides where the picture goes, so you click there first. The Pictures button is on the Insert tab in the Illustrations group. Then you find the picture file, select it and click Insert. Steps must be in this order.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Ifeoma typed a 3-page school newsletter. Her teacher wants 20 copies of page 1 only.\n\n(a) Write three things she should do before she clicks Print.\n(b) What should she put in the Copies box and in the Pages box?",
+      "answer": "(a) Any three: save the document; check the spelling (F7); look at print preview; ask an adult; check the printer is on and has paper.\n(b) Copies: 20. Pages: 1 (Custom Print), or choose Print Current Page while on page 1.",
+      "explanation": "(a) Saving protects her work, spell check and print preview catch mistakes before paper is used, and an adult should agree because paper and ink cost money.\n\n(b) The Copies box is how many copies, so 20. She wants only page 1, so she types 1 in the Pages box. Print Current Page also works if the insertion point is on page 1.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which extra tab appears on the Ribbon when you click inside a table?",
+      "options": [
+        "A Picture Format",
+        "B Table Design",
+        "C File",
+        "D Home"
+      ],
+      "answer": "B",
+      "explanation": "Clicking inside a table shows the Table Design and Layout tabs. Picture Format appears for pictures, and File and Home are always there.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which button on the Layout tab joins two or more selected cells into one cell?",
+      "options": [
+        "A Insert Below",
+        "B Delete",
+        "C Table Styles",
+        "D Merge Cells"
+      ],
+      "answer": "D",
+      "explanation": "Merge Cells joins selected cells into one. Insert Below adds a row, Delete removes cells, and Table Styles (on Table Design) change colours and borders.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "On the Print screen, where do you choose how many copies to print?",
+      "options": [
+        "A the Pages box",
+        "B the Printer box",
+        "C the Copies box",
+        "D the Orientation box"
+      ],
+      "answer": "C",
+      "explanation": "The Copies box sets how many copies. The Pages box chooses which pages, not how many copies.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Kemi inserts a table using \"7x2 Table\". How many cells does the table have?",
+      "options": [
+        "A 9",
+        "B 14",
+        "C 7",
+        "D 5"
+      ],
+      "answer": "B",
+      "explanation": "7x2 means 7 columns and 2 rows. Number of cells = 7 × 2 = 14. (9 comes from adding instead of multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Amaka's insertion point is in the last cell of her table. She presses Tab. What happens?",
+      "options": [
+        "A Word adds a new row",
+        "B the table is deleted",
+        "C a new column is added",
+        "D she moves to the first cell"
+      ],
+      "answer": "A",
+      "explanation": "Pressing Tab in the last cell of a table makes Word add a new row at the bottom, ready for more typing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which Wrap Text option puts a picture behind the words, like a background?",
+      "options": [
+        "A In Front of Text",
+        "B Square",
+        "C Behind Text",
+        "D In Line with Text"
+      ],
+      "answer": "C",
+      "explanation": "Behind Text puts the picture under the words. In Front of Text does the opposite: the picture covers the words.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which paper size is common in Nigerian schools and offices?",
+      "options": [
+        "A Letter",
+        "B Narrow",
+        "C Landscape",
+        "D A4"
+      ],
+      "answer": "D",
+      "explanation": "A4 is the usual paper size in Nigeria. Letter is mainly used in America. Narrow is a margin choice and Landscape is an orientation, not paper sizes.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima's report has 10 pages. She wants to print pages 2, 7 and 8 only. What should she type in the Pages box?",
+      "options": [
+        "A 2-8",
+        "B 2-7,8",
+        "C 2,7-8",
+        "D 7-8"
+      ],
+      "answer": "C",
+      "explanation": "A comma lists separate pages and a dash means \"from … to …\". 2,7-8 gives page 2, then pages 7 to 8. 2-8 and 2-7,8 would also print pages 3 to 6, and 7-8 leaves out page 2.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Uche's printed page shows a picture covering some of his words. Which Wrap Text option was most likely used?",
+      "options": [
+        "A In Front of Text",
+        "B Square",
+        "C Tight",
+        "D In Line with Text"
+      ],
+      "answer": "A",
+      "explanation": "In Front of Text places the picture on top of the words, so it hides them. Square and Tight move the text around the picture, and In Line with Text keeps it on its own line.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Sade's document has 7 pages and her insertion point is on page 3. She chooses Print Current Page and 6 copies. How many sheets print (one side only)?",
+      "options": [
+        "A 6",
+        "B 42",
+        "C 1",
+        "D 7"
+      ],
+      "answer": "A",
+      "explanation": "Print Current Page prints only page 3. 6 copies of one page = 1 × 6 = 6 sheets. (42 is all 7 pages × 6 copies.)",
+      "difficulty": 3
+    }
+  ]
+}
