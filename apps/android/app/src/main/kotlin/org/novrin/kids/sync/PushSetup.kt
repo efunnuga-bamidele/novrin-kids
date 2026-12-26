@@ -58,13 +58,18 @@ object PushSetup {
         }
     }
 
-    /** One sync now ([SyncWorker.syncNow]), unless the phone was released: its jobs stay cancelled. Never throws. */
-    fun wakeSync(context: Context) {
+    /** One sync now ([SyncWorker.syncNow]), e.g. to report a new token, unless the phone was released: its jobs stay cancelled. Never throws. */
+    fun wakeSync(context: Context) = unlessReleased(context) { SyncWorker.syncNow(context) }
+
+    /** One sync for a push ([SyncWorker.syncOnPush]): queued behind a running sync, never replacing it. Never throws. */
+    fun pushSync(context: Context) = unlessReleased(context) { SyncWorker.syncOnPush(context) }
+
+    private fun unlessReleased(context: Context, start: () -> Unit) {
         try {
             if (Settings(KeystoreStore(context)).released) return
-            SyncWorker.syncNow(context)
+            start()
         } catch (e: RuntimeException) {
-            Log.w(TAG, "push sync not started", e)
+            Log.w(TAG, "sync not started", e)
         }
     }
 }

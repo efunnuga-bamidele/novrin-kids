@@ -177,6 +177,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         private const val PERIODIC = "novrin-sync-periodic"
         private const val FAST = "novrin-sync-wifi"
         private const val NOW = "novrin-sync-now"
+        private const val PUSH = "novrin-sync-push"
         private const val KEY_FAST = "fast"
 
         fun backend(settings: Settings) =
@@ -201,10 +202,22 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             DataFirewallWorker.schedule(context)
         }
 
+        /**
+         * A sync because a push arrived. Appended after any push sync still queued or running, so a push that lands
+         * mid-sync never cancels it (a command queued after that sync read the list is picked up by the next one).
+         * Not expedited: on Android 10 and 11 that needs a foreground-service notification.
+         */
+        fun syncOnPush(context: Context) {
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                PUSH, ExistingWorkPolicy.APPEND_OR_REPLACE,
+                OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(connected(NetworkType.CONNECTED)).build(),
+            )
+        }
+
         /** After a release: every job of the app (sync, update, setup-mode end) is cancelled. */
         fun cancelAll(context: Context) {
             val wm = WorkManager.getInstance(context)
-            for (name in listOf(PERIODIC, FAST, NOW)) wm.cancelUniqueWork(name)
+            for (name in listOf(PERIODIC, FAST, NOW, PUSH)) wm.cancelUniqueWork(name)
             UpdateWorker.cancel(context)
             SetupModeWorker.cancelEnd(context)
             DataFirewallWorker.cancel(context)

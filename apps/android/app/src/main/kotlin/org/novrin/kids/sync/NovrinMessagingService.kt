@@ -10,6 +10,6 @@ class NovrinMessagingService : FirebaseMessagingService() {
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
-        if (Push.wantsSync(message.data)) PushSetup.wakeSync(applicationContext)
+        if (Push.wantsSync(message.data)) PushSetup.pushSync(applicationContext)
     }
 }
