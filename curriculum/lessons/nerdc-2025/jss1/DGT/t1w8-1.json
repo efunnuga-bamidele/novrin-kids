@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 8,
+  "ord": 1,
+  "topic_title": "Computer booting and shutdown processes",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Cold and warm booting",
+      "body": "# Cold and warm booting\n\n## Before you start\n\n1. What is an operating system?\n2. Which storage device inside most computers keeps the operating system and your files, even when the power is off?\n\n## What is booting?\n\n**Booting** is the process of starting a computer and loading the operating system so that the computer is ready to use.\n\nThe word comes from an old saying about pulling yourself up by your own boot straps. The computer starts itself up, one small step at a time.\n\n## What happens during booting\n\n1. **Power on.** Electricity reaches the system unit.\n2. **The start-up program runs.** A small program kept on a chip on the main circuit board (the motherboard) starts first. It is called the **BIOS** (Basic Input/Output System). Newer computers use a newer form of it called **UEFI**.\n3. **Self-test.** The BIOS checks that the main hardware, such as the memory, keyboard and storage, is working. This check is called the **POST** (Power-On Self-Test). If something is wrong, the computer may beep or show an error message.\n4. **The operating system loads.** The BIOS finds the operating system on the storage device (usually the hard drive) and copies it into the computer's **main memory**, the fast working space the CPU uses while the computer is on.\n5. **Ready.** The operating system takes over and shows the sign-in screen or the desktop.\n\n## Cold booting\n\n**Cold booting** (also called a **hard boot**) is starting a computer that was completely switched off.\n\nHow to cold boot a desktop computer:\n\n- Switch on the wall socket (and the UPS, if there is one).\n- Press the power button on the system unit, and on the monitor if it has its own button.\n\nAll the booting steps above happen from the very beginning.\n\n## Warm booting\n\n**Warm booting** (also called a **soft boot**) is restarting a computer that is already on, without switching off its power supply. It is what the **Restart** option does.\n\nHow to warm boot in Windows:\n\n- Click **Start**, then **Power**, then **Restart**; or\n- Press **Ctrl + Alt + Delete** together, click the power icon at the bottom right of the screen, then click **Restart**.\n\n**Note:** on very old computers, pressing Ctrl + Alt + Delete restarted the computer straight away, so many books call these the warm boot keys.\n\n## When do we warm boot?\n\n- When the computer **hangs** (freezes), that is, it stops responding to the mouse and keyboard.\n- After installing new software or an update that asks you to restart.\n- When the computer becomes very slow after a long time of use.\n\n## Cold or warm?\n\n| | Cold booting | Warm booting |\n|---|---|---|\n| Computer before | Switched off | Already on |\n| How | Press the power button | Restart, or Ctrl + Alt + Delete |\n| Other name | Hard boot | Soft boot |\n\n## Phones boot too\n\nPressing and holding the power button of a phone that is switched off is **cold booting**. Choosing **Restart** on a phone that is already on is **warm booting**.\n\n## Answers to Before you start\n\n1. The main system software that controls the whole computer and lets application programs run, for example Windows or Android. 2. The hard drive (hard disk drive)."
+    },
+    {
+      "ord": 2,
+      "title": "Safe shutdown procedure",
+      "body": "# Safe shutdown procedure\n\n## Before you start\n\n1. What is warm booting?\n2. Why should you click Eject before pulling a flash drive out of a computer?\n\n## What is shutting down?\n\n**Shutting down** means closing all programs and letting the operating system switch the computer off properly. Before the power goes off, the operating system saves its settings and finishes writing everything to the storage device.\n\n## Steps for a safe shutdown (Windows)\n\n1. **Save your work.** In most programs, pressing **Ctrl + S** saves.\n2. **Close all open programs.**\n3. **Eject** any flash drive or memory card, then remove it.\n4. Click **Start**, then **Power**, then **Shut down**.\n5. **Wait** until the screen goes blank and the power light on the system unit goes off.\n6. Switch off the **monitor** (if it has its own switch), then the **UPS**, then the **wall socket**.\n\nA **UPS** (uninterruptible power supply) is a box with a battery. When there is a power cut, it keeps the computer running for a short time so that you can save your work and shut down safely.\n\n## Why shut down properly?\n\n- **Work that is not saved can be lost.**\n- **Files can be damaged.** A file that was being saved when the power went off can become **corrupted** (spoilt, so that it will not open properly).\n- **The operating system can be damaged**, so the computer may not start well next time.\n- **Protection from power surges.** Switching off at the socket protects the computer from a sudden rush of electricity (a **surge**) when power comes back after a cut.\n\n## Wrong ways to switch off\n\n- Pulling out the plug, or switching off the wall socket, while the computer is still on.\n- Pressing and holding the power button until the computer goes off. This is a **forced shutdown**. Use it only when the computer is completely frozen and even Ctrl + Alt + Delete does not work. Any work that is not saved will be lost.\n\n## Other power options\n\n| Option | What it does |\n|---|---|\n| Shut down | Closes everything and switches the computer off |\n| Restart | Shuts down and starts again at once (a warm boot) |\n| Sleep | Keeps your open work in memory and uses very little power; press a key or the power button to wake it |\n\n## Phones and tablets\n\nPress and hold the power button (on some phones, the power and volume buttons together), then tap **Power off**.\n\n## Answers to Before you start\n\n1. Restarting a computer that is already on, without switching off its power supply. 2. So that no file is still being copied or saved, and the files are not damaged."
+    },
+    {
+      "ord": 3,
+      "title": "Basic file and folder management",
+      "body": "# Basic file and folder management\n\n## Before you start\n\n1. Which kind of utility program finds, copies, moves, renames and deletes files and folders?\n2. What should you do with your work before you shut down a computer?\n\n## Files and folders\n\n- A **file** is a named collection of data saved on a storage device, for example a typed letter, a photo, a song or a video.\n- A **folder** is a named place for keeping files together, like a file jacket in an office.\n- A folder inside another folder is called a **subfolder**.\n\nHere, the folder School has two subfolders, Maths and English, and each subfolder holds one file:\n\n```\nDocuments\n└── School\n    ├── Maths\n    │   └── fractions.docx\n    └── English\n        └── letter.docx\n```\n\n## File names and extensions\n\nA file name has two parts joined by a dot: the **name** and the **extension**. In `fractions.docx`, the name is *fractions* and the extension is *.docx*.\n\nThe extension tells you the type of file and which program opens it.\n\n| Extension | Type of file |\n|---|---|\n| .docx | Word document |\n| .jpg | Picture (photo) |\n| .mp3 | Sound (music) |\n| .mp4 | Video |\n| .pdf | Document that looks the same on any device |\n| .zip | Compressed file |\n\n**Rules for names in Windows:**\n\n- A name cannot contain any of these characters: \\ / : * ? \" < > |\n- Two files in the same folder cannot have exactly the same name.\n- Spaces are allowed, but keep names short and clear.\n\n## The file manager\n\nIn Windows, the file manager is **File Explorer**. Open it by clicking the yellow folder icon on the taskbar, or by pressing the **Windows key + E**. On phones, use the **Files** or **File Manager** app.\n\n## Basic tasks in File Explorer\n\n- **Create a folder:** right-click an empty space, point to **New**, click **Folder**, type a name and press **Enter**.\n- **Rename:** right-click the file or folder and click **Rename** (or select it and press **F2**), type the new name and press **Enter**.\n- **Copy:** select it and press **Ctrl + C**, go to the new place and press **Ctrl + V**. The original stays where it was, so now there are **two** copies.\n- **Move:** select it and press **Ctrl + X** (cut), go to the new place and press **Ctrl + V**. It leaves the first place, so there is still only **one**.\n- **Delete:** select it and press the **Delete** key.\n\nYou can also move a file by dragging it with the mouse and dropping it on a folder.\n\n## The Recycle Bin\n\nWhen you delete a file from the computer's hard drive, it goes to the **Recycle Bin** first.\n\n- **To get it back:** open the Recycle Bin, right-click the file and click **Restore**. It goes back to the folder it came from.\n- **Empty Recycle Bin** removes the files inside it for good.\n- Files deleted from a **flash drive** usually do not go to the Recycle Bin. They are removed at once, so be careful.\n\n## Good habits\n\n- Give clear names: *Term 1 Maths homework* is better than *New folder (2)*.\n- Group files into folders, for example one folder for each subject.\n- Do not keep everything on the desktop.\n- Back up important files on another storage device.\n- Look inside the Recycle Bin before you empty it.\n\n## Answers to Before you start\n\n1. A file manager, for example File Explorer in Windows. 2. Save it."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a backup?\n2. What does POST stand for?\n\n## How to answer theory questions\n\n- **Define** with the key words, then give an example.\n- For **differences**, put the two things side by side, point by point.\n- For **steps**, number them in the right order.\n- Give exactly as many points as the question asks for.\n\n## Example 1: definition and differences\n\n**Question:** (a) What is booting? (b) State two differences between cold booting and warm booting.\n\n**Model answer:**\n\n(a) Booting is the process of starting a computer and loading the operating system so that it is ready to use.\n\n(b)\n\n| Cold booting | Warm booting |\n|---|---|\n| Starts a computer that was switched off | Restarts a computer that is already on |\n| Done by pressing the power button | Done with Restart, or Ctrl + Alt + Delete |\n\n**Why it scores well:** each difference compares the same point for both kinds of booting.\n\n## Example 2: safe shutdown\n\n**Question:** Musa's school often has power cuts. (a) List, in order, the steps for shutting down a desktop computer safely. (b) Give two reasons why he should not just pull out the plug.\n\n**Model answer:**\n\n(a)\n\n1. Save all work.\n2. Close all open programs.\n3. Eject any flash drive and remove it.\n4. Click Start, then Power, then Shut down.\n5. Wait for the screen and the power light to go off.\n6. Switch off the monitor, the UPS and then the wall socket.\n\n(b) Work that is not saved will be lost; files that are being saved can be corrupted.\n\n**Why it scores well:** the steps are numbered in the right order, and the reasons are two separate points.\n\n## Example 3: a case study on folders\n\n**Question:** Ifeoma's desktop holds these files: *algebra.docx*, *poem.docx*, *story.docx* and *ratio.docx*. Explain how she can put the Maths files and the English files into two folders.\n\n**Model answer:**\n\n1. Right-click an empty space on the desktop, point to New and click Folder. Type **Maths** and press Enter.\n2. Do the same again to make a folder named **English**.\n3. Drag *algebra.docx* and *ratio.docx* into the Maths folder.\n4. Drag *poem.docx* and *story.docx* into the English folder.\n\n**Why moving, not copying:** she wants the desktop tidy, so each file should be in one place only. Moving leaves one copy; copying would leave a second copy on the desktop.\n\n## Example 4: cold or warm?\n\n**Question:** Say whether each is cold booting or warm booting.\n\n| Situation | Answer | Reason |\n|---|---|---|\n| Bisi's computer went off in a power cut. When the light returns, she presses the power button. | Cold | It was off |\n| Chidi's laptop stops responding. He presses Ctrl + Alt + Delete and clicks Restart. | Warm | It was on |\n| Yusuf's computer finishes installing an update and asks to restart. He clicks Restart now. | Warm | It was on |\n\n**Tip:** ask one question: was the device **off** (cold) or already **on** (warm)?\n\n## Answers to Before you start\n\n1. A spare copy of your files kept on another storage device. 2. Power-On Self-Test."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Booting is the process of",
+      "options": [
+        "A switching off a computer properly",
+        "B starting a computer and loading the operating system",
+        "C copying files to a flash drive",
+        "D deleting unwanted files"
+      ],
+      "answer": "B",
+      "explanation": "Booting means starting a computer and loading the operating system so that it is ready to use. Switching off properly is shutting down.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Starting a computer that was completely switched off is called",
+      "options": [
+        "A warm booting",
+        "B restarting",
+        "C cold booting",
+        "D sleeping"
+      ],
+      "answer": "C",
+      "explanation": "Cold booting starts a computer from completely off. Warm booting (restarting) is for a computer that is already on.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Another name for warm booting is",
+      "options": [
+        "A soft boot",
+        "B hard boot",
+        "C shut down",
+        "D power-on self-test"
+      ],
+      "answer": "A",
+      "explanation": "Warm booting is also called a soft boot. A hard boot is cold booting, and the power-on self-test (POST) is a check that happens during booting.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which file extension shows that a file is a picture?",
+      "options": [
+        "A .mp3",
+        "B .docx",
+        "C .mp4",
+        "D .jpg"
+      ],
+      "answer": "D",
+      "explanation": ".jpg is a picture (photo). .mp3 is sound, .docx is a Word document and .mp4 is a video.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What does the POST do during booting?",
+      "options": [
+        "A It checks that the main hardware is working",
+        "B It sends files to a printer",
+        "C It removes viruses from the computer",
+        "D It saves the user's work"
+      ],
+      "answer": "A",
+      "explanation": "POST means Power-On Self-Test. It checks the main hardware, such as the memory, keyboard and storage, before the operating system loads. Removing viruses is the work of an antivirus.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi is typing when the computer suddenly stops responding to the mouse and keyboard. What should she try first?",
+      "options": [
+        "A Pull the plug out of the wall socket",
+        "B Press Ctrl + Alt + Delete and choose Restart",
+        "C Switch off the UPS",
+        "D Press and hold the power button at once"
+      ],
+      "answer": "B",
+      "explanation": "A frozen computer needs a warm boot: Ctrl + Alt + Delete, then the power icon, then Restart. Pulling the plug or switching off the UPS is unsafe. Holding the power button (forced shutdown) is only for when even Ctrl + Alt + Delete does not work.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the first step in shutting down a computer safely?",
+      "options": [
+        "A Switch off the wall socket",
+        "B Click Start, then Power, then Shut down",
+        "C Save your work",
+        "D Switch off the monitor"
+      ],
+      "answer": "C",
+      "explanation": "Save your work first, so that nothing is lost. Clicking Shut down comes later, and switching off the monitor and the socket comes last.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In File Explorer, Yusuf selects a file, presses Ctrl + X, opens another folder and presses Ctrl + V. What has he done?",
+      "options": [
+        "A Copied the file, leaving the original in place",
+        "B Moved the file to the other folder",
+        "C Deleted the file",
+        "D Renamed the file"
+      ],
+      "answer": "B",
+      "explanation": "Ctrl + X cuts and Ctrl + V pastes, so the file moves: it leaves the first folder and there is still only one. Copying uses Ctrl + C, not Ctrl + X.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Where does a file go first when you delete it from the computer's hard drive?",
+      "options": [
+        "A The Recycle Bin",
+        "B The desktop",
+        "C A flash drive",
+        "D The Documents folder"
+      ],
+      "answer": "A",
+      "explanation": "Files deleted from the hard drive go to the Recycle Bin first, where they can be restored until the bin is emptied.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these file names can NOT be used in Windows?",
+      "options": [
+        "A my notes.docx",
+        "B jss1_maths.docx",
+        "C Term1 test.docx",
+        "D maths?.docx"
+      ],
+      "answer": "D",
+      "explanation": "Windows file names cannot contain \\ / : * ? \" < > |. 'maths?.docx' has a question mark, so it is not allowed. Spaces and the underscore are allowed.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which power option keeps your open work in memory and uses very little power, so you can carry on quickly later?",
+      "options": [
+        "A Shut down",
+        "B Restart",
+        "C Sleep",
+        "D Cold boot"
+      ],
+      "answer": "C",
+      "explanation": "Sleep keeps open work in memory and uses very little power. Shut down closes everything, and Restart shuts down and starts again (a warm boot).",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde selects the file song.mp3 in his Music folder and presses Ctrl + C. He opens his flash drive and presses Ctrl + V. How many copies of song.mp3 are there now?",
+      "options": [
+        "A One, on the flash drive only",
+        "B One, in the Music folder only",
+        "C None",
+        "D Two, one in each place"
+      ],
+      "answer": "D",
+      "explanation": "Ctrl + C copies, so the original stays in the Music folder and Ctrl + V puts a second copy on the flash drive: two copies. Option A would be true for moving (Ctrl + X).",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is the difference between cold booting and warm booting?\n(b) Give one situation when a warm boot is needed.",
+      "answer": "(a) Cold booting starts a computer that was completely switched off, by pressing the power button. Warm booting restarts a computer that is already on, without switching off its power supply, for example with Restart or Ctrl + Alt + Delete.\n(b) Any one of: when the computer hangs (stops responding); after installing software or an update that asks for a restart; when the computer becomes very slow after long use.",
+      "explanation": "The key point in (a) is whether the computer was off (cold) or already on (warm). Saying how each is done makes the answer stronger.\n\nFor (b), one clear situation is enough.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Aisha's brother always switches off the family computer by pulling out the plug. State three things that can go wrong.",
+      "answer": "Any three of: work that is not saved is lost; files that are being saved can be corrupted (damaged so they will not open); the operating system can be damaged, so the computer may not start well next time; when power comes back, a surge can harm the computer if it is still plugged in and switched on at the socket.",
+      "explanation": "The question asks for three things, so give three separate points. Pulling the plug cuts the power before the operating system can save its settings and finish writing to storage, which is why work and files are at risk.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Emeka has a file named Document1.docx on his desktop. Describe how he can (a) create a folder named English on the desktop, and (b) rename the file to my essay.docx.",
+      "answer": "(a) Right-click an empty space on the desktop, point to New, click Folder, type English and press Enter.\n(b) Right-click Document1.docx and click Rename (or select it and press F2), type my essay and press Enter.",
+      "explanation": "Each part is a set of steps, so give them in order. In (b), Windows usually selects only the name part when you rename, so he types 'my essay' and the extension .docx stays the same.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Fatima switches on her family's desktop computer in the morning. It was switched off all night. This is",
+      "options": [
+        "A warm booting",
+        "B cold booting",
+        "C shutting down",
+        "D sleeping"
+      ],
+      "answer": "B",
+      "explanation": "The computer was completely off, so starting it is cold booting.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of a file name tells you the type of file?",
+      "options": [
+        "A The extension",
+        "B The folder",
+        "C The Recycle Bin",
+        "D The desktop"
+      ],
+      "answer": "A",
+      "explanation": "The extension, the part after the dot (such as .pdf), tells you the type of file and which program opens it.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which program runs first when a computer is switched on, before the operating system loads?",
+      "options": [
+        "A Microsoft Word",
+        "B An antivirus",
+        "C The BIOS",
+        "D File Explorer"
+      ],
+      "answer": "C",
+      "explanation": "The BIOS is the start-up program kept on a chip on the motherboard. It runs the POST and then loads the operating system. Word, antivirus programs and File Explorer can only run after the operating system has loaded.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Halima's tablet is on, but an app keeps closing by itself. She holds the power button and taps Restart. What has she done?",
+      "options": [
+        "A A cold boot",
+        "B A forced shutdown",
+        "C Put it to sleep",
+        "D A warm boot"
+      ],
+      "answer": "D",
+      "explanation": "The tablet was already on and she restarted it, so it is a warm boot. A forced shutdown holds the power button until the device goes off, with no Restart.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "After selecting a file in File Explorer, which key lets you rename it?",
+      "options": [
+        "A F2",
+        "B F5",
+        "C Esc",
+        "D Ctrl + V"
+      ],
+      "answer": "A",
+      "explanation": "Pressing F2 on a selected file lets you type a new name. Ctrl + V pastes, and Esc cancels.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "After shutting down the computer, why should Mr Okon also switch off the wall socket?",
+      "options": [
+        "A To protect the computer from a surge when power returns after a cut",
+        "B To make the computer boot faster next time",
+        "C To save his open files",
+        "D To empty the Recycle Bin"
+      ],
+      "answer": "A",
+      "explanation": "Switching off at the socket protects the computer from a sudden rush of electricity (a surge) when power comes back. Files must be saved before shutting down, not after.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Sani deleted a photo from his computer's hard drive by mistake today. He has not emptied the Recycle Bin. How can he get the photo back?",
+      "options": [
+        "A Press Ctrl + X",
+        "B Restart the computer",
+        "C Open the Recycle Bin, right-click the photo and click Restore",
+        "D Shut down and switch the computer on again"
+      ],
+      "answer": "C",
+      "explanation": "A file deleted from the hard drive waits in the Recycle Bin. Restore sends it back to the folder it came from. Restarting or shutting down does not bring it back.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Grace deletes a file that is saved on her flash drive. What usually happens to it?",
+      "options": [
+        "A It goes to the Recycle Bin",
+        "B It moves to the desktop",
+        "C It is removed at once and does not go to the Recycle Bin",
+        "D It is copied to the Documents folder"
+      ],
+      "answer": "C",
+      "explanation": "Files deleted from a flash drive usually do not go to the Recycle Bin. They are removed at once, so you should be careful before deleting.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Put these shutdown steps in the correct order: (i) Click Shut down (ii) Save work and close programs (iii) Switch off the wall socket (iv) Wait for the power light to go off",
+      "options": [
+        "A i, ii, iii, iv",
+        "B ii, i, iv, iii",
+        "C ii, iii, i, iv",
+        "D i, iv, ii, iii"
+      ],
+      "answer": "B",
+      "explanation": "First save and close programs (ii), then click Shut down (i), then wait for the light to go off (iv), and last switch off the socket (iii). Clicking Shut down before saving (A, D) can lose work, and switching off the socket before Shut down (C) cuts the power too early.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Uche wants a folder for all his English essays. Which folder name is best?",
+      "options": [
+        "A New folder (4)",
+        "B stuff",
+        "C aaa",
+        "D JSS1 English essays"
+      ],
+      "answer": "D",
+      "explanation": "A good folder name is short and clear, so you can tell what is inside without opening it. 'JSS1 English essays' does this; the other names tell you nothing.",
+      "difficulty": 3
+    }
+  ]
+}
