@@ -29,6 +29,10 @@ r.earned_minutes.forEach((v) => check(`earned ${JSON.stringify(v)}`, () => asser
 r.spend_allowed.forEach((v) => check(`spend ${JSON.stringify(v)}`, () => assert.equal(R.spendAllowed(v.used_today, v.daily_cap, v.requested, v.balance, v.bedtime), v.expect)));
 r.rollover_expired.forEach((v) => check(`rollover ${v.balance}`, () => assert.equal(R.rolloverExpired(v.balance, v.rollover_cap), v.expect)));
 
+const st = load('study.json');
+st.grade_topic_test.forEach((v) => check(`study: ${v.name}`, () => assert.deepEqual(
+  R.gradeTopicTest(v.correct, v.answers, v.started_at, v.submitted_at, v.earn_rate), v.expect)));
+
 const d = load('data.json');
 d.cases.forEach((v) => check(`data: ${v.name}`, () => assert.deepEqual(R.decideData({ ...v, rules: d.rules }), v.expect)));
 

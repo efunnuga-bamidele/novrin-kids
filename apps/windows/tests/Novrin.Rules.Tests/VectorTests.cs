@@ -95,6 +95,28 @@ public class RewardVectorTests
     }
 }
 
+public class StudyVectorTests
+{
+    private const string F = "study.json";
+
+    public static TheoryData<int, string> GradeCases => Vectors.Cases(F, "grade_topic_test");
+
+    [Theory, MemberData(nameof(GradeCases))]
+    public void GradeTopicTest(int i, string _)
+    {
+        var v = Vectors.Case(F, "grade_topic_test", i);
+        var e = v.GetProperty("expect");
+        var expected = new TopicTestGrade(e.GetProperty("result").GetString()!, e.OptInt("score"), e.OptBool("mastered"),
+            e.OptInt("active_minutes"), e.OptInt("earned_minutes"));
+        Assert.Equal(expected, StudyGrading.GradeTopicTest(
+            v.GetProperty("correct").EnumerateArray().Select(x => x.GetString()!).ToList(),
+            v.GetProperty("answers").EnumerateArray().Select(x => x.ValueKind == JsonValueKind.Null ? null : x.GetString()).ToList(),
+            DateTimeOffset.Parse(v.GetProperty("started_at").GetString()!, CultureInfo.InvariantCulture),
+            DateTimeOffset.Parse(v.GetProperty("submitted_at").GetString()!, CultureInfo.InvariantCulture),
+            v.GetProperty("earn_rate").GetDouble()));
+    }
+}
+
 public class DataVectorTests
 {
     private const string F = "data.json";
@@ -212,6 +234,7 @@ public class VectorCoverageTests
         ["data.json"] = ["rules", "cases"],
         ["commands.json"] = ["sign", "verify"],
         ["schedule.json"] = ["decide", "bedtime_until"],
+        ["study.json"] = ["grade_topic_test"],
     };
 
     [Fact]

@@ -55,6 +55,18 @@ Inputs per study session: `active_minutes` (screen on, lesson or quiz in front),
 - **Rollover:** at local midnight, unspent balance above `rollover_cap` (default 60) is removed (ledger entry `kind = spend`, reason `rollover_expired`).
 - **Bedtime:** no fun time can be spent during the bedtime mode, whatever the balance.
 
+### 2.1 Grading a topic test
+
+Inputs: the answer key `correct` (one letter A–D per question, normally 10), the child's `answers` (one letter per question in the same order, or null for unanswered), `started_at` and `submitted_at` (ISO 8601 instants, any offset), and `earn_rate` (default 0.5).
+
+- **Bad input:** if there are no questions, or the number of answers differs from the number of questions → `bad_answers`, no score.
+- **Correct answer:** the answer, trimmed of surrounding whitespace and upper-cased, is one of A, B, C, D and equals the key letter (also trimmed and upper-cased). Unanswered (null) and anything else (`E`, `AB`, empty) count wrong.
+- **Score:** `round(100 × correct / total)` as an integer, halves rounded up (implementations use integers: `(200 × correct + total) div (2 × total)`).
+- **Mastered:** `score >= 60` (the pass mark above).
+- **Active minutes:** `floor((submitted_at − started_at) in seconds / 60)`, clamped to 0–60 (a negative duration gives 0).
+- **Earned minutes:** `floor(active_minutes × earn_rate)` if mastered, else 0 (the earned rule above with `quiz_score = score`).
+- Result: `{ result: "ok", score, mastered, active_minutes, earned_minutes }` or `{ result: "bad_answers" }`. Vectors: `shared/test-vectors/study.json`.
+
 ---
 
 ## 3. Mobile data limits
