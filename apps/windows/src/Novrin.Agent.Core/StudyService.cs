@@ -12,8 +12,6 @@ namespace Novrin.Agent.Core;
 /// <param name="log">Told about a local cache file that could not be written; the result is still returned.</param>
 public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvider time, Action<Exception>? log = null)
 {
-    /// <summary>Open sessions kept in memory; starting one more forgets the oldest.</summary>
-    public const int MaxSessions = 60;
     /// <summary>A problem report's note is cut to this many characters.</summary>
     public const int MaxNoteLength = 1000;
 
@@ -37,6 +35,8 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     public StudyResponse Handle(StudyRequest? request)
     {
         if (request is null) return Error("bad_request");
+        // STUDY_APP.md 6.1: a parent's BLOCKED Novrin Study gets no answer and earns nothing.
+        if (engine.Rules.CategoryOf(StudyProtocol.StudyFileName) == AppCategory.Blocked) return Error("blocked");
         if (request.Op == "api_version") return new(true, ApiVersion: StudyProtocol.ApiVersion);
         if (request.Op is not ("profile" or "topics" or "topic" or "start_session" or "record_attempt" or "submit_test" or "report_problem"))
             return Error("bad_request");
@@ -80,10 +80,10 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     private StudyResponse StartSession(StudyContent c, string? topicId)
     {
         if (c.Topics.FirstOrDefault(t => t.Id == topicId) is not { } topic) return Error("not_found");
-        PruneSessions();
+        // STUDY_APP.md 6.1: one open session per child (the device's child); any other is closed and earns nothing.
+        _sessions.Clear();
         var session = new Session(Guid.NewGuid().ToString(), topic.Id, time.GetUtcNow());
         _sessions.Add(session);
-        if (_sessions.Count > MaxSessions) _sessions.RemoveAt(0);
         return new(true, SessionId: session.Id);
     }
 
@@ -91,7 +91,7 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     private StudyResponse RecordAttempt(StudyContent c, StudyRequest request)
     {
         if (FindSession(request.SessionId) is not { } session) return Error("no_session");
-        if (Questions(c, session.TopicId, test: false).FirstOrDefault(q => q.Id == request.QuestionId) is not { } question) return Error("not_found");
+        if (Questions(c, session.TopicId, test: false).FirstOrDefault(q => q.Id == request.QuestionId) is not { Answer: not null } question) return Error("not_found");
         bool correct = Matches(request.Chosen, question.Answer);
         var now = time.GetUtcNow();
         session.Practiced = true;
@@ -103,11 +103,16 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     {
         if (FindSession(request.SessionId) is not { } session) return Error("no_session");
         var test = Questions(c, session.TopicId, test: true).ToList();
+        if (test.Any(q => q.Answer is null)) return Error("not_found");   // a cached question without its answer cannot be graded
         var answers = request.Answers ?? [];
         var now = time.GetUtcNow();
         double rate = double.IsNaN(c.EarnRate) ? 0 : Math.Clamp(c.EarnRate, 0, MaxEarnRate);
-        var grade = StudyGrading.GradeTopicTest(test.Select(q => q.Answer).ToList(), answers, session.StartedAt, now, rate);
+        // STUDY_APP.md 6.1: time already credited to an earlier session is not counted again.
+        var activeFrom = engine.StudyActiveFrom(session.StartedAt, now);
+        var grade = StudyGrading.GradeTopicTest(test.Select(q => q.Answer).ToList(), answers, activeFrom, now, rate);
         if (grade.Result != TopicTestGrade.Ok) return Error("bad_answers");   // the session stays open for another try
+        // STUDY_APP.md 6.1: at most 3 graded submits per topic per day, so the score cannot be used to find the answer key.
+        if (!engine.TryCountTopicTestSubmit(session.TopicId, now)) return Error("try_tomorrow");
         _sessions.Remove(session);
         int score = grade.Score!.Value;
         bool mastered = grade.Mastered!.Value;

@@ -31,9 +31,11 @@ public static class ProcessPolicy
         if (p.Pid <= 4 || p.SessionId == 0 || p.Pid == selfPid) return null;
         if (p.ImagePath is not null && paths.IsProtected(p.ImagePath)) return null;
         if (!rules.AppliesToAccount(p.SessionUser, p.SessionUserIsAdmin)) return null;
-        // The installed Novrin Study (exact path) is a study program whatever the lists say; a copy elsewhere is not.
-        if (p.ImagePath is not null && paths.IsInstalledStudy(p.ImagePath)) return AppCategory.Study;
-        return CategoryOf(p, rules, paths, exeInfo);
+        var category = CategoryOf(p, rules, paths, exeInfo);
+        // The installed Novrin Study (exact path) is a study program whatever the lists say, unless the parent blocked it;
+        // a copy elsewhere is not.
+        if (category != AppCategory.Blocked && p.ImagePath is not null && paths.IsInstalledStudy(p.ImagePath)) return AppCategory.Study;
+        return category;
     }
 
     /// <summary>

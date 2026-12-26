@@ -286,6 +286,18 @@ public sealed class SelfUpdateTests : IDisposable
     }
 
     [Fact]
+    public void NovrinStudyRunningFromAnOlderVersionFolderIsStale()
+    {
+        var current = Path.Combine(_dir, "v0.2.2");
+        Assert.True(IsStaleStudy(Path.Combine(_dir, "v0.2.1", "study", "Novrin.Study.exe"), _dir, current));
+        Assert.True(IsStaleStudy(Path.Combine(_dir, "Study", "Novrin.Study.exe"), _dir, current));
+        Assert.False(IsStaleStudy(Path.Combine(current, "study", "Novrin.Study.exe"), _dir, current));
+        // Outside the install, or unreadable: left alone.
+        Assert.False(IsStaleStudy(Path.Combine(Path.GetTempPath(), "Novrin.Study.exe"), _dir, current));
+        Assert.False(IsStaleStudy(null, _dir, current));
+    }
+
+    [Fact]
     public void OldVersionFolderIsInUseWhileANovrinProgramRunsFromIt()
     {
         var dir = Path.Combine(_dir, "v0.2.1");

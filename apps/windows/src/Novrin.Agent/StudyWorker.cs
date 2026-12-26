@@ -20,6 +20,8 @@ public sealed class StudyWorker(AgentHost host, ILogger<StudyWorker> log) : Back
     public static readonly TimeSpan RefusalLogInterval = TimeSpan.FromMinutes(1);
 
     private int _open;
+    /// <summary>At most <see cref="StudyProtocol.MaxConcurrentClients"/> clients are served at once; the next connection waits for a slot.</summary>
+    private readonly SemaphoreSlim _slots = new(StudyProtocol.MaxConcurrentClients);
     private long _lastRefusalLog = long.MinValue;
     private int _refusedSinceLog;
 
@@ -63,13 +65,15 @@ public sealed class StudyWorker(AgentHost host, ILogger<StudyWorker> log) : Back
                     continue;
                 }
 
+                await _slots.WaitAsync(ct);
                 try
                 {
                     await listening.WaitForConnectionAsync(ct);
                 }
-                catch (OperationCanceledException) { break; }
+                catch (OperationCanceledException) { _slots.Release(); break; }
                 catch (Exception ex)
                 {
+                    _slots.Release();
                     log.LogError(ex, "Study pipe server error");
                     Close(listening);
                     listening = null;
@@ -161,6 +165,7 @@ public sealed class StudyWorker(AgentHost host, ILogger<StudyWorker> log) : Back
         finally
         {
             Close(server);
+            _slots.Release();
         }
     }
 }

@@ -422,11 +422,11 @@ public static class Updater
         key?.DeleteValue(TrayValue, throwOnMissingValue: false);
     }
 
-    /// <summary>The programs of the running Novrin.Agent and Novrin.Tray processes; null where one cannot be read.</summary>
+    /// <summary>The programs of the running Novrin.Agent, Novrin.Tray and Novrin.Study processes; null where one cannot be read.</summary>
     private static List<string?> RunningNovrinPrograms()
     {
         var exes = new List<string?>();
-        foreach (var name in new[] { "Novrin.Agent", "Novrin.Tray" })
+        foreach (var name in new[] { "Novrin.Agent", "Novrin.Tray", "Novrin.Study" })
             foreach (var p in Process.GetProcessesByName(name))
                 using (p) exes.Add(Native.ImagePath(p.Id));
         return exes;
@@ -443,6 +443,7 @@ public static class Updater
         // every version folder.
         if (SelfUpdate.ImageExe(oldImage) is not { } oldExe || Path.GetDirectoryName(Path.GetDirectoryName(oldExe)) is not { } previous)
         { log(LogLevel.Warning, $"cannot read the previous program from {oldImage}; old version folders kept"); return; }
+        CloseStaleStudy(root, newDir, log);
         var running = RunningNovrinPrograms();
         foreach (var dir in Directory.EnumerateDirectories(root, "v*"))
         {
@@ -452,6 +453,19 @@ public static class Updater
             if (SelfUpdate.InUse(dir, running)) { log(LogLevel.Information, $"{dir} kept: a Novrin program may still run from it"); continue; }
             TryDelete(dir, log);
         }
+    }
+
+    /// <summary>Closes Novrin Study processes left running from an older version folder (<see cref="SelfUpdate.IsStaleStudy"/>), so their folders can be removed.</summary>
+    private static void CloseStaleStudy(string root, string newDir, Action<LogLevel, string> log)
+    {
+        foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(StudyProtocol.StudyFileName)))
+            using (p)
+            {
+                var image = Native.ImagePath(p.Id);
+                if (!SelfUpdate.IsStaleStudy(image, root, newDir)) continue;
+                try { p.Kill(); p.WaitForExit(5000); log(LogLevel.Information, $"closed Novrin Study running from {image}"); }
+                catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { log(LogLevel.Warning, $"could not close Novrin Study ({image}): {ex.Message}"); }
+            }
     }
 
     private static void TryDelete(string dir, Action<LogLevel, string> log)
