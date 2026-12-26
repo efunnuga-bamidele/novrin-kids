@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 4,
+  "ord": 1,
+  "topic_title": "Fractions: types and meaning",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Meaning of a fraction",
+      "body": "# Meaning of a fraction\n\n## Before you start\n\n1. 24 ÷ 4 = ?\n2. What is the HCF of 6 and 9?\n\n## What is a fraction?\n\nA **fraction** is a part of a whole that has been divided into **equal** parts.\n\nEmeka cuts an orange into 4 equal parts and eats 1 part. He has eaten **one quarter** of the orange, written **1/4**.\n\n## The two parts of a fraction\n\nIn the fraction 3/4:\n\n- The **bottom** number, 4, is the **denominator**. It tells you how many equal parts the whole is divided into.\n- The **top** number, 3, is the **numerator**. It tells you how many of those parts you are talking about.\n\n**Remember:** the parts must be **equal**. If you cut a loaf of bread into 4 pieces of different sizes, one piece is not 1/4 of the loaf.\n\n## Reading fractions\n\n| Fraction | We say |\n|---|---|\n| 1/2 | one half |\n| 1/3 | one third |\n| 1/4 | one quarter (or one fourth) |\n| 3/4 | three quarters |\n| 2/5 | two fifths |\n| 5/8 | five eighths |\n\n## A fraction of a group\n\nFractions can also describe part of a group. In a class of 8 pupils, 3 are girls. The girls are **3/8** of the class, and the boys are **5/8** of the class.\n\n## A fraction of an amount\n\nTo find a fraction of an amount: **divide by the denominator, then multiply by the numerator.**\n\n- 1/4 of ₦200: 200 ÷ 4 = **₦50**\n- 3/4 of ₦200: 200 ÷ 4 = 50, then 50 × 3 = **₦150**\n\n## Answers to Before you start\n\n1. 6. 2. 3."
+    },
+    {
+      "ord": 2,
+      "title": "Proper, improper and mixed fractions",
+      "body": "# Proper, improper and mixed fractions\n\n## Before you start\n\n1. In the fraction 3/7, which number is the numerator?\n2. A cake is cut into 8 equal pieces and Tunde eats 3 of them. What fraction of the cake did he eat?\n\n## Proper fractions\n\nIn a **proper fraction**, the numerator is **smaller** than the denominator. A proper fraction is **less than 1** whole.\n\nExamples: 1/2, 3/4, 5/9, 11/12\n\n## Improper fractions\n\nIn an **improper fraction**, the numerator is **equal to or bigger than** the denominator. An improper fraction is **equal to 1 or more than 1** whole.\n\nExamples: 4/4, 7/4, 9/2, 13/5\n\nThink of it like this: 7/4 means 7 quarters. 4 quarters make 1 whole orange, so 7 quarters is more than one orange.\n\n## Mixed fractions (mixed numbers)\n\nA **mixed fraction** has a **whole number and a proper fraction** together.\n\nExamples: 1 3/4 (one and three quarters), 2 1/2 (two and a half), 5 2/3 (five and two thirds)\n\nIn this app we write a mixed fraction with a space between the whole number and the fraction: 2 1/2 means \"two and a half\".\n\n## Sorting fractions\n\n| Fraction | Type | Why |\n|---|---|---|\n| 5/9 | Proper | 5 is smaller than 9 |\n| 11/4 | Improper | 11 is bigger than 4 |\n| 7/7 | Improper | 7 is equal to 7 (it equals 1) |\n| 3 2/5 | Mixed | whole number 3 and proper fraction 2/5 |\n\n## Answers to Before you start\n\n1. 3. 2. 3/8."
+    },
+    {
+      "ord": 3,
+      "title": "Converting between improper and mixed fractions",
+      "body": "# Converting between improper and mixed fractions\n\n## Before you start\n\n1. Is 9/4 a proper or an improper fraction?\n2. 23 ÷ 5 = ? remainder ?\n\n## Improper fraction to mixed fraction\n\n**Divide the numerator by the denominator.**\n\n- The answer (quotient) is the **whole number**.\n- The remainder is the **new numerator**.\n- The **denominator stays the same**.\n\n**Example:** change 17/5 to a mixed fraction.\n17 ÷ 5 = 3 remainder 2. So **17/5 = 3 2/5**.\n\n**Example:** change 9/4 to a mixed fraction.\n9 ÷ 4 = 2 remainder 1. So **9/4 = 2 1/4**.\n\n## Mixed fraction to improper fraction\n\n**Multiply the whole number by the denominator, then add the numerator.** Put the answer over the same denominator.\n\n**Example:** change 4 3/8 to an improper fraction.\n4 × 8 = 32, then 32 + 3 = 35. So **4 3/8 = 35/8**.\n\n**Example:** change 2 1/3 to an improper fraction.\n2 × 3 = 6, then 6 + 1 = 7. So **2 1/3 = 7/3**.\n\n## Check your answer\n\nConvert back the other way. 35/8: 35 ÷ 8 = 4 remainder 3, which gives 4 3/8. It matches.\n\n**Common mistakes:**\n\n- Changing the denominator. The denominator never changes.\n- Multiplying the whole number by the numerator instead of the denominator. In 4 3/8, use 4 × 8, not 4 × 3.\n\n## Answers to Before you start\n\n1. Improper (9 is bigger than 4). 2. 4 remainder 3."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Change 7/2 to a mixed fraction.\n2. Change 1 3/4 to an improper fraction.\n\n## Example 1: meaning of a fraction\n\nA loaf of bread is cut into 10 equal slices. Ngozi eats 3 slices and her brother eats 2 slices.\n\n**(a) What fraction did Ngozi eat?** 3 slices out of 10: **3/10**.\n**(b) What fraction did they eat altogether?** 3 + 2 = 5 slices out of 10: **5/10**.\n**(c) What fraction is left?** 10 − 5 = 5 slices: **5/10**. (Next week you will see that 5/10 is the same as 1/2.)\n\n## Example 2: types of fractions\n\nSort these fractions: 5/9, 11/4, 7/7, 3 2/5, 12/13.\n\n- **Proper:** 5/9 and 12/13 (top smaller than bottom)\n- **Improper:** 11/4 and 7/7 (top bigger than or equal to bottom)\n- **Mixed:** 3 2/5 (whole number and a proper fraction)\n\n## Example 3: improper to mixed\n\nChange 29/6 to a mixed fraction.\n\n**Step 1:** 29 ÷ 6 = 4 remainder 5 (because 6 × 4 = 24 and 29 − 24 = 5).\n**Step 2:** whole number 4, numerator 5, denominator 6.\n**Answer:** 29/6 = **4 5/6**. Check: 4 × 6 + 5 = 29.\n\n## Example 4: mixed to improper\n\nChange 5 3/7 to an improper fraction.\n\n**Step 1:** 5 × 7 = 35.\n**Step 2:** 35 + 3 = 38.\n**Answer:** 5 3/7 = **38/7**. Check: 38 ÷ 7 = 5 remainder 3.\n\n## Example 5: fraction of an amount\n\nAisha has ₦1,200. She spends 3/4 of it on jollof rice for her friends. How much does she spend, and how much is left?\n\n**Step 1:** 1,200 ÷ 4 = 300 (this is 1/4).\n**Step 2:** 300 × 3 = **₦900** spent.\n**Step 3:** 1,200 − 900 = **₦300** left.\n\n## Example 6: a word problem\n\nMama Tunde has 17 bottles of palm oil. Each bottle holds 1/4 litre. How many litres is that, as a mixed fraction?\n\n17 quarters = 17/4. 17 ÷ 4 = 4 remainder 1. **Answer: 4 1/4 litres.**\n\n## Answers to Before you start\n\n1. 3 1/2. 2. 7/4."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In the fraction 5/8, what is the denominator?",
+      "options": [
+        "A 5",
+        "B 8",
+        "C 13",
+        "D 3"
+      ],
+      "answer": "B",
+      "explanation": "The denominator is the bottom number. In 5/8 it is 8. (5 is the numerator.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "An orange is cut into 6 equal parts. Fatima eats 1 part. What fraction of the orange did she eat?",
+      "options": [
+        "A 1/6",
+        "B 6/1",
+        "C 5/6",
+        "D 1/5"
+      ],
+      "answer": "A",
+      "explanation": "The orange has 6 equal parts (denominator 6) and she ate 1 part (numerator 1). So she ate 1/6. (5/6 is the part that is left.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a proper fraction?",
+      "options": [
+        "A 9/7",
+        "B 4/4",
+        "C 3/10",
+        "D 2 1/2"
+      ],
+      "answer": "C",
+      "explanation": "In a proper fraction the numerator is smaller than the denominator. In 3/10, 3 is smaller than 10. 9/7 and 4/4 are improper; 2 1/2 is mixed.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is an improper fraction?",
+      "options": [
+        "A 2/3",
+        "B 1 1/4",
+        "C 5/6",
+        "D 11/8"
+      ],
+      "answer": "D",
+      "explanation": "In an improper fraction the numerator is equal to or bigger than the denominator. In 11/8, 11 is bigger than 8.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Change 13/4 to a mixed fraction.",
+      "options": [
+        "A 4 1/4",
+        "B 3 1/4",
+        "C 1 3/4",
+        "D 3 1/3"
+      ],
+      "answer": "B",
+      "explanation": "13 ÷ 4 = 3 remainder 1. The whole number is 3, the new numerator is 1 and the denominator stays 4. So 13/4 = 3 1/4.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 2 5/6 to an improper fraction.",
+      "options": [
+        "A 16/6",
+        "B 7/6",
+        "C 17/6",
+        "D 10/6"
+      ],
+      "answer": "C",
+      "explanation": "Multiply the whole number by the denominator: 2 × 6 = 12. Add the numerator: 12 + 5 = 17. Keep the denominator: 17/6.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "There are 35 pupils in JSS1A and 16 of them are girls. What fraction of the class are boys?",
+      "options": [
+        "A 16/35",
+        "B 19/35",
+        "C 19/16",
+        "D 16/19"
+      ],
+      "answer": "B",
+      "explanation": "Boys = 35 − 16 = 19. The whole class is 35, so the boys are 19/35. (16/35 is the fraction of girls.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is 3/5 of ₦2,000?",
+      "options": [
+        "A ₦1,200",
+        "B ₦400",
+        "C ₦3,333",
+        "D ₦600"
+      ],
+      "answer": "A",
+      "explanation": "Divide by the denominator: 2,000 ÷ 5 = 400 (this is 1/5). Multiply by the numerator: 400 × 3 = ₦1,200.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which mixed fraction is equal to 31/7?",
+      "options": [
+        "A 3 4/7",
+        "B 4 1/7",
+        "C 7 3/4",
+        "D 4 3/7"
+      ],
+      "answer": "D",
+      "explanation": "31 ÷ 7 = 4 remainder 3 (because 7 × 4 = 28 and 31 − 28 = 3). So 31/7 = 4 3/7.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In which list is every fraction greater than 1?",
+      "options": [
+        "A 5/4, 9/10, 7/3",
+        "B 4/4, 7/2, 3/8",
+        "C 6/5, 8/3, 2 1/4",
+        "D 1/9, 9/1, 10/9"
+      ],
+      "answer": "C",
+      "explanation": "A fraction is greater than 1 when the numerator is bigger than the denominator, or when it is a mixed fraction. 6/5, 8/3 and 2 1/4 are all greater than 1. The other lists contain 9/10, 4/4 (equal to 1, not greater), 3/8 or 1/9.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Mama Ngozi used 19 quarter-cups (1/4 cup each) of rice to cook jollof. How many cups is that?",
+      "options": [
+        "A 4 3/4",
+        "B 3 3/4",
+        "C 4 1/4",
+        "D 5 1/4"
+      ],
+      "answer": "A",
+      "explanation": "19 quarters = 19/4. 19 ÷ 4 = 4 remainder 3. So it is 4 3/4 cups.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which improper fraction is equal to 6 2/3?",
+      "options": [
+        "A 12/3",
+        "B 8/3",
+        "C 18/3",
+        "D 20/3"
+      ],
+      "answer": "D",
+      "explanation": "6 × 3 = 18, then 18 + 2 = 20. So 6 2/3 = 20/3. (12/3 comes from 6 × 2, 8/3 from 6 + 2, and 18/3 forgets to add the 2.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Sort these fractions into proper, improper and mixed fractions:\n\n7/9, 15/4, 1 1/2, 8/8, 2/11, 5 3/10",
+      "answer": "Proper: 7/9, 2/11\nImproper: 15/4, 8/8\nMixed: 1 1/2, 5 3/10",
+      "explanation": "Proper fractions have a numerator smaller than the denominator: 7/9 and 2/11.\n\nImproper fractions have a numerator equal to or bigger than the denominator: 15/4 and 8/8 (8/8 equals 1).\n\nMixed fractions have a whole number and a proper fraction: 1 1/2 and 5 3/10.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Change 47/6 to a mixed fraction.\n(b) Change 7 4/9 to an improper fraction.",
+      "answer": "(a) 7 5/6\n(b) 67/9",
+      "explanation": "(a) 47 ÷ 6 = 7 remainder 5 (6 × 7 = 42 and 47 − 42 = 5). So 47/6 = 7 5/6.\n\n(b) 7 × 9 = 63, then 63 + 4 = 67. So 7 4/9 = 67/9.\n\nCheck (b): 67 ÷ 9 = 7 remainder 4.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Tunde had ₦4,800. He spent 3/8 of it on a football.\n\n(a) How much did the football cost?\n(b) What fraction of his money is left?\n(c) How much money is left?",
+      "answer": "(a) ₦1,800\n(b) 5/8\n(c) ₦3,000",
+      "explanation": "(a) 4,800 ÷ 8 = 600 (this is 1/8). 600 × 3 = ₦1,800.\n\n(b) He spent 3 of the 8 equal parts, so 8 − 3 = 5 parts are left: 5/8.\n\n(c) 600 × 5 = ₦3,000. Check: 1,800 + 3,000 = 4,800.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "The top number of a fraction is called the",
+      "options": [
+        "A denominator",
+        "B numerator",
+        "C quotient",
+        "D remainder"
+      ],
+      "answer": "B",
+      "explanation": "The top number is the numerator. The bottom number is the denominator.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A mixed fraction is made up of",
+      "options": [
+        "A a whole number and a proper fraction",
+        "B a fraction whose top is bigger than its bottom",
+        "C a fraction that is less than 1",
+        "D a whole number only"
+      ],
+      "answer": "A",
+      "explanation": "A mixed fraction such as 2 1/2 has a whole number (2) and a proper fraction (1/2). A fraction whose top is bigger than its bottom is an improper fraction.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde wrote four fractions on the board. Which one is an improper fraction?",
+      "options": [
+        "A 3/8",
+        "B 1 2/5",
+        "C 12/7",
+        "D 6/11"
+      ],
+      "answer": "C",
+      "explanation": "In 12/7 the numerator (12) is bigger than the denominator (7), so it is improper. 3/8 and 6/11 are proper; 1 2/5 is mixed.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A cake is cut into 12 equal pieces and 5 pieces are eaten. What fraction of the cake is left?",
+      "options": [
+        "A 5/12",
+        "B 12/7",
+        "C 5/7",
+        "D 7/12"
+      ],
+      "answer": "D",
+      "explanation": "Pieces left = 12 − 5 = 7. The whole cake has 12 pieces, so 7/12 is left. (5/12 is the part eaten.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Change 22/5 to a mixed fraction.",
+      "options": [
+        "A 4 2/5",
+        "B 2 4/5",
+        "C 5 2/4",
+        "D 4 1/5"
+      ],
+      "answer": "A",
+      "explanation": "22 ÷ 5 = 4 remainder 2. So 22/5 = 4 2/5.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 3 3/4 to an improper fraction.",
+      "options": [
+        "A 13/4",
+        "B 9/4",
+        "C 6/4",
+        "D 15/4"
+      ],
+      "answer": "D",
+      "explanation": "3 × 4 = 12, then 12 + 3 = 15. So 3 3/4 = 15/4. (13/4 comes from 3 × 3 + 4, which uses the wrong numbers.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is 2/5 of 45 oranges?",
+      "options": [
+        "A 9",
+        "B 18",
+        "C 27",
+        "D 90"
+      ],
+      "answer": "B",
+      "explanation": "45 ÷ 5 = 9 (this is 1/5). 9 × 2 = 18 oranges. (27 is 3/5 of 45.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these fractions is equal to 1?",
+      "options": [
+        "A 9/9",
+        "B 9/10",
+        "C 1/9",
+        "D 10/9"
+      ],
+      "answer": "A",
+      "explanation": "When the numerator and denominator are the same, the fraction equals 1 whole: 9/9 = 1.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 41/9 to a mixed fraction.",
+      "options": [
+        "A 5 4/9",
+        "B 4 4/9",
+        "C 4 5/9",
+        "D 9 4/5"
+      ],
+      "answer": "C",
+      "explanation": "41 ÷ 9 = 4 remainder 5 (9 × 4 = 36 and 41 − 36 = 5). So 41/9 = 4 5/9.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these improper fractions is greater than 3?",
+      "options": [
+        "A 11/4",
+        "B 9/3",
+        "C 5/2",
+        "D 7/2"
+      ],
+      "answer": "D",
+      "explanation": "Change each to a mixed fraction or whole number: 11/4 = 2 3/4, 9/3 = 3 (equal to 3, not greater), 5/2 = 2 1/2, 7/2 = 3 1/2. Only 7/2 is greater than 3.",
+      "difficulty": 3
+    }
+  ]
+}

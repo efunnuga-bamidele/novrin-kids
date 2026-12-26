@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 5,
+  "ord": 1,
+  "topic_title": "Equivalent fractions",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Finding equivalent fractions",
+      "body": "# Finding equivalent fractions\n\n## Before you start\n\n1. What is the HCF of 12 and 18?\n2. Change 7/3 to a mixed fraction.\n\n## What are equivalent fractions?\n\n**Equivalent fractions** are fractions that look different but have the **same value**.\n\nCut a loaf of bread into 2 equal parts and take 1: you have 1/2 of the loaf. Cut the same loaf into 4 equal parts and take 2: you still have half the loaf. So **1/2 = 2/4**. Cut it into 8 parts and take 4: again half. So **1/2 = 2/4 = 4/8**.\n\n## The rule\n\n**Multiply (or divide) the numerator and the denominator by the same number.** The value does not change.\n\n- 1/2 = (1 × 3)/(2 × 3) = **3/6**\n- 2/3 = (2 × 4)/(3 × 4) = **8/12**\n- 10/15 = (10 ÷ 5)/(15 ÷ 5) = **2/3**\n\n**Never add** the same number to the top and bottom. 1/2 is not equal to (1 + 1)/(2 + 1) = 2/3.\n\n## Finding a missing number\n\n**Example:** 3/4 = ?/20\n**Step 1:** what was 4 multiplied by to get 20? 4 × 5 = 20.\n**Step 2:** do the same to the top: 3 × 5 = 15. So **3/4 = 15/20**.\n\n**Example:** 6/9 = 2/?\n**Step 1:** 6 ÷ 3 = 2, so we divided by 3.\n**Step 2:** 9 ÷ 3 = 3. So **6/9 = 2/3**.\n\n## Answers to Before you start\n\n1. 6. 2. 2 1/3."
+    },
+    {
+      "ord": 2,
+      "title": "Lowest terms and checking equivalent fractions",
+      "body": "# Lowest terms and checking equivalent fractions\n\n## Before you start\n\n1. Fill in the missing number: 1/3 = ?/6\n2. What are the common factors of 8 and 12?\n\n## Lowest terms (simplest form)\n\nA fraction is in its **lowest terms** when no number except 1 divides both the numerator and the denominator.\n\nTo reduce a fraction to lowest terms, **divide the top and bottom by their HCF**.\n\n**Example:** reduce 18/24. HCF of 18 and 24 is 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4. So **18/24 = 3/4**.\n\nIf you cannot find the HCF straight away, divide in small steps:\n18/24 → (÷ 2) → 9/12 → (÷ 3) → **3/4**. You get the same answer.\n\n## Are two fractions equivalent?\n\n**Method 1: reduce both to lowest terms.** If you get the same fraction, they are equivalent.\n4/10 = 2/5 and 6/15 = 2/5. So 4/10 and 6/15 are equivalent.\n\n**Method 2: cross-multiply.** Work out top of the first × bottom of the second, and bottom of the first × top of the second. If the answers are equal, the fractions are equivalent.\n4/10 and 6/15: 4 × 15 = 60 and 10 × 6 = 60. Equal, so they are equivalent.\n3/4 and 9/16: 3 × 16 = 48 and 4 × 9 = 36. Not equal, so they are **not** equivalent.\n\n## Answers to Before you start\n\n1. 2. 2. 1, 2 and 4."
+    },
+    {
+      "ord": 3,
+      "title": "Equivalent fractions in the market and in word problems",
+      "body": "# Equivalent fractions in the market and in word problems\n\n## Before you start\n\n1. Write 6/8 in its lowest terms.\n2. What is 1/4 of 40?\n\n## Commodities in the market\n\nTraders often sell goods in parts of a bag, a crate or a dozen. Equivalent fractions help us see when two amounts are the same.\n\n**A crate of eggs holds 30 eggs.**\n\n| Part of a crate | Eggs | Same as |\n|---|---|---|\n| 1/2 crate | 15 eggs | 15/30 of the crate |\n| 1/3 crate | 10 eggs | 10/30 of the crate |\n| 1/5 crate | 6 eggs | 6/30 of the crate |\n\n**A 50 kg bag of rice:**\n\n- 1/2 bag = 25 kg = 25/50 of the bag\n- 1/5 bag = 10 kg = 10/50 of the bag\n- 2/5 bag = 20 kg = 20/50 of the bag\n\n**A dozen is 12.** 1/4 of a dozen = 3 = 3/12 of the dozen; 1/3 of a dozen = 4 = 4/12 of the dozen.\n\nSo if Tunde buys 1/2 of a bag of garri and Aisha buys 2/4 of the same size bag, they bought the **same amount**.\n\n**Price:** if a full crate of eggs costs ₦6,000, then 1/2 crate and 15/30 crate both cost 6,000 ÷ 2 = ₦3,000.\n\n## Word problems\n\n**Comparing scores:** Emeka scored 18 out of 24 in a test and Chidi scored 15 out of 20. Who did better?\n\n- Emeka: 18/24. HCF is 6, so 18/24 = 3/4.\n- Chidi: 15/20. HCF is 5, so 15/20 = 3/4.\n\nBoth scores equal 3/4, so **they did equally well**.\n\n**Who ate more?** Ngozi ate 2/8 of a cake and Fatima ate 1/4 of the same cake. 2/8 = 1/4, so they ate **the same amount**.\n\n**Steps for word problems:**\n\n1. Write each amount as a fraction.\n2. Reduce each fraction to lowest terms (or make the denominators the same).\n3. Compare and answer the question in a sentence.\n\n## Answers to Before you start\n\n1. 3/4. 2. 10."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Reduce 15/20 to its lowest terms.\n2. Fill in the missing number: 2/5 = ?/25\n\n## Example 1\n\nWrite three fractions equivalent to 2/3.\n\nMultiply top and bottom by 2, 3 and 4:\n- (2 × 2)/(3 × 2) = **4/6**\n- (2 × 3)/(3 × 3) = **6/9**\n- (2 × 4)/(3 × 4) = **8/12**\n\n## Example 2\n\nFind the missing number: 5/6 = 35/?\n\n**Step 1:** 5 × 7 = 35, so the top was multiplied by 7.\n**Step 2:** 6 × 7 = 42. **Answer: 5/6 = 35/42.**\n\n## Example 3\n\nReduce 36/48 to its lowest terms.\n\n**Step 1:** HCF of 36 and 48 is 12 (36 = 2 × 2 × 3 × 3, 48 = 2 × 2 × 2 × 2 × 3, shared 2 × 2 × 3 = 12).\n**Step 2:** 36 ÷ 12 = 3 and 48 ÷ 12 = 4. **Answer: 3/4.**\n\n## Example 4\n\nAre 4/10 and 6/15 equivalent?\n\n4/10 = 2/5 (÷ 2) and 6/15 = 2/5 (÷ 3). Both equal 2/5, so **yes**.\nCross-multiply check: 4 × 15 = 60 and 10 × 6 = 60. Equal.\n\n## Example 5: market\n\nIn Kano market, Musa buys 1/5 of a 50 kg bag of beans and Bello buys 10/50 of the same bag. Who bought more?\n\n- Musa: 50 ÷ 5 = **10 kg**.\n- Bello: 10/50 of 50 kg = **10 kg**.\n\n1/5 = 10/50, so **they bought the same amount**.\n\n## Example 6: test score\n\nAisha got 21 out of 28 marks in a test. Write her score as a fraction in lowest terms.\n\n21/28. HCF of 21 and 28 is 7. 21 ÷ 7 = 3 and 28 ÷ 7 = 4. **Answer: 3/4.**\n\n## Answers to Before you start\n\n1. 3/4. 2. 10."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which fraction is equivalent to 1/2?",
+      "options": [
+        "A 2/3",
+        "B 3/6",
+        "C 1/4",
+        "D 2/1"
+      ],
+      "answer": "B",
+      "explanation": "Multiply top and bottom of 1/2 by 3: (1 × 3)/(2 × 3) = 3/6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Fill in the missing number: 1/4 = ?/12",
+      "options": [
+        "A 3",
+        "B 4",
+        "C 8",
+        "D 9"
+      ],
+      "answer": "A",
+      "explanation": "4 × 3 = 12, so multiply the top by 3 as well: 1 × 3 = 3. So 1/4 = 3/12. (9 comes from adding 8 to the top instead of multiplying.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Reduce 10/15 to its lowest terms.",
+      "options": [
+        "A 5/3",
+        "B 1/5",
+        "C 2/3",
+        "D 2/5"
+      ],
+      "answer": "C",
+      "explanation": "The HCF of 10 and 15 is 5. 10 ÷ 5 = 2 and 15 ÷ 5 = 3. So 10/15 = 2/3.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which fraction is NOT equivalent to 2/5?",
+      "options": [
+        "A 4/10",
+        "B 6/15",
+        "C 8/20",
+        "D 6/10"
+      ],
+      "answer": "D",
+      "explanation": "4/10, 6/15 and 8/20 all reduce to 2/5. But 6/10 reduces to 3/5 (divide by 2), so it is not equivalent to 2/5.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is 18/24 in its lowest terms?",
+      "options": [
+        "A 9/12",
+        "B 6/8",
+        "C 2/3",
+        "D 3/4"
+      ],
+      "answer": "D",
+      "explanation": "The HCF of 18 and 24 is 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4, so 18/24 = 3/4. 9/12 and 6/8 are equal to 3/4 but they are not in lowest terms, because they can still be divided by 3 and 2.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fill in the missing number: 3/7 = 15/?",
+      "options": [
+        "A 19",
+        "B 35",
+        "C 21",
+        "D 45"
+      ],
+      "answer": "B",
+      "explanation": "3 × 5 = 15, so the top was multiplied by 5. Do the same to the bottom: 7 × 5 = 35. (19 comes from adding 12 instead of multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which pair of fractions are equivalent?",
+      "options": [
+        "A 3/4 and 9/16",
+        "B 2/3 and 10/15",
+        "C 5/8 and 8/5",
+        "D 4/9 and 8/27"
+      ],
+      "answer": "B",
+      "explanation": "Cross-multiply 2/3 and 10/15: 2 × 15 = 30 and 3 × 10 = 30, so they are equivalent. For 3/4 and 9/16: 3 × 16 = 48 but 4 × 9 = 36, not equal. For 4/9 and 8/27: 4 × 27 = 108 but 9 × 8 = 72, not equal.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A crate holds 30 eggs. Aisha buys 1/3 of a crate. How many eggs does she buy?",
+      "options": [
+        "A 3",
+        "B 20",
+        "C 10",
+        "D 90"
+      ],
+      "answer": "C",
+      "explanation": "1/3 of 30 = 30 ÷ 3 = 10 eggs. So 1/3 of the crate is the same as 10/30. (20 eggs would be 2/3 of the crate.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fill in the missing number: 4/? = 20/45",
+      "options": [
+        "A 9",
+        "B 5",
+        "C 41",
+        "D 11"
+      ],
+      "answer": "A",
+      "explanation": "20 ÷ 5 = 4, so the top was divided by 5. Do the same to the bottom: 45 ÷ 5 = 9. So 4/9 = 20/45.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka scored 16 out of 20 in Mathematics and 20 out of 25 in English. Which statement is true?",
+      "options": [
+        "A He did better in Mathematics",
+        "B He did better in English",
+        "C He did equally well in both",
+        "D It is impossible to compare"
+      ],
+      "answer": "C",
+      "explanation": "Mathematics: 16/20. HCF is 4, so 16/20 = 4/5. English: 20/25. HCF is 5, so 20/25 = 4/5. Both scores equal 4/5, so he did equally well in both.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde buys 2/5 of a 50 kg bag of rice. How many kilograms does he buy?",
+      "options": [
+        "A 20 kg",
+        "B 10 kg",
+        "C 25 kg",
+        "D 40 kg"
+      ],
+      "answer": "A",
+      "explanation": "50 ÷ 5 = 10 kg (this is 1/5). 10 × 2 = 20 kg. So 2/5 of the bag = 20/50 of the bag = 20 kg.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi ate 3/12 of a cake and Fatima ate 2/8 of the same cake. Which statement is correct?",
+      "options": [
+        "A Ngozi ate more",
+        "B Fatima ate more",
+        "C Together they ate 5/20 of the cake",
+        "D They ate the same amount"
+      ],
+      "answer": "D",
+      "explanation": "3/12 = 1/4 (divide by 3) and 2/8 = 1/4 (divide by 2). So they ate the same amount. Together, two quarters make a half, so they ate 1/2, not 5/20; you must not add the tops and the bottoms.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Write four fractions that are equivalent to 3/5.",
+      "answer": "For example: 6/10, 9/15, 12/20, 15/25",
+      "explanation": "Multiply the top and bottom of 3/5 by the same number:\n\n- × 2: 6/10\n- × 3: 9/15\n- × 4: 12/20\n- × 5: 15/25\n\nAny fraction made this way is correct, for example 30/50.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Reduce each fraction to its lowest terms. Show your working.\n\n(a) 24/36\n(b) 45/60",
+      "answer": "(a) 2/3\n(b) 3/4",
+      "explanation": "(a) The HCF of 24 and 36 is 12. 24 ÷ 12 = 2 and 36 ÷ 12 = 3. So 24/36 = 2/3.\n\n(b) The HCF of 45 and 60 is 15. 45 ÷ 15 = 3 and 60 ÷ 15 = 4. So 45/60 = 3/4.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A trader has a crate of 30 eggs. She sells 1/2 of the crate to Ngozi and 1/5 of the crate to Tunde.\n\n(a) How many eggs did each of them buy?\n(b) What fraction of the crate is left? Give your answer in lowest terms.",
+      "answer": "(a) Ngozi: 15 eggs, Tunde: 6 eggs\n(b) 3/10",
+      "explanation": "(a) Ngozi: 30 ÷ 2 = 15 eggs. Tunde: 30 ÷ 5 = 6 eggs.\n\n(b) Eggs sold = 15 + 6 = 21. Eggs left = 30 − 21 = 9. As a fraction of the crate: 9/30. The HCF of 9 and 30 is 3, so 9/30 = 3/10.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Equivalent fractions are fractions that",
+      "options": [
+        "A have the same numerator",
+        "B have the same value",
+        "C have the same denominator",
+        "D are improper"
+      ],
+      "answer": "B",
+      "explanation": "Equivalent fractions have the same value even though the numbers look different, for example 1/2 and 2/4.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Fill in the missing number: 2/3 = ?/9",
+      "options": [
+        "A 6",
+        "B 3",
+        "C 8",
+        "D 18"
+      ],
+      "answer": "A",
+      "explanation": "3 × 3 = 9, so multiply the top by 3 as well: 2 × 3 = 6. So 2/3 = 6/9. (8 comes from adding 6 to the top instead of multiplying.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Reduce 12/16 to its lowest terms.",
+      "options": [
+        "A 6/8",
+        "B 4/3",
+        "C 3/4",
+        "D 2/4"
+      ],
+      "answer": "C",
+      "explanation": "The HCF of 12 and 16 is 4. 12 ÷ 4 = 3 and 16 ÷ 4 = 4. So 12/16 = 3/4. (6/8 is equal but not in lowest terms.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which fraction is equivalent to 5/6?",
+      "options": [
+        "A 10/18",
+        "B 15/18",
+        "C 6/5",
+        "D 25/36"
+      ],
+      "answer": "B",
+      "explanation": "Multiply top and bottom of 5/6 by 3: 15/18. (10/18 multiplies only the bottom by 3, and 25/36 multiplies top and bottom by different numbers.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fill in the missing number: 7/8 = 28/?",
+      "options": [
+        "A 29",
+        "B 56",
+        "C 35",
+        "D 32"
+      ],
+      "answer": "D",
+      "explanation": "7 × 4 = 28, so multiply the bottom by 4 as well: 8 × 4 = 32. (29 comes from adding 21 instead of multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is 30/45 in its lowest terms?",
+      "options": [
+        "A 6/9",
+        "B 10/15",
+        "C 2/3",
+        "D 3/2"
+      ],
+      "answer": "C",
+      "explanation": "The HCF of 30 and 45 is 15. 30 ÷ 15 = 2 and 45 ÷ 15 = 3. So 30/45 = 2/3. (6/9 and 10/15 are equal to 2/3 but not in lowest terms.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima buys 3/5 of a 25 kg bag of garri. How many kilograms does she buy?",
+      "options": [
+        "A 15 kg",
+        "B 5 kg",
+        "C 10 kg",
+        "D 20 kg"
+      ],
+      "answer": "A",
+      "explanation": "25 ÷ 5 = 5 kg (this is 1/5). 5 × 3 = 15 kg.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which fraction is NOT equivalent to 3/4?",
+      "options": [
+        "A 6/8",
+        "B 9/12",
+        "C 12/16",
+        "D 15/25"
+      ],
+      "answer": "D",
+      "explanation": "6/8, 9/12 and 12/16 all reduce to 3/4. 15/25 reduces to 3/5 (divide by 5), so it is not equivalent to 3/4.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi got 14 out of 20 marks in a quiz. What is his score as a fraction in lowest terms?",
+      "options": [
+        "A 2/5",
+        "B 3/5",
+        "C 7/10",
+        "D 10/7"
+      ],
+      "answer": "C",
+      "explanation": "14/20. The HCF of 14 and 20 is 2. 14 ÷ 2 = 7 and 20 ÷ 2 = 10. So 14/20 = 7/10.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde buys 1/6 of a crate of 30 eggs and Aisha buys 5/30 of a crate of 30 eggs. Which statement is true?",
+      "options": [
+        "A Each of them bought 5 eggs",
+        "B Tunde bought 6 eggs and Aisha bought 5 eggs",
+        "C Each of them bought 6 eggs",
+        "D Tunde bought 5 eggs and Aisha bought 25 eggs"
+      ],
+      "answer": "A",
+      "explanation": "A crate has 30 eggs. Tunde: 30 ÷ 6 = 5 eggs. Aisha: 5/30 of 30 = 5 eggs. 1/6 = 5/30, so each of them bought 5 eggs.",
+      "difficulty": 3
+    }
+  ]
+}

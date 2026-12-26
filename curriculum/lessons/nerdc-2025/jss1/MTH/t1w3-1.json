@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 3,
+  "ord": 1,
+  "topic_title": "LCM and HCF of whole numbers",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Multiples and factors",
+      "body": "# Multiples and factors\n\n## Before you start\n\n1. 6 × 7 = ?\n2. 48 ÷ 8 = ?\n\n## Multiples\n\nThe **multiples** of a number are the answers you get when you multiply it by 1, 2, 3, 4 and so on. They are the numbers in its times table.\n\n- Multiples of 4: 4, 8, 12, 16, 20, 24, 28, …\n- Multiples of 6: 6, 12, 18, 24, 30, 36, …\n\nThe list of multiples never ends.\n\n## Factors\n\nThe **factors** of a number are the whole numbers that divide into it **exactly**, with no remainder.\n\nFactors of 12: 1, 2, 3, 4, 6, 12\n\nA good way to find all the factors is to find **factor pairs** (two numbers that multiply to give the number):\n\n| Factor pair | Product |\n|---|---|\n| 1 × 12 | 12 |\n| 2 × 6 | 12 |\n| 3 × 4 | 12 |\n\nStop when the pairs start to repeat (4 × 3 is the same as 3 × 4).\n\n**Remember:**\n\n- 1 is a factor of every number.\n- Every number is a factor of itself.\n- A factor is never bigger than the number. A multiple is never smaller than the number.\n\n## Prime numbers\n\nA **prime number** has exactly two factors: 1 and itself.\n\nThe first prime numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …\n\n1 is **not** a prime number, because it has only one factor. You will learn more about primes later this term.\n\n## Common multiples and common factors\n\n**Common multiples** are multiples shared by two or more numbers.\nMultiples of 4: 4, 8, **12**, 16, 20, **24**, …\nMultiples of 6: 6, **12**, 18, **24**, 30, …\nCommon multiples of 4 and 6: 12, 24, 36, …\n\n**Common factors** are factors shared by two or more numbers.\nFactors of 12: **1**, **2**, 3, **4**, 6, 12\nFactors of 20: **1**, **2**, **4**, 5, 10, 20\nCommon factors of 12 and 20: 1, 2, 4\n\n## Answers to Before you start\n\n1. 42. 2. 6."
+    },
+    {
+      "ord": 2,
+      "title": "Finding LCM and HCF by inspection",
+      "body": "# Finding LCM and HCF by inspection\n\n## Before you start\n\n1. List the first five multiples of 3.\n2. Write all the factors of 10.\n\n## LCM: Lowest Common Multiple\n\nThe **LCM** of two or more numbers is the **smallest** number that is a multiple of all of them.\n\n**Method (listing):** list the multiples of each number until you find the first one they share.\n\n**Example:** Find the LCM of 4 and 6.\n\n- Multiples of 4: 4, 8, **12**, 16, …\n- Multiples of 6: 6, **12**, 18, …\n\nThe first common multiple is 12. **LCM = 12.**\n\n**Tip:** List the multiples of the **bigger** number first, and check each one to see if the smaller number divides into it. For 4 and 6: is 6 a multiple of 4? No. Is 12? Yes. So LCM = 12.\n\n## HCF: Highest Common Factor\n\nThe **HCF** of two or more numbers is the **biggest** number that is a factor of all of them. (Some books call it the GCF, Greatest Common Factor.)\n\n**Method (listing):** list all the factors of each number and pick the biggest one they share.\n\n**Example:** Find the HCF of 8 and 12.\n\n- Factors of 8: 1, 2, **4**, 8\n- Factors of 12: 1, 2, 3, **4**, 6, 12\n\nThe common factors are 1, 2 and 4. The highest is 4. **HCF = 4.**\n\n## Three numbers\n\nThe same idea works for three numbers.\n\n**Example:** LCM of 2, 3 and 4. Multiples of 4: 4, 8, **12**. Is 12 a multiple of 2? Yes. Of 3? Yes. **LCM = 12.**\n\n**Example:** HCF of 6, 9 and 15. Factors of 6: 1, 2, 3, 6. Factors of 9: 1, 3, 9. Factors of 15: 1, 3, 5, 15. **HCF = 3.**\n\n## Do not mix them up\n\n- **LCM** is always **bigger than or equal to** the biggest number.\n- **HCF** is always **smaller than or equal to** the smallest number.\n\nIf your LCM is smaller than one of the numbers, or your HCF is bigger than one of the numbers, check your work.\n\n## Answers to Before you start\n\n1. 3, 6, 9, 12, 15. 2. 1, 2, 5, 10."
+    },
+    {
+      "ord": 3,
+      "title": "Finding LCM and HCF by prime factors and by formula",
+      "body": "# Finding LCM and HCF by prime factors and by formula\n\n## Before you start\n\n1. What is the LCM of 4 and 6?\n2. What is the HCF of 8 and 12?\n\nListing works well for small numbers. For bigger numbers, use **prime factors**.\n\n## Step 1: Write each number as a product of prime factors\n\nKeep dividing by prime numbers (2, 3, 5, 7, …) until you reach 1.\n\n**24:** 24 ÷ 2 = 12, 12 ÷ 2 = 6, 6 ÷ 2 = 3, 3 ÷ 3 = 1. So **24 = 2 × 2 × 2 × 3**.\n\n**36:** 36 ÷ 2 = 18, 18 ÷ 2 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1. So **36 = 2 × 2 × 3 × 3**.\n\n## Step 2: HCF = multiply the primes they share\n\n24 = **2 × 2** × 2 × **3**\n36 = **2 × 2** × **3** × 3\n\nThey share two 2s and one 3. **HCF = 2 × 2 × 3 = 12.**\n\n## Step 3: LCM = multiply every prime the most times it appears in any one number\n\n- 2 appears three times in 24 (and only twice in 36), so take 2 × 2 × 2.\n- 3 appears twice in 36 (and only once in 24), so take 3 × 3.\n\n**LCM = 2 × 2 × 2 × 3 × 3 = 72.**\n\n## The division (ladder) method for LCM\n\nWrite the numbers in a row and divide by a prime that goes into at least one of them. Bring down any number that does not divide. Stop when every number is 1.\n\n**Example:** LCM of 12, 18 and 30.\n\n| Divide by | 12 | 18 | 30 |\n|---|---|---|---|\n| 2 | 6 | 9 | 15 |\n| 2 | 3 | 9 | 15 |\n| 3 | 1 | 3 | 5 |\n| 3 | 1 | 1 | 5 |\n| 5 | 1 | 1 | 1 |\n\n**LCM = 2 × 2 × 3 × 3 × 5 = 180.** (Multiply all the numbers in the \"Divide by\" column.)\n\nCheck: 180 ÷ 12 = 15, 180 ÷ 18 = 10, 180 ÷ 30 = 6. All exact.\n\n## The formula for two numbers\n\nFor **two** numbers only:\n\n**LCM × HCF = first number × second number**\n\nCheck with 24 and 36: LCM × HCF = 72 × 12 = 864, and 24 × 36 = 864. They are equal.\n\nThis formula helps you find a missing number. If you know the HCF, the LCM and one number:\n\n**Other number = (LCM × HCF) ÷ known number**\n\n**Example:** HCF = 6, LCM = 36, one number is 12. Other number = (36 × 6) ÷ 12 = 216 ÷ 12 = **18**.\n\n**Warning:** the formula does **not** work for three numbers.\n\n## Answers to Before you start\n\n1. 12. 2. 4."
+    },
+    {
+      "ord": 4,
+      "title": "LCM and HCF word problems",
+      "body": "# LCM and HCF word problems\n\n## Before you start\n\n1. Write 12 as a product of prime factors.\n2. The HCF of two numbers is 6 and their LCM is 36. One number is 12. What is the other number?\n\n## LCM or HCF? Look for clues\n\n**Use LCM when the question asks…**\n\n- when things will happen **together again**\n- the **smallest** or **least** number that can be shared in different ways\n- the **first time** two things meet\n\n**Use HCF when the question asks…**\n\n- the **largest** or **greatest** number of groups, bags or pieces\n- the **longest** length that fits exactly, with nothing left over\n- how to **share** two or more things into equal groups, with nothing left\n\n**Easy way to remember:** LCM answers are always **at least as big** as the numbers in the question. HCF answers are never **bigger** than them.\n\n## Example: buses (LCM)\n\nAt Oshodi, one danfo bus leaves every 12 minutes and another leaves every 15 minutes. Both leave at 7:00 am. When will they next leave together?\n\n- \"Together again\" means LCM.\n- Multiples of 15: 15, 30, 45, **60**. Is 60 a multiple of 12? Yes (12 × 5 = 60).\n- LCM = 60 minutes = 1 hour.\n\n**They next leave together at 8:00 am.**\n\n## Example: sharing fruit (HCF)\n\nMrs Okafor has 24 oranges and 36 bananas. She wants to put them into bags so that every bag has the same number of oranges and the same number of bananas, with nothing left over. What is the greatest number of bags she can make?\n\n- \"Greatest number\" and \"nothing left over\" means HCF.\n- HCF of 24 and 36 = 12 (from the last lesson).\n\n**She can make 12 bags.** Each bag has 24 ÷ 12 = 2 oranges and 36 ÷ 12 = 3 bananas.\n\n## Example: cutting cloth (HCF)\n\nA tailor has two pieces of ankara, 48 m and 72 m long. She wants to cut both into pieces of the same length, as long as possible, with no waste. How long should each piece be?\n\n- Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, **24**, 48\n- Factors of 72: 1, 2, 3, 4, 6, 8, 9, 12, 18, **24**, 36, 72\n\n**HCF = 24, so each piece should be 24 m long.** She gets 2 pieces from the first and 3 from the second.\n\n## Answers to Before you start\n\n1. 2 × 2 × 3. 2. (36 × 6) ÷ 12 = 18."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Does the word \"smallest\" in a word problem usually point to LCM or HCF?\n2. What is the HCF of 15 and 25?\n\n## Example 1: by listing\n\nFind the LCM and the HCF of 18 and 24.\n\n**LCM:** Multiples of 24: 24, 48, 72, … Is 24 a multiple of 18? No. Is 48? No. Is 72? Yes (18 × 4 = 72). **LCM = 72.**\n\n**HCF:** Factors of 18: 1, 2, 3, **6**, 9, 18. Factors of 24: 1, 2, 3, 4, **6**, 8, 12, 24. Common factors: 1, 2, 3, 6. **HCF = 6.**\n\n## Example 2: by prime factors\n\nFind the HCF and the LCM of 40 and 60.\n\n**Step 1:** 40 = 2 × 2 × 2 × 5 and 60 = 2 × 2 × 3 × 5.\n\n**Step 2 (HCF):** shared primes are 2, 2 and 5. **HCF = 2 × 2 × 5 = 20.**\n\n**Step 3 (LCM):** take 2 three times (from 40), 3 once (from 60), 5 once. **LCM = 2 × 2 × 2 × 3 × 5 = 120.**\n\n**Check with the formula:** 20 × 120 = 2,400 and 40 × 60 = 2,400. Correct.\n\n## Example 3: football training (LCM)\n\nChidi trains every 4 days and Emeka trains every 6 days. They both trained today. In how many days will they next train on the same day?\n\n\"Next … same day\" means LCM. Multiples of 6: 6, **12**. 12 is a multiple of 4. **LCM = 12.**\n\n**They will next train together in 12 days.**\n\n## Example 4: using the formula\n\nThe HCF of two numbers is 8 and their LCM is 96. One of the numbers is 24. Find the other number.\n\n**Other number = (LCM × HCF) ÷ known number = (96 × 8) ÷ 24 = 768 ÷ 24 = 32.**\n\n**Check:** factors shared by 24 and 32 are 1, 2, 4, 8, so HCF = 8. Multiples of 32: 32, 64, 96, and 96 = 24 × 4, so LCM = 96. Correct.\n\n## Example 5: sharing (HCF)\n\nA teacher has 42 pencils and 56 erasers. She wants to share them so that every pupil gets the same number of pencils and the same number of erasers, with none left. What is the largest number of pupils who can get them? How many of each does a pupil get?\n\n**Step 1:** \"Largest number\" and \"none left\" means HCF.\n**Step 2:** 42 = 2 × 3 × 7 and 56 = 2 × 2 × 2 × 7. Shared primes: 2 and 7. **HCF = 2 × 7 = 14.**\n**Step 3:** 14 pupils. Each pupil gets 42 ÷ 14 = **3 pencils** and 56 ÷ 14 = **4 erasers**.\n\n## Answers to Before you start\n\n1. LCM. 2. 5."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which of these numbers is a multiple of 7?",
+      "options": [
+        "A 17",
+        "B 27",
+        "C 35",
+        "D 47"
+      ],
+      "answer": "C",
+      "explanation": "35 = 7 × 5, so 35 is in the 7 times table. 17, 27 and 47 all end in 7 but they are not in the 7 times table (7 × 2 = 14, 7 × 3 = 21, 7 × 4 = 28, 7 × 6 = 42, 7 × 7 = 49).",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What are all the factors of 15?",
+      "options": [
+        "A 1, 3, 5, 15",
+        "B 1, 5, 15",
+        "C 3, 5",
+        "D 1, 3, 5, 10, 15"
+      ],
+      "answer": "A",
+      "explanation": "Factor pairs of 15: 1 × 15 and 3 × 5. So the factors are 1, 3, 5 and 15. 10 is not a factor because 15 ÷ 10 has a remainder.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the LCM of 3 and 5?",
+      "options": [
+        "A 8",
+        "B 15",
+        "C 1",
+        "D 30"
+      ],
+      "answer": "B",
+      "explanation": "Multiples of 5: 5, 10, 15. Is 15 a multiple of 3? Yes. So LCM = 15. (30 is a common multiple, but not the lowest.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the HCF of 12 and 18?",
+      "options": [
+        "A 3",
+        "B 2",
+        "C 36",
+        "D 6"
+      ],
+      "answer": "D",
+      "explanation": "Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. Common factors: 1, 2, 3, 6. The highest is 6. (36 is the LCM, not the HCF.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the LCM of 6 and 8?",
+      "options": [
+        "A 48",
+        "B 24",
+        "C 2",
+        "D 14"
+      ],
+      "answer": "B",
+      "explanation": "Multiples of 8: 8, 16, 24. Is 8 a multiple of 6? No. 16? No. 24? Yes (6 × 4 = 24). So LCM = 24. (48 = 6 × 8 is a common multiple, but not the lowest. 2 is the HCF.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the HCF of 36 and 48?",
+      "options": [
+        "A 6",
+        "B 4",
+        "C 12",
+        "D 144"
+      ],
+      "answer": "C",
+      "explanation": "36 = 2 × 2 × 3 × 3 and 48 = 2 × 2 × 2 × 2 × 3. Shared primes: 2, 2 and 3. HCF = 2 × 2 × 3 = 12.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these shows 60 as a product of prime factors?",
+      "options": [
+        "A 2 × 3 × 10",
+        "B 2 × 2 × 3 × 5",
+        "C 4 × 15",
+        "D 2 × 2 × 15"
+      ],
+      "answer": "B",
+      "explanation": "Divide by primes: 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. So 60 = 2 × 2 × 3 × 5. The other answers multiply to 60 but contain numbers that are not prime (10, 4, 15).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the LCM of 4, 6 and 9?",
+      "options": [
+        "A 36",
+        "B 72",
+        "C 216",
+        "D 18"
+      ],
+      "answer": "A",
+      "explanation": "Multiples of 9: 9, 18, 27, 36. Check each: 18 ÷ 4 has a remainder, 27 ÷ 4 has a remainder, 36 ÷ 4 = 9 and 36 ÷ 6 = 6. So LCM = 36.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The HCF of two numbers is 5 and their LCM is 60. One of the numbers is 15. What is the other number?",
+      "options": [
+        "A 4",
+        "B 12",
+        "C 20",
+        "D 300"
+      ],
+      "answer": "C",
+      "explanation": "Other number = (LCM × HCF) ÷ known number = (60 × 5) ÷ 15 = 300 ÷ 15 = 20. Check: HCF of 15 and 20 is 5 and LCM is 60.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Two traffic lights in Ikeja change every 40 seconds and every 60 seconds. They changed together just now. After how many seconds will they next change together?",
+      "options": [
+        "A 20 seconds",
+        "B 100 seconds",
+        "C 2,400 seconds",
+        "D 120 seconds"
+      ],
+      "answer": "D",
+      "explanation": "'Next … together' means LCM. Multiples of 60: 60, 120. 60 ÷ 40 has a remainder, but 120 ÷ 40 = 3. So LCM = 120 seconds (2 minutes). (20 is the HCF, and 2,400 = 40 × 60 is a common multiple but not the lowest.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A trader has 72 tubers of yam and 108 mangoes. She puts them into heaps so that every heap has the same number of yams and the same number of mangoes, with nothing left over. What is the greatest number of heaps she can make?",
+      "options": [
+        "A 36",
+        "B 18",
+        "C 12",
+        "D 216"
+      ],
+      "answer": "A",
+      "explanation": "'Greatest number' and 'nothing left over' means HCF. 72 = 2 × 2 × 2 × 3 × 3 and 108 = 2 × 2 × 3 × 3 × 3. Shared primes: 2, 2, 3, 3. HCF = 2 × 2 × 3 × 3 = 36. Each heap has 2 yams and 3 mangoes.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "What is the smallest number that can be divided by 8, 12 and 15 with no remainder?",
+      "options": [
+        "A 60",
+        "B 240",
+        "C 1,440",
+        "D 120"
+      ],
+      "answer": "D",
+      "explanation": "'Smallest number divided by all of them' means LCM. 8 = 2 × 2 × 2, 12 = 2 × 2 × 3, 15 = 3 × 5. Take 2 three times, 3 once and 5 once: 2 × 2 × 2 × 3 × 5 = 120. (60 cannot be divided by 8 exactly. 240 works but is not the smallest.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Find the HCF and the LCM of 30 and 45 using prime factors. Show your working.",
+      "answer": "HCF = 15, LCM = 90",
+      "explanation": "30 = 2 × 3 × 5\n45 = 3 × 3 × 5\n\nHCF: the shared primes are 3 and 5, so HCF = 3 × 5 = 15.\n\nLCM: take 2 once, 3 twice (from 45) and 5 once: 2 × 3 × 3 × 5 = 90.\n\nCheck: 15 × 90 = 1,350 and 30 × 45 = 1,350.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Three bells in a school in Enugu ring every 6 minutes, 8 minutes and 12 minutes. They all ring together at 8:00 am. At what time will they next ring together?",
+      "answer": "8:24 am",
+      "explanation": "'Next … together' means LCM.\n\nMultiples of 12: 12, 24. 12 ÷ 8 has a remainder, but 24 ÷ 8 = 3 and 24 ÷ 6 = 4.\n\nLCM of 6, 8 and 12 = 24 minutes.\n\n8:00 am + 24 minutes = 8:24 am.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "A tailor has two pieces of cloth, 84 m and 126 m long. She cuts both into pieces of the same length, as long as possible, with no waste.\n\n(a) How long is each piece?\n(b) How many pieces does she get altogether?",
+      "answer": "(a) 42 m\n(b) 5 pieces",
+      "explanation": "(a) 'As long as possible, with no waste' means HCF.\n84 = 2 × 2 × 3 × 7\n126 = 2 × 3 × 3 × 7\nShared primes: 2, 3 and 7. HCF = 2 × 3 × 7 = 42 m.\n\n(b) 84 ÷ 42 = 2 pieces and 126 ÷ 42 = 3 pieces. 2 + 3 = 5 pieces.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a factor of 24?",
+      "options": [
+        "A 3",
+        "B 6",
+        "C 8",
+        "D 9"
+      ],
+      "answer": "D",
+      "explanation": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. 9 is not one of them, because 24 ÷ 9 = 2 remainder 6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the LCM of 2 and 7?",
+      "options": [
+        "A 9",
+        "B 14",
+        "C 28",
+        "D 5"
+      ],
+      "answer": "B",
+      "explanation": "Multiples of 7: 7, 14. 7 is not a multiple of 2, but 14 is. So LCM = 14.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the HCF of 16 and 24?",
+      "options": [
+        "A 4",
+        "B 2",
+        "C 8",
+        "D 48"
+      ],
+      "answer": "C",
+      "explanation": "Factors of 16: 1, 2, 4, 8, 16. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. The highest common factor is 8. (48 is the LCM.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the LCM of 9 and 12?",
+      "options": [
+        "A 36",
+        "B 108",
+        "C 3",
+        "D 72"
+      ],
+      "answer": "A",
+      "explanation": "Multiples of 12: 12, 24, 36. 12 and 24 are not multiples of 9, but 36 = 9 × 4. So LCM = 36. (108 = 9 × 12 is a common multiple but not the lowest.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these shows 84 as a product of prime factors?",
+      "options": [
+        "A 4 × 21",
+        "B 2 × 42",
+        "C 2 × 2 × 3 × 7",
+        "D 6 × 14"
+      ],
+      "answer": "C",
+      "explanation": "84 ÷ 2 = 42, 42 ÷ 2 = 21, 21 ÷ 3 = 7, 7 ÷ 7 = 1. So 84 = 2 × 2 × 3 × 7. The other answers contain numbers that are not prime (4, 21, 42, 6, 14).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the HCF of 18, 27 and 45?",
+      "options": [
+        "A 3",
+        "B 9",
+        "C 135",
+        "D 6"
+      ],
+      "answer": "B",
+      "explanation": "18 = 2 × 3 × 3, 27 = 3 × 3 × 3, 45 = 3 × 3 × 5. All three share 3 × 3 = 9. (6 is not a factor of 27 or 45.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The product of two numbers is 180 and their HCF is 6. What is their LCM?",
+      "options": [
+        "A 30",
+        "B 174",
+        "C 1,080",
+        "D 186"
+      ],
+      "answer": "A",
+      "explanation": "LCM × HCF = product of the two numbers. So LCM × 6 = 180, and LCM = 180 ÷ 6 = 30.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha visits her grandmother every 10 days and Fatima visits every 15 days. They both visited today. In how many days will they next visit on the same day?",
+      "options": [
+        "A 5",
+        "B 25",
+        "C 150",
+        "D 30"
+      ],
+      "answer": "D",
+      "explanation": "'Next … same day' means LCM. Multiples of 15: 15, 30. 15 is not a multiple of 10, but 30 is. So LCM = 30 days. (5 is the HCF; 25 is 10 + 15.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the largest number that divides both 45 and 60 with no remainder?",
+      "options": [
+        "A 5",
+        "B 15",
+        "C 180",
+        "D 3"
+      ],
+      "answer": "B",
+      "explanation": "'Largest number that divides both' means HCF. 45 = 3 × 3 × 5 and 60 = 2 × 2 × 3 × 5. Shared primes: 3 and 5. HCF = 3 × 5 = 15.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the smallest number of sweets that can be shared equally among 4, 5 or 6 children with none left over?",
+      "options": [
+        "A 120",
+        "B 30",
+        "C 60",
+        "D 15"
+      ],
+      "answer": "C",
+      "explanation": "'Smallest number' shared in different ways means LCM. Multiples of 6: 6, 12, …, 60. 60 ÷ 4 = 15 and 60 ÷ 5 = 12, and no smaller multiple of 6 works for both 4 and 5. So LCM = 60. (30 cannot be shared among 4; 120 works but is not the smallest.)",
+      "difficulty": 3
+    }
+  ]
+}

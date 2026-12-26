@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 1,
+  "ord": 1,
+  "topic_title": "Whole numbers: counting and writing numbers",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Counting in millions, billions and trillions",
+      "body": "# Counting in millions, billions and trillions\n\nYou already know how to count in ones, tens, hundreds and thousands. In real life we often meet much bigger numbers. A country can have more than 200 million people. A government budget can be trillions of naira. In this lesson you will learn the names of these big numbers.\n\n## The big number names\n\n| Name | In figures | Number of zeros |\n|---|---|---|\n| One thousand | 1,000 | 3 |\n| Ten thousand | 10,000 | 4 |\n| One hundred thousand | 100,000 | 5 |\n| One million | 1,000,000 | 6 |\n| Ten million | 10,000,000 | 7 |\n| One hundred million | 100,000,000 | 8 |\n| One billion | 1,000,000,000 | 9 |\n| One trillion | 1,000,000,000,000 | 12 |\n\n## How the names are linked\n\n- 1,000 thousands make **1 million**.\n- 1,000 millions make **1 billion**.\n- 1,000 billions make **1 trillion**.\n\nSo each new name is **one thousand times** the one before it.\n\n## Counting on\n\nWhen we count past the last number of a group, a new group starts:\n\n- 999 + 1 = 1,000 (one thousand)\n- 999,999 + 1 = 1,000,000 (one million)\n- 999,999,999 + 1 = 1,000,000,000 (one billion)\n\nWe can count in millions the same way we count in ones: 1 million, 2 million, 3 million … 10 million … 100 million … 999 million, and then 1 billion.\n\n## Grouping digits in threes\n\nA long number like 4725316 is hard to read. So we split the digits into **groups of three, starting from the right**, and put a comma between the groups: **4,725,316**.\n\nEach group has a name, called a **period**:\n\n| Group (counting from the right) | Period name |\n|---|---|\n| 1st group | Units (ones) |\n| 2nd group | Thousands |\n| 3rd group | Millions |\n| 4th group | Billions |\n| 5th group | Trillions |\n\nIn 4,725,316: the group 316 is in the units period, 725 is in the thousands period and 4 is in the millions period. So the number is a little more than 4 million.\n\n**Tip:** Some books use a space instead of a comma, like 4 725 316. Both are correct.\n\n## Quick check\n\n1. How many zeros are in one billion?\n2. Put commas in 38000000.\n\n**Answers:** 1. Nine zeros. 2. 38,000,000 (thirty-eight million)."
+    },
+    {
+      "ord": 2,
+      "title": "Place value of digits",
+      "body": "# Place value of digits\n\nEvery digit in a number sits in a **place**. The place tells us how much the digit is worth.\n\n## The places\n\nStarting from the right, the places are:\n\n1. Units (ones)\n2. Tens\n3. Hundreds\n4. Thousands\n5. Ten thousands\n6. Hundred thousands\n7. Millions\n8. Ten millions\n9. Hundred millions\n10. Billions\n11. Ten billions\n12. Hundred billions\n13. Trillions\n\nEach place is worth **10 times** the place on its right. For example, 10 thousands make one ten thousand, and 10 millions make one ten million.\n\n## Example: 4,725,316\n\n| Digit | Place | Value |\n|---|---|---|\n| 4 | Millions | 4,000,000 |\n| 7 | Hundred thousands | 700,000 |\n| 2 | Ten thousands | 20,000 |\n| 5 | Thousands | 5,000 |\n| 3 | Hundreds | 300 |\n| 1 | Tens | 10 |\n| 6 | Units | 6 |\n\nThe **face value** of a digit is just the digit itself. Its **value** is what it is worth in its place. In 4,725,316 the digit 7 has face value 7, its place is hundred thousands, so its value is **700,000**.\n\n## A quick way to find the value of a digit\n\nWrite the digit, then write one zero for every digit on its right.\n\nIn 4,725,316 there are 5 digits to the right of the 7 (2, 5, 3, 1, 6). So the value of 7 is 7 followed by 5 zeros: **700,000**.\n\n## Expanded form\n\nWriting a number as the sum of the values of its digits is called **expanded form**:\n\n4,725,316 = 4,000,000 + 700,000 + 20,000 + 5,000 + 300 + 10 + 6\n\n## Zero keeps the place\n\nIn 3,040,005 the zeros show that there are no hundred thousands, no thousands, no hundreds and no tens. Without the zeros the number would become 345, which is a very different number!\n\n3,040,005 = 3,000,000 + 40,000 + 5\n\n## Same digit, different values\n\nIn 5,555 every digit is 5, but each one has a different value: 5,000, then 500, then 50, then 5.\n\n## Quick check\n\n1. What is the value of the digit 6 in 2,680,145?\n2. Which digit is in the ten thousands place in 9,153,872?\n\n**Answers:** 1. 600,000. 2. The digit 5."
+    },
+    {
+      "ord": 3,
+      "title": "Writing numbers in figures and in words",
+      "body": "# Writing numbers in figures and in words\n\n## From figures to words\n\nSteps:\n\n1. Group the digits in threes from the right, using commas.\n2. Read each group as a number from 1 to 999.\n3. After each group, say its period name: trillion, billion, million or thousand. Say nothing after the last (units) group.\n4. Skip any group that is 000.\n\n**Example:** 4,725,316 → 4 | 725 | 316\n\nfour **million**, seven hundred and twenty-five **thousand**, three hundred and sixteen\n\n**Example:** 12,000,450 → 12 | 000 | 450\n\ntwelve million, four hundred and fifty (the thousands group is 000, so we skip it)\n\n**Rules for writing:**\n\n- Use \"and\" after hundred: three hundred **and** sixteen.\n- If the last group is less than 100, put \"and\" before it: 5,000,019 is five million **and** nineteen.\n- Use a hyphen for two-word numbers from 21 to 99: twenty-five, ninety-nine.\n- Do not add \"s\": write \"four million\", not \"four millions\".\n\n## From words to figures\n\nSteps:\n\n1. Find the biggest period named (trillion, billion, million or thousand).\n2. Make one group for that period and one group of three digits for **every** period after it, down to units.\n3. Fill each group. Write zeros for empty places. Every group after the first must have exactly **3 digits**.\n\n**Example:** \"Six billion, forty million, five hundred and three\"\n\n| Billions | Millions | Thousands | Units |\n|---|---|---|---|\n| 6 | 040 | 000 | 503 |\n\nAnswer: **6,040,000,503**\n\n**Common mistake:** writing \"forty million\" as 40 instead of 040. That gives 6,40,000,503, which is wrong because the millions group has only two digits.\n\n## Money in words\n\nWhen you write an amount of money in words, put \"naira\" at the end:\n\n₦2,350,000 → two million, three hundred and fifty thousand naira\n\n## Quick check\n\n1. Write 7,008,060 in words.\n2. Write \"nine million, ninety thousand\" in figures.\n\n**Answers:** 1. seven million, eight thousand and sixty. 2. 9,090,000."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Example 1\n\nWrite 32,508,019 in words.\n\n**Step 1:** Group the digits: 32 | 508 | 019.\n\n**Step 2:** Read each group with its period name:\n\n- 32 → thirty-two million\n- 508 → five hundred and eight thousand\n- 019 → nineteen. This last group is less than 100, so we write \"and nineteen\".\n\n**Answer:** thirty-two million, five hundred and eight thousand and nineteen.\n\n## Example 2\n\nWrite \"two billion, seven hundred million, sixty thousand and four\" in figures.\n\n**Step 1:** The biggest period is billions, so we need groups for billions, millions, thousands and units.\n\n**Step 2:** Fill each group with 3 digits (except the first):\n\n| Billions | Millions | Thousands | Units |\n|---|---|---|---|\n| 2 | 700 | 060 | 004 |\n\n**Answer:** 2,700,060,004\n\n**Check:** Read it back: 2 billion, 700 million, 60 thousand and 4. Correct.\n\n## Example 3\n\nIn the number 9,483,620,157, find the value of the digit 8 and the value of the digit 6.\n\n**Step 1:** Group the digits: 9 | 483 | 620 | 157.\n\n**Step 2:** The 8 is in the millions group (483). It is the middle digit, so its place is **ten millions**. Value = **80,000,000**.\n\n**Check:** There are 7 digits to the right of 8 (3, 6, 2, 0, 1, 5, 7), so 8 followed by 7 zeros is 80,000,000.\n\n**Step 3:** The 6 is the first digit of the thousands group (620), so its place is **hundred thousands**. Value = **600,000**.\n\n**Check:** There are 5 digits to the right of 6, so 6 followed by 5 zeros is 600,000.\n\n## Example 4\n\n(a) What number is 1 more than 4,999,999?\n(b) What number is 1,000 more than 2,999,500?\n\n**(a)** 4,999,999 + 1: all the 9s turn into 0s and the 4 becomes 5. **Answer:** 5,000,000.\n\n**(b)** Adding 1,000 adds 1 to the thousands. 2,999,500 has 2,999 thousands and 500 units. 2,999 + 1 = 3,000 thousands, and the 500 units stay the same. **Answer:** 3,000,500.\n\n## Example 5\n\nA state government's budget is ₦845,600,000,000. Write the amount in words.\n\n**Step 1:** Group: 845 | 600 | 000 | 000. There are four groups, so the first group is billions.\n\n**Step 2:** 845 → eight hundred and forty-five billion; 600 → six hundred million; the last two groups are 000, so we skip them.\n\n**Answer:** eight hundred and forty-five billion, six hundred million naira."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "How many zeros are in one million (1,000,000)?",
+      "options": [
+        "A 5",
+        "B 6",
+        "C 7",
+        "D 9"
+      ],
+      "answer": "B",
+      "explanation": "One million is written 1,000,000. Count the zeros: there are 6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is one billion written in figures?",
+      "options": [
+        "A 1,000,000",
+        "B 100,000,000",
+        "C 1,000,000,000",
+        "D 1,000,000,000,000"
+      ],
+      "answer": "C",
+      "explanation": "One billion has 9 zeros: 1,000,000,000. 1,000,000 is one million, 100,000,000 is one hundred million and 1,000,000,000,000 is one trillion.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the value of the digit 5 in 3,527,104?",
+      "options": [
+        "A 500,000",
+        "B 50,000",
+        "C 5,000",
+        "D 5,000,000"
+      ],
+      "answer": "A",
+      "explanation": "Group the digits: 3 | 527 | 104. The 5 is the first digit of the thousands group, so its place is hundred thousands. There are 5 digits to its right, so its value is 500,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How is 4,060,000 written in words?",
+      "options": [
+        "A Four million, six hundred thousand",
+        "B Four million, sixty thousand",
+        "C Four thousand and sixty",
+        "D Forty million, sixty thousand"
+      ],
+      "answer": "B",
+      "explanation": "Group the digits: 4 | 060 | 000. 4 → four million; 060 → sixty thousand; 000 is skipped. So it is four million, sixty thousand. 'Six hundred thousand' would be 4,600,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 'seven million, forty thousand and nine' in figures.",
+      "options": [
+        "A 7,400,009",
+        "B 7,040,900",
+        "C 7,004,009",
+        "D 7,040,009"
+      ],
+      "answer": "D",
+      "explanation": "Millions group: 7. Thousands group: forty → 040. Units group: nine → 009. So the number is 7,040,009. Remember that every group after the first must have 3 digits.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which digit is in the ten millions place in 862,415,093?",
+      "options": [
+        "A 8",
+        "B 2",
+        "C 6",
+        "D 4"
+      ],
+      "answer": "C",
+      "explanation": "Group the digits: 862 | 415 | 093. The millions group is 862: 8 is hundred millions, 6 is ten millions and 2 is millions. So the answer is 6.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which is the expanded form of 2,305,040?",
+      "options": [
+        "A 2,000,000 + 300,000 + 5,000 + 40",
+        "B 2,000,000 + 30,000 + 5,000 + 40",
+        "C 2,000,000 + 300,000 + 50,000 + 400",
+        "D 200,000 + 30,000 + 500 + 4"
+      ],
+      "answer": "A",
+      "explanation": "Group: 2 | 305 | 040. The values are 2 → 2,000,000; 3 → 300,000; 0 → nothing; 5 → 5,000; 0 → nothing; 4 → 40; 0 → nothing. So 2,305,040 = 2,000,000 + 300,000 + 5,000 + 40.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How many thousands make one million?",
+      "options": [
+        "A 10",
+        "B 100",
+        "C 10,000",
+        "D 1,000"
+      ],
+      "answer": "D",
+      "explanation": "1,000 × 1,000 = 1,000,000. So one thousand thousands make one million.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What number is 1 more than 9,999,999?",
+      "options": [
+        "A 99,999,999",
+        "B 1,000,000",
+        "C 100,000,000",
+        "D 10,000,000"
+      ],
+      "answer": "D",
+      "explanation": "9,999,999 + 1: every 9 turns into 0 and a 1 is carried to a new place on the left. The answer is 10,000,000 (ten million).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The government plans to spend ₦2,045,000,000,000 on new roads. How is this amount written in words?",
+      "options": [
+        "A Two trillion, four hundred and fifty billion naira",
+        "B Two trillion, forty-five billion naira",
+        "C Two billion, forty-five million naira",
+        "D Twenty trillion, forty-five billion naira"
+      ],
+      "answer": "B",
+      "explanation": "Group: 2 | 045 | 000 | 000 | 000. There are five groups, so the first group is trillions. 2 → two trillion; 045 → forty-five billion; the other groups are 000. So it is two trillion, forty-five billion naira.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In 7,474,000, what is the difference between the values of the two 4s?",
+      "options": [
+        "A 0",
+        "B 360,000",
+        "C 396,000",
+        "D 400,000"
+      ],
+      "answer": "C",
+      "explanation": "Group: 7 | 474 | 000. The first 4 is in the hundred thousands place: value 400,000. The second 4 is in the thousands place: value 4,000. Difference = 400,000 − 4,000 = 396,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Using each of the digits 3, 0, 7, 1, 5, 9 and 2 exactly once, what is the largest number you can make?",
+      "options": [
+        "A 9,753,210",
+        "B 9,753,201",
+        "C 1,023,579",
+        "D 9,573,210"
+      ],
+      "answer": "A",
+      "explanation": "To make the largest number, put the biggest digit in the highest place, then the next biggest, and so on: 9, 7, 5, 3, 2, 1, 0. This gives 9,753,210. In 9,753,201 the 0 and 1 are in the wrong order, and 9,573,210 has 5 before 7.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Write 15,000,708,230 in words.",
+      "answer": "fifteen billion, seven hundred and eight thousand, two hundred and thirty",
+      "explanation": "Group the digits: 15 | 000 | 708 | 230. There are four groups, so the first is billions.\n\n- 15 → fifteen billion\n- 000 → skip (no millions)\n- 708 → seven hundred and eight thousand\n- 230 → two hundred and thirty\n\nSo the answer is: fifteen billion, seven hundred and eight thousand, two hundred and thirty.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Write 'nine hundred and six million, twelve thousand and fifty' in figures.",
+      "answer": "906,012,050",
+      "explanation": "The biggest period is millions, so we need three groups: millions, thousands and units.\n\n- Millions: nine hundred and six → 906\n- Thousands: twelve → 012\n- Units: fifty → 050\n\nSo the number is 906,012,050.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A market women's association in Onitsha saved ₦6,281,945.\n\n(a) Write the amount in words.\n(b) What is the value of the digit 8 in the amount?",
+      "answer": "(a) six million, two hundred and eighty-one thousand, nine hundred and forty-five naira\n(b) 80,000",
+      "explanation": "Group the digits: 6 | 281 | 945.\n\n(a) 6 → six million; 281 → two hundred and eighty-one thousand; 945 → nine hundred and forty-five. Add 'naira' at the end.\n\n(b) The 8 is the middle digit of the thousands group, so its place is ten thousands. There are 4 digits to its right (1, 9, 4, 5), so its value is 8 followed by 4 zeros: 80,000.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "How many zeros are in one trillion?",
+      "options": [
+        "A 9",
+        "B 10",
+        "C 12",
+        "D 15"
+      ],
+      "answer": "C",
+      "explanation": "One trillion is 1,000,000,000,000. It has four groups of three zeros: 4 × 3 = 12 zeros.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the value of the digit 9 in 4,193,520?",
+      "options": [
+        "A 90,000",
+        "B 9,000",
+        "C 900,000",
+        "D 900"
+      ],
+      "answer": "A",
+      "explanation": "Group: 4 | 193 | 520. The 9 is the middle digit of the thousands group, so its place is ten thousands. Value = 90,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 'twelve million, three hundred thousand' in figures.",
+      "options": [
+        "A 12,030,000",
+        "B 1,230,000",
+        "C 12,300,000",
+        "D 120,300,000"
+      ],
+      "answer": "C",
+      "explanation": "Millions group: 12. Thousands group: three hundred → 300. Units group: 000. So the number is 12,300,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How is 50,050,500 written in words?",
+      "options": [
+        "A Fifty million, five hundred thousand and fifty",
+        "B Five million, fifty thousand, five hundred",
+        "C Fifty million, five thousand, five hundred",
+        "D Fifty million, fifty thousand, five hundred"
+      ],
+      "answer": "D",
+      "explanation": "Group: 50 | 050 | 500. 50 → fifty million; 050 → fifty thousand; 500 → five hundred. So it is fifty million, fifty thousand, five hundred.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In 7,384,615,002, what is the place of the digit 3?",
+      "options": [
+        "A Hundred millions",
+        "B Ten millions",
+        "C Billions",
+        "D Hundred thousands"
+      ],
+      "answer": "A",
+      "explanation": "Group: 7 | 384 | 615 | 002. The groups are billions, millions, thousands, units. The 3 is the first digit of the millions group, so its place is hundred millions.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "1,000 millions make",
+      "options": [
+        "A one hundred million",
+        "B one billion",
+        "C ten billion",
+        "D one trillion"
+      ],
+      "answer": "B",
+      "explanation": "1,000 × 1,000,000 = 1,000,000,000, which is one billion.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What number is 10,000 more than 3,995,000?",
+      "options": [
+        "A 3,996,000",
+        "B 4,095,000",
+        "C 4,005,000",
+        "D 13,995,000"
+      ],
+      "answer": "C",
+      "explanation": "3,995,000 + 10,000 = 4,005,000. Think of it as 3,995 thousands + 10 thousands = 4,005 thousands. 3,996,000 adds only 1,000, and 4,095,000 adds 100,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these numbers is the smallest?",
+      "options": [
+        "A 1,099,999",
+        "B 1,100,000",
+        "C 1,010,000",
+        "D 1,009,999"
+      ],
+      "answer": "D",
+      "explanation": "All four numbers have 1 million. Compare the next places: 1,099,999 and 1,100,000 have 99 thousand and 100 thousand after the million, compared with 10 thousand and 9 thousand. So 1,009,999 is the smallest.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which number is 60,000,000 + 400,000 + 3,000 + 20 + 7?",
+      "options": [
+        "A 64,327",
+        "B 60,403,027",
+        "C 60,430,027",
+        "D 6,403,027"
+      ],
+      "answer": "B",
+      "explanation": "Put each value in its place: 6 ten millions, 0 millions, 4 hundred thousands, 0 ten thousands, 3 thousands, 0 hundreds, 2 tens, 7 units. This gives 60,403,027.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Using each of the digits 4, 0, 7, 2, 9 and 1 exactly once, what is the smallest 6-digit number you can make?",
+      "options": [
+        "A 102,479",
+        "B 120,479",
+        "C 124,079",
+        "D 974,210"
+      ],
+      "answer": "A",
+      "explanation": "A 6-digit number cannot start with 0, so start with the smallest non-zero digit, 1. Then use the other digits from smallest to biggest: 0, 2, 4, 7, 9. This gives 102,479.",
+      "difficulty": 3
+    }
+  ]
+}
