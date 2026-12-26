@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Platform-neutral Novrin Study logic (view-models, pipe framing, markdown model), so it can be unit-tested on Linux CI.
+       The WPF window, the FlowDocument builder and the Windows-only pipe server check live in Novrin.Study. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Novrin.Study</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="0.44.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Novrin.Agent.Core\Novrin.Agent.Core.csproj" />
+  </ItemGroup>
+
+</Project>

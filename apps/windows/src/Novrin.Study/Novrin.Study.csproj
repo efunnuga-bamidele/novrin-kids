@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Novrin Study for Windows: the child-facing study window. Talks only to the Novrin Agent over \\.\pipe\NovrinStudy.
+       Installed as <version folder>\Study\Novrin.Study.exe (StudyProtocol.InstalledStudyPath). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Novrin.Study</RootNamespace>
+    <AssemblyName>Novrin.Study</AssemblyName>
+    <ApplicationIcon>..\Novrin.Tray\Assets\novrin-kids.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The same check as the tray: the pipe server must be the running NovrinAgent service. -->
+    <Compile Include="..\Novrin.Tray\ServerCheck.cs" Link="ServerCheck.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Novrin.Study.Core\Novrin.Study.Core.csproj" />
+  </ItemGroup>
+
+</Project>
