@@ -72,6 +72,19 @@ You need:
    | `A setup code has 8 numbers. Check it and type it again ...` | Copy the code again; keep the quotes around it. Spaces and dashes in it are fine. |
    | `This laptop is not linked yet ...` | Add `-EnrolCode "<code>"` with a code from Novrin Parent. |
 
+### If the child has no Windows account yet (or the name has a space)
+
+If `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Run `install.ps1` directly, in the same administrator PowerShell window; it asks for the child's new password (nothing shows while you type):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode "1234 5678"
+```
+
+- Replace `childname` with a short name without spaces, and `1234 5678` with the setup code from Novrin Parent (codes expire; make a new one if it is refused).
+- An account name with a space must be in quotes: `-ChildUser "First Last"`.
+- Give your own administrator account a password only adults know (`net user <YourAccount> *`), or the child can sign in to it and avoid the controls.
+- Then sign out and let the child sign in to their new account; the Novrin tray icon appears there.
+
 ## Running the installer again
 
 Running the installer again (to repair or upgrade, or for another child) keeps the laptop's link to your family:
