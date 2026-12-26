@@ -598,12 +598,26 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
-          function Test-Iscc { if (-not (Test-Path $iscc)) { return $false }; $v = (Get-Item $iscc).VersionInfo; $v.FileMajorPart -gt 6 -or ($v.FileMajorPart -eq 6 -and $v.FileMinorPart -ge 3) }
-          if (-not (Test-Iscc)) {
+          # Inno Setup 6.3 or later, wherever the runner image put it (newer versions install under Program Files
+          # instead of Program Files (x86)); the pinned Chocolatey package only when none is found.
+          function Find-Iscc {
+            $candidates = @(${env:ProgramFiles(x86)}, $env:ProgramFiles) | Where-Object { $_ } | ForEach-Object {
+              Get-ChildItem -Path $_ -Filter 'Inno Setup *' -Directory -ErrorAction SilentlyContinue |
+                ForEach-Object { Join-Path $_.FullName 'ISCC.exe' }
+            }
+            $onPath = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+            if ($onPath) { $candidates += $onPath.Source }
+            $candidates | Where-Object { Test-Path $_ } | Where-Object {
+              $v = (Get-Item $_).VersionInfo
+              $v.FileMajorPart -gt 6 -or ($v.FileMajorPart -eq 6 -and $v.FileMinorPart -ge 3)
+            } | Select-Object -First 1
+          }
+          $iscc = Find-Iscc
+          if (-not $iscc) {
             Write-Host 'Inno Setup 6.3+ is not preinstalled; installing the pinned version 6.4.3'
             choco install innosetup --version=6.4.3 -y --no-progress
-            if ($LASTEXITCODE -ne 0 -or -not (Test-Iscc)) { throw 'Could not install Inno Setup 6.4.3' }
+            $iscc = Find-Iscc
+            if (-not $iscc) { throw 'Could not find or install Inno Setup 6.3 or later' }
           }
           Write-Host "Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion) at $iscc"
           "ISCC=$iscc" >> $env:GITHUB_ENV
