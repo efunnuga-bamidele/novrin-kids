@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Novrin.Agent.Core;
 
 /// <summary>JSON files in one folder, written atomically (temp file then replace).</summary>
-public sealed class JsonAgentStore(string dir) : IAgentStore, IUnlockStore, IControlStore
+public sealed class JsonAgentStore(string dir) : IAgentStore, IUnlockStore, IControlStore, IStudyEarnStore
 {
     public const int MaxEvents = 500;
     private readonly object _lock = new();
@@ -13,6 +13,7 @@ public sealed class JsonAgentStore(string dir) : IAgentStore, IUnlockStore, ICon
     public string EventsPath => Path.Combine(dir, "events.json");
     public string UnlockPath => Path.Combine(dir, "unlock.json");
     public string ControlPath => Path.Combine(dir, "control.json");
+    public string StudyEarnPath => Path.Combine(dir, "study_earn.json");
 
     public T Load<T>(string path) where T : new()
     {
@@ -31,6 +32,10 @@ public sealed class JsonAgentStore(string dir) : IAgentStore, IUnlockStore, ICon
     public ControlState LoadControl() => Load<ControlState>(ControlPath);
 
     public void SaveControl(ControlState state) => Write(ControlPath, state);
+
+    public StudyEarnState LoadStudyEarn() => Load<StudyEarnState>(StudyEarnPath);
+
+    public void SaveStudyEarn(StudyEarnState state) => Write(StudyEarnPath, state);
 
     public void AppendEvent(AgentEvent e)
     {

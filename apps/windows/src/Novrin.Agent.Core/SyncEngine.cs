@@ -34,12 +34,17 @@ public sealed class SyncEngine : IDisposable
     public const int MaxUploadRejections = 3;
     /// <summary>After a failed password sign-in no sign-in is tried for 1, 2, 4 ... minutes, up to this.</summary>
     public static readonly TimeSpan MaxSignInBackoff = TimeSpan.FromMinutes(60);
+    /// <summary>Study content is downloaded again after this long, or sooner when the cache is empty or the enrolment or class changed.</summary>
+    public static readonly TimeSpan StudyRefreshInterval = TimeSpan.FromHours(6);
+    /// <summary>After a failed study download none is tried for this long.</summary>
+    public static readonly TimeSpan StudyRetryInterval = TimeSpan.FromMinutes(15);
 
     private readonly AgentEngine _engine;
     private readonly ISyncStore _store;
     private readonly HttpClient _http;
     private readonly TimeProvider _time;
     private readonly IDeviceStatus? _status;
+    private readonly StudyCache? _study;
     private readonly List<RunCommand> _run;
     private readonly SyncState _state;
     private readonly SemaphoreSlim _gate = new(1, 1);
@@ -51,14 +56,17 @@ public sealed class SyncEngine : IDisposable
     private bool _forceRules;
     /// <summary>The last merged rules could not be saved to rules.json: save them again even when nothing changed.</summary>
     private bool _rulesUnsaved;
+    private DateTimeOffset _studyRetryAt = DateTimeOffset.MinValue;
 
     /// <param name="handler">Sends the HTTP requests; the caller disposes it.</param>
-    public SyncEngine(AgentEngine engine, ISyncStore store, HttpMessageHandler handler, TimeProvider time, IDeviceStatus? status = null)
+    /// <param name="study">Study content to keep fresh and study rows to upload; null without Novrin Study.</param>
+    public SyncEngine(AgentEngine engine, ISyncStore store, HttpMessageHandler handler, TimeProvider time, IDeviceStatus? status = null, StudyCache? study = null)
     {
         _engine = engine;
         _store = store;
         _time = time;
         _status = status;
+        _study = study;
         _http = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri(SupabaseConfig.Url + "/"), Timeout = TimeSpan.FromSeconds(30) };
         _run = store.LoadRunCommands().TakeLast(MaxRunIds).ToList();
         _state = store.LoadState();
@@ -82,7 +90,7 @@ public sealed class SyncEngine : IDisposable
         public SyncOutcome Outcome { get; } = outcome;
     }
 
-    /// <summary>Runs heartbeat, commands, rules and uploads, in that order; stops at the first failure.</summary>
+    /// <summary>Runs heartbeat, commands, rules, study content and uploads, in that order; stops at the first failure.</summary>
     public async Task<SyncOutcome> RunCycleAsync(CancellationToken ct = default)
     {
         await _gate.WaitAsync(ct);
@@ -93,6 +101,7 @@ public sealed class SyncEngine : IDisposable
             await HeartbeatAsync(ct);
             await CommandsAsync(ct);
             await RulesAsync(ct);
+            await StudyAsync(ct);
             await UploadsAsync(ct);
             return SyncOutcome.Done;
         }
@@ -309,13 +318,65 @@ public sealed class SyncEngine : IDisposable
         return merged;
     }
 
+    /// <summary>
+    /// Downloads the study content at most every <see cref="StudyRefreshInterval"/>; sooner when the cache is empty or
+    /// one small enrolment query shows the child has a different enrolment or class. A failed download keeps the last
+    /// good content and is not tried again for <see cref="StudyRetryInterval"/>.
+    /// </summary>
+    private async Task StudyAsync(CancellationToken ct)
+    {
+        if (_study is null) return;
+        var now = _time.GetUtcNow();
+        if (now < _studyRetryAt) return;
+        var s = _secrets!;
+        var content = _study.Content;
+        bool due = content is null || content.ChildId != s.ChildId || _state.StudyRefreshedAt is not { } last
+            || now - last >= StudyRefreshInterval || now < last;
+        if (!due)
+        {
+            var body = await GetJsonAsync($"rest/v1/enrolment?child_id=eq.{Uri.EscapeDataString(s.ChildId)}&status=eq.active&select=id,class_level&order=created_at.desc&limit=1", ct);
+            if (body is null) return;
+            due = !SameEnrolment(body, content!);
+        }
+        if (!due) return;
+        if (await _study.RefreshAsync(GetJsonAsync, s.ChildId, s.DeviceId, ct))
+        {
+            _state.StudyRefreshedAt = now;
+            SaveState();
+        }
+        else _studyRetryAt = now + StudyRetryInterval;
+    }
+
+    private static bool SameEnrolment(string body, StudyContent content)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            if (doc.RootElement.ValueKind != JsonValueKind.Array || doc.RootElement.GetArrayLength() == 0) return false;
+            var row = doc.RootElement[0];
+            static string? Str(JsonElement r, string n) => r.ValueKind == JsonValueKind.Object && r.TryGetProperty(n, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+            return Str(row, "id") == content.EnrolmentId && Str(row, "class_level") == content.ClassLevel;
+        }
+        catch (JsonException) { return false; }
+    }
+
+    /// <summary>GETs a "rest/v1/..." path; null when the server refused it.</summary>
+    private async Task<string?> GetJsonAsync(string path, CancellationToken ct)
+    {
+        using var r = await SendAsync(HttpMethod.Get, path, null, ct);
+        if (r.IsSuccessStatusCode) return await r.Content.ReadAsStringAsync(ct);
+        if (r.StatusCode == HttpStatusCode.Unauthorized) _secrets!.ExpiresAt = 0;   // refreshed next cycle
+        return null;
+    }
+
     private enum UploadResult { Uploaded, Refused, Stop }
 
     private async Task UploadsAsync(CancellationToken ct)
     {
         var s = _secrets!;
         var (ledger, requests) = _engine.PendingUploads();
-        var pending = ledger.Select(e => e.Id).Concat(requests.Select(q => q.Id)).ToHashSet();
+        var study = _study?.Pending() ?? [];
+        var pending = ledger.Select(e => e.Id).Concat(requests.Select(q => q.Id)).Concat(study.Select(u => u.Id)).ToHashSet();
         if (_state.UploadRejections.Keys.Where(id => !pending.Contains(id)).ToList() is { Count: > 0 } gone)
         {
             foreach (var id in gone) _state.UploadRejections.Remove(id);
@@ -324,7 +385,10 @@ public sealed class SyncEngine : IDisposable
         var rows = ledger.Select(e => (Id: e.Id, Row: (object)new { id = e.Id, child_id = s.ChildId, kind = e.Kind, amount = e.Minutes, reason = e.Reason, at = Commands.FormatUtc(e.At), device_id = s.DeviceId })).ToList();
         if (!await UploadBatchAsync("reward_ledger", rows, ct)) return;
         var asks = requests.Select(q => (Id: q.Id, Row: (object)new { id = q.Id, child_id = s.ChildId, kind = "more_time", detail = RequestDetail(q) })).ToList();
-        await UploadBatchAsync("request", asks, ct);
+        if (!await UploadBatchAsync("request", asks, ct)) return;
+        // Study rows by table, in the order first queued; record_topic_progress calls go one at a time with their arguments unchanged.
+        foreach (var group in study.GroupBy(u => u.Table))
+            if (!await UploadBatchAsync(group.Key, group.Select(u => (u.Id, (object)u.Row)).ToList(), ct)) return;
     }
 
     private static object RequestDetail(TimeRequest q)
@@ -332,18 +396,22 @@ public sealed class SyncEngine : IDisposable
 
     /// <summary>
     /// Sends all the rows as one JSON array insert. When the server refuses the array, each row is sent alone, so only a
-    /// row the server refuses counts towards being dropped.
+    /// row the server refuses counts towards being dropped. A function call (<see cref="StudyUpload.RpcPrefix"/>) is
+    /// always sent alone.
     /// </summary>
     /// <returns>False to stop uploading this cycle (session expired, server trouble); those rows stay queued.</returns>
     private async Task<bool> UploadBatchAsync(string table, IReadOnlyList<(Guid Id, object Row)> rows, CancellationToken ct)
     {
         if (rows.Count == 0) return true;
-        var (result, code) = await PostRowsAsync(table, rows, ct);
-        if (result == UploadResult.Stop) return false;
-        if (result == UploadResult.Uploaded || rows.Count == 1)
+        if (!table.StartsWith(StudyUpload.RpcPrefix, StringComparison.Ordinal))
         {
-            foreach (var row in rows) Settle(table, row.Id, result, code);
-            return true;
+            var (result, code) = await PostRowsAsync(table, rows, ct);
+            if (result == UploadResult.Stop) return false;
+            if (result == UploadResult.Uploaded || rows.Count == 1)
+            {
+                foreach (var row in rows) Settle(table, row.Id, result, code);
+                return true;
+            }
         }
         foreach (var row in rows)
         {
@@ -354,9 +422,16 @@ public sealed class SyncEngine : IDisposable
         return true;
     }
 
+    /// <summary>
+    /// An insert that ignores duplicate ids, or for a <see cref="StudyUpload.RpcPrefix"/> table one function call with
+    /// the single row as its JSON arguments and no Prefer header.
+    /// </summary>
     private async Task<(UploadResult, HttpStatusCode)> PostRowsAsync(string table, IReadOnlyList<(Guid Id, object Row)> rows, CancellationToken ct)
     {
-        using var r = await SendAsync(HttpMethod.Post, "rest/v1/" + table, rows.Select(x => x.Row).ToArray(), ct, prefer: "resolution=ignore-duplicates");
+        string path = "rest/v1/" + table;
+        using var r = table.StartsWith(StudyUpload.RpcPrefix, StringComparison.Ordinal)
+            ? await SendAsync(HttpMethod.Post, path, rows.Single().Row, ct)
+            : await SendAsync(HttpMethod.Post, path, rows.Select(x => x.Row).ToArray(), ct, prefer: "resolution=ignore-duplicates");
         if (r.IsSuccessStatusCode) return (UploadResult.Uploaded, r.StatusCode);
         // Refused for the rows themselves (bad row, RLS refusal such as a retired device, conflict): retrying will not help.
         if (r.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Forbidden or HttpStatusCode.Conflict or HttpStatusCode.UnprocessableEntity)
@@ -370,6 +445,7 @@ public sealed class SyncEngine : IDisposable
         if (result == UploadResult.Uploaded)
         {
             _engine.MarkUploaded(id);
+            _study?.MarkUploaded(id);
             if (_state.UploadRejections.Remove(id)) SaveState();
             return;
         }
@@ -381,6 +457,7 @@ public sealed class SyncEngine : IDisposable
             return;
         }
         _engine.MarkUploaded(id);   // removed from the local queue without being uploaded
+        _study?.MarkUploaded(id);
         _engine.RecordEvent(new(_time.GetUtcNow(), "upload_dropped", $"{table} row {id} refused {refusals} times (last HTTP {(int)code}); dropped"));
         _state.UploadRejections.Remove(id);
         SaveState();
@@ -388,7 +465,7 @@ public sealed class SyncEngine : IDisposable
 
     private void SaveState()
     {
-        var copy = new SyncState { RulesUpdatedAt = _state.RulesUpdatedAt, UploadRejections = new(_state.UploadRejections) };
+        var copy = new SyncState { RulesUpdatedAt = _state.RulesUpdatedAt, UploadRejections = new(_state.UploadRejections), StudyRefreshedAt = _state.StudyRefreshedAt };
         Save(() => _store.SaveState(copy));
     }
 

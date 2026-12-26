@@ -34,6 +34,8 @@ public sealed class SyncState
     public string? RulesUpdatedAt { get; set; }
     /// <summary>How many times the server refused each queued upload (400, 403, 409 or 422), by ledger entry or request id.</summary>
     public Dictionary<Guid, int> UploadRejections { get; set; } = [];
+    /// <summary>When the study content was last downloaded in full; null before the first download.</summary>
+    public DateTimeOffset? StudyRefreshedAt { get; set; }
 }
 
 /// <summary>What <see cref="SyncEngine"/> keeps across restarts.</summary>

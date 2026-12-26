@@ -29,9 +29,12 @@ public static class PipeProtocol
     }
 
     /// <summary>Returns null on end of stream, an over-long line or invalid JSON.</summary>
-    public static async Task<T?> ReadAsync<T>(Stream s, CancellationToken ct) where T : class
+    public static Task<T?> ReadAsync<T>(Stream s, CancellationToken ct) where T : class => ReadAsync<T>(s, MaxMessageBytes, ct);
+
+    /// <summary>As <see cref="ReadAsync{T}(Stream, CancellationToken)"/>, for lines of at most <paramref name="maxBytes"/> bytes.</summary>
+    public static async Task<T?> ReadAsync<T>(Stream s, int maxBytes, CancellationToken ct) where T : class
     {
-        var buffer = new byte[MaxMessageBytes];
+        var buffer = new byte[maxBytes];
         int n = 0;
         while (n < buffer.Length)
         {

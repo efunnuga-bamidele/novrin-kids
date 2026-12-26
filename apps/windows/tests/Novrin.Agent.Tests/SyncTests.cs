@@ -37,7 +37,7 @@ internal sealed class MemorySyncStore : ISyncStore
         if (FailRunSaves) throw new IOException("The process cannot access the file because it is being used by another process.");
         Run = commands.ToList();
     }
-    public SyncState LoadState() => new() { RulesUpdatedAt = State.RulesUpdatedAt, UploadRejections = new(State.UploadRejections) };
+    public SyncState LoadState() => new() { RulesUpdatedAt = State.RulesUpdatedAt, UploadRejections = new(State.UploadRejections), StudyRefreshedAt = State.StudyRefreshedAt };
     public void SaveState(SyncState state) => State = state;
 }
 
@@ -61,6 +61,8 @@ internal sealed class FakeServer : HttpMessageHandler
     public Func<string, bool> Down { get; set; } = _ => false;
     /// <summary>A status to answer instead of the normal response.</summary>
     public Func<Call, HttpStatusCode?> Override { get; set; } = _ => null;
+    /// <summary>A JSON body to answer with 200 instead of the normal response.</summary>
+    public Func<Call, string?> Bodies { get; set; } = _ => null;
     private int _tokens;
 
     public IEnumerable<Call> To(string path) => Calls.Where(c => c.Path.Split('?')[0] == path);
@@ -74,6 +76,7 @@ internal sealed class FakeServer : HttpMessageHandler
         string path = req.RequestUri.AbsolutePath;
         if (Down(path)) throw new HttpRequestException("network is down");
         if (Override(call) is { } code) return new HttpResponseMessage(code);
+        if (Bodies(call) is { } answer) return Json(answer);
         if (path == "/auth/v1/token")
         {
             var status = call.Path.Contains("grant_type=refresh_token") ? RefreshStatus : PasswordStatus;

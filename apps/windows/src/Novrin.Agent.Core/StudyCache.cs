@@ -1,0 +1,273 @@
+using System.Globalization;
+using System.Text.Json;
+using Novrin.Rules;
+
+namespace Novrin.Agent.Core;
+
+public sealed record CachedSubject(string Id, string Code, string Name);
+public sealed record CachedTopic(string Id, string SubjectId, int Term, int Week, int Ord, string Title);
+public sealed record CachedLesson(string TopicId, int Ord, string Title, string Body);
+/// <param name="Answer">Kept only in the agent's cache; topic-test answers never leave the agent.</param>
+public sealed record CachedQuestion(string Id, string TopicId, string Kind, string Body, List<string>? Options, string Answer, string? Explanation, bool IsTopicTest, int Ord);
+/// <param name="MasteredAt">UTC, <see cref="Commands.FormatUtc"/>; null until first mastered.</param>
+public sealed record CachedProgress(string TopicId, int Minutes, int? BestScore, string? MasteredAt);
+
+/// <summary>Approved study content and progress for the enrolled child (study\content.json).</summary>
+public sealed class StudyContent
+{
+    public string ChildId { get; set; } = "";
+    public string DeviceId { get; set; } = "";
+    public string EnrolmentId { get; set; } = "";
+    public string FirstName { get; set; } = "";
+    public string ClassLevel { get; set; } = "";
+    public string? Term1Start { get; set; }
+    public double EarnRate { get; set; } = Rewards.DefaultEarnRate;
+    public List<CachedSubject> Subjects { get; set; } = [];
+    public List<CachedTopic> Topics { get; set; } = [];
+    public List<CachedLesson> Lessons { get; set; } = [];
+    public List<CachedQuestion> Questions { get; set; } = [];
+    public List<CachedProgress> Progress { get; set; } = [];
+}
+
+/// <summary>
+/// A row queued for upload: an insert into <paramref name="Table"/> that ignores duplicates of <paramref name="Id"/>, or,
+/// when <paramref name="Table"/> starts with <see cref="RpcPrefix"/>, a call of that database function with
+/// <paramref name="Row"/> as its arguments, sent unchanged (<paramref name="Id"/> is local only).
+/// </summary>
+public sealed record StudyUpload(Guid Id, string Table, JsonElement Row)
+{
+    public const string RpcPrefix = "rpc/";
+    /// <summary>STUDY_APP.md 6.2: the server merges a topic-test result into topic_progress; devices never write it directly.</summary>
+    public const string RecordTopicProgress = RpcPrefix + "record_topic_progress";
+}
+
+public interface IStudyStore
+{
+    StudyContent? LoadContent();
+    void SaveContent(StudyContent content);
+    List<StudyUpload> LoadOutbox();
+    void SaveOutbox(IReadOnlyList<StudyUpload> outbox);
+}
+
+/// <summary>
+/// The study folder inside the agent's data folder (%ProgramData%\Novrin\study). The data folder's protected ACL
+/// (SYSTEM and Administrators only, inherited by everything created inside it; see FolderSecurity) covers this folder
+/// and its files, so topic-test answers cannot be read by the child.
+/// </summary>
+public sealed class StudyFileStore(string dir) : IStudyStore
+{
+    public string ContentPath => Path.Combine(dir, "content.json");
+    public string OutboxPath => Path.Combine(dir, "outbox.json");
+
+    public StudyContent? LoadContent() => JsonFile.Read<StudyContent>(ContentPath, AgentRules.Json, out _);
+
+    public void SaveContent(StudyContent content) => JsonFile.Write(ContentPath, content, AgentRules.Json);
+
+    public List<StudyUpload> LoadOutbox() => JsonFile.Read<List<StudyUpload>>(OutboxPath, AgentRules.Json, out _) ?? [];
+
+    public void SaveOutbox(IReadOnlyList<StudyUpload> outbox) => JsonFile.Write(OutboxPath, outbox, AgentRules.Json);
+}
+
+/// <summary>
+/// The agent's copy of approved study content, refreshed each sync cycle (<see cref="RefreshAsync"/>), and the queue of
+/// study rows waiting for upload. A refresh that fails part-way keeps the last good content.
+/// </summary>
+public sealed class StudyCache
+{
+    public const int PageSize = 1000;
+
+    private readonly IStudyStore _store;
+    private readonly object _lock = new();
+    private StudyContent? _content;
+    private readonly List<StudyUpload> _outbox;
+
+    public StudyCache(IStudyStore store)
+    {
+        _store = store;
+        _content = store.LoadContent();
+        _outbox = store.LoadOutbox();
+    }
+
+    /// <summary>Raised when the cache or the queue cannot be saved; it is kept in memory.</summary>
+    public event Action<Exception>? StoreError;
+
+    /// <summary>Null before the first successful refresh.</summary>
+    public StudyContent? Content { get { lock (_lock) return _content; } }
+
+    /// <summary>
+    /// Fetches the child's class, chosen subjects, approved topics, lessons and questions, progress and earn rate.
+    /// <paramref name="getJson"/> GETs a "rest/v1/..." path and returns the body, or null when the server refused it.
+    /// </summary>
+    /// <returns>Whether the content was replaced; false keeps the last good content.</returns>
+    public async Task<bool> RefreshAsync(Func<string, CancellationToken, Task<string?>> getJson, string childId, string deviceId, CancellationToken ct)
+    {
+        string child = Uri.EscapeDataString(childId);
+        var childRow = First(await getJson($"rest/v1/child?id=eq.{child}&select=name", ct));
+        var enrolment = First(await getJson($"rest/v1/enrolment?child_id=eq.{child}&status=eq.active&select=id,class_level,session&order=created_at.desc&limit=1", ct));
+        if (childRow is not { } c || enrolment is not { } e) return false;
+        var content = new StudyContent
+        {
+            ChildId = childId,
+            DeviceId = deviceId,
+            EnrolmentId = Str(e, "id"),
+            FirstName = Str(c, "name").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "",
+            ClassLevel = Str(e, "class_level"),
+        };
+        if (content.EnrolmentId.Length == 0) return false;
+        string enrol = Uri.EscapeDataString(content.EnrolmentId);
+        string session = Uri.EscapeDataString(Str(e, "session"));
+
+        var rules = await getJson($"rest/v1/rule_set?child_id=eq.{child}&select=earn_rate", ct);
+        if (rules is null) return false;
+        if (First(rules) is { } r && r.TryGetProperty("earn_rate", out var rate) && rate.ValueKind == JsonValueKind.Number) content.EarnRate = rate.GetDouble();
+
+        var calendar = await getJson($"rest/v1/term_calendar?child_id=eq.{child}&session=eq.{session}&term=eq.1&select=resumption", ct);
+        if (calendar is null) return false;
+        if (First(calendar) is { } cal && Str(cal, "resumption") is { Length: > 0 } start) content.Term1Start = start;
+
+        var chosen = await PagesAsync(getJson, $"rest/v1/child_subject?enrolment_id=eq.{enrol}&hidden=eq.false&select=subject_id&order=subject_id", ct);
+        if (chosen is null) return false;
+        var subjectIds = chosen.Select(x => Str(x, "subject_id")).Where(x => x.Length > 0).ToList();
+        if (subjectIds.Count > 0)
+        {
+            var subjects = await PagesAsync(getJson, $"rest/v1/subject?id=in.({In(subjectIds)})&select=id,code,name&order=code", ct);
+            if (subjects is null) return false;
+            content.Subjects = subjects.Select(x => new CachedSubject(Str(x, "id"), Str(x, "code"), Str(x, "name"))).ToList();
+        }
+
+        // Per subject, so the topic id lists in the lesson and question queries stay short.
+        foreach (var subject in content.Subjects)
+        {
+            var topics = await PagesAsync(getJson, $"rest/v1/topic?subject_id=eq.{Uri.EscapeDataString(subject.Id)}&status=eq.approved&select=id,subject_id,term,week,ord,title&order=term,week,ord", ct);
+            if (topics is null) return false;
+            var cached = topics.Select(x => new CachedTopic(Str(x, "id"), Str(x, "subject_id"), Int(x, "term"), Int(x, "week"), Int(x, "ord"), Str(x, "title"))).ToList();
+            if (cached.Count == 0) continue;
+            content.Topics.AddRange(cached);
+            string ids = In(cached.Select(t => t.Id));
+            var lessons = await PagesAsync(getJson, $"rest/v1/lesson?topic_id=in.({ids})&status=eq.approved&select=topic_id,ord,title,body&order=topic_id,ord", ct);
+            var questions = await PagesAsync(getJson, $"rest/v1/question?topic_id=in.({ids})&status=eq.approved&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test,ord&order=topic_id,is_topic_test,ord", ct);
+            if (lessons is null || questions is null) return false;
+            content.Lessons.AddRange(lessons.Select(x => new CachedLesson(Str(x, "topic_id"), Int(x, "ord"), Str(x, "title"), Str(x, "body"))));
+            content.Questions.AddRange(questions.Select(x => new CachedQuestion(Str(x, "id"), Str(x, "topic_id"), Str(x, "kind"), Str(x, "body"),
+                x.TryGetProperty("options", out var o) && o.ValueKind == JsonValueKind.Array ? o.EnumerateArray().Where(v => v.ValueKind == JsonValueKind.String).Select(v => v.GetString()!).ToList() : null,
+                Str(x, "answer"), x.TryGetProperty("explanation", out var ex) && ex.ValueKind == JsonValueKind.String ? ex.GetString() : null,
+                x.TryGetProperty("is_topic_test", out var t) && t.ValueKind == JsonValueKind.True, Int(x, "ord"))));
+        }
+
+        var progress = await PagesAsync(getJson, $"rest/v1/topic_progress?enrolment_id=eq.{enrol}&select=topic_id,minutes,best_score,mastered_at&order=topic_id", ct);
+        if (progress is null) return false;
+        content.Progress = progress.Select(x => new CachedProgress(Str(x, "topic_id"), Int(x, "minutes"),
+            x.TryGetProperty("best_score", out var b) && b.ValueKind == JsonValueKind.Number ? b.GetInt32() : null,
+            Str(x, "mastered_at") is { Length: > 0 } m ? m : null)).ToList();
+
+        lock (_lock)
+        {
+            // Progress this device recorded but has not uploaded yet is merged into the server's copy (display only).
+            foreach (var mine in _content?.Progress ?? new List<CachedProgress>())
+            {
+                if (!_outbox.Any(u => u.Table == StudyUpload.RecordTopicProgress && u.Row.TryGetProperty("p_topic", out var id) && id.GetString() == mine.TopicId)) continue;
+                var server = content.Progress.FirstOrDefault(p => p.TopicId == mine.TopicId);
+                content.Progress.RemoveAll(p => p.TopicId == mine.TopicId);
+                content.Progress.Add(server is null ? mine : Merge(server, mine));
+            }
+            _content = content;
+            Save(() => _store.SaveContent(content));
+        }
+        return true;
+    }
+
+    /// <summary>Replaces the cached progress of one topic (after a topic test).</summary>
+    public void SetProgress(CachedProgress progress)
+    {
+        lock (_lock)
+        {
+            if (_content is not { } c) return;
+            c.Progress.RemoveAll(p => p.TopicId == progress.TopicId);
+            c.Progress.Add(progress);
+            Save(() => _store.SaveContent(c));
+        }
+    }
+
+    /// <summary>
+    /// Two copies of a topic's progress as one: the larger minutes and best score, and the earlier mastery date
+    /// (the same keep-the-best merge the server does, STUDY_APP.md 6.2).
+    /// </summary>
+    public static CachedProgress Merge(CachedProgress a, CachedProgress b)
+    {
+        int? best = a.BestScore is null ? b.BestScore : b.BestScore is null ? a.BestScore : Math.Max(a.BestScore.Value, b.BestScore.Value);
+        string? mastered = a.MasteredAt is null ? b.MasteredAt : b.MasteredAt is null ? a.MasteredAt
+            : string.CompareOrdinal(a.MasteredAt, b.MasteredAt) <= 0 ? a.MasteredAt : b.MasteredAt;
+        return new(a.TopicId, Math.Max(a.Minutes, b.Minutes), best, mastered);
+    }
+
+    /// <summary>Queues rows in order; each record_topic_progress call carries only its own result, so none replaces another.</summary>
+    public void Enqueue(IEnumerable<StudyUpload> rows)
+    {
+        lock (_lock)
+        {
+            _outbox.AddRange(rows);
+            var copy = _outbox.ToList();
+            Save(() => _store.SaveOutbox(copy));
+        }
+    }
+
+    /// <summary>Queued rows, oldest first.</summary>
+    public IReadOnlyList<StudyUpload> Pending() { lock (_lock) return _outbox.ToList(); }
+
+    /// <summary>Removes an uploaded (or dropped) row from the queue; unknown ids are ignored.</summary>
+    public void MarkUploaded(Guid id)
+    {
+        lock (_lock)
+        {
+            if (_outbox.RemoveAll(u => u.Id == id) == 0) return;
+            var copy = _outbox.ToList();
+            Save(() => _store.SaveOutbox(copy));
+        }
+    }
+
+    private void Save(Action save)
+    {
+        try { save(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            try { StoreError?.Invoke(ex); }
+            catch (Exception) { }
+        }
+    }
+
+    /// <summary>Every page of a PostgREST list (limit/offset, <see cref="PageSize"/> rows each); null when one is refused.</summary>
+    private static async Task<List<JsonElement>?> PagesAsync(Func<string, CancellationToken, Task<string?>> getJson, string path, CancellationToken ct)
+    {
+        var all = new List<JsonElement>();
+        for (int offset = 0; ; offset += PageSize)
+        {
+            var body = await getJson($"{path}&limit={PageSize}&offset={offset}", ct);
+            if (body is null) return null;
+            var rows = Rows(body);
+            all.AddRange(rows);
+            if (rows.Count < PageSize) return all;
+        }
+    }
+
+    private static List<JsonElement> Rows(string body)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            return doc.RootElement.ValueKind == JsonValueKind.Array
+                ? doc.RootElement.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.Object).Select(x => x.Clone()).ToList()
+                : [];
+        }
+        catch (JsonException) { return []; }
+    }
+
+    private static JsonElement? First(string? body) => body is null ? null : Rows(body) is { Count: > 0 } rows ? rows[0] : null;
+
+    private static string In(IEnumerable<string> ids) => string.Join(",", ids.Select(Uri.EscapeDataString));
+
+    private static string Str(JsonElement row, string name) => row.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : "";
+
+    private static int Int(JsonElement row, string name)
+        => row.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int i) ? i
+            : int.TryParse(Str(row, name), NumberStyles.Integer, CultureInfo.InvariantCulture, out i) ? i : 0;
+}
