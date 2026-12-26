@@ -23,7 +23,8 @@ This build is not code-signed yet, so Windows may show a warning; see the guide.
 If `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Run `install.ps1` directly, in the same administrator PowerShell window; it asks for the child's new password (nothing shows while you type):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode "1234 5678"
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\Install-NovrinKids.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode "1234 5678"
 ```
 
 - Replace `childname` with a short name without spaces, and `1234 5678` with the setup code from Novrin Parent (codes expire; make a new one if it is refused).

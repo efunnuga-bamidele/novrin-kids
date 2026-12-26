@@ -52,7 +52,7 @@ You need:
    file is missing, changed or unexpected), and then runs `install.ps1` with the same details.
 
    - The child's account must already exist (see [Before you start](#before-you-start)); its password is not changed.
-     (`-ChildPassword` only works when you run `install.ps1` directly, not through this one line.)
+     (To create a new account for the child, see [If the child has no Windows account yet](#if-the-child-has-no-windows-account-yet-or-the-name-has-a-space).)
    - The code can be typed with or without the space. The installer checks all the local things first, then sends
      the code, and only installs once the code has been accepted.
    - `-ExecutionPolicy Bypass` only applies to this one PowerShell run; it changes nothing else.
@@ -74,10 +74,11 @@ You need:
 
 ### If the child has no Windows account yet (or the name has a space)
 
-If `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Run `install.ps1` directly, in the same administrator PowerShell window; it asks for the child's new password (nothing shows while you type):
+If `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Type these two lines in the same administrator PowerShell window, in the folder you extracted. Do not start them with `powershell -File`: a password can only be passed when the script runs directly in this window. The first line allows scripts in this window only. The installer checks every file, then asks for the child's new password (nothing shows while you type):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode "1234 5678"
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\Install-NovrinKids.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode "1234 5678"
 ```
 
 - Replace `childname` with a short name without spaces, and `1234 5678` with the setup code from Novrin Parent (codes expire; make a new one if it is refused).
