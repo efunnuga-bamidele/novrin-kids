@@ -10,12 +10,12 @@
     {
       "ord": 1,
       "title": "Prime numbers and prime factors",
-      "body": "# Prime numbers and prime factors\n\n## Before you start\n\n1. Write 0.25 as a fraction in its lowest terms.\n2. List all the factors of 12.\n\n## Prime numbers\n\nA **prime number** has **exactly two** factors: 1 and itself.\n\n- 7 is prime. Its only factors are 1 and 7.\n- 9 is **not** prime. Its factors are 1, 3 and 9.\n- **1 is not prime**, because it has only one factor.\n- **2 is the only even prime number.** Every other even number can be divided by 2.\n\nA whole number bigger than 1 that is not prime is called a **composite number**.\n\nThe prime numbers less than 50 are:\n\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47\n\n## Prime factors\n\nA **prime factor** of a number is a factor that is also a prime number.\n\n**Example:** The factors of 30 are 1, 2, 3, 5, 6, 10, 15 and 30.\n\n- 2, 3 and 5 are prime.\n- 1, 6, 10, 15 and 30 are not prime.\n\nSo the **prime factors of 30 are 2, 3 and 5**.\n\n## Quick tests for small primes\n\nThese tests help you see quickly whether 2, 3 or 5 is a factor.\n\n| Divides by | Test | Example |\n|---|---|---|\n| 2 | the last digit is even (0, 2, 4, 6, 8) | 358 |\n| 3 | the sum of the digits divides by 3 | 471: 4 + 7 + 1 = 12 |\n| 5 | the last digit is 0 or 5 | 935 |\n\nFor 7, 11, 13 and other primes, just try dividing.\n\n## Answers to Before you start\n\n1. 0.25 = 25/100 = 1/4. 2. 1, 2, 3, 4, 6, 12."
+      "body": "# Prime numbers and prime factors\n\n## Before you start\n\n1. Write 0.25 as a fraction in its lowest terms.\n2. List all the factors of 12.\n\n## Prime numbers\n\nA **prime number** has **exactly two** factors: 1 and itself.\n\n- 7 is prime. Its only factors are 1 and 7.\n- 9 is **not** prime. Its factors are 1, 3 and 9.\n- **1 is not prime**, because it has only one factor.\n- **2 is the only even prime number.** Every other even number also has 2 as a factor, so it has more than two factors.\n\nA whole number bigger than 1 that is not prime is called a **composite number**.\n\nThe prime numbers less than 50 are:\n\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47\n\n## Prime factors\n\nA **prime factor** of a number is a factor that is also a prime number.\n\n**Example:** The factors of 30 are 1, 2, 3, 5, 6, 10, 15 and 30.\n\n- 2, 3 and 5 are prime.\n- 1, 6, 10, 15 and 30 are not prime.\n\nSo the **prime factors of 30 are 2, 3 and 5**.\n\n## Quick tests for small primes\n\nThese tests help you see quickly whether 2, 3 or 5 is a factor.\n\n| Divides by | Test | Example |\n|---|---|---|\n| 2 | the last digit is even (0, 2, 4, 6, 8) | 358 |\n| 3 | the sum of the digits divides by 3 | 471: 4 + 7 + 1 = 12 |\n| 5 | the last digit is 0 or 5 | 935 |\n\nFor 7, 11, 13 and other primes, just try dividing.\n\n## Answers to Before you start\n\n1. 0.25 = 25/100 = 1/4. 2. 1, 2, 3, 4, 6, 12."
     },
     {
       "ord": 2,
       "title": "Writing numbers as products of prime factors",
-      "body": "# Writing numbers as products of prime factors\n\n## Before you start\n\n1. Is 15 a prime number? Why?\n2. List the prime numbers between 10 and 20.\n\n## What does it mean?\n\nEvery composite number can be written as prime numbers multiplied together. This is called writing the number as a **product of prime factors**. (A **product** is the answer to a multiplication.)\n\nFor example, 12 = 2 × 2 × 3. All of 2, 2 and 3 are prime.\n\nThere are two common methods.\n\n## Method 1: the factor tree\n\nSplit the number into any two factors. Keep splitting each branch until every end is a **prime number**. Then stop.\n\n**Example:** 60\n\n```\n      60\n     /  \\\n    6    10\n   / \\   / \\\n  2   3 2   5\n```\n\nThe ends are 2, 3, 2 and 5. Write them from the smallest:\n\n**60 = 2 × 2 × 3 × 5**\n\nYou could start with 60 = 4 × 15 or 60 = 2 × 30. You still get the same primes at the end.\n\n## Method 2: repeated division (the ladder)\n\nDivide by the smallest prime that goes in exactly. Write the answer below. Keep going until you reach 1.\n\n**Example:** 126\n\n```\n2 | 126\n3 |  63\n3 |  21\n7 |   7\n  |   1\n```\n\nThe primes on the left are the prime factors:\n\n**126 = 2 × 3 × 3 × 7**\n\n**Tip:** Try 2 first, again and again, then 3, then 5, then 7, and so on.\n\n## Check your answer\n\nMultiply the primes back together: 2 × 3 × 3 × 7 = 6 × 3 × 7 = 18 × 7 = 126. Correct.\n\nEvery number has only **one** set of prime factors, whichever method you use.\n\n## Answers to Before you start\n\n1. No. 15 has four factors: 1, 3, 5 and 15. 2. 11, 13, 17, 19."
+      "body": "# Writing numbers as products of prime factors\n\n## Before you start\n\n1. Is 15 a prime number? Why?\n2. List the prime numbers between 10 and 20.\n\n## What does it mean?\n\nEvery composite number can be written as prime numbers multiplied together. This is called writing the number as a **product of prime factors**. (A **product** is the answer to a multiplication.)\n\nFor example, 12 = 2 × 2 × 3. All of 2, 2 and 3 are prime.\n\nThere are two common methods.\n\n## Method 1: the factor tree\n\nSplit the number into any two factors. Keep splitting each branch until every end is a **prime number**. Then stop.\n\n**Example:** 60\n\n```\n      60\n     /  \\\n    6    10\n   / \\   / \\\n  2   3 2   5\n```\n\nThe ends are 2, 3, 2 and 5. Write them from the smallest:\n\n**60 = 2 × 2 × 3 × 5**\n\nYou could start with 60 = 4 × 15 or 60 = 2 × 30. You still get the same primes at the end.\n\n## Method 2: repeated division (the ladder)\n\nDivide by the smallest prime that goes in exactly. Write the answer below. Keep going until you reach 1.\n\n**Example:** 126\n\n```\n2 | 126\n3 |  63\n3 |  21\n7 |   7\n  |   1\n```\n\nThe primes on the left are the prime factors:\n\n**126 = 2 × 3 × 3 × 7**\n\n**Tip:** Try 2 first, again and again, then 3, then 5, then 7, and so on.\n\n## Check your answer\n\nMultiply the primes back together: 2 × 3 × 3 × 7 = 6 × 3 × 7 = 18 × 7 = 126. Correct.\n\nEvery whole number bigger than 1 has only **one** set of prime factors, whichever method you use.\n\n## Answers to Before you start\n\n1. No. 15 has four factors: 1, 3, 5 and 15. 2. 11, 13, 17, 19."
     },
     {
       "ord": 3,
@@ -223,15 +223,15 @@
     },
     {
       "kind": "objective",
-      "body": "Write 5 × 5 × 5 in index form.",
+      "body": "Write 3 × 3 × 3 × 3 in index form.",
       "options": [
-        "A 3⁵",
-        "B 15",
-        "C 5³",
-        "D 5 × 3"
+        "A 4³",
+        "B 12",
+        "C 3⁴",
+        "D 3 × 4"
       ],
       "answer": "C",
-      "explanation": "The base 5 is multiplied 3 times, so the index is 3: 5³. (3⁵ would mean 3 × 3 × 3 × 3 × 3.)",
+      "explanation": "The base 3 is multiplied 4 times, so the index is 4: 3⁴. (4³ would mean 4 × 4 × 4.)",
       "difficulty": 1
     },
     {

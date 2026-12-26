@@ -20,7 +20,7 @@
     {
       "ord": 3,
       "title": "Word problems on LCM and HCF",
-      "body": "# Word problems on LCM and HCF\n\n## Before you start\n\n1. What is the LCM of 6 and 9?\n2. What is the HCF of 2² × 5 and 2 × 5²?\n\n## LCM or HCF?\n\n| Use the LCM when the question asks… | Use the HCF when the question asks… |\n|---|---|\n| when things happen **together again** | the **largest** or **longest** equal size |\n| the **smallest** number that several numbers divide into | the **greatest** number of equal groups |\n| the **first time** things meet | how to cut or share with **nothing left over** |\n\n## Example 1: alarms (LCM)\n\nTwo alarms in a school ring together at 8:00 am. One rings every 16 minutes and the other every 20 minutes. When do they next ring together?\n\n- \"Together again\" means LCM.\n- 16 = 2⁴ and 20 = 2² × 5, so LCM = 2⁴ × 5 = 80 minutes.\n- 80 minutes = 1 hour 20 minutes.\n\n**They next ring together at 9:20 am.**\n\n## Example 2: cutting cloth (HCF)\n\nA tailor in Aba has 90 m of white cloth and 108 m of blue cloth. She wants to cut both into pieces of the **same length**, as long as possible, with nothing left over.\n\n- \"As long as possible\" and \"nothing left over\" means HCF.\n- 90 = 2 × 3² × 5 and 108 = 2² × 3³, so HCF = 2 × 3² = 18.\n\n**Each piece is 18 m long.** She gets 90 ÷ 18 = 5 white pieces and 108 ÷ 18 = 6 blue pieces, so 11 pieces in all.\n\n## Example 3: numbers with a remainder (LCM)\n\nFind the smallest number that leaves a remainder of 3 when it is divided by 4, 6 or 9.\n\n- First find the smallest number that 4, 6 and 9 all divide into exactly: 4 = 2², 6 = 2 × 3, 9 = 3², so LCM = 2² × 3² = 36.\n- We need 3 left over each time, so add 3: 36 + 3 = **39**.\n\n**Check:** 39 ÷ 4 = 9 r 3, 39 ÷ 6 = 6 r 3, 39 ÷ 9 = 4 r 3. Correct.\n\n## Answers to Before you start\n\n1. 18. 2. 2 × 5 = 10."
+      "body": "# Word problems on LCM and HCF\n\n## Before you start\n\n1. What is the LCM of 6 and 9?\n2. What is the HCF of 2² × 5 and 2 × 5²?\n\n## LCM or HCF?\n\n| Use the LCM when the question asks… | Use the HCF when the question asks… |\n|---|---|\n| when things happen **together again** | the **largest** or **longest** equal size |\n| the **smallest** number that several numbers divide into | the **greatest** number of equal groups |\n| the **first time** things meet | how to cut or share with **nothing left over** |\n\n## Example 1: alarms (LCM)\n\nTwo alarms in a school ring together at 8:00 am. One rings every 16 minutes and the other every 20 minutes. When do they next ring together?\n\n- \"Together again\" means LCM.\n- 16 = 2⁴ and 20 = 2² × 5, so LCM = 2⁴ × 5 = 80 minutes.\n- 80 minutes = 1 hour 20 minutes.\n\n**They next ring together at 9:20 am.**\n\n## Example 2: cutting cloth (HCF)\n\nA tailor in Aba has 90 m of white cloth and 108 m of blue cloth. She wants to cut both into pieces of the **same length**, as long as possible, with nothing left over.\n\n- \"As long as possible\" and \"nothing left over\" means HCF.\n- 90 = 2 × 3² × 5 and 108 = 2² × 3³, so HCF = 2 × 3² = 18.\n\n**Each piece is 18 m long.** She gets 90 ÷ 18 = 5 white pieces and 108 ÷ 18 = 6 blue pieces, so 11 pieces in all.\n\n## Example 3: numbers with a remainder (LCM)\n\nFind the smallest number greater than 9 that leaves a remainder of 3 when it is divided by 4, 6 or 9.\n\n- First find the smallest number that 4, 6 and 9 all divide into exactly: 4 = 2², 6 = 2 × 3, 9 = 3², so LCM = 2² × 3² = 36.\n- We need 3 left over each time, so add 3: 36 + 3 = **39**.\n\n**Check:** 39 ÷ 4 = 9 r 3, 39 ÷ 6 = 6 r 3, 39 ÷ 9 = 4 r 3. Correct.\n\n## Answers to Before you start\n\n1. 18. 2. 2 × 5 = 10."
     },
     {
       "ord": 4,
@@ -78,7 +78,7 @@
         "D 2² × 3"
       ],
       "answer": "C",
-      "explanation": "Take every prime with its highest power: 2² and 3². LCM = 2² × 3² (= 36). (2 × 3 is the HCF, and 2³ × 3³ comes from adding the indices.)",
+      "explanation": "Take every prime with its highest power: 2² and 3². LCM = 2² × 3² (= 36). (2 × 3 is the HCF, and 2³ × 3³ comes from multiplying the two numbers together.)",
       "difficulty": 1
     },
     {
@@ -174,7 +174,7 @@
     },
     {
       "kind": "objective",
-      "body": "What is the smallest number that leaves a remainder of 1 when it is divided by 6, 8 or 12?",
+      "body": "What is the smallest number greater than 12 that leaves a remainder of 1 when it is divided by 6, 8 or 12?",
       "options": [
         "A 24",
         "B 23",
@@ -231,7 +231,7 @@
         "D 2² × 7"
       ],
       "answer": "A",
-      "explanation": "Take every prime with its highest power: 2² and 7². LCM = 2² × 7² (= 196). (2 × 7 is the HCF, and 2³ × 7³ comes from adding the indices.)",
+      "explanation": "Take every prime with its highest power: 2² and 7². LCM = 2² × 7² (= 196). (2 × 7 is the HCF, and 2³ × 7³ comes from multiplying the two numbers together.)",
       "difficulty": 1
     },
     {
@@ -327,7 +327,7 @@
     },
     {
       "kind": "objective",
-      "body": "What is the smallest number that leaves a remainder of 2 when it is divided by 5, 6 or 8?",
+      "body": "What is the smallest number greater than 8 that leaves a remainder of 2 when it is divided by 5, 6 or 8?",
       "options": [
         "A 120",
         "B 122",
