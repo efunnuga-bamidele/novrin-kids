@@ -12,6 +12,7 @@ import org.novrin.study.contract.Kind
 import org.novrin.study.contract.PracticeQuestion
 import org.novrin.study.contract.RecordAttemptResponse
 import org.novrin.study.contract.StudyContract
+import org.novrin.study.contract.StudyError
 import org.novrin.study.contract.SubjectRef
 import org.novrin.study.contract.SubmitTestResponse
 import org.novrin.study.contract.TestAnswer
@@ -19,11 +20,13 @@ import org.novrin.study.contract.TestQuestion
 import org.novrin.study.contract.TopicResponse
 import org.novrin.study.contract.TopicSummary
 import org.novrin.study.data.StudyClient
+import org.novrin.study.data.StudyUnavailable
 import org.novrin.study.domain.Quiz
 
 /**
  * The child's path (docs/specs/STUDY_APP.md §2): Home -> Subject -> Topic notes -> Practice -> Topic test -> Result.
- * Any failure of Novrin Kids shows [Screen.Unavailable] ("Please wait, Novrin is updating"), never a crash.
+ * Any failure of Novrin Kids shows [Screen.Unavailable] ("Please wait, Novrin is updating"), never a crash; a parent's
+ * block shows [Screen.Blocked].
  */
 class StudyState(private val client: StudyClient, private val scope: CoroutineScope) {
     data class SubjectLine(val subject: SubjectRef, val progress: Quiz.Progress)
@@ -31,6 +34,8 @@ class StudyState(private val client: StudyClient, private val scope: CoroutineSc
     sealed interface Screen {
         data object Loading : Screen
         data object Unavailable : Screen
+        /** The parent switched Novrin Study off ([StudyError.BLOCKED]). */
+        data object Blocked : Screen
         data class Home(val firstName: String, val subjects: List<SubjectLine>) : Screen
         data class Subject(val subject: SubjectRef, val weeks: List<Pair<Int, List<TopicSummary>>>) : Screen
 
@@ -103,7 +108,7 @@ class StudyState(private val client: StudyClient, private val scope: CoroutineSc
 
     private fun show(s: Screen) = _state.update { it.copy(screen = s) }
 
-    /** Runs a load that replaces the screen; a newer one cancels it. Any failure shows [Screen.Unavailable]. */
+    /** Runs a load that replaces the screen; a newer one cancels it. Any failure shows [Screen.Unavailable] or [Screen.Blocked]. */
     private fun navigate(block: suspend () -> Unit): Job {
         nav?.cancel()
         return scope.launch { guard(block) }.also { nav = it }
@@ -115,7 +120,7 @@ class StudyState(private val client: StudyClient, private val scope: CoroutineSc
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            show(Screen.Unavailable)
+            show(if ((e as? StudyUnavailable)?.code == StudyError.BLOCKED) Screen.Blocked else Screen.Unavailable)
         }
     }
 
@@ -132,8 +137,8 @@ class StudyState(private val client: StudyClient, private val scope: CoroutineSc
         show(Screen.Home(profile.firstName, lines))
     }
 
-    /** When the app comes back to the front: Novrin Kids may have finished updating. */
-    fun retryIfUnavailable(): Job? = if (screen == Screen.Unavailable) start() else null
+    /** When the app comes back to the front: Novrin Kids may have finished updating, or the parent switched Study back on. */
+    fun retryIfUnavailable(): Job? = if (screen == Screen.Unavailable || screen == Screen.Blocked) start() else null
 
     fun openSubject(code: String): Job = navigate {
         val subject = subjects.firstOrNull { it.code == code } ?: SubjectRef(code, code)
@@ -221,7 +226,15 @@ class StudyState(private val client: StudyClient, private val scope: CoroutineSc
         show(t.copy(submitting = true))
         val answers = t.topic.test.map { TestAnswer(it.id, t.answers.getValue(it.id)) }
         return navigate {
-            val result = client.submitTest(t.sessionId, answers)
+            val result = try {
+                client.submitTest(t.sessionId, answers)
+            } catch (e: StudyUnavailable) {
+                if (e.code != StudyError.TRY_TOMORROW) throw e
+                // Three tries today: back to practice (same session), with a calm note.
+                show(Screen.Practice(t.subject, t.topic, t.sessionId))
+                _state.update { it.copy(message = TRY_TOMORROW) }
+                return@navigate
+            }
             show(Screen.Result(t.subject, t.topic, t.sessionId, result))
         }
     }
@@ -268,5 +281,7 @@ class StudyState(private val client: StudyClient, private val scope: CoroutineSc
     companion object {
         const val REPORT_SENT = "Thank you. Your parent will look at it."
         const val REPORT_FAILED = "Could not send it now. Please try again later."
+        const val TRY_TOMORROW = "You have tried this test 3 times today. Practise again and try tomorrow."
+        const val BLOCKED = "Study is switched off by your parent."
     }
 }

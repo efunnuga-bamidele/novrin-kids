@@ -11,8 +11,11 @@ import org.novrin.study.contract.TestAnswer
 import org.novrin.study.contract.TopicResponse
 import org.novrin.study.contract.TopicSummary
 
-/** Novrin Kids is missing, too old, or refused or failed a call. The child sees "Please wait, Novrin is updating". */
-class StudyUnavailable(reason: String, cause: Throwable? = null) : Exception(reason, cause)
+/**
+ * Novrin Kids is missing, too old, or refused or failed a call. The child sees "Please wait, Novrin is updating", unless
+ * [code] is one of [org.novrin.study.contract.StudyError] (the refusal reason), which has its own calm message.
+ */
+class StudyUnavailable(reason: String, cause: Throwable? = null, val code: String? = null) : Exception(reason, cause)
 
 /** The study calls of the contract (contract/StudyContract.kt). Every call throws [StudyUnavailable] on failure. */
 interface StudyClient {
@@ -34,7 +37,7 @@ object StudyWire {
 
     /** A reply's [json] or [error] (the two reply keys) as the response, or [StudyUnavailable]. */
     fun <T> decode(op: String, serializer: KSerializer<T>, json: String?, error: String?): T {
-        if (error != null) throw StudyUnavailable("$op refused: $error")
+        if (error != null) throw StudyUnavailable("$op refused: $error", code = error)
         if (json == null) throw StudyUnavailable("$op: empty reply")
         return try {
             StudyContract.json.decodeFromString(serializer, json)

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.novrin.study.contract.StudyError
 import org.novrin.study.contract.SubmitTestResponse
 import org.novrin.study.data.FakeStudyClient
 import org.novrin.study.data.StudyUnavailable
@@ -163,5 +164,26 @@ class StudyStateTest {
         assertEquals(listOf(Triple("mth-1-2", null, "typo in table"), Triple("mth-1-2", "mth-1-2-p1", "answer looks wrong")), fake.reports)
         assertEquals(StudyState.REPORT_SENT, s.state.value.message)
         assertTrue(s.screen is Screen.Practice, "a report never leaves the screen")
+    }
+
+    @Test fun `a blocked Novrin Study says the parent switched it off, and retry recovers`() = runBlocking {
+        fake.failure = StudyUnavailable("blocked", code = StudyError.BLOCKED)
+        val s = StudyState(fake, this)
+        s.start().join()
+        assertEquals(Screen.Blocked, s.screen)
+        fake.failure = null
+        s.retryIfUnavailable()!!.join()
+        assertTrue(s.screen is Screen.Home)
+    }
+
+    @Test fun `a fourth test try today goes back to practice with a calm message`() = runBlocking {
+        val s = atTopic()
+        s.startTest()
+        repeat(10) { i -> s.goToTestQuestion(i); s.answerTest("A") }
+        fake.failure = StudyUnavailable("submitTest refused", code = StudyError.TRY_TOMORROW)
+        s.submitTest()!!.join()
+        val practice = s.screen as Screen.Practice
+        assertEquals("session-1", practice.sessionId)
+        assertEquals("You have tried this test 3 times today. Practise again and try tomorrow.", s.state.value.message)
     }
 }
