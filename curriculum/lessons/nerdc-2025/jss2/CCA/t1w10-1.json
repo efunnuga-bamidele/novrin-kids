@@ -49,7 +49,7 @@
         "A To make the objects look smaller",
         "B To stop the objects from moving",
         "C To keep the drawing paper clean",
-        "D To give clear highlights and shadows"
+        "D To show light and shadow clearly"
       ],
       "answer": "D",
       "explanation": "Light from one side makes one side of each object bright (highlight) and the other side dark (shadow). This makes the objects easy to shade and look solid. Light does not change their size, stop them moving or keep paper clean.",
@@ -277,7 +277,7 @@
       "kind": "objective",
       "body": "Tunde is drawing a dog with short hair. Which marks best show its hair?",
       "options": [
-        "A Short strokes following the way hair grows",
+        "A Short strokes in the way hair grows",
         "B Long ruled lines going across the body",
         "C Smooth blending with no marks showing",
         "D Large round dots spaced evenly apart"
