@@ -246,10 +246,10 @@
         "A Blue-green",
         "B Violet",
         "C Blue",
-        "D Red-orange"
+        "D Yellow-orange"
       ],
       "answer": "D",
-      "explanation": "Red-orange is made of red and orange, which are both warm colours. Blue-green, violet and blue are all cool colours.",
+      "explanation": "Yellow-orange is made of yellow and orange, which are both warm colours. Blue-green, violet and blue are all cool colours.",
       "difficulty": 1
     },
     {
@@ -288,7 +288,7 @@
         "D Yellow, green, blue"
       ],
       "answer": "A",
-      "explanation": "A triad is three colours equally spaced, 4 places apart. Yellow-orange (1 o'clock), red-violet (5 o'clock) and blue-green (9 o'clock) are each 4 hours apart. Red, red-orange, orange and yellow, green, blue are neighbours (analogous), and blue and orange are a complementary pair.",
+      "explanation": "A triad is three colours equally spaced, 4 places apart. Yellow-orange (1 o'clock), red-violet (5 o'clock) and blue-green (9 o'clock) are each 4 hours apart. Red, red-orange and orange are neighbours (analogous). Yellow, green and blue are not equally spaced: yellow to green and green to blue are 2 places each, but blue back to yellow is 4 places. Blue and orange are a complementary pair.",
       "difficulty": 2
     },
     {
