@@ -88,10 +88,6 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             )
         }
 
-        /** Null capabilities: the network is gone. Also the study cache's check ([org.novrin.kids.study.StudyCache.refreshIfDue]). */
-        internal fun isUnmetered(cm: ConnectivityManager, net: Network): Boolean =
-            cm.getNetworkCapabilities(net)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) == true
-
         fun cancel(context: Context) {
             val wm = WorkManager.getInstance(context)
             wm.cancelUniqueWork(DAILY)

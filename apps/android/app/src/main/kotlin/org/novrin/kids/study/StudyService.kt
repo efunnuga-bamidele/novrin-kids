@@ -12,6 +12,7 @@ import android.os.Message
 import android.os.Messenger
 import android.os.RemoteException
 import android.util.Log
+import org.novrin.kids.BuildConfig
 import org.novrin.kids.policy.PhoneSchedule
 import org.novrin.kids.store.KeystoreStore
 import org.novrin.kids.store.Settings
@@ -91,6 +92,7 @@ class StudyService : Service() {
             PrivateFile(File(context.noBackupFilesDir, "study/content.json")),
             openBundle = { context.assets.open(BUNDLE_ASSET) },
             log = { Log.i(TAG, it) },
+            bundleVersion = BuildConfig.VERSION_CODE,
         )
 
         /** apps/study-bundle/study-lessons.json, packaged as an asset by app/build.gradle.kts. */
