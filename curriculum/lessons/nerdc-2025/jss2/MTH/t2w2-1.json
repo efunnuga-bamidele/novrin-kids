@@ -10,7 +10,7 @@
     {
       "ord": 1,
       "title": "Expanding brackets",
-      "body": "# Expanding brackets\n\n## Before you start\n\n1. Simplify 5a + 3 − 2a.\n2. Work out (−2) × (−6).\n\n## What does a bracket mean?\n\n3(x + 4) means 3 × (x + 4). That is three lots of x + 4:\n\n(x + 4) + (x + 4) + (x + 4) = 3x + 12\n\nTo **expand** means to remove the brackets by multiplying.\n\n## The rule\n\nMultiply **every** term inside the bracket by the term outside.\n\n```\na(b + c) = ab + ac\na(b − c) = ab − ac\n```\n\n## Examples\n\n- 3(x + 4) = 3 × x + 3 × 4 = **3x + 12**\n- 5(2a − 3) = 5 × 2a − 5 × 3 = **10a − 15**\n- x(x + 6) = x × x + x × 6 = **x² + 6x**\n\n**Common mistake:** writing 3(x + 4) = 3x + 4. The 4 must be multiplied by 3 too.\n\n## A negative number outside\n\nUse the rules for multiplying directed numbers on each term.\n\n- −2(y − 5) = (−2) × y + (−2) × (−5) = **−2y + 10**\n- −3(n + 2) = (−3) × n + (−3) × 2 = **−3n − 6**\n\n## Expand and simplify\n\nExpand each bracket, then collect like terms.\n\n```\n  2(3x + 1) + 4(x − 2)\n= 6x + 2 + 4x − 8\n= 10x − 6\n```\n\n```\n  5(a + 2) − 3(a − 1)\n= 5a + 10 − 3a + 3\n= 2a + 13\n```\n\nIn the second one, the −3 multiplies both terms: (−3) × a = −3a and (−3) × (−1) = +3. Take care with the sign in front of a bracket.\n\n## Two brackets\n\nMultiply each term of the first bracket by the whole second bracket. Then collect like terms.\n\n```\n  (x + 2)(x + 3)\n= x(x + 3) + 2(x + 3)\n= x² + 3x + 2x + 6\n= x² + 5x + 6\n```\n\n## Answers to Before you start\n\n1. 3a + 3. 2. 12."
+      "body": "# Expanding brackets\n\n## Before you start\n\n1. Simplify 5a + 3 − 2a.\n2. Work out (−2) × (−6).\n\n## What does a bracket mean?\n\n3(x + 4) means 3 × (x + 4). That is three lots of x + 4:\n\n(x + 4) + (x + 4) + (x + 4) = 3x + 12\n\nTo **expand** means to remove the brackets by multiplying.\n\n## The rule\n\nMultiply **every** term inside the bracket by the term outside.\n\n```\na(b + c) = ab + ac\na(b − c) = ab − ac\n```\n\n## Examples\n\n- 3(x + 4) = 3 × x + 3 × 4 = **3x + 12**\n- 5(2a − 3) = 5 × 2a − 5 × 3 = **10a − 15**\n- x(x + 6) = x × x + x × 6 = **x² + 6x**\n\n**Common mistake:** writing 3(x + 4) = 3x + 4. The 4 must be multiplied by 3 too.\n\n## A negative number outside\n\nUse the rules for multiplying directed numbers on each term.\n\n- −2(y − 5) = (−2) × y + (−2) × (−5) = **−2y + 10**\n- −3(n + 2) = (−3) × n + (−3) × 2 = **−3n − 6**\n\n## Expand and simplify\n\nExpand each bracket, then collect like terms.\n\n```\n  2(3x + 1) + 4(x − 2)\n= 6x + 2 + 4x − 8\n= 10x − 6\n```\n\n```\n  5(a + 2) − 3(a − 1)\n= 5a + 10 − 3a + 3\n= 2a + 13\n```\n\nIn the second one, the −3 multiplies both terms: (−3) × a = −3a and (−3) × (−1) = +3. Take care with the sign in front of a bracket.\n\n## Two brackets\n\nMultiply each term of the first bracket by the whole second bracket. Then collect like terms.\n\n```\n  (x + 2)(x + 3)\n= x(x + 3) + 2(x + 3)\n= x² + 3x + 2x + 6\n= x² + 5x + 6\n```\n\n**Check** with x = 1: (1 + 2)(1 + 3) = 3 × 4 = 12, and 1 + 5 + 6 = 12. They match.\n\n## Answers to Before you start\n\n1. 3a + 3. 2. 12."
     },
     {
       "ord": 2,
@@ -29,32 +29,314 @@
     }
   ],
   "practice": [
-    {"kind": "objective", "body": "Expand 4(x + 3).", "options": ["A 4x + 3", "B 4x + 12", "C x + 12", "D 4x + 7"], "answer": "B", "explanation": "Multiply every term inside by 4: 4 × x = 4x and 4 × 3 = 12. So 4(x + 3) = 4x + 12.", "difficulty": 1},
-    {"kind": "objective", "body": "Expand 6(2a − 1).", "options": ["A 12a − 6", "B 12a − 1", "C 8a − 6", "D 12a + 6"], "answer": "A", "explanation": "6 × 2a = 12a and 6 × 1 = 6, keeping the minus sign. So 6(2a − 1) = 12a − 6.", "difficulty": 1},
-    {"kind": "objective", "body": "Expand −3(m − 4).", "options": ["A −3m − 12", "B −3m + 4", "C −3m + 12", "D 3m − 12"], "answer": "C", "explanation": "(−3) × m = −3m. (−3) × (−4) = +12, because negative × negative = positive. So −3(m − 4) = −3m + 12.", "difficulty": 2},
-    {"kind": "objective", "body": "Expand y(y + 8).", "options": ["A 2y + 8", "B y² + 8", "C 9y", "D y² + 8y"], "answer": "D", "explanation": "y × y = y² and y × 8 = 8y. So y(y + 8) = y² + 8y. The 8 must be multiplied by y too.", "difficulty": 2},
-    {"kind": "objective", "body": "Expand and simplify 3(2p + 1) + 2(p − 4).", "options": ["A 8p − 5", "B 8p − 3", "C 8p + 11", "D 6p − 5"], "answer": "A", "explanation": "3(2p + 1) = 6p + 3. 2(p − 4) = 2p − 8. Collect like terms: 6p + 2p = 8p and 3 − 8 = −5. Answer: 8p − 5.", "difficulty": 3},
-    {"kind": "objective", "body": "Expand (x + 4)(x + 2).", "options": ["A x² + 8", "B x² + 6x + 6", "C 2x + 6", "D x² + 6x + 8"], "answer": "D", "explanation": "(x + 4)(x + 2) = x(x + 2) + 4(x + 2) = x² + 2x + 4x + 8 = x² + 6x + 8.", "difficulty": 3},
-    {"kind": "objective", "body": "Factorise 5n + 15.", "options": ["A 5(n + 15)", "B 5(n + 3)", "C 5n(1 + 3)", "D 15(n + 5)"], "answer": "B", "explanation": "The HCF of 5 and 15 is 5. 5n ÷ 5 = n and 15 ÷ 5 = 3. So 5n + 15 = 5(n + 3). Check: 5(n + 3) = 5n + 15.", "difficulty": 1},
-    {"kind": "objective", "body": "Factorise 12k − 8 completely.", "options": ["A 2(6k − 4)", "B 4(3k − 8)", "C 4(3k − 2)", "D 4k(3 − 2)"], "answer": "C", "explanation": "The HCF of 12 and 8 is 4. 12k ÷ 4 = 3k and 8 ÷ 4 = 2. So 12k − 8 = 4(3k − 2). Option A is true but not complete, because 6k − 4 still has a common factor 2.", "difficulty": 2},
-    {"kind": "objective", "body": "Factorise a² − 9a completely.", "options": ["A a(a − 9)", "B 9(a² − a)", "C a²(1 − 9)", "D a(a − 9a)"], "answer": "A", "explanation": "a is in both terms. a² ÷ a = a and 9a ÷ a = 9. So a² − 9a = a(a − 9). Check: a × a − a × 9 = a² − 9a.", "difficulty": 2},
-    {"kind": "objective", "body": "Factorise 6x²y + 9xy completely.", "options": ["A 3x(2xy + 3y)", "B 3xy(2x + 9)", "C 3(2x²y + 3xy)", "D 3xy(2x + 3)"], "answer": "D", "explanation": "The HCF of 6 and 9 is 3. Both terms have x and y. So the common factor is 3xy. 6x²y ÷ 3xy = 2x and 9xy ÷ 3xy = 3. Answer: 3xy(2x + 3). Options A and C are not complete.", "difficulty": 3},
-    {"kind": "objective", "body": "Simplify 3a/7 + 2a/7.", "options": ["A 5a/14", "B 6a/7", "C 5a/7", "D 5a²/7"], "answer": "C", "explanation": "The bottoms are the same, so add the tops and keep the bottom: 3a + 2a = 5a. Answer: 5a/7. Do not add the bottoms.", "difficulty": 1},
-    {"kind": "objective", "body": "Simplify x/3 + x/4.", "options": ["A 2x/7", "B 7x/12", "C x/7", "D 2x/12"], "answer": "B", "explanation": "The LCM of 3 and 4 is 12. x/3 = 4x/12 and x/4 = 3x/12. So 4x/12 + 3x/12 = 7x/12.", "difficulty": 3},
-    {"kind": "theory", "body": "(a) Expand and simplify 5(2x + 3) − 3(x − 2).\n(b) Factorise your answer to (a) completely.", "answer": "(a) 7x + 21 (b) 7(x + 3)", "explanation": "(a) 5(2x + 3) = 10x + 15. −3(x − 2) = −3x + 6, because (−3) × (−2) = +6. Collect like terms: 10x − 3x = 7x and 15 + 6 = 21. Answer: 7x + 21.\n\n(b) The HCF of 7 and 21 is 7. 7x ÷ 7 = x and 21 ÷ 7 = 3. So 7x + 21 = 7(x + 3).", "difficulty": 3},
-    {"kind": "theory", "body": "Factorise completely:\n\n(a) 18m − 24\n(b) 4p² + 10pq", "answer": "(a) 6(3m − 4) (b) 2p(2p + 5q)", "explanation": "(a) The HCF of 18 and 24 is 6. 18m ÷ 6 = 3m and 24 ÷ 6 = 4. So 18m − 24 = 6(3m − 4). Check: 6 × 3m − 6 × 4 = 18m − 24.\n\n(b) The HCF of 4 and 10 is 2, and p is in both terms, so the common factor is 2p. 4p² ÷ 2p = 2p and 10pq ÷ 2p = 5q. So 4p² + 10pq = 2p(2p + 5q).", "difficulty": 2},
-    {"kind": "theory", "body": "Simplify:\n\n(a) 10ab/15a\n(b) 5y/6 − y/4", "answer": "(a) 2b/3 (b) 7y/12", "explanation": "(a) Divide top and bottom by 5a: 10ab ÷ 5a = 2b and 15a ÷ 5a = 3. Answer: 2b/3.\n\n(b) The LCM of 6 and 4 is 12. 5y/6 = 10y/12 and y/4 = 3y/12. So 10y/12 − 3y/12 = 7y/12.", "difficulty": 2}
+    {
+      "kind": "objective",
+      "body": "Expand 4(x + 3).",
+      "options": [
+        "A 4x + 3",
+        "B 4x + 12",
+        "C x + 12",
+        "D 4x + 7"
+      ],
+      "answer": "B",
+      "explanation": "Multiply every term inside by 4: 4 × x = 4x and 4 × 3 = 12. So 4(x + 3) = 4x + 12.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Expand 6(2a − 1).",
+      "options": [
+        "A 12a − 6",
+        "B 12a − 1",
+        "C 8a − 6",
+        "D 12a + 6"
+      ],
+      "answer": "A",
+      "explanation": "6 × 2a = 12a and 6 × 1 = 6, keeping the minus sign. So 6(2a − 1) = 12a − 6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Expand −3(m − 4).",
+      "options": [
+        "A −3m − 12",
+        "B −3m + 4",
+        "C −3m + 12",
+        "D 3m − 12"
+      ],
+      "answer": "C",
+      "explanation": "(−3) × m = −3m. (−3) × (−4) = +12, because negative × negative = positive. So −3(m − 4) = −3m + 12.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Expand y(y + 8).",
+      "options": [
+        "A 2y + 8",
+        "B y² + 8",
+        "C 9y",
+        "D y² + 8y"
+      ],
+      "answer": "D",
+      "explanation": "y × y = y² and y × 8 = 8y. So y(y + 8) = y² + 8y. The 8 must be multiplied by y too.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Expand and simplify 3(2p + 1) + 2(p − 4).",
+      "options": [
+        "A 8p − 5",
+        "B 8p − 3",
+        "C 8p + 11",
+        "D 6p − 5"
+      ],
+      "answer": "A",
+      "explanation": "3(2p + 1) = 6p + 3. 2(p − 4) = 2p − 8. Collect like terms: 6p + 2p = 8p and 3 − 8 = −5. Answer: 8p − 5.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Expand (x + 4)(x + 2).",
+      "options": [
+        "A x² + 8",
+        "B x² + 6x + 6",
+        "C 2x + 6",
+        "D x² + 6x + 8"
+      ],
+      "answer": "D",
+      "explanation": "(x + 4)(x + 2) = x(x + 2) + 4(x + 2) = x² + 2x + 4x + 8 = x² + 6x + 8.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Factorise 5n + 15.",
+      "options": [
+        "A 5(n + 15)",
+        "B 5(n + 3)",
+        "C 5n(1 + 3)",
+        "D 15(n + 5)"
+      ],
+      "answer": "B",
+      "explanation": "The HCF of 5 and 15 is 5. 5n ÷ 5 = n and 15 ÷ 5 = 3. So 5n + 15 = 5(n + 3). Check: 5(n + 3) = 5n + 15.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Factorise 12k − 8 completely.",
+      "options": [
+        "A 2(6k − 4)",
+        "B 4(3k − 8)",
+        "C 4(3k − 2)",
+        "D 4k(3 − 2)"
+      ],
+      "answer": "C",
+      "explanation": "The HCF of 12 and 8 is 4. 12k ÷ 4 = 3k and 8 ÷ 4 = 2. So 12k − 8 = 4(3k − 2). Option A is true but not complete, because 6k − 4 still has a common factor 2.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Factorise a² − 9a completely.",
+      "options": [
+        "A a(a − 9)",
+        "B 9(a² − a)",
+        "C a²(1 − 9)",
+        "D a(a − 9a)"
+      ],
+      "answer": "A",
+      "explanation": "a is in both terms. a² ÷ a = a and 9a ÷ a = 9. So a² − 9a = a(a − 9). Check: a × a − a × 9 = a² − 9a.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Factorise 6x²y + 9xy completely.",
+      "options": [
+        "A 3x(2xy + 3y)",
+        "B 3xy(2x + 9)",
+        "C 3(2x²y + 3xy)",
+        "D 3xy(2x + 3)"
+      ],
+      "answer": "D",
+      "explanation": "The HCF of 6 and 9 is 3. Both terms have x and y. So the common factor is 3xy. 6x²y ÷ 3xy = 2x and 9xy ÷ 3xy = 3. Answer: 3xy(2x + 3). Options A and C are not complete.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Simplify 3a/7 + 2a/7.",
+      "options": [
+        "A 5a/14",
+        "B 6a/7",
+        "C 5a/7",
+        "D 5a²/7"
+      ],
+      "answer": "C",
+      "explanation": "The bottoms are the same, so add the tops and keep the bottom: 3a + 2a = 5a. Answer: 5a/7. Do not add the bottoms.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Simplify x/3 + x/4.",
+      "options": [
+        "A 2x/7",
+        "B 7x/12",
+        "C x/7",
+        "D 2x/12"
+      ],
+      "answer": "B",
+      "explanation": "The LCM of 3 and 4 is 12. x/3 = 4x/12 and x/4 = 3x/12. So 4x/12 + 3x/12 = 7x/12.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Expand and simplify 5(2x + 3) − 3(x − 2).\n(b) Factorise your answer to (a) completely.",
+      "answer": "(a) 7x + 21 (b) 7(x + 3)",
+      "explanation": "(a) 5(2x + 3) = 10x + 15. −3(x − 2) = −3x + 6, because (−3) × (−2) = +6. Collect like terms: 10x − 3x = 7x and 15 + 6 = 21. Answer: 7x + 21.\n\n(b) The HCF of 7 and 21 is 7. 7x ÷ 7 = x and 21 ÷ 7 = 3. So 7x + 21 = 7(x + 3).",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Factorise completely:\n\n(a) 18m − 24\n(b) 4p² + 10pq",
+      "answer": "(a) 6(3m − 4) (b) 2p(2p + 5q)",
+      "explanation": "(a) The HCF of 18 and 24 is 6. 18m ÷ 6 = 3m and 24 ÷ 6 = 4. So 18m − 24 = 6(3m − 4). Check: 6 × 3m − 6 × 4 = 18m − 24.\n\n(b) The HCF of 4 and 10 is 2, and p is in both terms, so the common factor is 2p. 4p² ÷ 2p = 2p and 10pq ÷ 2p = 5q. So 4p² + 10pq = 2p(2p + 5q).",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Simplify:\n\n(a) 10ab/15a\n(b) 5y/6 − y/4",
+      "answer": "(a) 2b/3 (b) 7y/12",
+      "explanation": "(a) Divide top and bottom by 5a: 10ab ÷ 5a = 2b and 15a ÷ 5a = 3. Answer: 2b/3.\n\n(b) The LCM of 6 and 4 is 12. 5y/6 = 10y/12 and y/4 = 3y/12. So 10y/12 − 3y/12 = 7y/12.",
+      "difficulty": 2
+    }
   ],
   "topic_test": [
-    {"kind": "objective", "body": "Expand 7(y + 2).", "options": ["A 7y + 2", "B 7y + 14", "C 7y + 9", "D y + 14"], "answer": "B", "explanation": "7 × y = 7y and 7 × 2 = 14. So 7(y + 2) = 7y + 14.", "difficulty": 1},
-    {"kind": "objective", "body": "Expand 2(5k − 3).", "options": ["A 10k − 6", "B 10k − 3", "C 7k − 6", "D 10k + 6"], "answer": "A", "explanation": "2 × 5k = 10k and 2 × 3 = 6, keeping the minus sign. So 2(5k − 3) = 10k − 6.", "difficulty": 1},
-    {"kind": "objective", "body": "Expand −4(t + 5).", "options": ["A −4t + 20", "B −4t + 5", "C 4t − 20", "D −4t − 20"], "answer": "D", "explanation": "(−4) × t = −4t and (−4) × 5 = −20. So −4(t + 5) = −4t − 20.", "difficulty": 2},
-    {"kind": "objective", "body": "Expand and simplify 6(b + 1) − 4(b − 2).", "options": ["A 2b + 2", "B 2b + 14", "C 10b + 14", "D 2b − 2"], "answer": "B", "explanation": "6(b + 1) = 6b + 6. −4(b − 2) = −4b + 8, because (−4) × (−2) = +8. Collect: 6b − 4b = 2b and 6 + 8 = 14. Answer: 2b + 14.", "difficulty": 3},
-    {"kind": "objective", "body": "Expand (n + 5)(n + 1).", "options": ["A n² + 5", "B n² + 6n + 6", "C n² + 6n + 5", "D 2n + 6"], "answer": "C", "explanation": "(n + 5)(n + 1) = n(n + 1) + 5(n + 1) = n² + n + 5n + 5 = n² + 6n + 5.", "difficulty": 3},
-    {"kind": "objective", "body": "Factorise 9w + 6 completely.", "options": ["A 3(3w + 2)", "B 3(3w + 6)", "C 9(w + 6)", "D 3w(3 + 2)"], "answer": "A", "explanation": "The HCF of 9 and 6 is 3. 9w ÷ 3 = 3w and 6 ÷ 3 = 2. So 9w + 6 = 3(3w + 2).", "difficulty": 1},
-    {"kind": "objective", "body": "Factorise 12b² − 18b completely.", "options": ["A 6(2b² − 3b)", "B b(12b − 18)", "C 6b(2b − 3)", "D 6b(2b − 18)"], "answer": "C", "explanation": "The HCF of 12 and 18 is 6, and b is in both terms, so the common factor is 6b. 12b² ÷ 6b = 2b and 18b ÷ 6b = 3. Answer: 6b(2b − 3). Options A and B are not complete.", "difficulty": 2},
-    {"kind": "objective", "body": "Simplify 8mn/12n.", "options": ["A 2n/3", "B 3m/2", "C 2mn/3", "D 2m/3"], "answer": "D", "explanation": "Divide top and bottom by 4n: 8mn ÷ 4n = 2m and 12n ÷ 4n = 3. Answer: 2m/3.", "difficulty": 2},
-    {"kind": "objective", "body": "Simplify 4p/9 − p/9.", "options": ["A p/3", "B 3p/18", "C 4p/9", "D 5p/9"], "answer": "A", "explanation": "Same bottoms, so subtract the tops: 4p − p = 3p. That gives 3p/9. Divide top and bottom by 3: p/3.", "difficulty": 2},
-    {"kind": "objective", "body": "Simplify a/2 + a/5.", "options": ["A 2a/7", "B 7a/10", "C a/7", "D 2a/10"], "answer": "B", "explanation": "The LCM of 2 and 5 is 10. a/2 = 5a/10 and a/5 = 2a/10. So 5a/10 + 2a/10 = 7a/10.", "difficulty": 3}
+    {
+      "kind": "objective",
+      "body": "Expand 7(y + 2).",
+      "options": [
+        "A 7y + 2",
+        "B 7y + 14",
+        "C 7y + 9",
+        "D y + 14"
+      ],
+      "answer": "B",
+      "explanation": "7 × y = 7y and 7 × 2 = 14. So 7(y + 2) = 7y + 14.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Expand 2(5k − 3).",
+      "options": [
+        "A 10k − 6",
+        "B 10k − 3",
+        "C 7k − 6",
+        "D 10k + 6"
+      ],
+      "answer": "A",
+      "explanation": "2 × 5k = 10k and 2 × 3 = 6, keeping the minus sign. So 2(5k − 3) = 10k − 6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Expand −4(t + 5).",
+      "options": [
+        "A −4t + 20",
+        "B −4t + 5",
+        "C 4t − 20",
+        "D −4t − 20"
+      ],
+      "answer": "D",
+      "explanation": "(−4) × t = −4t and (−4) × 5 = −20. So −4(t + 5) = −4t − 20.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Expand and simplify 6(b + 1) − 4(b − 2).",
+      "options": [
+        "A 2b + 2",
+        "B 2b + 14",
+        "C 10b + 14",
+        "D 2b − 2"
+      ],
+      "answer": "B",
+      "explanation": "6(b + 1) = 6b + 6. −4(b − 2) = −4b + 8, because (−4) × (−2) = +8. Collect: 6b − 4b = 2b and 6 + 8 = 14. Answer: 2b + 14.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Expand (n + 5)(n + 1).",
+      "options": [
+        "A n² + 5",
+        "B n² + 6n + 6",
+        "C n² + 6n + 5",
+        "D 2n + 6"
+      ],
+      "answer": "C",
+      "explanation": "(n + 5)(n + 1) = n(n + 1) + 5(n + 1) = n² + n + 5n + 5 = n² + 6n + 5.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Factorise 9w + 6 completely.",
+      "options": [
+        "A 3(3w + 2)",
+        "B 3(3w + 6)",
+        "C 9(w + 6)",
+        "D 3w(3 + 2)"
+      ],
+      "answer": "A",
+      "explanation": "The HCF of 9 and 6 is 3. 9w ÷ 3 = 3w and 6 ÷ 3 = 2. So 9w + 6 = 3(3w + 2).",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Factorise 12b² − 18b completely.",
+      "options": [
+        "A 6(2b² − 3b)",
+        "B b(12b − 18)",
+        "C 6b(2b − 3)",
+        "D 6b(2b − 18)"
+      ],
+      "answer": "C",
+      "explanation": "The HCF of 12 and 18 is 6, and b is in both terms, so the common factor is 6b. 12b² ÷ 6b = 2b and 18b ÷ 6b = 3. Answer: 6b(2b − 3). Options A and B are not complete.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Simplify 8mn/12n.",
+      "options": [
+        "A 2n/3",
+        "B 3m/2",
+        "C 2mn/3",
+        "D 2m/3"
+      ],
+      "answer": "D",
+      "explanation": "Divide top and bottom by 4n: 8mn ÷ 4n = 2m and 12n ÷ 4n = 3. Answer: 2m/3.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Simplify 4p/9 − p/9.",
+      "options": [
+        "A p/3",
+        "B 3p/18",
+        "C 4p/9",
+        "D 5p/9"
+      ],
+      "answer": "A",
+      "explanation": "Same bottoms, so subtract the tops: 4p − p = 3p. That gives 3p/9. Divide top and bottom by 3: p/3.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Simplify a/2 + a/5.",
+      "options": [
+        "A 2a/7",
+        "B 7a/10",
+        "C a/7",
+        "D 2a/10"
+      ],
+      "answer": "B",
+      "explanation": "The LCM of 2 and 5 is 10. a/2 = 5a/10 and a/5 = 2a/10. So 5a/10 + 2a/10 = 7a/10.",
+      "difficulty": 3
+    }
   ]
 }
