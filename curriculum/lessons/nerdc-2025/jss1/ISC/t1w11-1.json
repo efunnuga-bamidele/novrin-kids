@@ -254,28 +254,28 @@
     },
     {
       "kind": "objective",
-      "body": "During a survey, Ifeoma sees an old tyre full of rainwater behind a classroom. What should she record?",
+      "body": "During a survey, Ifeoma sees a broken clay pot full of rainwater behind a classroom. What should she record?",
       "options": [
         "A a sign of wind erosion",
         "B a sign of bush burning",
         "C a sign of desertification",
-        "D a place where mosquitoes breed"
+        "D a mosquito breeding site"
       ],
       "answer": "D",
-      "explanation": "Mosquitoes lay their eggs in still water, so a tyre holding rainwater is a breeding place. It has nothing to do with wind, fire or the spread of the desert.",
+      "explanation": "Mosquitoes lay their eggs in still water, so a pot holding rainwater is a breeding place. It has nothing to do with wind, fire or the spread of the desert.",
       "difficulty": 1
     },
     {
       "kind": "objective",
       "body": "Farmers in a village beside the River Benue cut down all the trees along the river bank. Which TWO problems are most likely to get worse?",
       "options": [
-        "A river bank erosion and flooding",
+        "A soil erosion and flooding",
         "B harmattan and the dry season",
         "C desertification and dust haze",
         "D humidity and the August break"
       ],
       "answer": "A",
-      "explanation": "Tree roots held the river bank together, so without them the bank is washed away. The soil fills the river with silt and less water soaks into the ground, so the river overflows more easily. Seasons, haze and humidity are not caused by cutting these trees.",
+      "explanation": "Tree roots held the soil of the river bank together, so without them running water washes the soil away (soil erosion). The soil fills the river with silt and less water soaks into the ground, so the river overflows more easily. Seasons, haze and humidity are not caused by cutting these trees.",
       "difficulty": 2
     },
     {
