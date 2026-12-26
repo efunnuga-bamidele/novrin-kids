@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  classifyFcmError, type CommandState, decide, fcmMessage, fcmSendUrl, isUuid, jwtClaims, parseServiceAccount,
+  classifyFcmError, type CommandState, decide, fcmMessage, fcmSendUrl, isUuid, jwtClaims, parseServiceAccount, secretMatches,
   PUSH_WINDOW_MS, signJwt, TOKEN_MARGIN_MS, tokenUsable,
 } from "./decide.ts";
 
@@ -132,4 +132,15 @@ test("signJwt makes an RS256 JWT that verifies with the matching public key", as
   assert.deepEqual(JSON.parse(unb64(p).toString()), claims);
   assert.doesNotMatch(jwt, /[+/=]/);
   assert.ok(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", pair.publicKey, unb64(s), new TextEncoder().encode(`${h}.${p}`)));
+});
+
+test("only the configured push secret is accepted", async () => {
+  assert.equal(await secretMatches("s3cret-value", "s3cret-value"), true);
+  assert.equal(await secretMatches("s3cret-valuf", "s3cret-value"), false);
+  assert.equal(await secretMatches("s3cret", "s3cret-value"), false);
+  assert.equal(await secretMatches("", "s3cret-value"), false);
+  assert.equal(await secretMatches(null, "s3cret-value"), false);
+  // Not configured: nothing is accepted, not even an empty header.
+  assert.equal(await secretMatches("", ""), false);
+  assert.equal(await secretMatches("anything", undefined), false);
 });

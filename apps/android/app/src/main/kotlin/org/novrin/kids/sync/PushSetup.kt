@@ -52,16 +52,16 @@ object PushSetup {
     /** Stores a new token; when it changed, a sync reports it in the heartbeat. Never throws. */
     fun tokenReceived(context: Context, token: String, alwaysSync: Boolean = false) {
         try {
-            if (Push.storeToken(Settings(KeystoreStore(context)), token) || alwaysSync) wakeSync(context)
+            if (Push.storeToken(Settings(KeystoreStore(context)), token) || alwaysSync) pushSync(context)
         } catch (e: RuntimeException) {
             Log.w(TAG, "push token not stored", e)
         }
     }
 
-    /** One sync now ([SyncWorker.syncNow]), e.g. to report a new token, unless the phone was released: its jobs stay cancelled. Never throws. */
-    fun wakeSync(context: Context) = unlessReleased(context) { SyncWorker.syncNow(context) }
-
-    /** One sync for a push ([SyncWorker.syncOnPush]): queued behind a running sync, never replacing it. Never throws. */
+    /**
+     * One sync for a push or a new token ([SyncWorker.syncOnPush]): queued behind a running sync, never replacing it,
+     * and nothing on a released phone, whose jobs stay cancelled. Never throws.
+     */
     fun pushSync(context: Context) = unlessReleased(context) { SyncWorker.syncOnPush(context) }
 
     private fun unlessReleased(context: Context, start: () -> Unit) {

@@ -103,6 +103,8 @@ dependencies {
     implementation(libs.spake2.android)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging)
+    // Play services pulls in Fragment 1.0; the ActivityResult API in MainActivity needs 1.3+ (lint: InvalidFragmentVersionForActivityResult).
+    implementation(libs.androidx.fragment)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)

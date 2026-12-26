@@ -137,7 +137,8 @@ ISO 8601 UTC. The phone never logs coordinates. On release the location permissi
 ### 3.6 Push (instant sync)
 
 When a `queued` command is inserted, a database trigger (`private.push_command`, through pg_net) calls the
-`push-device` edge function with `{command_id}`. If the command is still queued, under 2 minutes old, and its device is
+`push-device` edge function with `{command_id}` and the shared secret header `x-push-secret` (Vault `push_secret`,
+function secret `PUSH_SECRET`; other callers are refused). If the command is still queued, under 2 minutes old, and its device is
 `active` with a `push_token`, the function sends that token a high-priority FCM data message `{"kind": "sync"}`
 (TTL 120 s, collapse key `sync`). On receiving it the phone runs a sync cycle at once. The push carries no command
 content: the phone still fetches and verifies its signed commands (section 4), so a stray push only causes an extra

@@ -12,15 +12,17 @@ A child's device only sees a new command when it next syncs: every 60 s on Wi-Fi
 
 - Migration `20261226140000_command_push.sql`: an AFTER INSERT trigger on `public.command`, only for `status = 'queued'`,
   runs `private.push_command()` (security definer, not callable by the apps). It reads the project URL from the Vault
-  secret `project_url` and queues `net.http_post` (pg_net) to `/functions/v1/push-device` with `{command_id}`. No secret
-  means no call. Every error is caught, so a push problem never stops a command being queued. pg_net sends after commit,
+  secrets `project_url` and `push_secret` and queues `net.http_post` (pg_net) to `/functions/v1/push-device` with
+  `{command_id}` and the header `x-push-secret`. A missing secret means no call. Every error is caught, so a push problem never stops a command being queued. pg_net sends after commit,
   so the function sees the committed row and a rolled-back insert sends nothing.
-- Edge function `push-device` (verify_jwt off, service role): reads the command and its device and sends only when the
+- Edge function `push-device` (verify_jwt off, service role): refuses (401) any call whose `x-push-secret` does not
+  match its `PUSH_SECRET` secret (SHA-256 digests compared in constant time), so only the database can trigger pushes. It
+  reads the command and its device and sends only when the
   command is still queued, at most 2 minutes old, and the device is active with a push token. It then sends an FCM HTTP v1
   data message `{kind: "sync"}`, Android priority HIGH, TTL 120 s, collapse key `sync`, using a Google OAuth token made
   from the `FCM_SERVICE_ACCOUNT` secret (RS256 JWT with WebCrypto, cached until 5 minutes before expiry). A token FCM
   reports dead (404, `UNREGISTERED`, `INVALID_ARGUMENT` about the token) is cleared; other failures answer 502 and are
-  not retried. Without the secret it answers `{skipped: "not_configured"}`.
+  not retried. Every accepted call that sends nothing answers the same `{ok: true}`; the reason goes to the function log.
 - The push carries no command content. The phone still fetches and verifies its HMAC-signed commands, so a forged or
   repeated push can only cause an extra sync. That is why the function needs no caller authentication.
 - Polling stays unchanged as the fallback.

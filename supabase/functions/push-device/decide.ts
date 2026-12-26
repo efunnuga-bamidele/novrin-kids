@@ -114,3 +114,14 @@ export async function signJwt(claims: object, privateKeyPem: string): Promise<st
   const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, enc.encode(input)));
   return input + "." + base64url(sig);
 }
+
+/** True when the caller's secret equals the configured one. Compares SHA-256 digests in constant time. */
+export async function secretMatches(given: string | null | undefined, expected: string | null | undefined): Promise<boolean> {
+  if (!given || !expected) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([given, expected].map((v) => crypto.subtle.digest("SHA-256", enc.encode(v))));
+  const x = new Uint8Array(a), y = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}

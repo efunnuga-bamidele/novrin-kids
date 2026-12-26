@@ -1,13 +1,14 @@
 // Edge function: wake a child's phone with an FCM "sync now" push when a parent queues a command.
 // See docs/specs/DEVICE_SYNC.md section 3.6 and docs/ADR/0002-instant-push.md.
 // Called by the database (trigger private.push_command via pg_net) with {command_id}.
-// Deployed with verify_jwt = false: the database sends no key. Anyone who can reach it can at most wake a phone that
-// has a queued command from the last 2 minutes; the push carries no command content and the phone fetches and
-// verifies its signed commands itself. Runs with the service role; never echoes tokens or database text.
+// Deployed with verify_jwt = false: the database sends no JWT. Instead every call must carry the header x-push-secret,
+// equal to the PUSH_SECRET function secret (the trigger reads the same value from the Vault secret push_secret).
+// The push carries no command content; the phone fetches and verifies its signed commands itself. Runs with the
+// service role; answers every accepted call alike ({ok: true}) and never echoes tokens or database text.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
   type CachedToken, classifyFcmError, decide, fcmMessage, fcmSendUrl, isUuid, jwtClaims, parseServiceAccount,
-  type ServiceAccount, signJwt, TOKEN_URL, tokenUsable,
+  secretMatches, type ServiceAccount, signJwt, TOKEN_URL, tokenUsable,
 } from "./decide.ts";
 
 const admin = createClient(
@@ -24,6 +25,11 @@ function json(status: number, body: unknown): Response {
 }
 
 const PUSH_FAILED = () => json(502, { error: "push_failed" });
+// Every skip answers alike; the reason goes to the function log only.
+function skipped(reason: string): Response {
+  console.log("push-device: skipped", reason);
+  return json(200, { ok: true });
+}
 
 // Google access token, kept while this worker lives.
 let cached: CachedToken | null = null;
@@ -49,13 +55,16 @@ async function accessToken(sa: ServiceAccount): Promise<string | null> {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json(405, { error: "method" });
+  if (!await secretMatches(req.headers.get("x-push-secret"), Deno.env.get("PUSH_SECRET"))) {
+    return json(401, { error: "unauthorized" });
+  }
 
   let body: { command_id?: unknown };
   try { body = await req.json(); } catch { return json(400, { error: "bad_request" }); }
   if (!isUuid(body?.command_id)) return json(400, { error: "bad_request" });
 
   const sa = parseServiceAccount(Deno.env.get("FCM_SERVICE_ACCOUNT"));
-  if (!sa) return json(200, { skipped: "not_configured" });
+  if (!sa) return skipped("not_configured");
 
   try {
     return await push(body.command_id, sa);
@@ -75,7 +84,7 @@ async function push(commandId: string, sa: ServiceAccount): Promise<Response> {
   const decision = decide(cmd && dev ? {
     status: cmd.status, createdAt: cmd.created_at, ownerStatus: dev.owner_status, pushToken: dev.push_token,
   } : null, new Date());
-  if (decision !== "send" || !cmd || !dev?.push_token) return json(200, { skipped: decision });
+  if (decision !== "send" || !cmd || !dev?.push_token) return skipped(decision);
   const token = dev.push_token;
 
   const bearer = await accessToken(sa);
@@ -86,7 +95,7 @@ async function push(commandId: string, sa: ServiceAccount): Promise<Response> {
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${bearer}` },
     body: JSON.stringify(fcmMessage(token)),
   });
-  if (res.ok) return json(200, { sent: true });
+  if (res.ok) return json(200, { ok: true });
 
   let errBody: unknown = null;
   try { errBody = await res.json(); } catch { /* not JSON */ }
@@ -96,7 +105,7 @@ async function push(commandId: string, sa: ServiceAccount): Promise<Response> {
     const { error: uErr } = await admin.from("device").update({ push_token: null })
       .eq("id", cmd.device_id).eq("push_token", token);
     if (uErr) console.error("push-device: could not clear a dead push token for device", cmd.device_id);
-    return json(200, { skipped: "token_dropped" });
+    return skipped("token_dropped");
   }
   console.error("push-device: FCM send failed", res.status);
   return PUSH_FAILED();

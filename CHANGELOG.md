@@ -17,7 +17,9 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   the fallback. See `docs/ADR/0002-instant-push.md`. Checks: `supabase/functions/push-device/decide.test.ts`,
   `supabase/tests/command_push.sql`. **Needs once**: migration `20261226140000_command_push.sql`;
   `supabase functions deploy push-device --no-verify-jwt`; the edge function secret `FCM_SERVICE_ACCOUNT` (the Firebase
-  service-account JSON); and a Vault secret `project_url` set to the project URL (`https://<ref>.supabase.co`).
+  service-account JSON); a Vault secret `project_url` set to the project URL (`https://<ref>.supabase.co`); and one
+  random value stored twice, as the Vault secret `push_secret` and the edge function secret `PUSH_SECRET` (calls
+  without it are refused).
 
 ### Linking a device
 - Website and Novrin Parent: "Add a device" reuses a device that is still waiting and renews its code. The code is shown as

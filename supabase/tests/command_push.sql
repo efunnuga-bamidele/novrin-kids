@@ -49,7 +49,7 @@ insert into public.device (child_id, platform, owner_status, push_token)
   values (:'child', 'android', 'active', 'tok') returning id as dev \gset
 grant select, insert on public.command to authenticated;
 grant select on public.device, public.parent to authenticated;
-insert into vault.secret_stub values ('project_url', 'https://example.supabase.co/');
+insert into vault.secret_stub values ('project_url', 'https://example.supabase.co/'), ('push_secret', 'test-push-secret');
 
 -- 1. A queued command calls push-device once, with only its id
 set role authenticated;
@@ -59,6 +59,7 @@ select public.expect((select count(*) from net.calls)::text, '1', 'queued comman
 select public.expect((select url from net.calls), 'https://example.supabase.co/functions/v1/push-device', 'calls push-device');
 select public.expect((select body::text from net.calls), jsonb_build_object('command_id', :'cmd'::uuid)::text, 'body is just the command id');
 select public.expect((select headers->>'Content-Type' from net.calls), 'application/json', 'JSON content type');
+select public.expect((select headers->>'x-push-secret' from net.calls), 'test-push-secret', 'sends the push secret');
 select public.expect(has_function_privilege('authenticated', 'private.push_command()', 'execute')::text, 'false', 'apps cannot call the trigger function');
 
 -- 2. A command that is not queued calls nothing
@@ -73,6 +74,14 @@ reset role;
 set test.http_fails = 'off';
 select public.expect((select count(*) from public.command where id = :'cmd3')::text, '1', 'failing push: command still queued');
 select public.expect((select count(*) from net.calls)::text, '1', 'failing push: nothing recorded');
+
+-- 3b. Without the push_secret nothing is called and the command is still queued
+delete from vault.secret_stub where name = 'push_secret';
+set role authenticated;
+insert into public.command (device_id, kind, payload, signature) values (:'dev', 'lock', '{}', 'sig') returning id as cmd5 \gset
+reset role;
+select public.expect((select count(*) from public.command where id = :'cmd5')::text, '1', 'no push_secret: command still queued');
+select public.expect((select count(*) from net.calls)::text, '1', 'no push_secret: no call');
 
 -- 4. Without the project_url secret nothing is called and the command is still queued
 delete from vault.secret_stub;

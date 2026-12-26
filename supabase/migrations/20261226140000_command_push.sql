@@ -15,14 +15,16 @@ returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   base text;
+  secret text;
 begin
   begin
     select s.decrypted_secret into base from vault.decrypted_secrets s where s.name = 'project_url' limit 1;
-    if coalesce(base, '') <> '' then
+    select s.decrypted_secret into secret from vault.decrypted_secrets s where s.name = 'push_secret' limit 1;
+    if coalesce(base, '') <> '' and coalesce(secret, '') <> '' then
       perform net.http_post(
         url     := rtrim(base, '/') || '/functions/v1/push-device',
         body    := jsonb_build_object('command_id', new.id),
-        headers := jsonb_build_object('Content-Type', 'application/json')
+        headers := jsonb_build_object('Content-Type', 'application/json', 'x-push-secret', secret)
       );
     end if;
   exception when others then
