@@ -15,7 +15,7 @@
     {
       "ord": 2,
       "title": "Estimating length, distance and capacity",
-      "body": "# Estimating length, distance and capacity\n\n## Before you start\n\n1. What does the sign ≈ mean?\n2. Estimate 601 + 199.\n\n## Units to remember\n\n| Quantity | Units | Facts |\n|---|---|---|\n| Length and distance | centimetre (cm), metre (m), kilometre (km) | 100 cm = 1 m, 1,000 m = 1 km |\n| Capacity | millilitre (ml), litre | 1,000 ml = 1 litre |\n\n## Use a benchmark\n\nA **benchmark** is something whose size you already know. To estimate, compare the thing you are measuring with your benchmark.\n\n## Length\n\n| Benchmark | About |\n|---|---|\n| Width of an adult's finger | 1 cm |\n| A long school ruler | 30 cm |\n| One big step of an adult | 1 m |\n| Height of a classroom door | 2 m |\n\n**Example:** A table is about as long as 4 school rulers placed end to end. So it is about 4 × 30 = **120 cm** long.\n\n**Fact:** your arm span (from fingertip to fingertip with your arms stretched out wide) is about the same as your height.\n\n## Distance\n\nLong distances, such as the distance between two towns, are measured in **kilometres**.\n\n- A football pitch is about 100 m long. So about 10 football pitches end to end make 1 km.\n- An adult walking at a normal pace covers 1 km in about 15 minutes.\n\n**Example:** The road from Chidi's house to the junction is about as long as 3 football pitches. So it is about 3 × 100 = **300 m**.\n\n## Capacity\n\n**Capacity** is how much a container can hold.\n\n| Benchmark | About |\n|---|---|\n| A teaspoon | 5 ml |\n| A sachet of pure water | 500 ml (half a litre) |\n| A small bucket | 10 litres |\n\n**Example:** About how many sachets of pure water make 1 litre? Each sachet is about 500 ml, and 500 ml + 500 ml = 1,000 ml = 1 litre. So about **2 sachets** make 1 litre.\n\n**Example:** A 25-litre jerrycan is filled from a small bucket. Each bucket is about 10 litres, so 2 buckets give about 20 litres and 3 buckets give about 30 litres. The jerrycan needs **between 2 and 3 buckets**.\n\n## Choose a sensible unit\n\n- Small things, like a book or a pencil: **cm**.\n- A room, a field or a tall tree: **m**.\n- The distance between towns: **km**.\n- A spoon or a cup: **ml**. A bucket or a tank: **litres**.\n\n## Answers to Before you start\n\n1. \"Is about equal to\". 2. About 600 + 200 = 800."
+      "body": "# Estimating length, distance and capacity\n\n## Before you start\n\n1. What does the sign ≈ mean?\n2. Estimate 601 + 199.\n\n## Units to remember\n\n| Quantity | Units | Facts |\n|---|---|---|\n| Length and distance | centimetre (cm), metre (m), kilometre (km) | 100 cm = 1 m, 1,000 m = 1 km |\n| Capacity | millilitre (ml), litre | 1,000 ml = 1 litre |\n\n## Use a benchmark\n\nA **benchmark** is something whose size you already know. To estimate, compare the thing you are measuring with your benchmark.\n\n## Length\n\n| Benchmark | About |\n|---|---|\n| Width of your little finger | 1 cm |\n| A long school ruler | 30 cm |\n| One big step of an adult | 1 m |\n| Height of a classroom door | 2 m |\n\n**Example:** A table is about as long as 4 school rulers placed end to end. So it is about 4 × 30 = **120 cm** long.\n\n**Fact:** your arm span (from fingertip to fingertip with your arms stretched out wide) is about the same as your height.\n\n## Distance\n\nLong distances, such as the distance between two towns, are measured in **kilometres**.\n\n- A football pitch is about 100 m long. So about 10 football pitches end to end make 1 km.\n- An adult walking at a normal pace covers 1 km in about 15 minutes.\n\n**Example:** The road from Chidi's house to the junction is about as long as 3 football pitches. So it is about 3 × 100 = **300 m**.\n\n## Capacity\n\n**Capacity** is how much a container can hold.\n\n| Benchmark | About |\n|---|---|\n| A teaspoon | 5 ml |\n| A sachet of pure water | 500 ml (half a litre) |\n| A small bucket | 10 litres |\n\n**Example:** About how many sachets of pure water make 1 litre? Each sachet is about 500 ml, and 500 ml + 500 ml = 1,000 ml = 1 litre. So about **2 sachets** make 1 litre.\n\n**Example:** A 25-litre jerrycan is filled from a small bucket. Each bucket is about 10 litres, so 2 buckets give about 20 litres and 3 buckets give about 30 litres. The jerrycan needs **between 2 and 3 buckets**.\n\n## Choose a sensible unit\n\n- Small things, like a book or a pencil: **cm**.\n- A room, a field or a tall tree: **m**.\n- The distance between towns: **km**.\n- A spoon or a cup: **ml**. A bucket or a tank: **litres**.\n\n## Answers to Before you start\n\n1. \"Is about equal to\". 2. About 600 + 200 = 800."
     },
     {
       "ord": 3,
@@ -70,7 +70,7 @@
         "D 2 m"
       ],
       "answer": "D",
-      "explanation": "A classroom door is a little taller than an adult, which is about 2 m. 2 cm is smaller than a fingernail, 20 m is taller than a five-storey building, and 2 km is a long walk.",
+      "explanation": "A classroom door is a little taller than an adult, which is about 2 m. 2 cm is only about two finger-widths, 20 m is taller than a five-storey building, and 2 km is a long walk.",
       "difficulty": 1
     },
     {
@@ -109,7 +109,7 @@
         "D 400 g"
       ],
       "answer": "A",
-      "explanation": "Many JSS1 pupils have a mass between 30 kg and 50 kg, so 40 kg is sensible. 4 kg is like a newborn baby, 400 kg is heavier than eight big bags of rice, and 400 g is less than half a litre of water.",
+      "explanation": "Many JSS1 pupils have a mass between 30 kg and 50 kg, so 40 kg is sensible. 4 kg is like a newborn baby, 400 kg is as heavy as eight big bags of rice, and 400 g is less than half a litre of water.",
       "difficulty": 2
     },
     {
@@ -161,7 +161,7 @@
         "D 10,000"
       ],
       "answer": "C",
-      "explanation": "21 ≈ 20 and 49 ≈ 50. 20 × 50 = 1,000. (The exact number is 1,029.) 100 is not much more than one row, and 10,000 is ten times too big.",
+      "explanation": "21 ≈ 20 and 49 ≈ 50. 20 × 50 = 1,000. (The exact number is 1,029.) 100 is only about two rows, and 10,000 is ten times too big.",
       "difficulty": 3
     },
     {
@@ -223,7 +223,7 @@
         "D 15 km"
       ],
       "answer": "A",
-      "explanation": "A new pencil is about half the length of a long school ruler (30 cm), so about 15 cm. 15 m is longer than a classroom, and 150 m and 15 km are far too long.",
+      "explanation": "A new pencil is a little more than half a long school ruler (30 cm), so 15 cm is the best choice. 15 m is longer than a classroom, and 150 m and 15 km are far too long.",
       "difficulty": 1
     },
     {
@@ -301,7 +301,7 @@
         "D 7 km"
       ],
       "answer": "A",
-      "explanation": "Each storey is a bit taller than a door (about 2 m), plus space for the floor and roof, so two storeys are about 7 m. 7 cm is smaller than a finger, 70 m is a very tall tower, and 7 km is a long journey.",
+      "explanation": "Each storey is a bit taller than a door (about 2 m), plus space for the floor and roof, so two storeys are about 7 m. 7 cm is shorter than a pencil, 70 m is a very tall tower, and 7 km is a long journey.",
       "difficulty": 2
     },
     {
