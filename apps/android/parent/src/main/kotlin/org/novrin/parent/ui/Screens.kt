@@ -232,7 +232,7 @@ private fun HomeScreen(vm: AppViewModel) {
                 }
                 return@LazyColumn
             }
-            item { HomeContent(data, now, state.error) }
+            item { HomeContent(data, now, state.error, vm.joinFamily) }
             if (data is HomeData.Family) {
                 items(data.children, key = { it.id }) { ChildCard(it, data, now, vm::openDevice) }
             }
@@ -241,7 +241,7 @@ private fun HomeScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun HomeContent(data: HomeData, now: Long, error: String?) {
+private fun HomeContent(data: HomeData, now: Long, error: String?, join: JoinFamilyState) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -261,6 +261,7 @@ private fun HomeContent(data: HomeData, now: Long, error: String?) {
                         Text("Set up on the website")
                     }
                 }
+                JoinFamilyCard(join)
             }
             is HomeData.Family -> if (data.children.isEmpty()) {
                 Text("Welcome, ${data.firstName}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -283,6 +284,37 @@ private fun HomeContent(data: HomeData, now: Long, error: String?) {
                     Stat(Modifier.weight(1f), "${data.devices.size - attention}/${data.devices.size}", "devices active", attention > 0)
                 }
             }
+        }
+    }
+}
+
+/** "Join a family": the other parent's 8-digit invite code and your name (the website's onboarding). */
+@Composable
+private fun JoinFamilyCard(join: JoinFamilyState) {
+    val s by join.state.collectAsState()
+    var code by rememberSaveable { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    AppCard {
+        Text("Join a family", fontWeight = FontWeight.SemiBold)
+        Text(
+            "Did the other parent already set up Novrin? Don't make a new family: ask them for an invite code " +
+                "(Settings, Invite a parent) and type it here.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedTextField(
+            code, { code = it.take(20) }, Modifier.fillMaxWidth(), label = { Text("Invite code") },
+            placeholder = { Text("1234 5678") }, singleLine = true, isError = s.codeError != null,
+            supportingText = s.codeError?.let { e -> { Text(e) } },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        )
+        OutlinedTextField(
+            name, { name = it.take(60) }, Modifier.fillMaxWidth(), label = { Text("Your name") },
+            placeholder = { Text("e.g. Daddy Femi") }, singleLine = true, isError = s.nameError != null,
+            supportingText = s.nameError?.let { e -> { Text(e) } },
+        )
+        s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        Button({ join.join(code, name) }, Modifier.fillMaxWidth().height(52.dp), enabled = !s.busy) {
+            Text(if (s.busy) "Joining…" else "Join the family")
         }
     }
 }

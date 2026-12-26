@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/dal";
 import { BrandMark } from "@/components/icons";
 import { OnboardingForm } from "./OnboardingForm";
+import { JoinFamilyForm } from "./JoinFamilyForm";
 
 export default function OnboardingPage() {
   return (
@@ -34,6 +35,9 @@ async function Onboarding() {
     <>
       <p>First, set up your family. You can add your children next.</p>
       <OnboardingForm />
+      <h2>Join a family</h2>
+      <p className="muted">Did the other parent already set up Novrin? Don&apos;t make a new family: ask them for an invite code (Settings, Invite a parent) and type it here.</p>
+      <JoinFamilyForm />
     </>
   );
 }

@@ -6,6 +6,7 @@ import { UUID_RE } from "@/lib/requests";
 import { issueToActiveDevices } from "@/lib/issue-command";
 import { changed } from "@/lib/notices";
 import type { ActionState } from "@/components/ActionForm";
+import { inviteMessage } from "@/lib/parent-invite";
 
 type Client = Awaited<ReturnType<typeof requireParent>>["supabase"];
 
@@ -44,4 +45,16 @@ export async function removeParentNumber(form: FormData): Promise<void> {
   const { error } = await supabase.from("parent_number").delete().eq("id", id).eq("family_id", parent.family_id);
   if (error) redirect("/settings?notice=error");
   redirect(`/settings?notice=${changed("removed", await tellFamilyDevices(supabase))}`);
+}
+
+export type InviteState = { code?: string; expiresAt?: string; message?: string; error?: string };
+
+/** A fresh one-time code that lets another parent join this family (replaces any earlier unused code). */
+export async function createParentInvite(): Promise<InviteState> {
+  const { supabase } = await requireParent();
+  const { data, error } = await supabase.rpc("create_parent_invite");
+  const row = data?.[0];
+  if (error || !row) return { error: "Could not make an invite code. Please try again." };
+  const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "") ?? "";
+  return { code: row.code, expiresAt: row.expires_at, message: inviteMessage(siteUrl, row.code) };
 }

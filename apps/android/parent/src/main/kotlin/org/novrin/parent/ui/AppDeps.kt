@@ -14,6 +14,7 @@ import org.novrin.parent.data.HomeRepository
 import org.novrin.parent.data.JsonCache
 import org.novrin.parent.data.RequestsRepository
 import org.novrin.parent.data.ScheduleRepository
+import org.novrin.parent.data.ParentInviteRepository
 import org.novrin.parent.data.SettingsRepository
 import org.novrin.parent.data.Supabase
 import java.io.File
@@ -39,6 +40,7 @@ class AppDeps private constructor(app: Application) {
     val requests = RequestsRepository(supabase, devices)
     val settings = SettingsRepository(supabase, devices)
     val curriculum = CurriculumRepository(supabase)
+    val parentInvite = ParentInviteRepository(supabase)
 
     companion object {
         @Volatile private var instance: AppDeps? = null

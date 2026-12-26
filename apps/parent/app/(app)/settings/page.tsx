@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { requireParent } from "@/lib/dal";
 import { ActionForm, SubmitButton } from "@/components/ActionForm";
 import { Notice } from "@/components/Notice";
+import { ParentInvite } from "@/components/ParentInvite";
 import { addParentNumber, removeParentNumber, setSmsCommands } from "./actions";
 
 export default function SettingsPage({ searchParams }: PageProps<"/settings">) {
@@ -15,13 +16,27 @@ export default function SettingsPage({ searchParams }: PageProps<"/settings">) {
 
 async function Settings({ searchParams }: { searchParams: PageProps<"/settings">["searchParams"] }) {
   const sp = await searchParams;
-  const { supabase } = await requireParent();
-  const numbers = await supabase.from("parent_number").select("id, phone, can_send_sms_commands").order("phone");
+  const { supabase, parent } = await requireParent();
+  const [numbers, parents] = await Promise.all([
+    supabase.from("parent_number").select("id, phone, can_send_sms_commands").order("phone"),
+    supabase.from("parent").select("id, name").order("created_at"),
+  ]);
   if (numbers.error) throw new Error(numbers.error.message);
+  if (parents.error) throw new Error(parents.error.message);
 
   return (
     <>
       <Notice code={sp.notice} />
+      <h2>Parents</h2>
+      <div className="card">
+        <ul className="list flush-in">
+          {parents.data.map((p) => (
+            <li key={p.id} className="list-row"><span className="list-main"><strong>{p.name}</strong>{p.id === parent.id && <span className="status muted">You</span>}</span></li>
+          ))}
+        </ul>
+      </div>
+      <h2>Invite a parent</h2>
+      <ParentInvite />
       <h2>Parent numbers</h2>
       <div className="card">
         <p className="muted">Your children&apos;s phones accept SMS commands (like NOVRIN LOCK) only from numbers here that are allowed to send them.</p>
