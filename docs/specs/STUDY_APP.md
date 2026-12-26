@@ -131,6 +131,17 @@ session open:
 - A session must include at least one practice answer or 2 minutes of notes before its test earns anything;
   otherwise earned = 0 (the score still counts for mastery).
 - A parent's BLOCKED category for Novrin Study is respected; bedtime and parent lock always apply.
+- **One open session per child.** Starting a session closes any other open session of that child, which earns
+  nothing.
+- **No time is credited twice.** A session's active seconds run from the later of its start and the end of the
+  last credited session (the device keeps `last_credit_end`), to the submit; then SHARED_RULES §2.1 clamps them
+  to 0..60 minutes. So earned minutes can never exceed real time spent.
+- **At most 3 topic-test submits per topic per calendar day.** The 4th is refused with `try_tomorrow`, so the
+  returned score cannot be used to find the answer key by trial.
+- When Novrin Study is BLOCKED, the service refuses every op with `blocked` and credits nothing.
+- Calendar day means the rules' time zone (Africa/Lagos by default). Accepted gap: the +10 mastery bonus is
+  decided per device from its cache, so a topic first mastered on two devices within one refresh window can pay
+  it once on each.
 
 ### 6.2 Topic progress is merged on the server
 
