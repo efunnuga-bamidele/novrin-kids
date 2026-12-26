@@ -17,6 +17,13 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   (score 60 or more), at most 3 topic-test tries a day, one open study session per child. The same rules on Android
   and Windows, with topic progress merged on the server.
 
+### Updates
+- Novrin Kids (status screen) and Novrin Parent (**More** page) show their version and a **Check for updates** button
+  that checks at once and says the result in plain words. A check started by hand also works on Wi-Fi marked as metered
+  (many MiFi routers), never on mobile data; automatic checks stay on unmetered networks only.
+- Novrin Kids makes sure its daily update check is scheduled on every background sync, so phones that block start-up
+  broadcasts (Xiaomi without Autostart) still update.
+
 ### Parents
 - Website: **Invite a parent**. Settings lists the family's parents and makes a one-time 8-digit code (24 hours, used
   once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
