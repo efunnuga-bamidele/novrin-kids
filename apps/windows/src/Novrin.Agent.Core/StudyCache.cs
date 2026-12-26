@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Novrin.Rules;
 
@@ -27,6 +28,8 @@ public sealed class StudyContent
     public List<CachedLesson> Lessons { get; set; } = [];
     public List<CachedQuestion> Questions { get; set; } = [];
     public List<CachedProgress> Progress { get; set; } = [];
+    /// <summary>SHA-256 (lower-case hex) of the bundled lessons file this content was built from; see <see cref="StudyCache.BundleFingerprint"/>.</summary>
+    public string? BundleSha256 { get; set; }
 }
 
 /// <summary>
@@ -86,8 +89,11 @@ public sealed class StudyCache
 
     private readonly string? _bundlePath;
     private string? _lastUnmatched;
+    /// <summary>The bundle file's length and last write time when <see cref="_bundleHash"/> was taken.</summary>
+    private (long Length, DateTime WrittenUtc)? _bundleStamp;
+    private string? _bundleHash;
 
-    /// <param name="bundlePath">The bundled lessons file (<see cref="BundlePath"/>); null or missing gives no topics.</param>
+    /// <param name="bundlePath">The bundled lessons file (<see cref="BundlePath"/>); without it no refresh succeeds.</param>
     public StudyCache(IStudyStore store, string? bundlePath = null)
     {
         _store = store;
@@ -99,7 +105,7 @@ public sealed class StudyCache
     /// <summary>Raised when the cache or the queue cannot be saved; it is kept in memory.</summary>
     public event Action<Exception>? StoreError;
 
-    /// <summary>Raised when the bundled lessons file is missing or unreadable (no topics are offered), or does not cover every topic.</summary>
+    /// <summary>Raised when the bundled lessons file is missing or unreadable (the last good content is kept), or does not cover every topic.</summary>
     public event Action<string>? BundleWarning;
 
     /// <summary>Null before the first successful refresh.</summary>
@@ -112,9 +118,13 @@ public sealed class StudyCache
     /// are bundled topics with no row (there is no id to record progress against; reported once through <see cref="BundleWarning"/>).
     /// <paramref name="getJson"/> GETs a "rest/v1/..." path and returns the body, or null when the server refused it.
     /// </summary>
-    /// <returns>Whether the content was replaced; false keeps the last good content.</returns>
+    /// <returns>
+    /// Whether the content was replaced; false keeps the last good content. A missing or unreadable bundle file is
+    /// false (before anything is fetched), so a quarantined or damaged file never wipes the child's offline lessons.
+    /// </returns>
     public async Task<bool> RefreshAsync(Func<string, CancellationToken, Task<string?>> getJson, string childId, string deviceId, CancellationToken ct)
     {
+        if (ReadBundle() is not { } bundleFile) return false;
         string child = Uri.EscapeDataString(childId);
         var childRow = First(await getJson($"rest/v1/child?id=eq.{child}&select=name", ct));
         var enrolment = First(await getJson($"rest/v1/enrolment?child_id=eq.{child}&status=eq.active&select=id,class_level,session&order=created_at.desc&limit=1", ct));
@@ -126,6 +136,7 @@ public sealed class StudyCache
             EnrolmentId = Str(e, "id"),
             FirstName = Str(c, "name").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "",
             ClassLevel = Str(e, "class_level"),
+            BundleSha256 = bundleFile.Sha256,
         };
         if (content.EnrolmentId.Length == 0) return false;
         string enrol = Uri.EscapeDataString(content.EnrolmentId);
@@ -151,7 +162,7 @@ public sealed class StudyCache
             foreach (var x in subjects) classOf[Str(x, "id")] = Str(x, "class_level");
         }
 
-        var bundle = LoadBundle(content.ClassLevel);
+        var bundle = ClassTopics(bundleFile.File, content.ClassLevel);
         var matched = new HashSet<(string, int, int, int)>();
         foreach (var subject in content.Subjects)
         {
@@ -274,26 +285,55 @@ public sealed class StudyCache
     private static readonly JsonSerializerOptions BundleJson = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
 
     /// <summary>
-    /// The bundled topics of one class, by (subject code in upper case, term, week, ord), read once per refresh. A missing
-    /// or unreadable file gives none, reported through <see cref="BundleWarning"/>, so the study app shows no topics rather
-    /// than the agent failing.
+    /// The bundled lessons file and its SHA-256, read once per refresh; null when it is missing or unreadable (reported
+    /// through <see cref="BundleWarning"/>).
     /// </summary>
-    private Dictionary<(string, int, int, int), BundleTopic> LoadBundle(string classLevel)
+    private (BundleFile File, string Sha256)? ReadBundle()
     {
-        var topics = new Dictionary<(string, int, int, int), BundleTopic>();
-        BundleFile? file;
         try
         {
-            if (_bundlePath is null || !File.Exists(_bundlePath)) { Warn($"The bundled lessons file is missing ({_bundlePath ?? "no path"}); no topics are offered"); return topics; }
-            using var stream = File.OpenRead(_bundlePath);
-            file = JsonSerializer.Deserialize<BundleFile>(stream, BundleJson);
+            if (_bundlePath is null || !File.Exists(_bundlePath)) { Warn($"The bundled lessons file is missing ({_bundlePath ?? "no path"}); the last good lessons are kept"); return null; }
+            var info = new FileInfo(_bundlePath);
+            var stamp = (info.Length, info.LastWriteTimeUtc);
+            byte[] bytes = File.ReadAllBytes(_bundlePath);
+            var file = JsonSerializer.Deserialize<BundleFile>(bytes, BundleJson) ?? throw new JsonException("the file is empty (null)");
+            string hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
+            lock (_lock) { _bundleStamp = stamp; _bundleHash = hash; }
+            return (file, hash);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            Warn($"The bundled lessons file {_bundlePath} could not be read ({ex.Message}); no topics are offered");
-            return topics;
+            Warn($"The bundled lessons file {_bundlePath} could not be read ({ex.Message}); the last good lessons are kept");
+            return null;
         }
-        foreach (var t in file?.Topics ?? [])
+    }
+
+    /// <summary>
+    /// SHA-256 (lower-case hex) of the bundled lessons file as it is now, or null when it is missing or unreadable. The
+    /// file is hashed again only when its length or last write time changed, so this is cheap to call every sync cycle.
+    /// Compared with <see cref="StudyContent.BundleSha256"/> so an app update that changes the lessons is picked up at once.
+    /// </summary>
+    public string? BundleFingerprint()
+    {
+        try
+        {
+            if (_bundlePath is null || !File.Exists(_bundlePath)) return null;
+            var info = new FileInfo(_bundlePath);
+            var stamp = (info.Length, info.LastWriteTimeUtc);
+            lock (_lock) if (_bundleStamp == stamp) return _bundleHash;
+            string hash;
+            using (var stream = File.OpenRead(_bundlePath)) hash = Convert.ToHexStringLower(SHA256.HashData(stream));
+            lock (_lock) { _bundleStamp = stamp; _bundleHash = hash; }
+            return hash;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+    }
+
+    /// <summary>The bundled topics of one class, by (subject code in upper case, term, week, ord).</summary>
+    private static Dictionary<(string, int, int, int), BundleTopic> ClassTopics(BundleFile file, string classLevel)
+    {
+        var topics = new Dictionary<(string, int, int, int), BundleTopic>();
+        foreach (var t in file.Topics ?? [])
         {
             if (!string.Equals(t.ClassLevel, classLevel, StringComparison.OrdinalIgnoreCase) || t.SubjectCode is not { Length: > 0 } code) continue;
             topics.TryAdd((code.ToUpperInvariant(), t.Term, t.Week, t.Ord), t);

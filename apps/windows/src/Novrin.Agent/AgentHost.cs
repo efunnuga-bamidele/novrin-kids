@@ -40,8 +40,11 @@ public sealed class AgentHost
         // A folder that cannot be created only stops the study cache from being saved; it stays in memory (StoreError).
         try { Directory.CreateDirectory(StudyDir); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { _log.LogError(ex, "Could not create {Dir}", StudyDir); }
-        // The lessons ship next to the agent (its version folder after a self-update), so they work offline.
-        Study = new StudyCache(new StudyFileStore(StudyDir), StudyCache.BundlePath(AppContext.BaseDirectory));
+        // The lessons ship next to the agent (its version folder after a self-update), so they work offline. The program
+        // folders let Users read; the bundle holds the topic-test answers, so it is closed to them on every start.
+        var bundlePath = StudyCache.BundlePath(AppContext.BaseDirectory);
+        FolderSecurity.SecureBundleFile(bundlePath, _log);
+        Study = new StudyCache(new StudyFileStore(StudyDir), bundlePath);
         Study.StoreError += ex => _log.LogWarning(ex, "Could not save the study cache; it stays in memory and is retried");
         Study.BundleWarning += message => _log.LogError("Study lessons: {Message}", message);
         StudyService = new StudyService(Study, Engine, TimeProvider.System);
@@ -176,6 +179,30 @@ public static class FolderSecurity
             replaced = replaced is null ? done : $"{replaced}; then {done}";
         }
         throw new IOException($"{dir} kept being replaced while it was being secured");
+    }
+
+    /// <summary>
+    /// Gives one file (the bundled lessons, which hold the topic-test answers) a protected ACL: SYSTEM and Administrators
+    /// full control, inheritance off, every other entry removed, so the child cannot read it although the program folder
+    /// lets Users read. The owner is left as it is. Applied by path on every start, so it covers the installed folder and
+    /// every self-updated version folder (whose files inherit Users read when extracted). A missing file is left to the
+    /// study cache to report; a failure is logged and never stops the service.
+    /// </summary>
+    public static void SecureBundleFile(string path, ILogger log)
+    {
+        try
+        {
+            if (!File.Exists(path)) return;
+            var fs = new FileSecurity();
+            fs.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+            fs.AddAccessRule(new FileSystemAccessRule(System, FileSystemRights.FullControl, AccessControlType.Allow));
+            fs.AddAccessRule(new FileSystemAccessRule(Admins, FileSystemRights.FullControl, AccessControlType.Allow));
+            new FileInfo(path).SetAccessControl(fs);
+        }
+        catch (Exception ex)   // never fatal: the service still runs
+        {
+            log.LogError(ex, "Could not close {Path} to Users; the child may be able to read the topic-test answers", path);
+        }
     }
 
     /// <summary>Owner Administrators, inheritance off, SYSTEM + Administrators full control inherited by everything inside.</summary>
