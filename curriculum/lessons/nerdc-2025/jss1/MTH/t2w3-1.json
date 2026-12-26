@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 2,
+  "week": 3,
+  "ord": 1,
+  "topic_title": "Number bases: binary numbers",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Counting in base two",
+      "body": "# Counting in base two\n\n## Before you start\n\n1. Round 4,736 to the nearest hundred.\n2. What is the value of the digit 3 in 3,052?\n\n## Our usual numbers: base ten\n\nWe normally count in **base ten**. We use ten digits, 0 to 9. Each place is worth **10 times** the place to its right:\n\n| Thousands | Hundreds | Tens | Units |\n|---|---|---|---|\n| 1,000 | 100 | 10 | 1 |\n\nAfter 9 there is no new digit, so we write **10**: one ten and no units.\n\n## Base two: binary numbers\n\nIn **base two** we use only **two digits: 0 and 1**. Numbers in base two are called **binary numbers**. Each place is worth **2 times** the place to its right:\n\n| … | 32 | 16 | 8 | 4 | 2 | 1 |\n|---|---|---|---|---|---|---|\n\nSo the places, from the right, are worth 1, 2, 4, 8, 16, 32, 64, and so on.\n\n## Writing the base\n\nWe write a small 2 after a binary number: **101₂**. Read it as \"one zero one, base two\", **not** \"one hundred and one\". A small 10 shows base ten: 5₁₀ means the usual five.\n\n## Counting in base two\n\nAfter 1 there is no digit 2, so we write **10₂** (one two and no units). Look at the pattern:\n\n| Base ten | Base two | Base ten | Base two |\n|---|---|---|---|\n| 0 | 0 | 9 | 1001 |\n| 1 | 1 | 10 | 1010 |\n| 2 | 10 | 11 | 1011 |\n| 3 | 11 | 12 | 1100 |\n| 4 | 100 | 13 | 1101 |\n| 5 | 101 | 14 | 1110 |\n| 6 | 110 | 15 | 1111 |\n| 7 | 111 | 16 | 10000 |\n| 8 | 1000 | | |\n\n**How to count on:** add 1 to the units place. If a place becomes 2, write 0 there and carry 1 to the next place. For example, after 1011₂: the units 1 + 1 = 2, so write 0 and carry; the twos 1 + 1 = 2, so write 0 and carry; the fours 0 + 1 = 1. The next number is **1100₂**.\n\n## Facts to remember\n\n- A binary number contains **only 0s and 1s**. 1021 cannot be a binary number, because it has a 2.\n- Computers and phones store everything in binary. A tiny switch is either off (0) or on (1).\n\n## Answers to Before you start\n\n1. 4,700. 2. 3,000 (three thousand)."
+    },
+    {
+      "ord": 2,
+      "title": "Converting base ten to binary and back",
+      "body": "# Converting base ten to binary and back\n\n## Before you start\n\n1. What binary number comes after 111₂?\n2. What are the place values of the first four places of a binary number, from the right?\n\n## Binary to base ten\n\n1. Write the place values (1, 2, 4, 8, …) under the digits, starting from the **right**.\n2. Add the place values that have a **1** above them. Ignore the places with 0.\n\n**Example:** Convert 1011₂ to base ten.\n\n```\nDigits:        1   0   1   1\nPlace values:  8   4   2   1\n```\n\n8 + 2 + 1 = **11**. So 1011₂ = 11₁₀.\n\n**Example:** Convert 110100₂ to base ten.\n\n```\nDigits:        1   1   0   1   0   0\nPlace values: 32  16   8   4   2   1\n```\n\n32 + 16 + 4 = **52**. So 110100₂ = 52₁₀.\n\n## Base ten to binary\n\nDivide by 2 again and again. Write the **remainder** (0 or 1) each time. Stop when you reach 0. Then read the remainders from the **bottom up**.\n\n**Example:** Convert 19 to binary.\n\n```\n2 | 19\n2 |  9   r 1\n2 |  4   r 1\n2 |  2   r 0\n2 |  1   r 0\n  |  0   r 1\n```\n\nReading the remainders from the bottom up gives **10011₂**.\n\n**Check:** 16 + 2 + 1 = 19. Correct.\n\n**Example:** Convert 44 to binary.\n\n```\n2 | 44\n2 | 22   r 0\n2 | 11   r 0\n2 |  5   r 1\n2 |  2   r 1\n2 |  1   r 0\n  |  0   r 1\n```\n\nBottom up: **101100₂**. Check: 32 + 8 + 4 = 44. Correct.\n\n## A common mistake\n\nReading the remainders from the top down gives the wrong answer. For 19 it would give 11001₂, which is 16 + 8 + 1 = 25. Always **check** by changing your answer back to base ten.\n\n## Answers to Before you start\n\n1. 1000₂. 2. 1, 2, 4, 8."
+    },
+    {
+      "ord": 3,
+      "title": "Addition and subtraction of binary numbers",
+      "body": "# Addition and subtraction of binary numbers\n\n## Before you start\n\n1. Convert 1101₂ to base ten.\n2. Convert 6 to binary.\n\n## Addition facts in base two\n\n| Sum | Answer | What to write |\n|---|---|---|\n| 0 + 0 | 0 | 0 |\n| 0 + 1 | 1 | 1 |\n| 1 + 1 | 10₂ (two) | write 0, carry 1 |\n| 1 + 1 + 1 | 11₂ (three) | write 1, carry 1 |\n\nLine up the numbers on the right and add from the right, just as in base ten.\n\n## Example: 1011₂ + 110₂\n\n```\n    1 0 1 1\n  +   1 1 0\n  ---------\n  1 0 0 0 1\n```\n\n- Units: 1 + 0 = 1. Write 1.\n- Twos: 1 + 1 = 10₂. Write 0, carry 1.\n- Fours: 0 + 1 + 1 (carried) = 10₂. Write 0, carry 1.\n- Eights: 1 + 1 (carried) = 10₂. Write 0, carry 1.\n- Sixteens: write the carried 1.\n\nAnswer: **10001₂**. Check in base ten: 1011₂ = 11 and 110₂ = 6. 11 + 6 = 17, and 10001₂ = 16 + 1 = 17. Correct.\n\n## Subtraction facts in base two\n\n- 0 − 0 = 0, 1 − 0 = 1, 1 − 1 = 0.\n- 0 − 1: you must **borrow** 1 from the next place to the left. In base two, a borrowed 1 is worth **2** in this place (not 10). Then 2 − 1 = 1.\n\n## Example: 1101₂ − 110₂\n\n```\n    1 1 0 1\n  −   1 1 0\n  ---------\n      1 1 1\n```\n\n- Units: 1 − 0 = 1.\n- Twos: 0 − 1. Borrow from the fours (the 1 there becomes 0). The twos place now has 2. 2 − 1 = 1.\n- Fours: 0 − 1. Borrow from the eights (the 1 becomes 0). The fours place now has 2. 2 − 1 = 1.\n- Eights: 0 − 0 = 0. We do not write a 0 at the front.\n\nAnswer: **111₂**. Check: 13 − 6 = 7, and 111₂ = 4 + 2 + 1 = 7. Correct.\n\n## Borrowing across zeros: 1000₂ − 11₂\n\nThe units need to borrow, but the twos and fours are 0. Go left to the eights: the 1 becomes 0, the fours get 2. Borrow 1 of those: the fours keep 1, the twos get 2. Borrow 1 of those: the twos keep 1, the units get 2.\n\n- Units: 2 − 1 = 1. Twos: 1 − 1 = 0. Fours: 1 − 0 = 1.\n\nAnswer: **101₂**. Check: 8 − 3 = 5 = 101₂. Correct.\n\n## Check by adding\n\nTo check a subtraction, add your answer to the number you took away. You should get the first number: 111₂ + 110₂ = 1101₂.\n\n## Answers to Before you start\n\n1. 8 + 4 + 1 = 13. 2. 110₂."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. In base two, what is 1 + 1?\n2. A borrowed 1 in base two is worth how much in the next place to the right?\n\n## Example 1: base ten to binary\n\nConvert 37 to binary.\n\n```\n2 | 37\n2 | 18   r 1\n2 |  9   r 0\n2 |  4   r 1\n2 |  2   r 0\n2 |  1   r 0\n  |  0   r 1\n```\n\nRead the remainders from the bottom up: **100101₂**.\n\n**Check:** 32 + 4 + 1 = 37. Correct.\n\n## Example 2: binary to base ten\n\nConvert 1110011₂ to base ten.\n\n```\nDigits:        1   1   1   0   0   1   1\nPlace values: 64  32  16   8   4   2   1\n```\n\nAdd the place values under the 1s: 64 + 32 + 16 + 2 + 1 = **115**.\n\n## Example 3: addition\n\nWork out 10111₂ + 1101₂.\n\n```\n    1 0 1 1 1\n  +   1 1 0 1\n  -----------\n  1 0 0 1 0 0\n```\n\n- Units: 1 + 1 = 10₂. Write 0, carry 1.\n- Twos: 1 + 0 + 1 = 10₂. Write 0, carry 1.\n- Fours: 1 + 1 + 1 = 11₂. Write 1, carry 1.\n- Eights: 0 + 1 + 1 = 10₂. Write 0, carry 1.\n- Sixteens: 1 + 1 = 10₂. Write 0, carry 1.\n- Thirty-twos: write the carried 1.\n\nAnswer: **100100₂**. Check: 23 + 13 = 36, and 100100₂ = 32 + 4 = 36. Correct.\n\n## Example 4: subtraction\n\nWork out 11010₂ − 1011₂.\n\n```\n    1 1 0 1 0\n  −   1 0 1 1\n  -----------\n      1 1 1 1\n```\n\n- Units: 0 − 1. Borrow from the twos (1 becomes 0). Units: 2 − 1 = 1.\n- Twos: 0 − 1. The fours are 0, so borrow from the eights (1 becomes 0); the fours get 2, keep 1 and give 1, so the twos get 2. Twos: 2 − 1 = 1.\n- Fours: 1 − 0 = 1.\n- Eights: 0 − 1. Borrow from the sixteens (1 becomes 0). Eights: 2 − 1 = 1.\n- Sixteens: 0 − 0 = 0.\n\nAnswer: **1111₂**. Check by adding: 1111₂ + 1011₂ = 15 + 11 = 26, and 11010₂ = 16 + 8 + 2 = 26. Correct.\n\n## Answers to Before you start\n\n1. 10₂ (write 0, carry 1). 2. 2."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which digits are used in base two?",
+      "options": [
+        "A 1 and 2",
+        "B 0 to 9",
+        "C 0 and 1",
+        "D 0, 1 and 2"
+      ],
+      "answer": "C",
+      "explanation": "Base two uses only two digits, 0 and 1. There is no digit 2 in base two.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a binary number?",
+      "options": [
+        "A 1201",
+        "B 1011",
+        "C 1000",
+        "D 111"
+      ],
+      "answer": "A",
+      "explanation": "A binary number has only 0s and 1s. 1201 contains a 2, so it is not binary.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What number comes after 1011₂ when you count in base two?",
+      "options": [
+        "A 1012₂",
+        "B 1100₂",
+        "C 1010₂",
+        "D 1111₂"
+      ],
+      "answer": "B",
+      "explanation": "Add 1 to the units: 1 + 1 = 2, write 0 and carry. Twos: 1 + 1 = 2, write 0 and carry. Fours: 0 + 1 = 1. So 1100₂. (1012 cannot be binary.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 110₂ to base ten.",
+      "options": [
+        "A 110",
+        "B 3",
+        "C 5",
+        "D 6"
+      ],
+      "answer": "D",
+      "explanation": "Place values from the right: 1, 2, 4. The 1s are in the 4 and 2 places: 4 + 2 = 6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 10₁₀ in base two.",
+      "options": [
+        "A 1010₂",
+        "B 1100₂",
+        "C 1001₂",
+        "D 0101₂"
+      ],
+      "answer": "A",
+      "explanation": "10 = 8 + 2. Put 1 in the eights and twos places and 0 elsewhere: 1010₂. (1100₂ = 12, 1001₂ = 9, 0101₂ = 5.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 11011₂ to base ten.",
+      "options": [
+        "A 31",
+        "B 25",
+        "C 27",
+        "D 11,011"
+      ],
+      "answer": "C",
+      "explanation": "Place values: 16, 8, 4, 2, 1. The 1s are in the 16, 8, 2 and 1 places: 16 + 8 + 2 + 1 = 27.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 26 to base two.",
+      "options": [
+        "A 10110₂",
+        "B 11010₂",
+        "C 1011₂",
+        "D 11100₂"
+      ],
+      "answer": "B",
+      "explanation": "26 ÷ 2 = 13 r 0; 13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Bottom up: 11010₂. Check: 16 + 8 + 2 = 26. (Reading top down gives 01011₂ = 11.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 101₂ + 10₂.",
+      "options": [
+        "A 112₂",
+        "B 1001₂",
+        "C 110₂",
+        "D 111₂"
+      ],
+      "answer": "D",
+      "explanation": "Units: 1 + 0 = 1. Twos: 0 + 1 = 1. Fours: 1. Answer 111₂. Check: 5 + 2 = 7 = 111₂.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 111₂ − 10₂.",
+      "options": [
+        "A 101₂",
+        "B 11₂",
+        "C 110₂",
+        "D 100₂"
+      ],
+      "answer": "A",
+      "explanation": "Units: 1 − 0 = 1. Twos: 1 − 1 = 0. Fours: 1. Answer 101₂. Check: 7 − 2 = 5 = 101₂.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1101₂ + 111₂.",
+      "options": [
+        "A 1212₂",
+        "B 10100₂",
+        "C 10010₂",
+        "D 11100₂"
+      ],
+      "answer": "B",
+      "explanation": "Units: 1 + 1 = 10₂, write 0 carry 1. Twos: 0 + 1 + 1 = 10₂, write 0 carry 1. Fours: 1 + 1 + 1 = 11₂, write 1 carry 1. Eights: 1 + 1 = 10₂, write 0 carry 1. Sixteens: 1. Answer 10100₂. Check: 13 + 7 = 20 = 16 + 4.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 10010₂ − 101₂.",
+      "options": [
+        "A 1011₂",
+        "B 1111₂",
+        "C 1101₂",
+        "D 10111₂"
+      ],
+      "answer": "C",
+      "explanation": "In base ten: 10010₂ = 16 + 2 = 18 and 101₂ = 5. 18 − 5 = 13 = 8 + 4 + 1 = 1101₂. Check by adding: 1101₂ + 101₂ = 10010₂.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "What is the largest number you can write with four binary digits? Give it in base ten.",
+      "options": [
+        "A 16",
+        "B 8",
+        "C 4",
+        "D 15"
+      ],
+      "answer": "D",
+      "explanation": "The largest four-digit binary number is 1111₂ = 8 + 4 + 2 + 1 = 15. (16 = 10000₂ needs five digits.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Convert 58 to base two. Show your working and check your answer.",
+      "answer": "111010₂",
+      "explanation": "58 ÷ 2 = 29 r 0\n29 ÷ 2 = 14 r 1\n14 ÷ 2 = 7 r 0\n7 ÷ 2 = 3 r 1\n3 ÷ 2 = 1 r 1\n1 ÷ 2 = 0 r 1\n\nRead the remainders from the bottom up: 111010₂.\n\nCheck: 32 + 16 + 8 + 2 = 58.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Work out 11011₂ + 1110₂. Give your answer in base two and check it in base ten.",
+      "answer": "101001₂",
+      "explanation": "Units: 1 + 0 = 1.\nTwos: 1 + 1 = 10₂, write 0 carry 1.\nFours: 0 + 1 + 1 = 10₂, write 0 carry 1.\nEights: 1 + 1 + 1 = 11₂, write 1 carry 1.\nSixteens: 1 + 1 = 10₂, write 0 carry 1.\nThirty-twos: 1.\n\nAnswer: 101001₂.\n\nCheck: 11011₂ = 27 and 1110₂ = 14. 27 + 14 = 41, and 101001₂ = 32 + 8 + 1 = 41.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Work out 101000₂ − 1101₂. Check your answer by adding.",
+      "answer": "11011₂",
+      "explanation": "Units: 0 − 1. The twos and fours are 0, so borrow from the eights (1 becomes 0). The fours get 2, keep 1 and pass 1, so the twos get 2, keep 1 and pass 1, so the units get 2. Units: 2 − 1 = 1.\nTwos: 1 − 0 = 1.\nFours: 1 − 1 = 0.\nEights: 0 − 1. The sixteens are 0, so borrow from the thirty-twos (1 becomes 0). The sixteens get 2, keep 1 and pass 1. Eights: 2 − 1 = 1.\nSixteens: 1 − 0 = 1.\n\nAnswer: 11011₂.\n\nCheck: 11011₂ + 1101₂ = 27 + 13 = 40, and 101000₂ = 32 + 8 = 40.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "In base two, each place is worth how many times the place to its right?",
+      "options": [
+        "A 2",
+        "B 10",
+        "C 1",
+        "D 4"
+      ],
+      "answer": "A",
+      "explanation": "In base two each place value is 2 times the one to its right: 1, 2, 4, 8, 16, …",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 10101₂ to base ten.",
+      "options": [
+        "A 11",
+        "B 15",
+        "C 42",
+        "D 21"
+      ],
+      "answer": "D",
+      "explanation": "Place values: 16, 8, 4, 2, 1. The 1s are in the 16, 4 and 1 places: 16 + 4 + 1 = 21.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What number comes after 100111₂ when you count in base two?",
+      "options": [
+        "A 100112₂",
+        "B 101000₂",
+        "C 100110₂",
+        "D 111111₂"
+      ],
+      "answer": "B",
+      "explanation": "Add 1: units 1 + 1 = 2, write 0 carry 1; twos 1 + 1 = 2, write 0 carry 1; fours 1 + 1 = 2, write 0 carry 1; eights 0 + 1 = 1. Answer 101000₂. Check: 39 + 1 = 40 = 32 + 8.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 101110₂ to base ten.",
+      "options": [
+        "A 23",
+        "B 92",
+        "C 46",
+        "D 45"
+      ],
+      "answer": "C",
+      "explanation": "Place values: 32, 16, 8, 4, 2, 1. The 1s are in the 32, 8, 4 and 2 places: 32 + 8 + 4 + 2 = 46.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 29 to base two.",
+      "options": [
+        "A 11101₂",
+        "B 10111₂",
+        "C 11011₂",
+        "D 11110₂"
+      ],
+      "answer": "A",
+      "explanation": "29 ÷ 2 = 14 r 1; 14 ÷ 2 = 7 r 0; 7 ÷ 2 = 3 r 1; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Bottom up: 11101₂. Check: 16 + 8 + 4 + 1 = 29. (10111₂ comes from reading top down.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 50 to base two.",
+      "options": [
+        "A 100011₂",
+        "B 110010₂",
+        "C 110100₂",
+        "D 101010₂"
+      ],
+      "answer": "B",
+      "explanation": "50 ÷ 2 = 25 r 0; 25 ÷ 2 = 12 r 1; 12 ÷ 2 = 6 r 0; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Bottom up: 110010₂. Check: 32 + 16 + 2 = 50.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1000001₂ + 11000₂.",
+      "options": [
+        "A 1011000₂",
+        "B 1001001₂",
+        "C 1111001₂",
+        "D 1011001₂"
+      ],
+      "answer": "D",
+      "explanation": "Line up on the right. Units: 1 + 0 = 1. Twos: 0 + 0 = 0. Fours: 0 + 0 = 0. Eights: 0 + 1 = 1. Sixteens: 0 + 1 = 1. Thirty-twos: 0. Sixty-fours: 1. Answer 1011001₂. Check: 65 + 24 = 89 = 64 + 16 + 8 + 1.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 110111₂ + 11101₂.",
+      "options": [
+        "A 1001100₂",
+        "B 1010000₂",
+        "C 1010100₂",
+        "D 1110100₂"
+      ],
+      "answer": "C",
+      "explanation": "Units: 1 + 1 = 10₂, write 0 carry 1. Twos: 1 + 0 + 1 = 10₂, write 0 carry 1. Fours: 1 + 1 + 1 = 11₂, write 1 carry 1. Eights: 0 + 1 + 1 = 10₂, write 0 carry 1. Sixteens: 1 + 1 + 1 = 11₂, write 1 carry 1. Thirty-twos: 1 + 1 = 10₂, write 0 carry 1. Sixty-fours: 1. Answer 1010100₂. Check: 55 + 29 = 84 = 64 + 16 + 4.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 110001₂ − 10110₂.",
+      "options": [
+        "A 11011₂",
+        "B 11101₂",
+        "C 11001₂",
+        "D 100111₂"
+      ],
+      "answer": "A",
+      "explanation": "In base ten: 110001₂ = 32 + 16 + 1 = 49 and 10110₂ = 16 + 4 + 2 = 22. 49 − 22 = 27 = 16 + 8 + 2 + 1 = 11011₂. Check by adding: 11011₂ + 10110₂ = 110001₂.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde adds 1₂ to 111111₂. What is the answer in base two?",
+      "options": [
+        "A 111112₂",
+        "B 1000000₂",
+        "C 1111110₂",
+        "D 100000₂"
+      ],
+      "answer": "B",
+      "explanation": "Every place is 1, so each place becomes 2, writes 0 and carries 1 to the left. The last carry makes a new place: 1000000₂. Check: 111111₂ = 63, and 63 + 1 = 64 = 1000000₂.",
+      "difficulty": 3
+    }
+  ]
+}
