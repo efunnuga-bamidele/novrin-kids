@@ -1,23 +1,22 @@
 "use client";
 import { useActionState, useState } from "react";
 import { createParentInvite, type InviteState } from "@/app/(app)/settings/actions";
-import { inviteExpiresIn } from "@/lib/parent-invite";
+import { inviteValidUntil } from "@/lib/parent-invite";
 import { formatEnrolCode } from "@/lib/devices";
 
 /** "Invite a parent": makes a one-time code and shows it with a message the parent can copy and send. */
 export function ParentInvite() {
   const [state, action, pending] = useActionState<InviteState, FormData>(createParentInvite, {});
-  const [copied, setCopied] = useState(false);
-  const [now] = useState(() => Date.now());
-  const left = state.expiresAt ? inviteExpiresIn(Date.parse(state.expiresAt), now) : null;
+  const [copiedCode, setCopiedCode] = useState<string>();  // "Copied" belongs to one code, not to the next one
+  const until = state.expiresAt ? inviteValidUntil(state.expiresAt) : null;
 
   async function copy() {
     if (!state.message) return;
     try {
       await navigator.clipboard.writeText(state.message);
-      setCopied(true);
+      setCopiedCode(state.code);
     } catch {
-      setCopied(false);
+      setCopiedCode(undefined);
     }
   }
 
@@ -30,8 +29,8 @@ export function ParentInvite() {
       {state.code && (
         <>
           <p className="code" aria-label="Invite code">{formatEnrolCode(state.code)}</p>
-          <p className="muted">{left ?? "Expired"}. Works once. A new code replaces this one.</p>
-          {state.message && <p><button type="button" className="btn secondary small" onClick={copy}>{copied ? "Copied" : "Copy message to send"}</button></p>}
+          <p className="muted">{until ? `${until}. ` : ""}Works once. A new code replaces this one.</p>
+          {state.message && <p><button type="button" className="btn secondary small" onClick={copy}>{copiedCode === state.code ? "Copied" : "Copy message to send"}</button></p>}
         </>
       )}
       {state.error && <p className="error">{state.error}</p>}

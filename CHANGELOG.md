@@ -7,7 +7,8 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 ### Parents
 - Website: **Invite a parent**. Settings lists the family's parents and makes a one-time 8-digit code (24 hours, used
   once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
-  see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries. See
+  see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries; a child device's sign-in can never join. Database checks:
+  `supabase/tests/parent_invite.sql`. See
   `docs/ADR/0001-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
 
 ### Linking a device

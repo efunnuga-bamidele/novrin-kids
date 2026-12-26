@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { BAD_CODE_TEXT, inviteExpiresIn, inviteMessage, joinError, normaliseInviteCode } from "@/lib/parent-invite";
+import { BAD_CODE_TEXT, inviteMessage, inviteValidUntil, joinError, normaliseInviteCode } from "@/lib/parent-invite";
 
 // The two server actions: stand in for redirect and the Supabase session.
 const redirect = vi.fn((url: string) => { throw new Error(`REDIRECT ${url}`); });
@@ -41,18 +41,12 @@ describe("joinError", () => {
   });
 });
 
-describe("inviteExpiresIn", () => {
-  const now = 1_000_000_000_000;
-  it.each([
-    [24 * 3600_000, "Expires in 24 h"],
-    [90 * 60_000, "Expires in 1 h"],
-    [40 * 60_000, "Expires in 40 min"],
-    [30_000, "Expires in less than a minute"],
-  ])("%d ms left reads %j", (ms, text) => expect(inviteExpiresIn(now + ms, now)).toBe(text));
-  it("is null once expired or unreadable", () => {
-    expect(inviteExpiresIn(now, now)).toBeNull();
-    expect(inviteExpiresIn(Number.NaN, now)).toBeNull();
+describe("inviteValidUntil", () => {
+  it("shows the day and time in the given time zone", () => {
+    expect(inviteValidUntil("2026-12-27T10:30:00Z", "Africa/Lagos")).toBe("Works until 27 Dec, 11:30");
+    expect(inviteValidUntil("2026-12-27T10:30:00Z", "UTC")).toBe("Works until 27 Dec, 10:30");
   });
+  it("is null for an unreadable time", () => expect(inviteValidUntil("soon")).toBeNull());
 });
 
 describe("inviteMessage", () => {

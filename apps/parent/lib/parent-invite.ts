@@ -26,13 +26,12 @@ export function joinError(status: string): { field: "code" | "parent_name" | "fo
   }
 }
 
-/** "Expires in 23 h" / "Expires in 40 min" for an invite code, or null once expired. */
-export function inviteExpiresIn(expiresAtMs: number, nowMs: number): string | null {
-  const ms = expiresAtMs - nowMs;
-  if (!(ms > 0)) return null;
-  const min = Math.floor(ms / 60_000);
-  if (min < 1) return "Expires in less than a minute";
-  return min < 60 ? `Expires in ${min} min` : `Expires in ${Math.floor(min / 60)} h`;
+/** "Works until 27 Dec, 11:30" in the viewer's time zone (or the one given), or null for an unreadable time. */
+export function inviteValidUntil(expiresAt: string, timeZone?: string): string | null {
+  const ms = Date.parse(expiresAt);
+  if (Number.isNaN(ms)) return null;
+  const when = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone }).format(ms);
+  return `Works until ${when}`;
 }
 
 /** The message the parent can send to the person they invite. */

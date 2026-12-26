@@ -17,7 +17,10 @@ family, so a second parent sees all children. But the only way in was `create_fa
   inviting family and marks the code used. It locks the invite row, so two people cannot use one code.
 - It returns a status word (`joined`, `already_parent`, `bad_name`, `bad_code`, `too_many_attempts`) instead of raising,
   so a failed attempt is kept in `public.join_attempt`. Five failures in 15 minutes per user blocks further tries.
-  A wrong, used and expired code all read `bad_code`, so the answer does not reveal which.
+  A wrong, used and expired code all read `bad_code`, so the answer does not reveal which. Calls are serialised per
+  user (advisory lock) so parallel requests cannot pass the count, and per family when making codes.
+- A child device's own sign-in is refused: it must never become a parent.
+- Database checks: `supabase/tests/parent_invite.sql` (psql, on a scratch database).
 - Website: Settings has "Parents" and "Invite a parent". Onboarding offers "Join a family" next to "Create my family".
   Novrin Parent for Android sends a user without a family to the website's onboarding, so it needs no change.
 

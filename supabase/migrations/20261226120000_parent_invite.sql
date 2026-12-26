@@ -41,6 +41,8 @@ begin
   select * into me from public.parent where auth_user_id = (select auth.uid());
   if not found then raise exception 'not a parent'; end if;
 
+  -- Serialise per family, so two parents making codes at once still leave only one live code.
+  perform 1 from public.family where id = me.family_id for update;
   delete from public.parent_invite where family_id = me.family_id and used_at is null;
   c := private.random_8_digits();
   insert into public.parent_invite (family_id, created_by, code_hash, expires_at)
@@ -63,6 +65,10 @@ declare
   pid   uuid;
 begin
   if uid is null then raise exception 'not signed in'; end if;
+  -- Serialise per user, so parallel calls cannot all pass the attempt count below.
+  perform pg_advisory_xact_lock(hashtextextended('join_family:' || uid::text, 0));
+  -- A child device's own sign-in must never become a parent.
+  if exists (select 1 from public.device where auth_user_id = uid) then raise exception 'device accounts cannot join a family'; end if;
   if exists (select 1 from public.parent where auth_user_id = uid) then return 'already_parent'; end if;
   if char_length(nm) < 1 or char_length(nm) > 60 then return 'bad_name'; end if;
   if (select count(*) from public.join_attempt where auth_user_id = uid and at > now() - interval '15 minutes') >= 5 then
