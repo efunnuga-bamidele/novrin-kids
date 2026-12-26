@@ -30,7 +30,7 @@
     {
       "ord": 5,
       "title": "Worked examples",
-      "body": "# Worked examples\n\n## Before you start\n\n1. What does \"Khatam an-Nabiyyin\" mean?\n2. Which ayah of Suratul-Jinn says the jinn heard an amazing Qur'an?\n\n## Example 1: reasons for sending prophets\n\n**Question:** Give four reasons why Allah sent prophets.\n\n**Model answer:**\n\n1. To teach people to worship Allah alone and avoid false gods (Q. 16:36).\n2. To teach people how to worship Allah, for example how to pray.\n3. To give good news and to warn, so that people have no excuse before Allah (Q. 4:165).\n4. To be good examples for people to follow (Q. 33:21).\n\n**How to score well:** one reason per line. A Qur'an reference makes each point stronger.\n\n## Example 2: definitions and lists\n\n**Question:** (a) Differentiate between a nabi and a rasul. (b) Name the Ulul-Azm prophets.\n\n**Model answer:**\n\n(a) A nabi is a man chosen by Allah to receive revelation. A rasul is a prophet who is sent with a message, often a book, to deliver to a people. Every rasul is a nabi, but not every nabi is a rasul.\n\n(b) Nuh, Ibrahim, Musa, 'Isa and Muhammad (SAW).\n\n**How to score well:** in \"differentiate\" questions, describe **both** words, then show how they differ.\n\n## Example 3: the seal of prophethood\n\n**Question:** Explain what is meant by \"the seal of prophethood\". Give one proof from the Qur'an and one from the Hadith.\n\n**Model answer:**\n\n- **Meaning:** Prophet Muhammad (SAW) is the last prophet. Prophethood ended with him, so no new prophet will ever come.\n- **Qur'an:** Allah calls him \"the Messenger of Allah and seal [i.e., last] of the prophets\" (Q. 33:40).\n- **Hadith:** the Prophet (SAW) compared the prophets to a beautiful house with one brick missing, and said, \"I am that brick, and I am the last of the prophets\" (Sahih al-Bukhari and Sahih Muslim).\n\n**How to score well:** give the meaning first, then each proof with its source.\n\n## Answers to Before you start\n\n1. The seal (last) of the prophets. 2. Ayah 1 (Q. 72:1)."
+      "body": "# Worked examples\n\n## Before you start\n\n1. What does \"Khatam an-Nabiyyin\" mean?\n2. What did the jinn say about the Qur'an they heard, in Suratul-Jinn?\n\n## Example 1: reasons for sending prophets\n\n**Question:** Give four reasons why Allah sent prophets.\n\n**Model answer:**\n\n1. To teach people to worship Allah alone and avoid false gods (Q. 16:36).\n2. To teach people how to worship Allah, for example how to pray.\n3. To give good news and to warn, so that people have no excuse before Allah (Q. 4:165).\n4. To be good examples for people to follow (Q. 33:21).\n\n**How to score well:** one reason per line. A Qur'an reference makes each point stronger.\n\n## Example 2: definitions and lists\n\n**Question:** (a) Differentiate between a nabi and a rasul. (b) Name the Ulul-Azm prophets.\n\n**Model answer:**\n\n(a) A nabi is a man chosen by Allah to receive revelation. A rasul is a prophet who is sent with a message, often a book, to deliver to a people. Every rasul is a nabi, but not every nabi is a rasul.\n\n(b) Nuh, Ibrahim, Musa, 'Isa and Muhammad (SAW).\n\n**How to score well:** in \"differentiate\" questions, describe **both** words, then show how they differ.\n\n## Example 3: the seal of prophethood\n\n**Question:** Explain what is meant by \"the seal of prophethood\". Give one proof from the Qur'an and one from the Hadith.\n\n**Model answer:**\n\n- **Meaning:** Prophet Muhammad (SAW) is the last prophet. Prophethood ended with him, so no new prophet will ever come.\n- **Qur'an:** Allah calls him \"the Messenger of Allah and seal [i.e., last] of the prophets\" (Q. 33:40).\n- **Hadith:** the Prophet (SAW) compared the prophets to a beautiful house with one brick missing, and said, \"I am that brick, and I am the last of the prophets\" (Sahih al-Bukhari and Sahih Muslim).\n\n**How to score well:** give the meaning first, then each proof with its source.\n\n## Answers to Before you start\n\n1. The seal (last) of the prophets. 2. They said it was an amazing Qur'an (Q. 72:1)."
     }
   ],
   "practice": [
@@ -306,15 +306,15 @@
     },
     {
       "kind": "objective",
-      "body": "Zainab tells her friend, \"The prophets were angels sent down from heaven.\" Which ayah shows that she is wrong?",
+      "body": "Zainab tells her friend, 'The prophets were angels sent down from heaven.' Which teaching shows that she is wrong?",
       "options": [
-        "A Q. 72:2",
-        "B Q. 18:110",
-        "C Q. 33:40",
-        "D Q. 16:36"
+        "A Prophets were never mocked by anyone",
+        "B Prophets are human beings who ate food and walked in the markets",
+        "C Prophets did not receive revelation",
+        "D Prophets lived only in Makkah"
       ],
       "answer": "B",
-      "explanation": "In Q. 18:110 the Prophet (SAW) is told to say, \"I am only a man like you, to whom has been revealed...\". Prophets are human beings. Q. 33:40 is about the last prophet and Q. 16:36 is about the message of Tawhid.",
+      "explanation": "Allah told the Prophet (SAW) to say, 'I am only a man like you' (Q. 18:110), and the messengers 'ate food and walked in the markets' (Q. 25:20). The other statements are false.",
       "difficulty": 3
     },
     {
