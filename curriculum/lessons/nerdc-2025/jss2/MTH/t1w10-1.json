@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 10,
+  "ord": 1,
+  "topic_title": "Approximation II",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Significant figures in calculations",
+      "body": "# Significant figures in calculations\n\n## Before you start\n\n1. Round 3,486 to the nearest hundred.\n2. Write 0.75 as a percentage.\n\n## What are significant figures?\n\n**Significant figures** (s.f.) are the digits in a number that tell us its size and how exact it is.\n\nThe **first significant figure** is the first digit from the left that is **not zero**.\n\n- In 4,573 the first significant figure is 4.\n- In 0.0068 the first significant figure is 6.\n\n## Rules for counting significant figures\n\n| Number | s.f. | Reason |\n|---|---|---|\n| 4,573 | 4 | Every non-zero digit counts |\n| 3,042 | 4 | A zero **between** non-zero digits counts |\n| 0.0068 | 2 | Zeros at the **front** of a decimal do not count |\n| 2.50 | 3 | A zero at the **end** of a decimal counts |\n\n**Zeros at the end of a whole number**, like the zeros in 5,000, usually only hold the place value. In this course we do not count them unless a question says so. So 5,000 has 1 s.f.\n\n## Rounding to significant figures\n\n1. Count the significant figures you need, starting from the first non-zero digit.\n2. Look at the **next** digit.\n3. If it is **5 or more**, add 1 to the last digit you keep. If it is **less than 5**, leave it.\n4. In a whole number, fill the places after it with zeros so the number keeps its size.\n\n**Examples**\n\n- 47,862 to 2 s.f.: keep 4 and 7. The next digit is 8, so round up: **48,000**.\n- 0.003619 to 2 s.f.: keep 3 and 6. The next digit is 1, so leave it: **0.0036**.\n- 6.0954 to 3 s.f.: keep 6, 0 and 9. The next digit is 5, so round up: **6.10**. Keep the final 0, because it shows the answer has 3 s.f.\n\n## Significant figures in calculations\n\n**Rule: work out the full answer first. Round only at the end.**\n\n**Example:** A table top is 4.3 m long and 2.7 m wide. Find its area to 2 s.f.\n\n4.3 × 2.7 = 11.61, so the area is **12 m²** (2 s.f.).\n\n## Why you should not round too early\n\nWork out 2.46 × 3.54 to 2 s.f.\n\n- **Correct way:** 2.46 × 3.54 = 8.7084, which is **8.7** (2 s.f.).\n- **Wrong way:** round first to 2.5 × 3.5 = 8.75, which gives 8.8. This is wrong.\n\nRounding in the middle of a calculation adds small errors, and they can change your final answer.\n\nIf a question does not say how accurate to be, a common choice is **3 significant figures**.\n\n## Answers to Before you start\n\n1. 3,500. 2. 75%."
+    },
+    {
+      "ord": 2,
+      "title": "Rounding answers to a stated accuracy",
+      "body": "# Rounding answers to a stated accuracy\n\n## Before you start\n\n1. How many significant figures are in 0.0405?\n2. Find 15% of ₦4,000.\n\n## Read what the question asks for\n\nA question usually tells you how accurate your answer must be. Look for words like these:\n\n- to the **nearest** ten, hundred or whole number\n- to 2 **decimal places** (2 d.p.)\n- to 3 **significant figures** (3 s.f.)\n- to the nearest **naira** or the nearest **kobo**\n\n## One number, many accuracies\n\nHere is 7,368.459 rounded in different ways.\n\n| Accuracy | Answer |\n|---|---|\n| Nearest whole number | 7,368 |\n| Nearest ten | 7,370 |\n| Nearest hundred | 7,400 |\n| 1 d.p. | 7,368.5 |\n| 2 d.p. | 7,368.46 |\n| 3 s.f. | 7,370 |\n\n## Decimal places or significant figures?\n\n- **Decimal places** count digits **after the point**.\n- **Significant figures** count digits **from the first non-zero digit**.\n\n**Example:** 0.04782\n\n- To 2 d.p.: keep two digits after the point, 0.04. The next digit is 7, so round up: **0.05**.\n- To 2 s.f.: keep 4 and 7. The next digit is 8, so round up: **0.048**.\n\n## Rounding money\n\nKobo uses 2 decimal places, so **to the nearest kobo** means **to 2 d.p.**\n\n₦1,000 shared equally among 3 people: 1,000 ÷ 3 = 333.333…\n\n- To the nearest kobo: **₦333.33**\n- To the nearest naira: **₦333**\n\n## Rounding that must make sense\n\nSometimes the usual rule gives an answer that does not work in real life. Think about the situation.\n\n**Round up:** 250 pupils are going on an excursion. Each bus carries 60 pupils.\n250 ÷ 60 = 4.17. Four buses would leave some pupils behind, so the school needs **5 buses**.\n\n**Round down:** Bisi has ₦2,000. Pens cost ₦350 each.\n2,000 ÷ 350 = 5.71. She cannot pay for 6 pens, so she can buy **5 pens**.\n\n## Good habits\n\n- Round only at the **end** of the working.\n- Write the accuracy next to your answer, for example 12.6 cm (1 d.p.).\n\n## Answers to Before you start\n\n1. 3 (the digits 4, 0 and 5). 2. ₦600."
+    },
+    {
+      "ord": 3,
+      "title": "Estimating answers to check working",
+      "body": "# Estimating answers to check working\n\n## Before you start\n\n1. Round 0.0679 to 1 significant figure.\n2. What is √81?\n\n## What is an estimate?\n\nAn **estimate** is a rough answer you can work out quickly, often in your head. We use it to check that an exact answer is **sensible**. It helps you catch mistakes such as a decimal point in the wrong place.\n\n## How to estimate\n\n1. Round every number to **1 significant figure**.\n2. Work out the easy calculation.\n3. Compare it with your exact answer. They should be **close**.\n\n## Examples\n\n**Multiplying:** 38.6 × 5.2 ≈ 40 × 5 = **200**.\nThe exact answer is 200.72. It is close to 200, so it is sensible.\n\n**Dividing:** 789 ÷ 21 ≈ 800 ÷ 20 = **40**.\nThe exact answer is 37.57 (2 d.p.). It is close to 40.\n\n**Several steps:** (41.3 × 9.8) ÷ 19.6 ≈ (40 × 10) ÷ 20 = 400 ÷ 20 = **20**.\nThe exact answer is 20.65 (2 d.p.).\n\n**Money:** At the market, Ngozi buys items costing ₦1,950, ₦2,980 and ₦4,050.\nEstimate: 2,000 + 3,000 + 4,000 = **₦9,000**. The exact total is ₦8,980.\n\n## Catching a mistake\n\nIfeoma worked out 6.12 × 0.48 and wrote **29.376**.\n\nEstimate: 6 × 0.5 = 3.\n\nHer answer is about **10 times too big**, so the decimal point is in the wrong place. The correct answer is **2.9376**.\n\n## Friendly numbers\n\nSometimes it is easier to round to numbers that divide neatly, instead of using 1 s.f. exactly.\n\n47 ÷ 7.8 ≈ 48 ÷ 8 = **6**.\n\n## Remember\n\nAn estimate does not replace the exact answer. It only tells you whether your exact answer is **about the right size**.\n\n## Answers to Before you start\n\n1. 0.07. 2. 9."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Simplify the ratio 12 : 18.\n2. Find the HCF of 24 and 36.\n\n## Example 1: area to 3 significant figures\n\nA classroom floor is 8.65 m long and 6.4 m wide.\n\n**(a) Find the area correct to 3 s.f.**\n\n**Step 1:** Area = length × width = 8.65 × 6.4 = 55.36 m².\n**Step 2:** Keep 5, 5 and 3. The next digit is 6, so round up: **55.4 m²** (3 s.f.).\n\n**(b) Check with an estimate.**\n\n8.65 ≈ 9 and 6.4 ≈ 6, so the area ≈ 9 × 6 = 54 m². This is close to 55.4, so the answer is sensible.\n\n## Example 2: sharing money\n\nMr Musa shares ₦50,000 equally among 7 workers.\n\n**Step 1:** 50,000 ÷ 7 = 7,142.857…\n**Step 2:** To the nearest kobo (2 d.p.): the third decimal digit is 7, so round up: **₦7,142.86**.\n**Step 3:** To the nearest naira: the first decimal digit is 8, so round up: **₦7,143**.\n\n**Note:** 7 × 7,142.86 = 50,000.02. The extra 2 kobo comes from rounding, which is normal.\n\n## Example 3: estimate first, then calculate\n\nWork out (29.7 × 0.52) ÷ 3.1, correct to 3 s.f.\n\n**Step 1 (estimate):** (30 × 0.5) ÷ 3 = 15 ÷ 3 = 5.\n**Step 2 (exact):** 29.7 × 0.52 = 15.444, then 15.444 ÷ 3.1 = 4.98193…\n**Step 3 (round):** keep 4, 9 and 8. The next digit is 1, so leave it: **4.98** (3 s.f.).\n**Step 4 (check):** 4.98 is close to the estimate of 5. The answer is sensible.\n\n## Example 4: rounding that must make sense\n\nA wall needs 25 litres of paint. Paint is sold in 4-litre tins. How many tins must be bought?\n\n**Step 1:** 25 ÷ 4 = 6.25.\n**Step 2:** The usual rule would give 6 tins, but 6 tins hold only 24 litres. That is not enough.\n**Step 3:** So round **up**: **7 tins**.\n\n## Answers to Before you start\n\n1. 2 : 3. 2. 12."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "How many significant figures are in 0.00507?",
+      "options": [
+        "A 5",
+        "B 3",
+        "C 2",
+        "D 6"
+      ],
+      "answer": "B",
+      "explanation": "Zeros at the front of a decimal do not count. Start from the first non-zero digit, 5. The digits 5, 0 and 7 are significant (the 0 is between two non-zero digits), so there are 3 s.f.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 6,738 to 2 significant figures.",
+      "options": [
+        "A 6,700",
+        "B 67",
+        "C 6,800",
+        "D 6,740"
+      ],
+      "answer": "A",
+      "explanation": "Keep 6 and 7. The next digit is 3, which is less than 5, so leave the 7. Fill the other places with zeros: 6,700. (67 forgets the zeros, so it changes the size of the number.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 14.267 to 1 decimal place.",
+      "options": [
+        "A 14.2",
+        "B 14.27",
+        "C 14.3",
+        "D 14.0"
+      ],
+      "answer": "C",
+      "explanation": "Keep one digit after the point: 14.2. The next digit is 6, which is 5 or more, so round up: 14.3.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which is the best estimate of 59.3 × 4.1?",
+      "options": [
+        "A 24",
+        "B 2,400",
+        "C 2,000",
+        "D 240"
+      ],
+      "answer": "D",
+      "explanation": "Round each number to 1 s.f.: 59.3 ≈ 60 and 4.1 ≈ 4. Then 60 × 4 = 240.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 0.00846 to 2 significant figures.",
+      "options": [
+        "A 0.008",
+        "B 0.01",
+        "C 0.0084",
+        "D 0.0085"
+      ],
+      "answer": "D",
+      "explanation": "The first significant figure is 8. Keep 8 and 4. The next digit is 6, so round the 4 up to 5: 0.0085. (0.008 is only 1 s.f.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 3.7 × 2.9 and give the answer correct to 2 significant figures.",
+      "options": [
+        "A 10.7",
+        "B 11",
+        "C 10",
+        "D 12"
+      ],
+      "answer": "B",
+      "explanation": "First work out the full answer: 3.7 × 2.9 = 10.73. Keep 1 and 0. The next digit is 7, so round up: 11. (10.7 is 3 s.f., and 12 comes from rounding too early: 4 × 3.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "₦2,500 is shared equally among 3 people. How much does each person get, to the nearest kobo?",
+      "options": [
+        "A ₦833.33",
+        "B ₦833.30",
+        "C ₦833",
+        "D ₦833.34"
+      ],
+      "answer": "A",
+      "explanation": "2,500 ÷ 3 = 833.333… To the nearest kobo means 2 d.p. The third decimal digit is 3, so leave it: ₦833.33. (₦833 is to the nearest naira.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these numbers has 4 significant figures?",
+      "options": [
+        "A 0.0035",
+        "B 305",
+        "C 3.050",
+        "D 0.30"
+      ],
+      "answer": "C",
+      "explanation": "3.050: the digits 3, 0, 5 and the final 0 all count (a zero at the end of a decimal counts), so 4 s.f. 0.0035 has 2 s.f., 305 has 3 s.f. and 0.30 has 2 s.f.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A bus carries 18 passengers. What is the least number of buses needed to carry 100 passengers?",
+      "options": [
+        "A 5",
+        "B 5.6",
+        "C 6",
+        "D 7"
+      ],
+      "answer": "C",
+      "explanation": "100 ÷ 18 = 5.56. Five buses carry only 90 passengers, so 10 people would be left behind. Round up: 6 buses. (You cannot hire 5.6 buses.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chinedu worked out 0.62 × 48. Use an estimate to decide which answer is correct.",
+      "options": [
+        "A 29.76",
+        "B 2.976",
+        "C 297.6",
+        "D 2,976"
+      ],
+      "answer": "A",
+      "explanation": "Estimate: 0.62 ≈ 0.6 and 48 ≈ 50, so 0.6 × 50 = 30. The only answer close to 30 is 29.76. (Exact: 0.62 × 48 = 29.76.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 4.45 × 2.15 correct to 2 significant figures.",
+      "options": [
+        "A 9.9",
+        "B 9.5",
+        "C 9.57",
+        "D 9.6"
+      ],
+      "answer": "D",
+      "explanation": "Work out the full answer first: 4.45 × 2.15 = 9.5675. Keep 9 and 5. The next digit is 6, so round up: 9.6. (9.9 comes from rounding too early: 4.5 × 2.2 = 9.9. 9.57 is 3 s.f.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which is the best estimate of (21.8 × 3.9) ÷ 0.98?",
+      "options": [
+        "A 8",
+        "B 80",
+        "C 800",
+        "D 40"
+      ],
+      "answer": "B",
+      "explanation": "Round each number to 1 s.f.: 21.8 ≈ 20, 3.9 ≈ 4 and 0.98 ≈ 1. Then (20 × 4) ÷ 1 = 80.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) How many significant figures are in 0.04096?\n(b) Write 0.04096 correct to 3 significant figures.\n(c) Write 0.04096 correct to 2 decimal places.",
+      "answer": "(a) 4\n(b) 0.0410\n(c) 0.04",
+      "explanation": "(a) The front zeros do not count. The digits 4, 0, 9 and 6 count (the 0 is between non-zero digits), so 4 s.f.\n\n(b) Keep 4, 0 and 9. The next digit is 6, so round 9 up. 409 becomes 410, giving 0.0410. Keep the final 0 to show 3 s.f.\n\n(c) Keep two digits after the point: 0.04. The next digit is 0, so leave it: 0.04.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Chidi has ₦5,000. A notebook costs ₦650.\n\n(a) What is the greatest number of notebooks he can buy?\n(b) How much money will he have left?",
+      "answer": "(a) 7 notebooks\n(b) ₦450",
+      "explanation": "(a) 5,000 ÷ 650 = 7.69. He cannot pay for 8 notebooks (8 × 650 = ₦5,200, which is more than ₦5,000), so round down: 7 notebooks.\n\n(b) 7 × 650 = ₦4,550. Money left: 5,000 − 4,550 = ₦450.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Aisha worked out (18.7 × 3.2) ÷ 0.41 and wrote 14.6.\n\n(a) Use an estimate to show that her answer is wrong.\n(b) Find the correct answer to 3 significant figures.",
+      "answer": "(a) Estimate ≈ 150, which is about 10 times her answer.\n(b) 146",
+      "explanation": "(a) Round each number to 1 s.f.: 18.7 ≈ 20, 3.2 ≈ 3, 0.41 ≈ 0.4.\n(20 × 3) ÷ 0.4 = 60 ÷ 0.4 = 600 ÷ 4 = 150.\nHer answer, 14.6, is about 10 times too small, so it is wrong.\n\n(b) 18.7 × 3.2 = 59.84. Then 59.84 ÷ 0.41 = 145.95… Keep 1, 4 and 5. The next digit is 9, so round up: 146. This is close to the estimate of 150.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "How many significant figures are in 20.06?",
+      "options": [
+        "A 2",
+        "B 3",
+        "C 4",
+        "D 5"
+      ],
+      "answer": "C",
+      "explanation": "All the digits count: 2 and 6 are non-zero, and the two zeros are between non-zero digits. So 20.06 has 4 s.f.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 0.7351 to 2 decimal places.",
+      "options": [
+        "A 0.74",
+        "B 0.73",
+        "C 0.7",
+        "D 0.735"
+      ],
+      "answer": "A",
+      "explanation": "Keep two digits after the point: 0.73. The next digit is 5, so round up: 0.74.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 92,481 to 3 significant figures.",
+      "options": [
+        "A 925",
+        "B 92,400",
+        "C 92,480",
+        "D 92,500"
+      ],
+      "answer": "D",
+      "explanation": "Keep 9, 2 and 4. The next digit is 8, so round 4 up to 5. Fill the other places with zeros: 92,500. (925 forgets the zeros.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which is the best estimate of 812 ÷ 39?",
+      "options": [
+        "A 2",
+        "B 20",
+        "C 200",
+        "D 30"
+      ],
+      "answer": "B",
+      "explanation": "Round each number to 1 s.f.: 812 ≈ 800 and 39 ≈ 40. Then 800 ÷ 40 = 20.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 5.6 × 1.8 and give the answer correct to 2 significant figures.",
+      "options": [
+        "A 10.1",
+        "B 10",
+        "C 12",
+        "D 11"
+      ],
+      "answer": "B",
+      "explanation": "Full answer first: 5.6 × 1.8 = 10.08. Keep 1 and 0. The next digit is 0, so leave it: 10. (12 comes from rounding too early: 6 × 2.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 3.0472 to 3 significant figures.",
+      "options": [
+        "A 3.04",
+        "B 3.047",
+        "C 3.0",
+        "D 3.05"
+      ],
+      "answer": "D",
+      "explanation": "Keep 3, 0 and 4. The next digit is 7, so round 4 up to 5: 3.05.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "₦10,000 is shared equally among 6 people. How much does each person get, to the nearest naira?",
+      "options": [
+        "A ₦1,667",
+        "B ₦1,666",
+        "C ₦1,666.67",
+        "D ₦1,670"
+      ],
+      "answer": "A",
+      "explanation": "10,000 ÷ 6 = 1,666.666… The first decimal digit is 6, so round up to the next naira: ₦1,667. (₦1,666.67 is to the nearest kobo.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "At a naming ceremony, each table seats 8 guests. What is the least number of tables needed for 70 guests?",
+      "options": [
+        "A 8",
+        "B 8.75",
+        "C 9",
+        "D 10"
+      ],
+      "answer": "C",
+      "explanation": "70 ÷ 8 = 8.75. Eight tables seat only 64 guests, so 6 guests would have no seat. Round up: 9 tables.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka worked out 0.38 × 7.9. Use an estimate to decide which answer is correct.",
+      "options": [
+        "A 3.002",
+        "B 30.02",
+        "C 0.3002",
+        "D 300.2"
+      ],
+      "answer": "A",
+      "explanation": "Estimate: 0.38 ≈ 0.4 and 7.9 ≈ 8, so 0.4 × 8 = 3.2. The only answer close to 3.2 is 3.002. (Exact: 0.38 × 7.9 = 3.002.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which is the best estimate of (48.2 × 0.19) ÷ 2.1?",
+      "options": [
+        "A 0.5",
+        "B 50",
+        "C 10",
+        "D 5"
+      ],
+      "answer": "D",
+      "explanation": "Round each number to 1 s.f.: 48.2 ≈ 50, 0.19 ≈ 0.2, 2.1 ≈ 2. Then 50 × 0.2 = 10, and 10 ÷ 2 = 5.",
+      "difficulty": 3
+    }
+  ]
+}

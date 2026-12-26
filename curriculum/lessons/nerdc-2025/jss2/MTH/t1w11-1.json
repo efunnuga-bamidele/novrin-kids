@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 11,
+  "ord": 1,
+  "topic_title": "Directed numbers: multiplication and division",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Multiplying positive and negative numbers",
+      "body": "# Multiplying positive and negative numbers\n\n## Before you start\n\n1. Work out −5 + 8.\n2. Work out 4 − 9.\n\n## Quick reminder\n\n**Directed numbers** are numbers with a sign. Positive numbers are to the right of 0 on the number line, and negative numbers are to the left. We read −3 as \"negative three\".\n\n## Positive × negative\n\nMultiplication is repeated addition.\n\n4 × (−3) = (−3) + (−3) + (−3) + (−3) = **−12**\n\n**Real life:** The temperature in a cold room falls 2°C every hour. After 3 hours the change is 3 × (−2) = −6°C. The temperature has gone down by 6°C.\n\n## Negative × negative\n\nLook at this pattern. Each answer goes **up by 3**.\n\n```\n(−3) ×  3 = −9\n(−3) ×  2 = −6\n(−3) ×  1 = −3\n(−3) ×  0 =  0\n(−3) × (−1) = 3\n(−3) × (−2) = 6\n```\n\nSo a negative number times a negative number gives a **positive** answer.\n\n## The sign rules\n\n| Signs | Answer |\n|---|---|\n| positive × positive | positive |\n| positive × negative | negative |\n| negative × positive | negative |\n| negative × negative | positive |\n\n**Memory tip:** **Same** signs give a **positive** answer. **Different** signs give a **negative** answer.\n\n## Examples\n\n- (−7) × 5 = −35 (different signs)\n- (−6) × (−8) = 48 (same signs)\n- 9 × (−4) = −36\n- (−2.5) × 4 = −10\n- (−½) × (−6) = 3\n\n## More than two numbers\n\nMultiply two numbers at a time.\n\n(−2) × (−3) × (−5): first (−2) × (−3) = 6, then 6 × (−5) = **−30**.\n\n**Shortcut:** count the negative signs.\n\n- An **even** number of negatives gives a **positive** answer.\n- An **odd** number of negatives gives a **negative** answer.\n\n## Squares and cubes of negative numbers\n\n- (−5)² means (−5) × (−5) = **25**. The square of a negative number is positive.\n- (−2)³ means (−2) × (−2) × (−2) = 4 × (−2) = **−8**.\n\nAlways put a negative number in **brackets** before you square it.\n\n## Answers to Before you start\n\n1. 3. 2. −5."
+    },
+    {
+      "ord": 2,
+      "title": "Dividing positive and negative numbers",
+      "body": "# Dividing positive and negative numbers\n\n## Before you start\n\n1. Work out (−6) × 7.\n2. What is √64?\n\n## Division undoes multiplication\n\nWe know that 4 × (−3) = −12. So:\n\n- −12 ÷ 4 = **−3**\n- −12 ÷ (−3) = **4**\n\nWe also know that (−5) × (−6) = 30. So 30 ÷ (−5) = **−6**.\n\n## The sign rules for division\n\nThey are the same as for multiplication.\n\n| Signs | Answer |\n|---|---|\n| positive ÷ positive | positive |\n| positive ÷ negative | negative |\n| negative ÷ positive | negative |\n| negative ÷ negative | positive |\n\n**Same** signs give a **positive** answer. **Different** signs give a **negative** answer.\n\n## Examples\n\n- (−36) ÷ 9 = −4\n- 56 ÷ (−7) = −8\n- (−48) ÷ (−6) = 8\n- (−4.5) ÷ 9 = −0.5\n\n## Division written as a fraction\n\nA fraction line means divide.\n\n- −20 over 5, written (−20)/5, is −20 ÷ 5 = −4.\n- 18/(−3) = 18 ÷ (−3) = −6.\n- (−24)/(−8) = 3.\n\nA fraction has the same value whether the negative sign is on the top, on the bottom or in front: (−3)/4 = 3/(−4) = −¾.\n\n## Zero\n\n- 0 divided by any number (not zero) is 0. For example, 0 ÷ (−7) = 0.\n- We **cannot** divide by 0.\n\n## Real life\n\n**Sharing a loss:** Three partners shared a loss of ₦18,000 equally. Write the loss as −18,000.\n(−18,000) ÷ 3 = −6,000. Each partner lost ₦6,000.\n\n**Change each hour:** The temperature in a cold room fell by 12°C in 4 hours.\n(−12) ÷ 4 = −3. The temperature changed by −3°C each hour.\n\n## Answers to Before you start\n\n1. −42. 2. 8."
+    },
+    {
+      "ord": 3,
+      "title": "Mixed operations with directed numbers",
+      "body": "# Mixed operations with directed numbers\n\n## Before you start\n\n1. Work out 2 + 3 × 4.\n2. Work out (−24) ÷ (−6).\n\n## BODMAS reminder\n\nWhen a calculation has more than one operation, work in this order:\n\n1. **B**rackets\n2. **O**f, and powers such as squares\n3. **D**ivision and **M**ultiplication, from left to right\n4. **A**ddition and **S**ubtraction, from left to right\n\nUse the sign rules at every step.\n\n## Adding and subtracting directed numbers\n\n- Adding a negative is the same as subtracting: 6 + (−9) = 6 − 9 = −3.\n- Subtracting a negative is the same as adding: 5 − (−3) = 5 + 3 = 8.\n\n## Examples\n\n**(a)** −3 + 4 × (−2)\n\nMultiply first: 4 × (−2) = −8. Then −3 + (−8) = **−11**.\n\n**(b)** (−6 − 4) ÷ (−5)\n\nBrackets first: −6 − 4 = −10. Then (−10) ÷ (−5) = **2**.\n\n**(c)** 20 ÷ (−4) − (−3) × 2\n\nDivide and multiply first: 20 ÷ (−4) = −5 and (−3) × 2 = −6.\nThen −5 − (−6) = −5 + 6 = **1**.\n\n**(d)** (−3)² − 2 × (−5)\n\nSquare first: (−3)² = 9. Multiply: 2 × (−5) = −10.\nThen 9 − (−10) = 9 + 10 = **19**.\n\n**(e)** [(−8) × 3] ÷ (2 − 6)\n\nBrackets: (−8) × 3 = −24 and 2 − 6 = −4. Then (−24) ÷ (−4) = **6**.\n\n## Left to right\n\n÷ and × have the same rank, so work from left to right.\n\n(−24) ÷ 4 × (−2) = (−6) × (−2) = **12**\n\nIt is **not** (−24) ÷ (−8) = 3. That would be doing the × first.\n\n## Common mistakes\n\n- Doing + or − before × or ÷.\n- Forgetting that − × − gives +.\n- Writing 5 − (−3) as 2 instead of 8.\n\n## Answers to Before you start\n\n1. 14. 2. 4."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Write 0.0583 correct to 2 significant figures.\n2. Find 25% of ₦8,000.\n\n## Example 1: several numbers\n\nWork out (−4) × (−3) × (−5) ÷ 6.\n\n**Step 1:** (−4) × (−3) = 12 (same signs).\n**Step 2:** 12 × (−5) = −60 (different signs).\n**Step 3:** (−60) ÷ 6 = **−10**.\n\n**Check:** there are three negative signs, an odd number, so the answer must be negative.\n\n## Example 2: BODMAS\n\nWork out (12 − 20) × (−3) + (−18) ÷ 3.\n\n**Step 1 (brackets):** 12 − 20 = −8.\n**Step 2 (× and ÷):** (−8) × (−3) = 24 and (−18) ÷ 3 = −6.\n**Step 3 (+):** 24 + (−6) = 24 − 6 = **18**.\n\n## Example 3: temperature\n\nA freezer is at 4°C when it is switched on. Its temperature falls by 3°C every hour for 5 hours. What is its temperature after 5 hours?\n\n**Step 1:** Change = 5 × (−3) = −15°C.\n**Step 2:** New temperature = 4 + (−15) = 4 − 15 = **−11°C**.\n\n## Example 4: profit and loss\n\nA business records a profit as positive and a loss as negative. Fatima's shop made a loss of ₦3,000 every week for 4 weeks. Then it made a profit of ₦20,000 in week 5. What was the overall result?\n\n**Step 1:** Losses: 4 × (−3,000) = −12,000.\n**Step 2:** Overall: −12,000 + 20,000 = **8,000**.\n\nThe answer is positive, so the shop made an overall **profit of ₦8,000**.\n\n## Example 5: using letters\n\nIf a = −3, b = 4 and c = −4, find (a) ab − c and (b) ac ÷ b.\n\nRemember that **ab means a × b**.\n\n**(a)** ab = (−3) × 4 = −12. Then ab − c = −12 − (−4) = −12 + 4 = **−8**.\n\n**(b)** ac = (−3) × (−4) = 12. Then 12 ÷ 4 = **3**.\n\n## Answers to Before you start\n\n1. 0.058. 2. ₦2,000."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Work out (−8) × 6.",
+      "options": [
+        "A 48",
+        "B −14",
+        "C −48",
+        "D −2"
+      ],
+      "answer": "C",
+      "explanation": "Different signs give a negative answer: 8 × 6 = 48, so (−8) × 6 = −48. (−2 is −8 + 6, which is adding instead of multiplying.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−7) × (−9).",
+      "options": [
+        "A 63",
+        "B −63",
+        "C −16",
+        "D 16"
+      ],
+      "answer": "A",
+      "explanation": "Same signs give a positive answer: 7 × 9 = 63, so (−7) × (−9) = 63. (−16 is −7 + (−9), which is adding.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 54 ÷ (−6).",
+      "options": [
+        "A 9",
+        "B 48",
+        "C 60",
+        "D −9"
+      ],
+      "answer": "D",
+      "explanation": "Different signs give a negative answer: 54 ÷ 6 = 9, so 54 ÷ (−6) = −9.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−72) ÷ (−8).",
+      "options": [
+        "A −9",
+        "B 9",
+        "C −64",
+        "D −80"
+      ],
+      "answer": "B",
+      "explanation": "Same signs give a positive answer: 72 ÷ 8 = 9, so (−72) ÷ (−8) = 9. (−64 is −72 − (−8), which is subtracting.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−2) × 5 × (−3).",
+      "options": [
+        "A 30",
+        "B −30",
+        "C 10",
+        "D −20"
+      ],
+      "answer": "A",
+      "explanation": "Two at a time: (−2) × 5 = −10, then (−10) × (−3) = 30. Check: there are two negative signs, an even number, so the answer is positive.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is (−3)³?",
+      "options": [
+        "A 27",
+        "B −9",
+        "C −27",
+        "D 9"
+      ],
+      "answer": "C",
+      "explanation": "(−3)³ = (−3) × (−3) × (−3). First (−3) × (−3) = 9, then 9 × (−3) = −27. Three negatives is an odd number, so the answer is negative. (−9 is 3 × (−3), which multiplies by 3 instead of cubing.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out −5 + 3 × (−4).",
+      "options": [
+        "A 8",
+        "B −7",
+        "C 7",
+        "D −17"
+      ],
+      "answer": "D",
+      "explanation": "Multiply first: 3 × (−4) = −12. Then −5 + (−12) = −17. (8 comes from adding first: (−2) × (−4) = 8, which breaks BODMAS.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−30) ÷ (−5) × (−2).",
+      "options": [
+        "A 3",
+        "B −12",
+        "C −3",
+        "D 12"
+      ],
+      "answer": "B",
+      "explanation": "÷ and × have the same rank, so work from left to right. (−30) ÷ (−5) = 6, then 6 × (−2) = −12. (−3 comes from doing the × first: (−5) × (−2) = 10, then (−30) ÷ 10 = −3.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The temperature in a cold store is 10°C. It falls by 4°C every hour. What is the temperature after 6 hours?",
+      "options": [
+        "A 14°C",
+        "B −14°C",
+        "C −24°C",
+        "D 34°C"
+      ],
+      "answer": "B",
+      "explanation": "Change = 6 × (−4) = −24°C. New temperature = 10 + (−24) = 10 − 24 = −14°C. (−24°C is only the change, not the new temperature.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−6 − 9) ÷ (8 − 3).",
+      "options": [
+        "A 3",
+        "B 0.6",
+        "C −3",
+        "D −5"
+      ],
+      "answer": "C",
+      "explanation": "Brackets first: −6 − 9 = −15 and 8 − 3 = 5. Then (−15) ÷ 5 = −3.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these has a positive value?",
+      "options": [
+        "A (−2) × (−2) × (−2) × (−2)",
+        "B (−2) × (−3) × (−4)",
+        "C (−1) × (−5) ÷ (−5)",
+        "D 12 ÷ (−3) × 1"
+      ],
+      "answer": "A",
+      "explanation": "Count the negative signs. (−2) × (−2) × (−2) × (−2) has 4 negatives (even), so it is positive: 16. (−2) × (−3) × (−4) = −24 and (−1) × (−5) ÷ (−5) = −1 each have 3 negatives (odd). 12 ÷ (−3) × 1 = −4 has 1 negative.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−4)² − 3 × (−2).",
+      "options": [
+        "A 10",
+        "B −10",
+        "C −26",
+        "D 22"
+      ],
+      "answer": "D",
+      "explanation": "Square first: (−4)² = (−4) × (−4) = 16. Multiply: 3 × (−2) = −6. Then 16 − (−6) = 16 + 6 = 22. (10 comes from 16 − 6, forgetting that subtracting a negative means adding. −10 comes from wrongly taking (−4)² as −16.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Work out:\n\n(a) (−9) × (−4) ÷ (−6)\n(b) (−3)² × (−2)",
+      "answer": "(a) −6\n(b) −18",
+      "explanation": "(a) Left to right: (−9) × (−4) = 36 (same signs). Then 36 ÷ (−6) = −6 (different signs). Check: three negatives (odd), so the answer is negative.\n\n(b) Square first: (−3)² = (−3) × (−3) = 9. Then 9 × (−2) = −18.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A trader writes each day's profit as a positive number and each day's loss as a negative number. From Monday to Thursday she made a loss of ₦1,500 each day. On Friday and Saturday she made a profit of ₦4,000 each day.\n\n(a) Write the total of the four losses as a directed number.\n(b) What was her overall result for the week?",
+      "answer": "(a) −₦6,000\n(b) A profit of ₦2,000",
+      "explanation": "(a) Four days of loss: 4 × (−1,500) = −6,000, so −₦6,000.\n\n(b) Two days of profit: 2 × 4,000 = 8,000.\nOverall: −6,000 + 8,000 = 2,000. The answer is positive, so she made an overall profit of ₦2,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "If x = −2, y = 5 and z = −3, find the value of:\n\n(a) xyz\n(b) (y − z) ÷ x",
+      "answer": "(a) 30\n(b) −4",
+      "explanation": "(a) xyz means x × y × z = (−2) × 5 × (−3). First (−2) × 5 = −10, then (−10) × (−3) = 30.\n\n(b) Brackets first: y − z = 5 − (−3) = 5 + 3 = 8. Then 8 ÷ x = 8 ÷ (−2) = −4.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Work out 13 × (−4).",
+      "options": [
+        "A 52",
+        "B −52",
+        "C 9",
+        "D −17"
+      ],
+      "answer": "B",
+      "explanation": "Different signs give a negative answer: 13 × 4 = 52, so 13 × (−4) = −52. (9 is 13 + (−4), which is adding instead of multiplying.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−45) ÷ 5.",
+      "options": [
+        "A 9",
+        "B −40",
+        "C −9",
+        "D −50"
+      ],
+      "answer": "C",
+      "explanation": "Different signs give a negative answer: 45 ÷ 5 = 9, so (−45) ÷ 5 = −9. (−40 is −45 + 5, which is adding.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−11) × (−3).",
+      "options": [
+        "A 33",
+        "B −33",
+        "C −14",
+        "D −8"
+      ],
+      "answer": "A",
+      "explanation": "Same signs give a positive answer: 11 × 3 = 33, so (−11) × (−3) = 33. (−14 is −11 + (−3), which is adding.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−64) ÷ (−16).",
+      "options": [
+        "A −4",
+        "B 0.25",
+        "C −48",
+        "D 4"
+      ],
+      "answer": "D",
+      "explanation": "Same signs give a positive answer: 64 ÷ 16 = 4, so (−64) ÷ (−16) = 4. (0.25 is 16 ÷ 64, dividing the wrong way round.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−1) × (−2) × (−3) × 4.",
+      "options": [
+        "A 24",
+        "B −2",
+        "C −24",
+        "D −10"
+      ],
+      "answer": "C",
+      "explanation": "Two at a time: (−1) × (−2) = 2, then 2 × (−3) = −6, then (−6) × 4 = −24. Check: three negatives (odd), so the answer is negative.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 7 − 2 × (−5).",
+      "options": [
+        "A −25",
+        "B 17",
+        "C −3",
+        "D 3"
+      ],
+      "answer": "B",
+      "explanation": "Multiply first: 2 × (−5) = −10. Then 7 − (−10) = 7 + 10 = 17. (−25 comes from subtracting first: 5 × (−5). −3 comes from 7 − 10, forgetting that subtracting a negative means adding.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (−6)² ÷ (−4).",
+      "options": [
+        "A −9",
+        "B 9",
+        "C 3",
+        "D −3"
+      ],
+      "answer": "A",
+      "explanation": "Square first: (−6)² = (−6) × (−6) = 36. Then 36 ÷ (−4) = −9 (different signs).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The water level in a tank falls by 3 cm every day for 7 days. Which directed number shows the total change in the water level?",
+      "options": [
+        "A 21 cm",
+        "B −10 cm",
+        "C 4 cm",
+        "D −21 cm"
+      ],
+      "answer": "D",
+      "explanation": "A fall is negative, so each day's change is −3 cm. Total change = 7 × (−3) = −21 cm. (−10 cm is −3 − 7, and 4 cm is 7 − 3.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out (21 ÷ (−3) − 4) × (−2).",
+      "options": [
+        "A −22",
+        "B 22",
+        "C 1",
+        "D −11"
+      ],
+      "answer": "B",
+      "explanation": "Inside the bracket, divide first: 21 ÷ (−3) = −7. Then −7 − 4 = −11. Finally (−11) × (−2) = 22 (same signs). (−11 forgets the last step, × (−2). 1 comes from working 4 × (−2) first, which ignores the bracket.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "If p = −4 and q = 3, find the value of p² ÷ (q − 5).",
+      "options": [
+        "A 8",
+        "B 2",
+        "C −8",
+        "D −2"
+      ],
+      "answer": "C",
+      "explanation": "p² = (−4) × (−4) = 16. Brackets: q − 5 = 3 − 5 = −2. Then 16 ÷ (−2) = −8. (8 comes from forgetting that 3 − 5 is negative.)",
+      "difficulty": 3
+    }
+  ]
+}
