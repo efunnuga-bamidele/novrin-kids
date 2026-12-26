@@ -1,4 +1,4 @@
-# ADR 0001: A second parent joins a family by one-time invite code
+# ADR 0003: A second parent joins a family by one-time invite code
 
 Status: accepted, 2026-12-26
 
