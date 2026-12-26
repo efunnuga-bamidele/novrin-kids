@@ -50,6 +50,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           ./scripts/New-Sha256Sums.ps1 -Root publish
           if (-not (Select-String -LiteralPath publish/SHA256SUMS.txt -SimpleMatch '  study/Novrin.Study.exe' -Quiet)) { throw 'SHA256SUMS.txt does not list study/Novrin.Study.exe' }
+          if (-not (Select-String -LiteralPath publish/SHA256SUMS.txt -SimpleMatch '  agent/study/study-lessons.json' -Quiet)) { throw 'SHA256SUMS.txt does not list agent/study/study-lessons.json' }
           New-Item -ItemType Directory -Path dist | Out-Null
           Compress-Archive -Path publish/* -DestinationPath "dist/NovrinKids-Windows-$($env:TAG).zip"
           Copy-Item publish/install.ps1 dist/install.ps1

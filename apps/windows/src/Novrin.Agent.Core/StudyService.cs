@@ -97,9 +97,8 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         if (FindSession(request.SessionId) is not { } session) return Error("no_session");
         if (Questions(c, session.TopicId, test: false).FirstOrDefault(q => q.Id == request.QuestionId) is not { Answer: not null } question) return Error("not_found");
         bool correct = Matches(request.Chosen, question.Answer);
-        var now = time.GetUtcNow();
         session.Practiced = true;
-        Persist(() => cache.Enqueue([AttemptRow(c, question.Id, correct, now)]));
+        // Not uploaded: attempt.question_id references public.question, which stays empty now the questions are bundled.
         return new(true, Correct: correct, Explanation: question.Explanation);
     }
 
@@ -132,7 +131,8 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         var old = c.Progress.FirstOrDefault(p => p.TopicId == session.TopicId);
         int earned = engine.CreditTopicTest(session.TopicId, mastered, engaged, old?.MasteredAt is not null, grade.EarnedMinutes!.Value, now);
 
-        var rows = test.Select((q, i) => AttemptRow(c, q.Id, Matches(answers[i], q.Answer), now)).ToList();
+        // No attempt rows: attempt.question_id references public.question, which stays empty now the questions are bundled.
+        var rows = new List<StudyUpload>();
         string? subjectId = c.Topics.FirstOrDefault(t => t.Id == session.TopicId)?.SubjectId;
         rows.Add(Upload("study_session", new
         {
@@ -206,16 +206,6 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     {
         string? a = chosen?.Trim().ToUpperInvariant();
         return a is "A" or "B" or "C" or "D" && a == answer.Trim().ToUpperInvariant();
-    }
-
-    private static StudyUpload AttemptRow(StudyContent c, string questionId, bool correct, DateTimeOffset at)
-    {
-        var id = Guid.NewGuid();
-        return Upload("attempt", new
-        {
-            id, child_id = c.ChildId, enrolment_id = c.EnrolmentId, question_id = questionId, correct,
-            answered_at = Commands.FormatUtc(at), device_id = Nullable(c.DeviceId),
-        }, id);
     }
 
     private static StudyUpload Upload(string table, object row, Guid id)
