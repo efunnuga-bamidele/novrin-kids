@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "ISC",
+  "term": 1,
+  "week": 2,
+  "ord": 1,
+  "topic_title": "The scientific method and measurement",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Steps of the scientific method",
+      "body": "# Steps of the scientific method\n\n## Before you start\n\n1. Which branch of science studies energy, forces and motion?\n2. What is an experiment?\n\n## What is the scientific method?\n\nThe **scientific method** is the set of steps scientists follow to find answers to questions. Following the same steps helps other people check the work.\n\n## The six steps\n\n1. **Observation:** you notice something with your senses.\n2. **Identifying the problem:** you ask a clear question about what you noticed.\n3. **Hypothesis:** you make a sensible guess that answers the question. It must be something you can test.\n4. **Experiment:** you carry out a test to check the hypothesis.\n5. **Recording and analysing results:** you write down what you observe or measure, often in a table, and look for a pattern.\n6. **Conclusion:** you decide whether the results support the hypothesis, and you share what you found.\n\nIf the results show the hypothesis is **wrong**, that is not a failure. You make a **new hypothesis** and test again.\n\n## A fair test\n\nIn a good experiment you change **only one thing** and keep everything else the **same**. This is called a **fair test**. Then you know that the one thing you changed caused the difference.\n\n## Example: drying clothes\n\n1. **Observation:** Tunde notices that the family's washed clothes dry faster on sunny days.\n2. **Problem:** Does a wet cloth dry faster in the sun than in the shade?\n3. **Hypothesis:** A wet cloth dries faster in the sun than in the shade.\n4. **Experiment:** Tunde takes two pieces of the same cloth and soaks both in the same amount of water. He hangs one in the sun and one in the shade at the same time. He checks both every 5 minutes.\n5. **Results:**\n\n| Place | Time to dry |\n|---|---|\n| In the sun | 40 minutes |\n| In the shade | 95 minutes |\n\n6. **Conclusion:** The cloth in the sun dried faster, so the results support the hypothesis.\n\n**Why is it fair?** Only the place (sun or shade) was changed. The cloth, the amount of water and the starting time were the same.\n\n## Answers to Before you start\n\n1. Physics. 2. A careful test done to find out something."
+    },
+    {
+      "ord": 2,
+      "title": "Measuring length, mass, time and volume with SI units",
+      "body": "# Measuring length, mass, time and volume with SI units\n\n## Before you start\n\n1. Which scientific attitude means reporting exactly what you observed?\n2. In the scientific method, what is a hypothesis?\n\n## What is measurement?\n\n**Measurement** means finding the size or amount of something by comparing it with a **standard unit**. For example, \"the table is 2 metres long\" compares the table with the metre.\n\nScientists all over the world use the same units. They are called **SI units** (the International System of Units). This means a scientist in Lagos and a scientist in another country understand each other's results.\n\n## The SI units\n\n| Quantity | What it means | SI unit | Symbol |\n|---|---|---|---|\n| Length | How long something is | metre | m |\n| Mass | How much matter (material) is in an object | kilogram | kg |\n| Time | How long something takes | second | s |\n| Volume | How much space something takes up | cubic metre | m³ |\n\n## Smaller and bigger units\n\nWe often use smaller or bigger units that are linked to the SI units.\n\n**Length**\n\n- 1 kilometre (km) = 1,000 m\n- 1 m = 100 centimetres (cm)\n- 1 cm = 10 millimetres (mm)\n\n**Mass**\n\n- 1 kg = 1,000 grams (g)\n- 1 tonne = 1,000 kg. A bag of cement has a mass of 50 kg.\n\n**Time**\n\n- 1 minute (min) = 60 s\n- 1 hour (h) = 60 min = 3,600 s\n\n**Volume**\n\n- 1 litre (L) = 1,000 millilitres (mL)\n- 1 mL = 1 cubic centimetre (cm³)\n- 1 m³ = 1,000 L\n\n## Changing units\n\n- **Big unit to small unit: multiply.** 2.5 m = 2.5 × 100 = **250 cm**.\n- **Small unit to big unit: divide.** 3,500 g = 3,500 ÷ 1,000 = **3.5 kg**.\n- 4 min = 4 × 60 = **240 s**.\n\n## Volume of a box shape\n\nFor a regular solid shaped like a box, multiply its three sides:\n\n**Volume = length × width × height**\n\n**Example:** a box is 5 cm long, 4 cm wide and 3 cm high.\nVolume = 5 × 4 × 3 = **60 cm³**.\n\n## Answers to Before you start\n\n1. Honesty. 2. A sensible guess that answers the question and can be tested."
+    },
+    {
+      "ord": 3,
+      "title": "Common laboratory measuring instruments",
+      "body": "# Common laboratory measuring instruments\n\n## Before you start\n\n1. What is the SI unit of mass?\n2. How many centimetres are in 1 metre?\n\n## Instruments for length\n\n| Instrument | Used for |\n|---|---|\n| Metre rule | Lengths up to 1 m, such as a desk. It is marked in cm and mm. |\n| Measuring tape | Long lengths, such as a room or a football field |\n| Vernier calipers | Small lengths very exactly, such as the width of a pipe |\n| Micrometer screw gauge | Very small thicknesses, such as a wire or a sheet of paper |\n\n## Instruments for mass\n\n- **Beam balance:** compares the object with known masses.\n- **Electronic (digital) balance:** shows the mass on a screen. Shops and laboratories use it.\n\n## Instruments for time\n\n- **Stopwatch:** measures short times exactly, for example in a race or an experiment.\n- **Clock** and **wristwatch:** tell the time of day and measure longer times.\n\n## Instruments for volume of liquids\n\n| Instrument | Used for |\n|---|---|\n| Measuring cylinder | Measuring different volumes of liquid. The most common one. |\n| Pipette | Taking out one fixed volume exactly, for example 25 cm³ |\n| Burette | Letting out liquid bit by bit through a tap |\n| Beaker | Holding liquid; its marks give only a rough volume |\n\n## Reading instruments correctly\n\n- **Metre rule:** start measuring from the zero mark, and look straight down at the mark, not from the side.\n- **Measuring cylinder:** water curves at the top. This curve is called the **meniscus**. Put the cylinder on a flat table, bring your eye **level** with the water, and read the **bottom** of the curve.\n\n## Volume of an irregular solid\n\nA stone has no regular shape, so you cannot multiply its sides. Use water instead. This is the **displacement method**.\n\n1. Pour some water into a measuring cylinder and read the level, for example **50 cm³**.\n2. Tie the stone with thread and lower it gently into the water.\n3. Read the new level, for example **68 cm³**.\n4. Volume of stone = new level − first level = 68 − 50 = **18 cm³**.\n\nThe stone pushes water up by an amount equal to its own volume.\n\n## Answers to Before you start\n\n1. Kilogram (kg). 2. 100 cm."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Which instrument is most commonly used to measure the volume of a liquid?\n2. Which step of the scientific method comes straight after the experiment?\n\n## Example 1: changing units\n\nChange (a) 3.2 km to metres, (b) 750 g to kilograms, (c) 2 h 15 min to minutes.\n\n**(a)** km to m is big to small, so multiply. 1 km = 1,000 m.\n3.2 × 1,000 = **3,200 m**.\n\n**(b)** g to kg is small to big, so divide. 1 kg = 1,000 g.\n750 ÷ 1,000 = **0.75 kg**.\n\n**(c)** Change the hours to minutes first: 2 × 60 = 120 min.\nAdd the extra minutes: 120 + 15 = **135 min**.\n\n## Example 2: volume of a block\n\nA block of wood is 8 cm long, 5 cm wide and 2 cm high. Find its volume.\n\n**Step 1:** Write the rule: volume = length × width × height.\n**Step 2:** Put in the numbers: 8 × 5 × 2.\n**Step 3:** 8 × 5 = 40, then 40 × 2 = **80 cm³**.\n\n**Check:** the answer is in cm³ because we multiplied three lengths in cm.\n\n## Example 3: the displacement method\n\nEmeka pours water into a measuring cylinder. It reads 40 cm³. He lowers a small stone into it and the water rises to 55 cm³. What is the volume of the stone?\n\n**Step 1:** First level = 40 cm³. New level = 55 cm³.\n**Step 2:** Volume of stone = 55 − 40 = **15 cm³**.\n\n**Check:** the new level must be higher than the first, so the answer must be a positive number smaller than 55. It is.\n\n## Example 4: choosing the instrument\n\nWhich instrument should be used for each job?\n\n| Job | Instrument | Reason |\n|---|---|---|\n| Time a 100 m race | Stopwatch | Measures short times exactly |\n| Find the mass of a mango | Beam balance or electronic balance | Measures mass |\n| Measure the length of a classroom | Measuring tape | Long length, more than 1 m |\n| Measure 25 cm³ of water exactly | Pipette | Takes out one fixed volume exactly |\n\n## Answers to Before you start\n\n1. The measuring cylinder. 2. Recording and analysing results."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "The SI unit of length is the",
+      "options": [
+        "A metre",
+        "B kilogram",
+        "C second",
+        "D litre"
+      ],
+      "answer": "A",
+      "explanation": "Length is measured in metres (m). The kilogram is for mass, the second is for time and the litre is a unit of volume.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which instrument is used to time a race?",
+      "options": [
+        "A Metre rule",
+        "B Measuring cylinder",
+        "C Stopwatch",
+        "D Beam balance"
+      ],
+      "answer": "C",
+      "explanation": "A stopwatch measures short times exactly. A metre rule measures length, a measuring cylinder measures volume and a beam balance measures mass.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In the scientific method, a hypothesis is",
+      "options": [
+        "A the final answer after an experiment",
+        "B a sensible guess that can be tested",
+        "C a table of results",
+        "D a measuring instrument"
+      ],
+      "answer": "B",
+      "explanation": "A hypothesis is a sensible guess that answers the question and can be tested by an experiment. The final answer is the conclusion.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The symbol for the SI unit of mass is",
+      "options": [
+        "A g",
+        "B m",
+        "C s",
+        "D kg"
+      ],
+      "answer": "D",
+      "explanation": "The SI unit of mass is the kilogram, written kg. The gram (g) is a smaller unit, m stands for metre and s stands for second.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which step of the scientific method comes straight after making a hypothesis?",
+      "options": [
+        "A Observation",
+        "B Experiment",
+        "C Conclusion",
+        "D Identifying the problem"
+      ],
+      "answer": "B",
+      "explanation": "The order is: observation, identifying the problem, hypothesis, experiment, recording and analysing results, conclusion. After making a hypothesis, you test it with an experiment.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 4 m to centimetres.",
+      "options": [
+        "A 400 cm",
+        "B 40 cm",
+        "C 4,000 cm",
+        "D 0.04 cm"
+      ],
+      "answer": "A",
+      "explanation": "1 m = 100 cm. Metres to centimetres is big unit to small unit, so multiply: 4 × 100 = 400 cm.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 6,000 g to kilograms.",
+      "options": [
+        "A 60 kg",
+        "B 600 kg",
+        "C 0.6 kg",
+        "D 6 kg"
+      ],
+      "answer": "D",
+      "explanation": "1 kg = 1,000 g. Grams to kilograms is small unit to big unit, so divide: 6,000 ÷ 1,000 = 6 kg.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which instrument is best for measuring the thickness of a thin wire?",
+      "options": [
+        "A Metre rule",
+        "B Measuring tape",
+        "C Micrometer screw gauge",
+        "D Stopwatch"
+      ],
+      "answer": "C",
+      "explanation": "A micrometer screw gauge measures very small thicknesses such as a wire or a sheet of paper. A metre rule and a measuring tape are for longer lengths, and a stopwatch measures time.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How should you read the volume of water in a measuring cylinder?",
+      "options": [
+        "A With your eye level with the water, at the bottom of the curved surface",
+        "B At the top edge of the cylinder",
+        "C From above, looking down at an angle",
+        "D At the highest point where the water touches the glass"
+      ],
+      "answer": "A",
+      "explanation": "The top of the water curves (the meniscus). Bring your eye level with the water and read the bottom of the curve. Looking from above at an angle gives a wrong reading.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A box is 6 cm long, 5 cm wide and 3 cm high. What is its volume?",
+      "options": [
+        "A 14 cm³",
+        "B 90 cm³",
+        "C 30 cm³",
+        "D 900 cm³"
+      ],
+      "answer": "B",
+      "explanation": "Volume = length × width × height = 6 × 5 × 3. 6 × 5 = 30, then 30 × 3 = 90 cm³. (14 cm³ comes from adding the sides instead of multiplying, and 30 cm³ forgets the height.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A measuring cylinder holds 35 cm³ of water. When a stone is lowered in, the level rises to 47 cm³. What is the volume of the stone?",
+      "options": [
+        "A 82 cm³",
+        "B 35 cm³",
+        "C 47 cm³",
+        "D 12 cm³"
+      ],
+      "answer": "D",
+      "explanation": "Volume of stone = new level − first level = 47 − 35 = 12 cm³. (82 cm³ comes from adding the two readings by mistake.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Kemi wants to test whether bean seeds sprout faster in a warm place or a cold place. To make it a fair test, she should",
+      "options": [
+        "A give each group a different amount of water",
+        "B use a different type of seed in each place",
+        "C change only the temperature and keep everything else the same",
+        "D count one group in days and the other in hours"
+      ],
+      "answer": "C",
+      "explanation": "In a fair test you change only one thing (here, warm or cold) and keep everything else the same: the same seeds, the same water and the same units. Then any difference must come from the temperature.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "List the six steps of the scientific method in the correct order.",
+      "answer": "1. Observation\n2. Identifying the problem\n3. Hypothesis\n4. Experiment\n5. Recording and analysing results\n6. Conclusion",
+      "explanation": "You first notice something (observation), then ask a clear question (identifying the problem), then make a testable guess (hypothesis). You test it (experiment), write down and study the results, and finally decide whether the hypothesis is supported (conclusion).",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "Change:\n\n(a) 2.4 km to metres\n(b) 3 hours to seconds\n(c) 1.5 litres to millilitres",
+      "answer": "(a) 2,400 m\n(b) 10,800 s\n(c) 1,500 mL",
+      "explanation": "(a) 1 km = 1,000 m, so 2.4 × 1,000 = 2,400 m.\n\n(b) 1 hour = 60 min, so 3 h = 3 × 60 = 180 min. 1 min = 60 s, so 180 × 60 = 10,800 s. (Or 3 × 3,600 = 10,800 s.)\n\n(c) 1 L = 1,000 mL, so 1.5 × 1,000 = 1,500 mL.\n\nAll three change a big unit to a small unit, so we multiply.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Describe how you would find the volume of an irregular stone using a measuring cylinder and water.\n(b) The water level starts at 60 cm³ and rises to 74 cm³ when the stone is added. Find the volume of the stone.",
+      "answer": "(a) Pour some water into a measuring cylinder and read the level. Tie the stone with thread and lower it gently into the water. Read the new level. Subtract the first level from the new level.\n(b) 14 cm³",
+      "explanation": "(a) This is the displacement method: the stone pushes the water up by an amount equal to its own volume. Read both levels with your eye level with the bottom of the meniscus.\n\n(b) Volume of stone = 74 − 60 = 14 cm³.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "The SI unit of time is the",
+      "options": [
+        "A minute",
+        "B second",
+        "C hour",
+        "D day"
+      ],
+      "answer": "B",
+      "explanation": "The SI unit of time is the second (s). Minutes, hours and days are bigger units of time, but they are not the SI unit.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which instrument is used to find the mass of an object in the laboratory?",
+      "options": [
+        "A Measuring cylinder",
+        "B Stopwatch",
+        "C Metre rule",
+        "D Beam balance"
+      ],
+      "answer": "D",
+      "explanation": "A beam balance measures mass. A measuring cylinder measures volume, a stopwatch measures time and a metre rule measures length.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The first step of the scientific method is",
+      "options": [
+        "A observation",
+        "B conclusion",
+        "C experiment",
+        "D hypothesis"
+      ],
+      "answer": "A",
+      "explanation": "Everything starts when you notice something (observation). The conclusion is the last step.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "One litre is equal to",
+      "options": [
+        "A 10 mL",
+        "B 100 mL",
+        "C 1,000 mL",
+        "D 10,000 mL"
+      ],
+      "answer": "C",
+      "explanation": "1 L = 1,000 mL. (\"Milli\" means one thousandth, so there are 1,000 millilitres in a litre.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Change 7 km to metres.",
+      "options": [
+        "A 70 m",
+        "B 700 m",
+        "C 0.007 m",
+        "D 7,000 m"
+      ],
+      "answer": "D",
+      "explanation": "1 km = 1,000 m. Kilometres to metres is big unit to small unit, so multiply: 7 × 1,000 = 7,000 m.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How many seconds are in 5 minutes?",
+      "options": [
+        "A 50 s",
+        "B 300 s",
+        "C 500 s",
+        "D 65 s"
+      ],
+      "answer": "B",
+      "explanation": "1 min = 60 s, so 5 min = 5 × 60 = 300 s. (65 s comes from adding 5 and 60 instead of multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A tailor in Aba wants to measure round a customer's waist. Which instrument should she use?",
+      "options": [
+        "A Micrometer screw gauge",
+        "B Metre rule",
+        "C Measuring tape",
+        "D Vernier calipers"
+      ],
+      "answer": "C",
+      "explanation": "A measuring tape is long and it bends, so it can go round a waist. A metre rule is stiff, and a micrometer screw gauge and vernier calipers are for very small lengths.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi's results show that her hypothesis was wrong. What should she do next?",
+      "options": [
+        "A Make a new hypothesis and test it",
+        "B Change her results so they agree with the hypothesis",
+        "C Stop the investigation and never try again",
+        "D Hide her results from her classmates"
+      ],
+      "answer": "A",
+      "explanation": "A wrong hypothesis is not a failure. A scientist makes a new hypothesis and tests it. Changing or hiding results would not be honest.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A measuring cylinder contains 22 cm³ of water. When a metal key is dropped in, the level rises to 31 cm³. What is the volume of the key?",
+      "options": [
+        "A 53 cm³",
+        "B 22 cm³",
+        "C 31 cm³",
+        "D 9 cm³"
+      ],
+      "answer": "D",
+      "explanation": "Volume of key = new level − first level = 31 − 22 = 9 cm³. (53 cm³ comes from adding the two readings.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A wooden block is 10 cm long, 4 cm wide and 3 cm high. What is its volume?",
+      "options": [
+        "A 17 cm³",
+        "B 70 cm³",
+        "C 120 cm³",
+        "D 1,200 cm³"
+      ],
+      "answer": "C",
+      "explanation": "Volume = length × width × height = 10 × 4 × 3. 10 × 4 = 40, then 40 × 3 = 120 cm³. (17 cm³ comes from adding the three sides.)",
+      "difficulty": 3
+    }
+  ]
+}
