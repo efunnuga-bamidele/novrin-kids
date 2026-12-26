@@ -1,5 +1,6 @@
 package org.novrin.kids.update
 
+import org.novrin.kids.store.Settings
 import org.novrin.kids.sync.HttpClient
 import org.novrin.kids.sync.HttpRequest
 import java.io.File
@@ -30,7 +31,9 @@ fun interface ApkInstaller {
  * (docs/ADR/0001-novrin-study-separate-app.md, decision 2): installed and at the release's versionCode, verified against
  * the same SHA256SUMS. Never in a run that updates Novrin Kids (Kids first; Study on the next run), and a Study failure is
  * only logged: [run] reports Novrin Kids' outcome. Once installed, policy.NovrinStudyTrust decides its protection; the
- * install status receiver re-applies the protections, which runs that check.
+ * install status receiver re-applies the protections, which runs that check. A Study not signed by Novrin is never
+ * replaced, and a Study versionCode tried [StudyInstallFailures.MAX] times without being installed is skipped until the
+ * release's versionCode changes: no daily download, and no daily lift of the install restriction.
  */
 class Updater(
     private val http: HttpClient,
@@ -45,6 +48,10 @@ class Updater(
     private val studyInstaller: ApkInstaller,
     /** Novrin Study's installed versionCode, or null when it is not installed. */
     private val installedStudyVersionCode: () -> Long?,
+    /** Whether the installed Novrin Study is signed with Novrin Kids' own certificates (policy.NovrinStudyTrust). */
+    private val studySignedByNovrin: () -> Boolean,
+    /** Holds [Settings.studyInstallFailures]. */
+    private val settings: Settings,
 ) {
     enum class Outcome { NOT_DEVICE_OWNER, METERED, BUSY, OFFLINE, NO_RELEASE, UP_TO_DATE, SKIPPED, NO_CHECKSUM, CHECKSUM_MISMATCH, INSTALL_FAILED, INSTALL_COMMITTED }
 
@@ -95,12 +102,25 @@ class Updater(
     /** Novrin Study from [release], when missing or older. Logs its outcome; never throws. */
     private fun ensureStudy(release: Release, log: (String) -> Unit) {
         val outcome = try {
-            when (val d = decideStudy(installedStudyVersionCode(), release)) {
-                StudyDecision.UpToDate -> Outcome.UP_TO_DATE
+            val installed = installedStudyVersionCode()
+            val failures = settings.studyInstallFailures
+            when (val d = decideStudy(installed, release, installed == null || studySignedByNovrin(), failures)) {
+                StudyDecision.UpToDate -> {
+                    if (failures != null) settings.studyInstallFailures = null
+                    Outcome.UP_TO_DATE
+                }
+                is StudyDecision.NotNovrin -> { log("Novrin Study: installed Novrin Study is not signed by Novrin - not replacing it"); Outcome.SKIPPED }
                 is StudyDecision.Skip -> { log("Novrin Study: ${d.reason}"); Outcome.SKIPPED }
                 is StudyDecision.Install -> verifiedInstall(d.apkName, d.apkUrl, d.sumsUrl, File(cacheDir, STUDY_APK_FILE), studyInstaller) {
                     log("Novrin Study: $it")
-                }.also { if (it == Outcome.INSTALL_COMMITTED) log("Novrin Study: installing versionCode ${d.versionCode}") }
+                }.also {
+                    // The restriction was lifted for it. Counted until a later run sees it installed (UpToDate clears it):
+                    // a committed install can still fail in the status broadcast (e.g. INSTALL_FAILED_UPDATE_INCOMPATIBLE).
+                    if (it == Outcome.INSTALL_COMMITTED || it == Outcome.INSTALL_FAILED) {
+                        settings.studyInstallFailures = StudyInstallFailures.next(failures, d.versionCode)
+                    }
+                    if (it == Outcome.INSTALL_COMMITTED) log("Novrin Study: installing versionCode ${d.versionCode}")
+                }
             }
         } catch (e: RuntimeException) {
             log("Novrin Study: check failed: $e")
