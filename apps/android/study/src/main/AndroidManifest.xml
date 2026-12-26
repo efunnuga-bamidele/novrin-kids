@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novrin Study (docs/specs/STUDY_APP.md). No internet permission and no account: everything comes from Novrin Kids
+     over its study service (contract/StudyContract.kt). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Declared by Novrin Kids with protectionLevel="signature": granted only because both apps carry our key. -->
+    <uses-permission android:name="org.novrin.kids.permission.STUDY" />
+
+    <!-- Package visibility (Android 11+): binding to the study service needs Novrin Kids to be visible. -->
+    <queries>
+        <package android:name="org.novrin.kids" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.NovrinStudy">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

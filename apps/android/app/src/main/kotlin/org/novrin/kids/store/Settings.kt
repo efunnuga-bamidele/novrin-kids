@@ -231,6 +231,21 @@ class Settings(private val store: KeyValueStore) {
 
     fun setFunMinutesUsed(date: LocalDate, minutes: Int) = store.put(FUN_USED, "$date|$minutes")
 
+    /** Topics whose test was passed on [date] (an Africa/Lagos date) on this phone; empty for any other date (STUDY_APP.md 6.1). */
+    fun studyPassedTopics(date: LocalDate): Set<String> {
+        val v = store.get(STUDY_PASSED) ?: return emptySet()
+        return if (v.substringBefore('|') == date.toString()) v.substringAfter('|').split(',').filter { it.isNotEmpty() }.toSet() else emptySet()
+    }
+
+    /** Adds [topicId] to [date]'s passed topics. Topics kept for any other date are dropped. */
+    fun addStudyPassedTopic(date: LocalDate, topicId: String) =
+        store.put(STUDY_PASSED, "$date|" + (studyPassedTopics(date) + topicId).sorted().joinToString(","))
+
+    /** Topics whose "topic mastered" bonus was paid on this phone, so it is never paid twice (STUDY_APP.md 6.1). */
+    var studyMasteryPaid: Set<String>
+        get() = packageSet(STUDY_MASTERY_PAID)
+        set(value) = store.put(STUDY_MASTERY_PAID, value.sorted().joinToString(",").ifEmpty { null })
+
     /** Clears the schedule's command state (bedtime, bonus, usage) and its suspended list, for a release. */
     fun forgetSchedule() {
         for (k in listOf(BEDTIME_UNTIL, SCHEDULE_SUSPENDED, FUN_BONUS, FUN_USED)) store.put(k, null)
@@ -433,7 +448,7 @@ class Settings(private val store: KeyValueStore) {
             ACCESS_TOKEN, REFRESH_TOKEN, ACCESS_EXPIRES, PENDING_ENROL_CODE, PARENT_NUMBERS, PARENT_NUMBERS_MISSING,
             SETUP_MODE_UNTIL, LOCKED, BEDTIME, BEDTIME_UNTIL, FUN_BONUS, FUN_USED, SUSPENDED, DATA_OFF, DATA_BONUS, PENDING, UPLOAD_QUEUE, RULES_FETCHED_AT, INSTALL_LIFTED_AT,
             INSTALL_APPROVED_UNTIL, INSTALL_APPROVED_APP, INSTALL_APPROVED_MINUTES, INSTALL_APPROVED_SNAPSHOT, INSTALL_ASK_TIMES,
-            APPS_UPLOADED_AT, APPS_UPLOADED_DIGEST, DATA_WARNINGS_GIVEN,
+            APPS_UPLOADED_AT, APPS_UPLOADED_DIGEST, DATA_WARNINGS_GIVEN, STUDY_PASSED, STUDY_MASTERY_PAID,
         ) + listOf("rule_set", "data_rule", "approved_contact").map { RULES_PREFIX + it }) {
             store.put(k, null)
         }
@@ -518,6 +533,8 @@ class Settings(private val store: KeyValueStore) {
         const val SCHEDULE_SUSPENDED = "schedule_suspended"
         const val FUN_BONUS = "fun_bonus"
         const val FUN_USED = "fun_used"
+        const val STUDY_PASSED = "study_passed"
+        const val STUDY_MASTERY_PAID = "study_mastery_paid"
         const val SUSPENDED = "suspended_packages"
         const val DATA_OFF = "data_off"
         const val DATA_BONUS = "data_bonus"

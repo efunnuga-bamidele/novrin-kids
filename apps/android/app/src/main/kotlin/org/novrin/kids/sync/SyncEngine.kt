@@ -65,6 +65,12 @@ class SyncEngine(
     private val installedPackages: () -> Set<String> = { emptySet() },
     /** After a command was refused for a bad signature (a tamper event), once per command: alert the parents by SMS. */
     private val onTamper: () -> Unit = {},
+    /**
+     * Refreshes the study content cache ([org.novrin.kids.study.StudyCache.refresh]) in cycles that fetch the rules, last
+     * (after the uploads, so topic progress made on this phone reaches the server before it is fetched back). Any failure
+     * skips only this step: it never ends the cycle as [Outcome.OFFLINE]. Null skips it.
+     */
+    private val study: ((Backend, String) -> Unit)? = null,
 ) {
     enum class Outcome { NOT_ENROLLED, OK, OFFLINE, AUTH_FAILED, RELEASED }
 
@@ -77,9 +83,11 @@ class SyncEngine(
             var releasedNow = false
             step { releasedNow = commands(deviceId) }
             if (releasedNow) return Outcome.RELEASED
-            if (rulesDue(metered(), settings.rulesFetchedAt, clock.nowMillis())) step { rules(childId) }
+            val rulesNow = rulesDue(metered(), settings.rulesFetchedAt, clock.nowMillis())
+            if (rulesNow) step { rules(childId) }
             uploads()
             step { appList(deviceId) }
+            if (rulesNow) study(childId)
             Outcome.OK
         } catch (e: AuthException) {
             Outcome.AUTH_FAILED
@@ -275,6 +283,25 @@ class SyncEngine(
     }
 
     /**
+     * Skipped while a topic-progress call is still queued: the server copy would replace this phone's newer one in
+     * the cache. A network failure ([IOException]) or data the cache cannot use ([RuntimeException]) skips only this
+     * step; the old cache is kept and the next cycle retries. An [AuthException] still ends the cycle.
+     */
+    private fun study(childId: String) {
+        val refresh = study ?: return
+        if (UploadQueue(settings).hasPath(TOPIC_PROGRESS_PATH)) return
+        try {
+            refresh(backend, childId)
+        } catch (e: AuthException) {
+            throw e
+        } catch (e: IOException) {
+            /* keep the last good cache; retried next cycle */
+        } catch (e: RuntimeException) {
+            /* keep the last good cache; retried next cycle */
+        }
+    }
+
+    /**
      * Oldest first. Stops at the first item that fails and keeps it; an [AuthException] ends the cycle.
      * An item is dropped only when the endpoint itself rejects it (400, 409, 422) [MAX_UPLOAD_ATTEMPTS] times.
      */
@@ -283,8 +310,9 @@ class SyncEngine(
             val queue = UploadQueue(settings)
             val item = queue.peek() ?: return
             try {
+                val prefer = item.str("prefer")
                 backend.rest("POST", item.getValue("path").let { (it as JsonPrimitive).content },
-                    item.getValue("body").toString(), mapOf("Prefer" to (item.str("prefer") ?: "")))
+                    item.getValue("body").toString(), if (prefer.isNullOrEmpty()) emptyMap() else mapOf("Prefer" to prefer))
             } catch (e: HttpStatusException) {
                 if (e.code !in REJECTED) return
                 val attempts = ((item["attempts"] as? JsonPrimitive)?.content?.toIntOrNull() ?: 0) + 1
@@ -299,6 +327,9 @@ class SyncEngine(
 
     companion object {
         const val MAX_UPLOAD_ATTEMPTS = 3
+        private const val TOPIC_PROGRESS_PATH = "/rest/v1/rpc/record_topic_progress"
+        /** Queued paths under this prefix are PostgREST function calls: sent as-is, with no `id` and no `Prefer`. */
+        const val RPC_PREFIX = "/rest/v1/rpc/"
         const val METERED_RULES_INTERVAL_MS = 6 * 60 * 60 * 1000L
         private val REJECTED = setOf(400, 409, 422)
         const val APPS_INTERVAL_MS = 24 * 60 * 60 * 1000L
@@ -342,16 +373,23 @@ class UploadQueue(private val settings: Settings) {
 
     fun peek(): JsonObject? = items().firstOrNull()
 
+    /** Whether an item for a path starting with [prefix] is queued. */
+    fun hasPath(prefix: String): Boolean = items().any { (it["path"] as? JsonPrimitive)?.content?.startsWith(prefix) == true }
+
     fun removeFirst() { settings.uploadQueueJson = JsonArray(items().drop(1)).toString() }
 
     fun replaceFirst(item: JsonObject) { settings.uploadQueueJson = JsonArray(listOf(item) + items().drop(1)).toString() }
 
-    /** Adds [body] for POST [path]. Inserts get a client UUID `id` so a retried upload is ignored. */
+    /**
+     * Adds [body] for POST [path]. Inserts get a client UUID `id` so a retried upload is ignored. A function call (a
+     * path under [SyncEngine.RPC_PREFIX]) is sent with [body] as its arguments, unchanged and with no `Prefer`.
+     */
     fun enqueue(path: String, body: JsonObject, upsert: Boolean = false) {
-        val withId = if (upsert || body.containsKey("id")) body else JsonObject(body + ("id" to JsonPrimitive(UUID.randomUUID().toString())))
+        val rpc = path.startsWith(SyncEngine.RPC_PREFIX)
+        val withId = if (rpc || upsert || body.containsKey("id")) body else JsonObject(body + ("id" to JsonPrimitive(UUID.randomUUID().toString())))
         val item = buildJsonObject {
             put("path", path)
-            put("prefer", if (upsert) "resolution=merge-duplicates" else "resolution=ignore-duplicates")
+            if (!rpc) put("prefer", if (upsert) "resolution=merge-duplicates" else "resolution=ignore-duplicates")
             put("body", withId)
         }
         settings.uploadQueueJson = JsonArray(items() + item).toString()

@@ -83,3 +83,29 @@ grant execute on function public.review_topic(uuid, text, text) to authenticated
 alter table public.request drop constraint request_kind_check;
 alter table public.request add constraint request_kind_check
   check (kind in ('more_time','install_app','skip_topic','more_data','reply_whatsapp','content_report'));
+
+-- 5. Topic progress is merged on the server (docs/specs/STUDY_APP.md section 6.2). A device's cached copy may be
+--    hours old and a laptop may study the same topic, so devices never write topic_progress rows themselves: they
+--    queue this call. Minutes are added, the best score kept and the first mastery date kept.
+create function public.record_topic_progress(
+  p_child uuid, p_enrolment uuid, p_topic uuid, p_minutes integer, p_score smallint, p_mastered boolean)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if p_child is null or not private.is_child_device(p_child) then
+    raise exception 'not a device of this child';
+  end if;
+  if not exists (select 1 from public.enrolment e where e.id = p_enrolment and e.child_id = p_child) then
+    raise exception 'enrolment does not belong to this child';
+  end if;
+  insert into public.topic_progress (child_id, enrolment_id, topic_id, minutes, best_score, mastered_at, updated_at)
+  values (p_child, p_enrolment, p_topic, least(greatest(coalesce(p_minutes, 0), 0), 60),
+          least(greatest(p_score, 0), 100)::smallint, case when p_mastered then now() end, now())
+  on conflict (enrolment_id, topic_id) do update set
+    minutes     = public.topic_progress.minutes + excluded.minutes,
+    best_score  = greatest(public.topic_progress.best_score, excluded.best_score),
+    mastered_at = coalesce(public.topic_progress.mastered_at, excluded.mastered_at),
+    updated_at  = now();
+end;
+$$;
+revoke execute on function public.record_topic_progress(uuid, uuid, uuid, integer, smallint, boolean) from public, anon;
+grant execute on function public.record_topic_progress(uuid, uuid, uuid, integer, smallint, boolean) to authenticated;

@@ -1,0 +1,221 @@
+package org.novrin.kids.study
+
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import org.novrin.kids.study.contract.Op
+import org.novrin.kids.study.contract.StudyContract
+import org.novrin.kids.study.contract.SubmitTestResponse
+import org.novrin.kids.study.contract.TopicResponse
+import org.novrin.kids.sync.Backend
+import org.novrin.kids.store.Settings
+import org.novrin.kids.testing.FakeHttp
+import org.novrin.kids.testing.MemoryStore
+import java.time.Instant
+
+class StudyLogicTest {
+    private class MemoryFile(var text: String? = null) : TextFile {
+        override fun read() = text
+        override fun write(text: String) { this.text = text }
+    }
+
+    private val content = """{"first_name":"Tolu","class_level":"JSS1","enrolment_id":"e1","term1_start":"2026-09-14",
+        "subjects":[{"id":"s1","code":"MTH","name":"Mathematics"}],
+        "topics":[{"id":"t1","subject_id":"s1","term":1,"week":2,"ord":1,"title":"Fractions"}],
+        "lessons":[{"id":"l1","topic_id":"t1","ord":1,"title":"Notes","body":"# Hi"}],
+        "questions":[{"id":"p1","topic_id":"t1","kind":"objective","body":"P?","options":["A 1","B 2","C 3","D 4"],"answer":"B","explanation":"Because.","is_topic_test":false},
+          ${(1..10).joinToString(",") { """{"id":"q$it","topic_id":"t1","kind":"objective","body":"Q$it?","options":["A","B","C","D"],"answer":"C","explanation":"SECRET$it","is_topic_test":true}""" }}],
+        "progress":[]}"""
+    private val start = Instant.parse("2027-03-10T12:00:00Z").toEpochMilli()
+    private var now = start
+    private val queued = mutableListOf<Pair<String, JsonObject>>()
+    private val credited = mutableListOf<Int>()
+    private var ids = 0
+    private val file = MemoryFile(content)
+    private val settings = Settings(MemoryStore())
+    private val logic = logic(file)
+
+    private fun logic(f: TextFile) = StudyLogic(StudyCache(f), settings, { now }, { p, r -> queued += p to r }, { 0.5 }, { credited += it },
+        { "child-1" }, { "device-1" }, { "id-${++ids}" })
+
+    private fun session(l: StudyLogic = logic): String =
+        StudyContract.json.parseToJsonElement(l.handle(Op.START_SESSION, """{"topicId":"t1"}""").json!!).jsonObject.getValue("sessionId").jsonPrimitive.content
+
+    private fun submit(sid: String, right: Int, l: StudyLogic = logic): SubmitTestResponse =
+        StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), l.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(right)}}""").json!!)
+
+    private fun ok(op: String, json: String = "{}"): String {
+        val r = logic.handle(op, json)
+        assertNull(r.error, r.error)
+        return r.json!!
+    }
+
+    private fun answers(right: Int) = (1..10).joinToString(",", "[", "]") { """{"questionId":"q$it","chosen":"${if (it <= right) "C" else "A"}"}""" }
+
+    @Test fun `topic hides every topic-test answer and explanation`() {
+        val json = ok(Op.TOPIC, """{"topicId":"t1"}""")
+        assertFalse(json.contains("SECRET"), json)
+        val t = StudyContract.json.decodeFromString(TopicResponse.serializer(), json)
+        assertEquals(10, t.test.size)
+        assertEquals("MTH", t.subjectCode)
+        assertEquals("B", t.practice.single().answer)
+        assertFalse(Regex("\"answer\":\"C\"").containsMatchIn(json), json)
+    }
+
+    @Test fun `practice is graded and queues an attempt row`() {
+        val sid = StudyContract.json.parseToJsonElement(ok(Op.START_SESSION, """{"topicId":"t1"}""")).jsonObject.getValue("sessionId").jsonPrimitive.content
+        val r = ok(Op.RECORD_ATTEMPT, """{"sessionId":"$sid","questionId":"p1","chosen":"b"}""")
+        assertTrue(r.contains("\"correct\":true"), r)
+        val (path, row) = queued.single()
+        assertEquals(StudyLogic.ATTEMPT, path)
+        assertEquals("p1", row.text("question_id"))
+        assertEquals("e1", row.text("enrolment_id"))
+        assertEquals("child-1", row.text("child_id"))
+        assertEquals("device-1", row.text("device_id"))
+        assertEquals(true, row.bool("correct"))
+    }
+
+    @Test fun `a passed test after 20 minutes earns 10 at 0_5, queues its rows and cannot be submitted twice`() {
+        val sid = StudyContract.json.parseToJsonElement(ok(Op.START_SESSION, """{"topicId":"t1"}""")).jsonObject.getValue("sessionId").jsonPrimitive.content
+        now = start + 20 * 60_000L
+        val r = StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), ok(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(6)}}"""))
+        assertEquals(SubmitTestResponse(60, true, 20), r) // 10 earned + the first-mastery bonus of 10
+        assertEquals(listOf(20), credited)
+        assertEquals(10, queued.count { it.first == StudyLogic.ATTEMPT })
+        val session = queued.single { it.first == StudyLogic.STUDY_SESSION }.second
+        assertEquals(20, session.int("active_minutes"))
+        assertEquals(60, session.int("quiz_score"))
+        assertEquals(20, session.int("earned_minutes"))
+        assertEquals("s1", session.text("subject_id"))
+        assertEquals("2027-03-10T12:00:00Z", session.text("started_at"))
+        val progress = queued.single { it.first == StudyLogic.RECORD_TOPIC_PROGRESS }.second
+        assertEquals(listOf("child-1", "e1", "t1"), listOf(progress.text("p_child"), progress.text("p_enrolment"), progress.text("p_topic")))
+        assertEquals(listOf(20, 60), listOf(progress.int("p_minutes"), progress.int("p_score")))
+        assertEquals(true, progress.bool("p_mastered"))
+        assertEquals("2027-03-10T12:20:00Z", file.text!!.let { StudyContent(StudyContract.json.parseToJsonElement(it).jsonObject) }.progress.single().text("mastered_at"))
+        assertTrue(ok(Op.TOPICS, """{"subjectCode":"MTH"}""").contains("\"mastered\":true"))
+        assertNotNull(logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(10)}}""").error)
+        assertEquals(listOf(20), credited)
+    }
+
+    @Test fun `below the pass mark nothing is earned or mastered`() {
+        val sid = StudyContract.json.parseToJsonElement(ok(Op.START_SESSION, """{"topicId":"t1"}""")).jsonObject.getValue("sessionId").jsonPrimitive.content
+        now = start + 20 * 60_000L
+        val r = StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), ok(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(5)}}"""))
+        assertEquals(SubmitTestResponse(50, false, 0), r)
+        assertTrue(credited.isEmpty())
+        assertEquals(false, queued.single { it.first == StudyLogic.RECORD_TOPIC_PROGRESS }.second.bool("p_mastered"))
+    }
+
+    @Test fun `a problem report queues a pending content_report request`() {
+        ok(Op.REPORT_PROBLEM, """{"topicId":"t1","questionId":"p1","note":"typo"}""")
+        val (path, row) = queued.single()
+        assertEquals(StudyLogic.REQUEST, path)
+        assertEquals("content_report", row.text("kind"))
+        assertEquals("pending", row.text("status"))
+        val detail = row.getValue("detail").jsonObject
+        assertEquals(listOf("t1", "p1", "typo"), listOf(detail.text("topic_id"), detail.text("question_id"), detail.text("note")))
+    }
+
+    @Test fun `an unknown topic, session or op is refused`() {
+        assertEquals("unknown topic", logic.handle(Op.TOPIC, """{"topicId":"nope"}""").error)
+        assertEquals("unknown session", logic.handle(Op.SUBMIT_TEST, """{"sessionId":"nope","answers":[]}""").error)
+        assertEquals("unknown op", logic.handle("nope", "{}").error)
+        assertEquals("1", StudyContract.json.parseToJsonElement(ok(Op.API_VERSION)).jsonObject.getValue("version").jsonPrimitive.content)
+    }
+
+    @Test fun `the earn rate comes from the cached rule_set, 0_5 by default`() {
+        assertEquals(0.75, StudyLogic.earnRate("""[{"earn_rate":0.75}]"""))
+        assertEquals(0.5, StudyLogic.earnRate(null))
+        assertEquals(0.5, StudyLogic.earnRate("not json"))
+    }
+
+    @Test fun `a failed refresh keeps the last good cache`() {
+        val settings = Settings(MemoryStore()).apply { deviceEmail = "d@devices.novrin.invalid"; devicePassword = "pw" }
+        val http = FakeHttp()
+        http.on("POST", "/auth/v1/token?grant_type=password", 200, """{"access_token":"at","refresh_token":"rt","expires_in":3600}""")
+        http.on("GET", "/rest/v1/child", 200, """[{"id":"c","name":"Tolu Ade","current_class_level":"JSS1"}]""")
+        http.on("GET", "/rest/v1/enrolment", 200, """[{"id":"e2","class_level":"JSS1","session":"2026/2027"}]""")
+        http.on("GET", "/rest/v1/child_subject", 503, "down")
+        val cache = StudyCache(file)
+        val backend = Backend(FakeHttp.BASE, "pk", http, { now }, settings)
+        assertTrue(runCatching { cache.refresh(backend, "c") }.isFailure)
+        assertEquals(content, file.text)
+        http.on("GET", "/rest/v1/child_subject", 200, """[{"subject_id":"s1"}]""")
+        http.on("GET", "/rest/v1/subject", 200, """[{"id":"s1","code":"MTH","name":"Mathematics"},{"id":"s2","code":"ENG","name":"English"}]""")
+        http.on("GET", "/rest/v1/term_calendar", 200, """[{"resumption":"2026-09-14"}]""")
+        http.on("GET", "/rest/v1/topic?", 200, """[{"id":"t9","subject_id":"s1","term":1,"week":1,"ord":1,"title":"Whole numbers"}]""")
+        http.on("GET", "/rest/v1/lesson", 200, "[]")
+        http.on("GET", "/rest/v1/question", 200, "[]")
+        http.on("GET", "/rest/v1/topic_progress", 200, "[]")
+        cache.refresh(backend, "c")
+        val c = cache.load()!!
+        assertEquals(listOf("Tolu", "e2", "2026-09-14"), listOf(c.firstName, c.enrolmentId, c.term1Start))
+        assertEquals(listOf("MTH"), c.subjects.map { it.text("code") })
+        assertEquals(listOf("t9"), c.topics.map { it.text("id") })
+        assertTrue(http.paths("GET").any { it.startsWith("/rest/v1/question?topic_id=in.(t9)&status=eq.approved") && it.endsWith("&limit=1000&offset=0") })
+    }
+
+    @Test fun `a topic-test question cannot be answered as practice and its answer is never returned`() {
+        val r = logic.handle(Op.RECORD_ATTEMPT, """{"sessionId":"${session()}","questionId":"q1","chosen":"C"}""")
+        assertEquals("unknown question", r.error)
+        assertNull(r.json)
+        assertTrue(queued.isEmpty())
+    }
+
+    @Test fun `only the first pass of a topic in a day earns, the next day earns again, the bonus is paid once`() {
+        var sid = session(); now += 20 * 60_000L
+        assertEquals(20, submit(sid, 6).earnedMinutes)
+        sid = session(); now += 20 * 60_000L
+        assertEquals(SubmitTestResponse(100, true, 0), submit(sid, 10))
+        now = Instant.parse("2027-03-11T12:00:00Z").toEpochMilli()
+        sid = session(); now += 20 * 60_000L
+        assertEquals(10, submit(sid, 6).earnedMinutes)
+        assertEquals(listOf(20, 10), credited)
+        assertEquals(setOf("t1"), settings.studyMasteryPaid)
+    }
+
+    @Test fun `no bonus when the server already has the topic mastered`() {
+        file.text = content.replace("\"progress\":[]", "\"progress\":[{\"topic_id\":\"t1\",\"minutes\":5,\"best_score\":70,\"mastered_at\":\"2027-01-01T00:00:00Z\"}]")
+        val sid = session(); now += 20 * 60_000L
+        assertEquals(10, submit(sid, 6).earnedMinutes)
+    }
+
+    @Test fun `a session with no practice answer and under 2 minutes earns nothing, a practised one does`() {
+        var sid = session(); now += 2 * 60_000L - 1
+        assertEquals(SubmitTestResponse(60, true, 0), submit(sid, 6))
+        assertTrue(credited.isEmpty())
+        now = Instant.parse("2027-03-11T12:00:00Z").toEpochMilli()
+        sid = session()
+        ok(Op.RECORD_ATTEMPT, """{"sessionId":"$sid","questionId":"p1","chosen":"A"}""")
+        now += 60_000L
+        assertEquals(0, submit(sid, 6).earnedMinutes) // 1 active minute at 0.5 earns 0; no bonus: already mastered
+        now = Instant.parse("2027-03-12T12:00:00Z").toEpochMilli()
+        sid = session(); now += 2 * 60_000L
+        assertEquals(1, submit(sid, 6).earnedMinutes)
+    }
+
+    @Test fun `sessions older than 2 hours are dropped`() {
+        val sid = session()
+        now += 2 * 60 * 60_000L + 1
+        assertEquals("unknown session", logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(6)}}""").error)
+    }
+
+    @Test fun `a failing cache write still credits and answers`() {
+        val broken = object : TextFile {
+            override fun read() = content
+            override fun write(text: String) { throw java.io.IOException("disk full") }
+        }
+        val l = logic(broken)
+        val sid = session(l); now += 20 * 60_000L
+        assertEquals(SubmitTestResponse(60, true, 20), submit(sid, 6, l))
+        assertEquals(listOf(20), credited)
+        assertTrue(queued.any { it.first == StudyLogic.RECORD_TOPIC_PROGRESS })
+    }
+}

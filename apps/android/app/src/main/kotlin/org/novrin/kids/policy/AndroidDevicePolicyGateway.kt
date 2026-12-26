@@ -104,6 +104,19 @@ class AndroidDevicePolicyGateway(context: Context) : DevicePolicyGateway, Packag
 
     override fun installedPackages(): Set<String> = allPackages().toSet()
 
+    override fun signingCertificates(pkg: String): Set<String>? {
+        val info = try {
+            @Suppress("DEPRECATION") // the flags overload needs API 33; minSdk is 29
+            pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES)
+        } catch (e: PackageManager.NameNotFoundException) {
+            return null
+        }
+        // The current signers only, not past ones from a key rotation.
+        val signers = info.signingInfo?.apkContentsSigners ?: return emptySet()
+        val sha = java.security.MessageDigest.getInstance("SHA-256")
+        return signers.map { s -> sha.digest(s.toByteArray()).joinToString("") { "%02x".format(it) } }.toSet()
+    }
+
     override fun hiddenPackages(): Set<String> = allPackages().filter { dpm.isApplicationHidden(admin, it) }.toSet()
 
     override fun uninstallBlockedPackages(): Set<String> = allPackages().filter { dpm.isUninstallBlocked(admin, it) }.toSet()

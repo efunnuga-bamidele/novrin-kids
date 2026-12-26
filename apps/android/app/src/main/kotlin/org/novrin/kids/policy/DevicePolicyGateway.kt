@@ -71,6 +71,12 @@ interface DevicePolicyGateway {
     /** Uninstall blocking for another package (this app's own is [setUninstallBlocked]). */
     fun setPackageUninstallBlocked(pkg: String, blocked: Boolean)
 
+    /**
+     * SHA-256 (hex) of each certificate [pkg]'s APK is signed with now, or null when it is not installed
+     * ([NovrinStudyTrust]). The default, for fakes: not installed.
+     */
+    fun signingCertificates(pkg: String): Set<String>? = null
+
     /** Facts for the never-touch rule ([NeverTouch]). */
     fun neverTouchFacts(): NeverTouchFacts
 

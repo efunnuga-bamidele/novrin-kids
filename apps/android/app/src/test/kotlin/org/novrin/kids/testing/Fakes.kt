@@ -146,6 +146,11 @@ class FakeGateway(override var isDeviceOwner: Boolean) : DevicePolicyGateway {
 
     override fun uninstallBlockedPackages(): Set<String> = blockedPackages.toSet()
 
+    /** Signer digests by package; absent: not installed. */
+    var signers = mapOf<String, Set<String>>()
+
+    override fun signingCertificates(pkg: String): Set<String>? = signers[pkg]
+
     override fun setLocationEnabled(enabled: Boolean) { call("setLocationEnabled"); locationOn = enabled }
 
     override fun isLocationEnabled() = locationOn

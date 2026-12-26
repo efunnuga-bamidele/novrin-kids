@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "novrin-kids-android"
-include(":rules", ":app", ":parent")
+include(":rules", ":app", ":parent", ":study")

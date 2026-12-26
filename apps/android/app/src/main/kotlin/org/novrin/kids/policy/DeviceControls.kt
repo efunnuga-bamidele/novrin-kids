@@ -150,7 +150,7 @@ class DeviceControlsApplier(
         }
 
         step("protected apps") {
-            val protect = controls.protectedApps.filter(never::allows).toSet()
+            val protect = NovrinStudyTrust.protectedApps(controls.protectedApps, NovrinStudyTrust.trusted(dpm)).filter(never::allows).toSet()
             for (pkg in protect) dpm.setPackageUninstallBlocked(pkg, true)
             for (pkg in settings.controlsUninstallBlocked - protect) dpm.setPackageUninstallBlocked(pkg, false)
             settings.controlsUninstallBlocked = protect

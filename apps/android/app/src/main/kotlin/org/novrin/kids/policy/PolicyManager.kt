@@ -181,7 +181,7 @@ class PolicyManager(
             if (!dpm.isDeviceOwner || isReleased()) return null
             val now = lagosNow()
             if (settings.bedtimeUntil?.let { it <= now } == true) settings.bedtimeUntil = null
-            val rules = scheduleRules()
+            val rules = scheduleRules().let { it.copy(appCategories = NovrinStudyTrust.categories(it.appCategories, NovrinStudyTrust.trusted(dpm))) }
             val today = now.toLocalDate()
             val never = NeverTouch(DeviceControls.SELF, dpm.alwaysAllowedPackages(), dpm.neverTouchFacts())
             val measured = usage?.let { measureFunMinutes(it, rules, never, now) } ?: true
