@@ -32,7 +32,7 @@ flowchart LR
   DB[("Supabase<br/>subjects · topics · progress")] -->|"topic ids, chosen subjects"| K
   K -->|"installs, updates,<br/>blocks uninstall"| ST["Novrin Study"]
   ST <-->|"bound service,<br/>signature permission"| K
-  K -->|"attempts, progress,<br/>sessions, reports"| DB
+  K -->|"progress, sessions,<br/>reports"| DB
   DB --> W
 ```
 
@@ -73,9 +73,13 @@ examples are checked by a reviewer, not code.
 
 ### Bundled lessons
 
-The lessons ship inside the apps, so they work offline from the first install and nothing is loaded into
-the database for them. Every bundled topic for the child's class is visible (no per-topic approval); a
+The lessons ship inside the apps, so they work offline once the device has synced once (to learn the child's
+class, subjects and topic ids) and nothing is loaded into the database for them. Every bundled topic for the child's class is visible (no per-topic approval); a
 parent can still hide a whole subject (`child_subject.hidden`).
+
+Accepted trade-off: the answers travel with the lessons. They are in this public repository and inside the
+Novrin Kids APK; on Windows the agent restricts the bundle file to SYSTEM and Administrators when it starts, so
+a child's account cannot open it. Novrin Study itself never receives topic-test answers.
 
 `apps/study-bundle/study-lessons.json` is generated from every lesson file by
 `node scripts/build-study-bundle.mjs` (run it after any lesson change and commit the result; it writes
