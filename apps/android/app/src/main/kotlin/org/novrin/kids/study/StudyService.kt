@@ -44,6 +44,8 @@ class StudyService : Service() {
             credit = { minutes -> PhoneSchedule.policy(app, settings).addBonus(minutes) },
             childId = { settings.childId },
             deviceId = { settings.deviceId },
+            // Read on every call: the schedule's suspension stops the app, but not a client that binds anyway.
+            blocked = { StudyLogic.studyBlocked(settings.cachedRules("rule_set")) },
         )
         thread = HandlerThread("novrin-study").apply { start() }
         messenger = Messenger(RequestHandler(thread.looper, logic))
