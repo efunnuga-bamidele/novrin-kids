@@ -467,8 +467,8 @@ class UpdaterTest {
         assertEquals(1, studyInstalled.size)
         assertEquals(StudyInstallFailures(102L, 2), settings.studyInstallFailures)
 
-        // Third run: no download, no lift.
-        settings.installRestrictionLiftedAt = 0L
+        // Third run: no download, no lift. The status broadcast put the restriction back.
+        restriction.restore()
         downloads.clear()
         log.clear()
         assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run { log += it })
