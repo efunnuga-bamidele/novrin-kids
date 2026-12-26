@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "BUS",
+  "term": 1,
+  "week": 3,
+  "ord": 1,
+  "topic_title": "Office documents",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Office documents and the first sales documents",
+      "body": "# Office documents and the first sales documents\n\n## Before you start\n\n1. Name the book that records every letter received by an organisation.\n2. What does a receptionist keep to show which visitors are expected each day?\n\n## What are office documents?\n\n**Office documents** are the papers used when goods are bought and sold. They are a written record of each step of the business, so the buyer and the seller can check what was agreed, sent and paid.\n\nThey are in two groups:\n\n- **Sales documents**: documents the **seller** prepares and sends to the buyer.\n- **Purchase documents**: documents the **buyer** prepares or uses when buying.\n\nYou will learn the purchase documents in Lesson 3.\n\n## Sales documents (part 1)\n\n### Quotation\n\nA **quotation** is the seller's reply when a buyer asks about goods. It states the **price** of the goods, how soon they can be delivered and how payment should be made.\n\n### Price list\n\nA **price list** is a list of the goods a seller has and the price of each one.\n\n### Catalogue\n\nA **catalogue** is a booklet that shows **pictures**, descriptions and prices of the goods. It helps buyers choose without visiting the shop.\n\n### Pro-forma invoice\n\nA **pro-forma invoice** looks like an invoice (the bill a seller sends after supplying goods, which you will study in Lesson 2), but it is sent **before** the goods are supplied. It is used:\n\n1. when the buyer must **pay before** the goods are sent, for example a new customer;\n2. to show the buyer exactly what the goods will cost.\n\n### Advice note\n\nAn **advice note** tells the buyer that the goods **have been sent**, when they were sent and how (for example by lorry). The buyer can then get ready to receive them.\n\n### Delivery note\n\nA **delivery note** travels **with the goods**. It lists the goods being delivered. The buyer checks the goods against it and **signs** a copy, which goes back to the seller as proof that the goods arrived.\n\n## Summary\n\n| Document | Main use |\n|---|---|\n| Quotation | Gives prices and terms in reply to a buyer |\n| Price list | Lists goods and their prices |\n| Catalogue | Shows pictures, descriptions and prices |\n| Pro-forma invoice | Shows the cost before goods are sent |\n| Advice note | Says the goods have been sent |\n| Delivery note | Comes with the goods; buyer signs it |\n\n## Answers to Before you start\n\n1. The incoming mail register (mail inwards book).\n2. The appointment diary."
+    },
+    {
+      "ord": 2,
+      "title": "More sales documents",
+      "body": "# More sales documents\n\n## Before you start\n\n1. Which document travels with the goods and is signed by the buyer?\n2. Which record shows the cheques that come in the mail?\n\n## Invoice\n\nAn **invoice** is sent by the seller to the buyer after the goods are supplied. It shows:\n\n- the names and addresses of the seller and buyer;\n- the date and invoice number;\n- the quantity, description and price of each item;\n- the total amount the buyer must pay.\n\nTo the seller it is a **sales invoice**. To the buyer, the same paper is a **purchase invoice**.\n\nEach line is worked out as **quantity × price**. The lines are added to give the total.\n\n## Credit note\n\nA **credit note** is sent by the seller when the buyer must pay **less** than the invoice shows. This happens when:\n\n1. the buyer **returns** goods (for example, damaged goods);\n2. the buyer was **overcharged** (charged too much) on the invoice.\n\nA credit note **reduces** the amount the buyer owes. It is often printed in **red**.\n\n## Debit note\n\nA **debit note** is sent by the seller when the buyer was **undercharged** (charged too little) on the invoice. It **increases** the amount the buyer owes.\n\n**Example:** goods worth ₦18,000 were charged as ₦15,000 by mistake. The seller sends a debit note for 18,000 − 15,000 = ₦3,000.\n\n## Statement of account\n\nA **statement of account** is sent by the seller, usually at the end of each month. It is a **summary** of all the dealings with the buyer that month: invoices, credit notes, debit notes and payments. The last figure shows how much the buyer **still owes**.\n\n## Receipt\n\nA **receipt** is given by the seller when the buyer **pays**. It is **proof of payment**. You met receipts in JSS1.\n\n## Summary\n\n| Document | Effect on what the buyer owes |\n|---|---|\n| Invoice | Starts the amount owed |\n| Credit note | Reduces it |\n| Debit note | Increases it |\n| Receipt | Shows that payment was made |\n\n## Answers to Before you start\n\n1. The delivery note.\n2. The remittance book."
+    },
+    {
+      "ord": 3,
+      "title": "Purchase documents and the order of documents",
+      "body": "# Purchase documents and the order of documents\n\n## Before you start\n\n1. Which document reduces the amount a buyer owes?\n2. To the buyer, what is a sales invoice called?\n\n## Purchase documents\n\n### Letter of enquiry\n\nA **letter of enquiry** is sent by the buyer to a seller to ask about goods: the **price**, the quality, how soon they can be delivered and how to pay. A buyer may send enquiries to several sellers and compare their quotations.\n\n### Order\n\nAn **order** is sent by the buyer to ask the seller to **supply** goods. It states:\n\n- the quantity and description of the goods;\n- the price agreed;\n- where and when the goods should be delivered.\n\nMany organisations use a printed **order form** (purchase order) with a number on it.\n\n### Goods received note\n\nWhen goods arrive, the buyer's storekeeper checks them against the delivery note and writes a **goods received note**. It records exactly what was received and in what condition.\n\n### Purchase invoice\n\nThe invoice the buyer receives from the seller is the buyer's **purchase invoice**. The buyer checks it against the order and the goods received note before paying.\n\n### Cheque\n\nThe buyer may pay with a **cheque**, which you met in JSS1. The seller then sends a receipt.\n\n## Who sends what?\n\n| Sent by the buyer | Sent by the seller |\n|---|---|\n| Letter of enquiry | Quotation, price list, catalogue |\n| Order | Pro-forma invoice, advice note |\n| Payment (cash or cheque) | Delivery note, invoice |\n| | Credit note, debit note |\n| | Statement of account, receipt |\n\n## The usual order of documents\n\n1. Buyer sends a **letter of enquiry**.\n2. Seller replies with a **quotation** (or price list or catalogue).\n3. Buyer sends an **order**.\n4. Seller sends an **advice note**, then the goods with a **delivery note**.\n5. Seller sends an **invoice**.\n6. If needed, seller sends a **credit note** or **debit note**.\n7. At the month end, seller sends a **statement of account**.\n8. Buyer **pays**, and seller gives a **receipt**.\n\n## Answers to Before you start\n\n1. A credit note.\n2. A purchase invoice."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Which document is sent by the buyer to ask the seller to supply goods?\n2. Which document increases the amount a buyer owes?\n\n## Example 1: working out an invoice\n\n**Question:** Mama Bisi's Provision Store, Ibadan, bought 10 cartons of noodles at ₦9,500 each and 4 tins of groundnut oil at ₦7,000 each from Unity Wholesalers. Work out the invoice total.\n\n**Step 1:** Noodles: 10 × 9,500 = ₦95,000.\n**Step 2:** Groundnut oil: 4 × 7,000 = ₦28,000.\n**Step 3:** Total: 95,000 + 28,000 = **₦123,000**.\n\n```\nQty  Description        Price     Amount\n10   Cartons of noodles  9,500    95,000\n 4   Tins of oil         7,000    28,000\n                        Total   123,000\n```\n\n## Example 2: a credit note\n\n**Question:** Two of the cartons of noodles in Example 1 arrived damaged and were returned. What document does Unity Wholesalers send, for how much, and what does the store now owe?\n\n**Step 1:** Returned goods mean the buyer must pay less, so the seller sends a **credit note**.\n**Step 2:** Value: 2 × 9,500 = **₦19,000**.\n**Step 3:** Now owed: 123,000 − 19,000 = **₦104,000**.\n\n## Example 3: a statement of account\n\n**Question:** On 1 May the store already owed Unity Wholesalers ₦20,000. In May: invoice ₦123,000 (5 May), credit note ₦19,000 (9 May), payment ₦60,000 (20 May). How much does the store owe at the end of May?\n\nInvoices and debit notes **add** to the balance. Credit notes and payments **take away**.\n\n| Date | Details | Amount (₦) | Balance (₦) |\n|---|---|---|---|\n| 1 May | Balance owed | | 20,000 |\n| 5 May | Invoice | 123,000 | 143,000 |\n| 9 May | Credit note | 19,000 | 124,000 |\n| 20 May | Payment | 60,000 | 64,000 |\n\n**Answer:** The store owes **₦64,000**.\n\n**Check:** 20,000 + 123,000 − 19,000 − 60,000 = 64,000. Correct.\n\n## Example 4: a model answer\n\n**Question:** Explain the difference between a credit note and a debit note.\n\n**Model answer:** Both are sent by the seller after the invoice. A **credit note** is sent when the buyer returns goods or was overcharged, and it **reduces** the amount owed. A **debit note** is sent when the buyer was undercharged, and it **increases** the amount owed.\n\n**Tip:** When asked for a \"difference\", say what **each** one does. Do not describe only one of them.\n\n## Answers to Before you start\n\n1. An order.\n2. A debit note."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which document is sent by a buyer to ask a seller about the price and terms of goods?",
+      "options": [
+        "A Invoice",
+        "B Receipt",
+        "C Letter of enquiry",
+        "D Credit note"
+      ],
+      "answer": "C",
+      "explanation": "The buyer starts by sending a letter of enquiry asking about price, quality, delivery and payment. The other three are sent by the seller.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The seller's reply to a letter of enquiry, giving prices and terms, is a",
+      "options": [
+        "A quotation",
+        "B order",
+        "C delivery note",
+        "D statement of account"
+      ],
+      "answer": "A",
+      "explanation": "A quotation answers an enquiry with prices, delivery time and terms of payment. An order is sent by the buyer after the quotation.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which document is proof that a buyer has paid?",
+      "options": [
+        "A Order",
+        "B Debit note",
+        "C Advice note",
+        "D Receipt"
+      ],
+      "answer": "D",
+      "explanation": "A receipt is given by the seller when payment is made, so it is proof of payment.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The document a buyer sends to ask a seller to supply goods is",
+      "options": [
+        "A a quotation",
+        "B an order",
+        "C an invoice",
+        "D a receipt"
+      ],
+      "answer": "B",
+      "explanation": "An order asks the seller to supply goods and states the quantity, description, price and delivery details.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which document travels with the goods and is signed by the buyer when they arrive?",
+      "options": [
+        "A Delivery note",
+        "B Letter of enquiry",
+        "C Price list",
+        "D Pro-forma invoice"
+      ],
+      "answer": "A",
+      "explanation": "The delivery note comes with the goods. The buyer checks the goods against it and signs a copy as proof that they arrived.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A seller sends a credit note when",
+      "options": [
+        "A the buyer was undercharged",
+        "B the buyer wants a price list",
+        "C the buyer returns goods or was overcharged",
+        "D the seller wants to advertise"
+      ],
+      "answer": "C",
+      "explanation": "A credit note reduces what the buyer owes, so it is sent for returned goods or an overcharge. An undercharge needs a debit note instead.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An invoice charged a buyer less than the correct amount. The seller should send",
+      "options": [
+        "A a credit note",
+        "B a debit note",
+        "C a receipt",
+        "D an order"
+      ],
+      "answer": "B",
+      "explanation": "The buyer was undercharged, so the amount owed must go up. A debit note increases the amount owed.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A booklet that shows pictures, descriptions and prices of a seller's goods is",
+      "options": [
+        "A a statement of account",
+        "B a receipt",
+        "C an order",
+        "D a catalogue"
+      ],
+      "answer": "D",
+      "explanation": "A catalogue has pictures, descriptions and prices. A price list has prices but no pictures.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An invoice shows 6 cartons of soap at ₦4,500 each and 4 bags of sugar at ₦12,000 each. What is the total?",
+      "options": [
+        "A ₦16,500",
+        "B ₦70,000",
+        "C ₦57,000",
+        "D ₦75,000"
+      ],
+      "answer": "D",
+      "explanation": "Soap: 6 × 4,500 = ₦27,000. Sugar: 4 × 12,000 = ₦48,000. Total: 27,000 + 48,000 = ₦75,000. (₦16,500 just adds the two prices without multiplying by the quantities.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which document is sent before the goods are supplied, when the buyer must pay in advance?",
+      "options": [
+        "A Credit note",
+        "B Pro-forma invoice",
+        "C Delivery note",
+        "D Receipt"
+      ],
+      "answer": "B",
+      "explanation": "A pro-forma invoice shows the cost before the goods are sent, so the buyer can pay first. A delivery note and receipt come later.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf owed ₦50,000 on an invoice. He returned goods worth ₦8,000 and received a credit note. How much does he owe now?",
+      "options": [
+        "A ₦42,000",
+        "B ₦58,000",
+        "C ₦8,000",
+        "D ₦50,000"
+      ],
+      "answer": "A",
+      "explanation": "A credit note reduces the amount owed: 50,000 − 8,000 = ₦42,000. (₦58,000 adds the credit note as if it were a debit note.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which shows the usual order of these documents?",
+      "options": [
+        "A Order, enquiry, quotation, invoice",
+        "B Quotation, enquiry, invoice, order",
+        "C Enquiry, quotation, order, invoice",
+        "D Invoice, order, quotation, enquiry"
+      ],
+      "answer": "C",
+      "explanation": "The buyer first enquires, the seller replies with a quotation, the buyer then orders, and the seller sends an invoice after supplying the goods.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "State the use of each of these documents: (a) invoice (b) credit note (c) statement of account.",
+      "answer": "(a) An invoice tells the buyer what goods were supplied and how much must be paid.\n(b) A credit note reduces the amount the buyer owes, when goods are returned or the buyer was overcharged.\n(c) A statement of account summarises a month's dealings and shows how much the buyer still owes.",
+      "explanation": "Each answer says what the document does for the buyer and seller. For the credit note, a full answer also says when it is sent.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is the difference between sales documents and purchase documents?\n(b) Give two examples of each.",
+      "answer": "(a) Sales documents are prepared and sent by the seller. Purchase documents are prepared or used by the buyer when buying.\n(b) Sales: any two of quotation, price list, catalogue, pro-forma invoice, advice note, delivery note, invoice, credit note, debit note, statement of account, receipt. Purchase: any two of letter of enquiry, order, goods received note, purchase invoice, cheque.",
+      "explanation": "The key is who prepares the document. Ask: does the seller send it out, or does the buyer write or use it when buying?",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Emeka Electricals bought 5 standing fans at ₦32,000 each from a wholesaler. The invoice showed each fan as ₦30,000 by mistake.\n(a) What was the invoice total?\n(b) Which document should the wholesaler send, and for how much?\n(c) How much does Emeka Electricals owe after that document?",
+      "answer": "(a) ₦150,000\n(b) A debit note for ₦10,000\n(c) ₦160,000",
+      "explanation": "(a) Invoice: 5 × 30,000 = ₦150,000.\n\n(b) The correct cost is 5 × 32,000 = ₦160,000. The buyer was undercharged by 160,000 − 150,000 = ₦10,000, so the wholesaler sends a debit note.\n\n(c) A debit note increases the amount owed: 150,000 + 10,000 = ₦160,000, which is the correct cost.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which document summarises a month's dealings and shows how much the buyer still owes?",
+      "options": [
+        "A Statement of account",
+        "B Order",
+        "C Letter of enquiry",
+        "D Quotation"
+      ],
+      "answer": "A",
+      "explanation": "A statement of account is sent at the end of the month and ends with the amount the buyer still owes.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which document tells the buyer that the goods have been sent and how?",
+      "options": [
+        "A Receipt",
+        "B Order",
+        "C Credit note",
+        "D Advice note"
+      ],
+      "answer": "D",
+      "explanation": "An advice note tells the buyer that the goods have been sent, when and how, so the buyer can get ready to receive them.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is sent by the buyer to the seller?",
+      "options": [
+        "A Invoice",
+        "B Order",
+        "C Receipt",
+        "D Delivery note"
+      ],
+      "answer": "B",
+      "explanation": "The order is a purchase document sent by the buyer. The invoice, receipt and delivery note are sent by the seller.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which document, often printed in red, reduces the amount a buyer owes?",
+      "options": [
+        "A Debit note",
+        "B Invoice",
+        "C Credit note",
+        "D Order"
+      ],
+      "answer": "C",
+      "explanation": "A credit note reduces the amount owed and is often printed in red. A debit note increases it.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The storekeeper of Ifeoma Supermarket checks newly arrived goods against the delivery note and writes down exactly what was received. Which document has she prepared?",
+      "options": [
+        "A Quotation",
+        "B Price list",
+        "C Pro-forma invoice",
+        "D Goods received note"
+      ],
+      "answer": "D",
+      "explanation": "A goods received note is written by the buyer's storekeeper to record what arrived and its condition.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa Ventures received goods worth ₦41,000, but the invoice showed only ₦39,000. What should the seller send?",
+      "options": [
+        "A A debit note for ₦2,000",
+        "B A credit note for ₦2,000",
+        "C A debit note for ₦80,000",
+        "D A receipt for ₦39,000"
+      ],
+      "answer": "A",
+      "explanation": "Musa Ventures was charged 41,000 − 39,000 = ₦2,000 too little (undercharged), so the amount owed must increase. A debit note increases the amount owed. (A credit note would wrongly reduce it; ₦80,000 adds the two amounts.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "To the seller an invoice is a sales invoice. To the buyer, the same invoice is a",
+      "options": [
+        "A receipt",
+        "B quotation",
+        "C purchase invoice",
+        "D price list"
+      ],
+      "answer": "C",
+      "explanation": "The same paper is a sales invoice to the seller and a purchase invoice to the buyer.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A list of a seller's goods and their prices, with no pictures, is a",
+      "options": [
+        "A catalogue",
+        "B price list",
+        "C order",
+        "D receipt"
+      ],
+      "answer": "B",
+      "explanation": "A price list gives goods and prices only. A catalogue also has pictures and descriptions.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An invoice from Delta Stationers shows 15 reams of paper at ₦6,000 each and 20 boxes of pens at ₦1,500 each. What is the total?",
+      "options": [
+        "A ₦120,000",
+        "B ₦7,500",
+        "C ₦105,000",
+        "D ₦96,000"
+      ],
+      "answer": "A",
+      "explanation": "Paper: 15 × 6,000 = ₦90,000. Pens: 20 × 1,500 = ₦30,000. Total: 90,000 + 30,000 = ₦120,000. (₦7,500 just adds the two prices.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha Stores owed ₦86,000 on an invoice. It then received a credit note for ₦7,500 and a debit note for ₦4,000. How much does it owe now?",
+      "options": [
+        "A ₦97,500",
+        "B ₦74,500",
+        "C ₦89,500",
+        "D ₦82,500"
+      ],
+      "answer": "D",
+      "explanation": "A credit note takes away and a debit note adds: 86,000 − 7,500 + 4,000 = ₦82,500. (₦74,500 takes away both notes; ₦97,500 adds both; ₦89,500 mixes them up.)",
+      "difficulty": 3
+    }
+  ]
+}
