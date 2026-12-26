@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 4,
+  "ord": 1,
+  "topic_title": "Square roots",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Meaning of squares and square roots",
+      "body": "# Meaning of squares and square roots\n\n## Before you start\n\n1. Write 60 as a product of prime factors.\n2. What is the HCF of 12 and 18?\n\n## What is a square?\n\nWhen you multiply a number by **itself**, the answer is the **square** of that number.\n\n- The square of 6 is 6 × 6 = **36**.\n- We write it as **6²** and read it \"6 squared\".\n\nThe small ² tells you to multiply the number by itself. It does **not** mean \"multiply by 2\". So 6² = 36, not 12.\n\n## Why is it called a square?\n\nA square with sides of 6 m has an area of 6 × 6 = 36 m². The area of a square is the square of its side. That is where the name comes from.\n\n## Perfect squares\n\nA **perfect square** is a whole number that is the square of a whole number. Learn these ten:\n\n| Number | Square | Number | Square |\n|---|---|---|---|\n| 1² | 1 | 6² | 36 |\n| 2² | 4 | 7² | 49 |\n| 3² | 9 | 8² | 64 |\n| 4² | 16 | 9² | 81 |\n| 5² | 25 | 10² | 100 |\n\n## What is a square root?\n\nThe **square root** of a number is the number you multiply by itself to get it. The sign for square root is **√**.\n\n- 6 × 6 = 36, so **√36 = 6**. We read it \"the square root of 36 is 6\".\n- 9 × 9 = 81, so **√81 = 9**.\n\nFinding a square root is the **opposite** of squaring. Squaring takes 6 to 36. Square root takes 36 back to 6.\n\n## Square roots and area\n\nA square garden in Kano has an area of 49 m². How long is each side?\n\nWe need a number that, multiplied by itself, gives 49. 7 × 7 = 49, so each side is **√49 = 7 m**.\n\n## Check your answer\n\nTo check a square root, square your answer. √64 = 8 is right because 8 × 8 = 64.\n\n## Answers to Before you start\n\n1. 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5. 2. 6."
+    },
+    {
+      "ord": 2,
+      "title": "Finding square roots by factorisation",
+      "body": "# Finding square roots by factorisation\n\n## Before you start\n\n1. What is √64?\n2. Write 36 as a product of prime factors.\n\n## Why factorisation?\n\nFor small numbers like 49 you can just remember the square root. For a bigger number like 324, use **prime factors**, which you learnt in week 2.\n\n## The steps\n\n1. Write the number as a product of prime factors.\n2. Put the prime factors in **pairs** of the same number.\n3. Take **one** number from each pair.\n4. Multiply them. That is the square root.\n\n## Example: √324\n\n```\n2 | 324\n2 | 162\n3 |  81\n3 |  27\n3 |   9\n3 |   3\n  |   1\n```\n\n324 = 2 × 2 × 3 × 3 × 3 × 3\n\nPairs: (2 × 2) × (3 × 3) × (3 × 3)\n\nOne from each pair: 2 × 3 × 3 = **18**\n\n**Check:** 18 × 18 = 324. Correct.\n\n## Example: √1764\n\n1764 = 2 × 2 × 3 × 3 × 7 × 7\n\nPairs: (2 × 2) × (3 × 3) × (7 × 7)\n\n√1764 = 2 × 3 × 7 = **42**\n\n**Check:** 42 × 42 = 1764. Correct.\n\n## Is it a perfect square?\n\nA whole number is a perfect square only if **every** prime factor has a partner.\n\n180 = 2 × 2 × 3 × 3 × 5\n\nThe 5 has no partner, so 180 is **not** a perfect square.\n\n**Making a perfect square:** multiply by the factor that has no partner. 180 × 5 = 900 = 2 × 2 × 3 × 3 × 5 × 5. Now every factor has a partner, and √900 = 2 × 3 × 5 = **30**.\n\n## Square roots of fractions\n\nFind the square root of the top and of the bottom separately.\n\n- √(64/81) = √64 ÷ √81 = **8/9**\n\nFor a mixed number, change it to an improper fraction first:\n\n- 2 7/9 = 25/9, so √(2 7/9) = √25 ÷ √9 = 5/3 = **1 2/3**\n\n## Answers to Before you start\n\n1. 8. 2. 36 = 2 × 2 × 3 × 3 = 2² × 3²."
+    },
+    {
+      "ord": 3,
+      "title": "Square roots of decimals and use of tables",
+      "body": "# Square roots of decimals and use of tables\n\n## Before you start\n\n1. Use factorisation to find √484.\n2. Write 0.07 as a fraction.\n\n## Square roots of decimals\n\nChange the decimal to a fraction with 100 or 10,000 at the bottom. Then find the square root of the top and of the bottom.\n\n**Example:** √0.49\n\n- 0.49 = 49/100\n- √49 = 7 and √100 = 10\n- √0.49 = 7/10 = **0.7**\n\n**Example:** √2.25\n\n- 2.25 = 225/100\n- 225 = 3 × 3 × 5 × 5, so √225 = 3 × 5 = 15\n- √2.25 = 15/10 = **1.5**\n\n**Example:** √0.0081\n\n- 0.0081 = 81/10,000\n- √81 = 9 and √10,000 = 100\n- √0.0081 = 9/100 = **0.09**\n\n## A quick rule\n\nThe square root has **half** as many decimal places as the number.\n\n| Number | Decimal places | Square root | Decimal places |\n|---|---|---|---|\n| 0.49 | 2 | 0.7 | 1 |\n| 2.25 | 2 | 1.5 | 1 |\n| 0.0081 | 4 | 0.09 | 2 |\n\n**Check by squaring:** 0.7 × 0.7 = 0.49. Correct. A common mistake is to say √0.49 = 0.07, but 0.07 × 0.07 = 0.0049, not 0.49.\n\n## Numbers that are not perfect squares\n\n1 × 1 = 1 and 2 × 2 = 4, so √2 is between 1 and 2. It is not a whole number, and its decimal digits go on forever without a pattern. So we use an **approximate** value.\n\n## Estimating\n\nTo see roughly how big a square root is, find the perfect squares on each side of the number.\n\n**Example:** √50. 7 × 7 = 49 and 8 × 8 = 64. 50 is between 49 and 64, so √50 is between **7 and 8**. It is very close to 7, because 50 is very close to 49.\n\n## Using square root tables\n\nThe book of mathematical tables used in school and in exams has **square root tables**. They give square roots of numbers that are not perfect squares. \"Correct to 3 decimal places\" means rounded to 3 digits after the point.\n\nHere is a short table:\n\n| Number | Square root (3 d.p.) |\n|---|---|\n| 2 | 1.414 |\n| 3 | 1.732 |\n| 5 | 2.236 |\n| 7 | 2.646 |\n| 10 | 3.162 |\n| 20 | 4.472 |\n| 50 | 7.071 |\n\nFind your number in the first column and read across. For example, √3 = 1.732 (correct to 3 d.p.).\n\n**Check:** 1.732 × 1.732 = 2.999824, which is almost exactly 3.\n\nNotice that √2 = 1.414 but √20 = 4.472. The digits are completely different. That is why the full tables have one part for numbers from 1 to 10 and another part for numbers from 10 to 100. Your teacher will show you how to read the full four-figure tables.\n\n## Answers to Before you start\n\n1. 484 = 2 × 2 × 11 × 11, so √484 = 2 × 11 = 22. 2. 7/100."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Find √0.36.\n2. What is the LCM of 6 and 8?\n\n## Example 1: square root by factorisation\n\nFind √2025.\n\n**Step 1:** Write 2025 as a product of prime factors.\n\n```\n3 | 2025\n3 |  675\n3 |  225\n3 |   75\n5 |   25\n5 |    5\n  |    1\n```\n\n2025 = 3 × 3 × 3 × 3 × 5 × 5\n\n**Step 2:** Make pairs: (3 × 3) × (3 × 3) × (5 × 5)\n\n**Step 3:** Take one from each pair: 3 × 3 × 5 = **45**\n\n**Check:** 45 × 45 = 2025. Correct.\n\n## Example 2: making a perfect square\n\nWhat is the smallest whole number that 98 must be multiplied by to give a perfect square? Find the square root of that perfect square.\n\n**Step 1:** 98 = 2 × 7 × 7\n\n**Step 2:** The two 7s make a pair. The 2 has no partner.\n\n**Step 3:** Multiply by 2: 98 × 2 = 196 = 2 × 2 × 7 × 7. Now every factor has a partner.\n\n**Step 4:** √196 = 2 × 7 = 14.\n\n**Answer:** multiply by **2**. The perfect square is 196 and its square root is **14**.\n\n## Example 3: a square garden bed\n\nA square garden bed at a school in Enugu has an area of 6.25 m². Find (a) the length of each side, (b) its perimeter.\n\n**(a)** Side = √6.25\n\n- 6.25 = 625/100\n- 625 = 5 × 5 × 5 × 5, so √625 = 5 × 5 = 25\n- √6.25 = 25/10 = **2.5 m**\n\n**Check:** 2.5 × 2.5 = 6.25. Correct.\n\n**(b)** Perimeter = 4 × side = 4 × 2.5 = **10 m**\n\n## Example 4: estimating and using tables\n\n(a) Between which two whole numbers does √30 lie?\n(b) A square root table gives √30 = 5.477. Does this agree with (a)?\n\n**(a)** 5 × 5 = 25 and 6 × 6 = 36. 30 is between 25 and 36, so √30 is between **5 and 6**.\n\n**(b)** 5.477 is between 5 and 6, so **yes**, it agrees. Squaring also checks it: 5.477 × 5.477 = 29.997529, which is very close to 30.\n\n## Answers to Before you start\n\n1. 0.36 = 36/100, so √0.36 = 6/10 = 0.6. 2. 24."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "What is 11²?",
+      "options": [
+        "A 22",
+        "B 121",
+        "C 111",
+        "D 112"
+      ],
+      "answer": "B",
+      "explanation": "11² means 11 × 11 = 121. (22 is 11 × 2, which is the common mistake of multiplying by 2.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A square root table gives √6 = 2.449 (correct to 3 decimal places). Which number is 2.449 × 2.449 closest to?",
+      "options": [
+        "A 6",
+        "B 4.898",
+        "C 3",
+        "D 36"
+      ],
+      "answer": "A",
+      "explanation": "Squaring a square root gives back the number. √6 = 2.449, so 2.449 × 2.449 is very close to 6 (it is 5.997601). (4.898 is 2.449 × 2, not 2.449 × 2.449.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these numbers is a perfect square?",
+      "options": [
+        "A 50",
+        "B 90",
+        "C 64",
+        "D 24"
+      ],
+      "answer": "C",
+      "explanation": "64 = 8 × 8, so it is a perfect square. 50, 90 and 24 are not the square of any whole number (for example, 7 × 7 = 49 and 8 × 8 = 64, so nothing squared gives 50).",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A square floor tile has an area of 144 cm². What is the length of each side?",
+      "options": [
+        "A 72 cm",
+        "B 36 cm",
+        "C 14 cm",
+        "D 12 cm"
+      ],
+      "answer": "D",
+      "explanation": "Side = √144. 12 × 12 = 144, so each side is 12 cm. (72 cm is 144 ÷ 2 and 36 cm is 144 ÷ 4, which are not square roots.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "400 = 2 × 2 × 2 × 2 × 5 × 5. What is √400?",
+      "options": [
+        "A 20",
+        "B 200",
+        "C 40",
+        "D 100"
+      ],
+      "answer": "A",
+      "explanation": "Pairs: (2 × 2) × (2 × 2) × (5 × 5). One from each pair: 2 × 2 × 5 = 20. Check: 20 × 20 = 400. (200 is 400 ÷ 2.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Use factorisation to find √784.",
+      "options": [
+        "A 392",
+        "B 28",
+        "C 56",
+        "D 14"
+      ],
+      "answer": "B",
+      "explanation": "784 = 2 × 2 × 2 × 2 × 7 × 7. Pairs: (2 × 2) × (2 × 2) × (7 × 7). One from each pair: 2 × 2 × 7 = 28. Check: 28 × 28 = 784.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find √0.64.",
+      "options": [
+        "A 0.08",
+        "B 0.32",
+        "C 0.8",
+        "D 8"
+      ],
+      "answer": "C",
+      "explanation": "0.64 = 64/100. √64 = 8 and √100 = 10, so √0.64 = 8/10 = 0.8. Check: 0.8 × 0.8 = 0.64. (0.08 × 0.08 = 0.0064, so 0.08 is wrong.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find √1.21.",
+      "options": [
+        "A 1.1",
+        "B 0.11",
+        "C 11",
+        "D 1.01"
+      ],
+      "answer": "A",
+      "explanation": "1.21 = 121/100. √121 = 11 and √100 = 10, so √1.21 = 11/10 = 1.1. Check: 1.1 × 1.1 = 1.21. The number has 2 decimal places, so the square root has 1.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the smallest whole number that 50 must be multiplied by to give a perfect square?",
+      "options": [
+        "A 5",
+        "B 10",
+        "C 25",
+        "D 2"
+      ],
+      "answer": "D",
+      "explanation": "50 = 2 × 5 × 5. The two 5s make a pair, but the 2 has no partner. Multiply by 2: 50 × 2 = 100 = 2 × 2 × 5 × 5, which is a perfect square (√100 = 10).",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Find √(49/64).",
+      "options": [
+        "A 7/32",
+        "B 49/8",
+        "C 7/8",
+        "D 49/64"
+      ],
+      "answer": "C",
+      "explanation": "Find the square root of the top and of the bottom: √49 = 7 and √64 = 8, so the answer is 7/8. Check: 7/8 × 7/8 = 49/64. (49/8 takes the square root of the bottom only.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Between which two whole numbers does √70 lie?",
+      "options": [
+        "A 6 and 7",
+        "B 7 and 8",
+        "C 34 and 35",
+        "D 8 and 9"
+      ],
+      "answer": "D",
+      "explanation": "8 × 8 = 64 and 9 × 9 = 81. 70 is between 64 and 81, so √70 is between 8 and 9. (34 and 35 come from halving 70, which is not a square root.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Find √0.0025.",
+      "options": [
+        "A 0.5",
+        "B 0.05",
+        "C 0.005",
+        "D 0.25"
+      ],
+      "answer": "B",
+      "explanation": "0.0025 = 25/10,000. √25 = 5 and √10,000 = 100, so √0.0025 = 5/100 = 0.05. The number has 4 decimal places, so the square root has 2. Check: 0.05 × 0.05 = 0.0025.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Use prime factors to find √1296. Show your working and check your answer.",
+      "answer": "√1296 = 36",
+      "explanation": "Prime factors: 1296 = 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3.\n\nPairs: (2 × 2) × (2 × 2) × (3 × 3) × (3 × 3).\n\nOne from each pair: 2 × 2 × 3 × 3 = 36.\n\nCheck: 36 × 36 = 1296.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Write 75 as a product of prime factors.\n(b) What is the smallest whole number that 75 must be multiplied by to give a perfect square?\n(c) Find the square root of that perfect square.",
+      "answer": "(a) 75 = 3 × 5 × 5\n(b) 3\n(c) 15",
+      "explanation": "(a) 75 ÷ 3 = 25, 25 ÷ 5 = 5, 5 ÷ 5 = 1. So 75 = 3 × 5 × 5.\n\n(b) The two 5s make a pair. The 3 has no partner, so multiply by 3: 75 × 3 = 225 = 3 × 3 × 5 × 5.\n\n(c) √225 = 3 × 5 = 15. Check: 15 × 15 = 225.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "The floor of a square room in Ibadan has an area of 12.25 m².\n\n(a) Find the length of each side of the room.\n(b) Find the perimeter of the floor.",
+      "answer": "(a) 3.5 m\n(b) 14 m",
+      "explanation": "(a) Side = √12.25. 12.25 = 1225/100. 1225 = 5 × 5 × 7 × 7, so √1225 = 5 × 7 = 35. So √12.25 = 35/10 = 3.5 m. Check: 3.5 × 3.5 = 12.25.\n\n(b) Perimeter = 4 × side = 4 × 3.5 = 14 m.",
+      "difficulty": 2
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "What is 13²?",
+      "options": [
+        "A 26",
+        "B 169",
+        "C 139",
+        "D 163"
+      ],
+      "answer": "B",
+      "explanation": "13² means 13 × 13 = 169. (26 is 13 × 2.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these numbers is NOT a perfect square?",
+      "options": [
+        "A 169",
+        "B 289",
+        "C 300",
+        "D 441"
+      ],
+      "answer": "C",
+      "explanation": "169 = 13 × 13, 289 = 17 × 17 and 441 = 21 × 21, so they are perfect squares. 300 = 2 × 2 × 3 × 5 × 5: the 3 has no partner, so 300 is not a perfect square.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A square notice board has an area of 256 cm². What is the length of each side?",
+      "options": [
+        "A 128 cm",
+        "B 64 cm",
+        "C 26 cm",
+        "D 16 cm"
+      ],
+      "answer": "D",
+      "explanation": "Side = √256. 256 = 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2, so √256 = 2 × 2 × 2 × 2 = 16. Check: 16 × 16 = 256. (128 cm is 256 ÷ 2 and 64 cm is 256 ÷ 4.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "576 = 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3. What is √576?",
+      "options": [
+        "A 24",
+        "B 288",
+        "C 48",
+        "D 12"
+      ],
+      "answer": "A",
+      "explanation": "Pairs: (2 × 2) × (2 × 2) × (2 × 2) × (3 × 3). One from each pair: 2 × 2 × 2 × 3 = 24. Check: 24 × 24 = 576.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find √0.81.",
+      "options": [
+        "A 0.09",
+        "B 0.9",
+        "C 9",
+        "D 0.405"
+      ],
+      "answer": "B",
+      "explanation": "0.81 = 81/100. √81 = 9 and √100 = 10, so √0.81 = 9/10 = 0.9. Check: 0.9 × 0.9 = 0.81. (0.09 × 0.09 = 0.0081, not 0.81.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find √1.69.",
+      "options": [
+        "A 1.3",
+        "B 0.13",
+        "C 13",
+        "D 1.03"
+      ],
+      "answer": "A",
+      "explanation": "1.69 = 169/100. √169 = 13 and √100 = 10, so √1.69 = 13/10 = 1.3. Check: 1.3 × 1.3 = 1.69.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find √(3 1/16).",
+      "options": [
+        "A 3 1/4",
+        "B 7/16",
+        "C 49/16",
+        "D 1 3/4"
+      ],
+      "answer": "D",
+      "explanation": "Change to an improper fraction first: 3 1/16 = 49/16. √49 = 7 and √16 = 4, so the answer is 7/4 = 1 3/4. (3 1/4 wrongly keeps the 3 and only takes the square root of 1/16.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "What is the smallest whole number that 63 must be multiplied by to give a perfect square?",
+      "options": [
+        "A 7",
+        "B 3",
+        "C 9",
+        "D 21"
+      ],
+      "answer": "A",
+      "explanation": "63 = 3 × 3 × 7. The two 3s make a pair. The 7 has no partner, so multiply by 7: 63 × 7 = 441 = 3 × 3 × 7 × 7, which is a perfect square (√441 = 21).",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Between which two whole numbers does √40 lie?",
+      "options": [
+        "A 5 and 6",
+        "B 6 and 7",
+        "C 20 and 21",
+        "D 7 and 8"
+      ],
+      "answer": "B",
+      "explanation": "6 × 6 = 36 and 7 × 7 = 49. 40 is between 36 and 49, so √40 is between 6 and 7. (20 and 21 come from halving 40.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Find √0.0144.",
+      "options": [
+        "A 0.012",
+        "B 1.2",
+        "C 0.12",
+        "D 0.072"
+      ],
+      "answer": "C",
+      "explanation": "0.0144 = 144/10,000. √144 = 12 and √10,000 = 100, so √0.0144 = 12/100 = 0.12. The number has 4 decimal places, so the square root has 2. Check: 0.12 × 0.12 = 0.0144.",
+      "difficulty": 3
+    }
+  ]
+}

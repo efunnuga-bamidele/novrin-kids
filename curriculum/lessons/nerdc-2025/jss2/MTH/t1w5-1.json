@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 5,
+  "ord": 1,
+  "topic_title": "Ratios",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Meaning and simplifying ratios",
+      "body": "# Meaning and simplifying ratios\n\n## Before you start\n\n1. What is the HCF of 24 and 36?\n2. Find √0.25.\n\n## What is a ratio?\n\nA **ratio** compares two quantities of the same kind. It shows how big one is compared with the other.\n\nA JSS2 class in Abuja has 15 boys and 20 girls.\n\n- The ratio of boys to girls is **15 : 20**. We read it \"15 to 20\".\n- The ratio of girls to boys is **20 : 15**.\n\n**Order matters.** The first number belongs to the first thing named.\n\n## Simplifying a ratio\n\nA ratio works like a fraction: you can divide both numbers by the same number and it still means the same thing. Divide by the **HCF** to get the **simplest form**.\n\n15 : 20. The HCF of 15 and 20 is 5.\n\n15 ÷ 5 : 20 ÷ 5 = **3 : 4**\n\nSo for every 3 boys in the class there are 4 girls.\n\n## Equivalent ratios\n\nMultiplying or dividing both numbers by the same number gives an **equivalent ratio**.\n\n2 : 3 = 4 : 6 = 10 : 15 (multiply both by 2, or both by 5)\n\n## Same units first\n\nBoth quantities must be in the **same unit** before you compare them.\n\n**Example:** 40 cm to 2 m. Change 2 m to 200 cm. 40 : 200. Divide both by 40: **1 : 5**.\n\n**Example:** 50k to ₦3. Change ₦3 to 300k. 50 : 300. Divide both by 50: **1 : 6**.\n\nThe simplified ratio has **no units**. Write 1 : 6, not 1k : 6k.\n\n## Ratios with decimals or fractions\n\nChange them to whole numbers first.\n\n- 1.5 : 2. Multiply both by 2: **3 : 4**.\n- 1/2 : 1/3. Multiply both by 6 (the LCM of 2 and 3): 6/2 : 6/3 = **3 : 2**.\n\n## Ratios of three quantities\n\nA ratio can compare three things. Divide all three numbers by their HCF.\n\n12 : 18 : 24. The HCF is 6, so the simplest form is **2 : 3 : 4**.\n\n## Answers to Before you start\n\n1. 12. 2. 0.25 = 25/100, so √0.25 = 5/10 = 0.5."
+    },
+    {
+      "ord": 2,
+      "title": "Sharing in a given ratio",
+      "body": "# Sharing in a given ratio\n\n## Before you start\n\n1. Simplify 16 : 24.\n2. What is the LCM of 4 and 6?\n\n## What does \"share in a ratio\" mean?\n\nNgozi and Musa share 35 oranges in the ratio 3 : 4. This means that for every 3 oranges Ngozi gets, Musa gets 4. The shares are **not** equal.\n\n## The steps\n\n1. Add the numbers in the ratio to get the **total parts**.\n2. Divide the amount by the total parts to find **one part**.\n3. Multiply one part by each number in the ratio.\n4. **Check:** the shares must add up to the amount.\n\n## Example: 35 oranges in the ratio 3 : 4\n\n1. Total parts: 3 + 4 = 7\n2. One part: 35 ÷ 7 = 5\n3. Ngozi: 3 × 5 = **15 oranges**. Musa: 4 × 5 = **20 oranges**.\n4. Check: 15 + 20 = 35. Correct.\n\n## The fraction way\n\nYou can also use fractions. Ngozi has 3 of the 7 parts, so she gets 3/7 of the oranges.\n\n- Ngozi: 3/7 × 35 = 15\n- Musa: 4/7 × 35 = 20\n\nBoth ways give the same answer.\n\n## Sharing among three people\n\nShare 60 sweets among Chidi, Aisha and Tunde in the ratio 2 : 3 : 5.\n\n1. Total parts: 2 + 3 + 5 = 10\n2. One part: 60 ÷ 10 = 6\n3. Chidi: 2 × 6 = **12**. Aisha: 3 × 6 = **18**. Tunde: 5 × 6 = **30**.\n4. Check: 12 + 18 + 30 = 60. Correct.\n\n## A common mistake\n\nDo **not** divide by just one number of the ratio. To share 35 in the ratio 3 : 4, some pupils work out 35 ÷ 3 or 35 ÷ 4. Always divide by the **total** number of parts.\n\nThe person with the bigger number in the ratio always gets the bigger share. Use this to check your answer.\n\n## Answers to Before you start\n\n1. The HCF of 16 and 24 is 8, so 16 : 24 = 2 : 3. 2. 12."
+    },
+    {
+      "ord": 3,
+      "title": "Ratio word problems with Naira",
+      "body": "# Ratio word problems with Naira\n\n## Before you start\n\n1. Share 20 in the ratio 1 : 4.\n2. Change ₦2.50 to kobo.\n\n## First, ask what you know\n\nIn ratio word problems you usually know one of these:\n\n- the **total** amount,\n- **one person's share**, or\n- the **difference** between two shares.\n\nEach type is solved by finding the value of **one part** first.\n\n## Type 1: you know the total\n\nIfeoma and Yusuf share ₦12,000 in the ratio 5 : 3. How much does each get?\n\n- Total parts: 5 + 3 = 8\n- One part: 12,000 ÷ 8 = ₦1,500\n- Ifeoma: 5 × 1,500 = **₦7,500**\n- Yusuf: 3 × 1,500 = **₦4,500**\n\n**Check:** 7,500 + 4,500 = 12,000. Correct.\n\n## Type 2: you know one share\n\nTunde and Bisi share the profit from selling puff-puff in the ratio 4 : 5. Bisi gets ₦20,000. How much does Tunde get, and what is the total profit?\n\n- Bisi has 5 parts, so 5 parts = ₦20,000\n- One part: 20,000 ÷ 5 = ₦4,000\n- Tunde: 4 × 4,000 = **₦16,000**\n- Total: 9 parts = 9 × 4,000 = **₦36,000**\n\n**Check:** 16,000 + 20,000 = 36,000. Correct.\n\n## Type 3: you know the difference\n\nEmeka and Fatima share some money in the ratio 7 : 3. Emeka gets ₦8,000 more than Fatima. How much does each get?\n\n- Difference in parts: 7 − 3 = 4 parts\n- 4 parts = ₦8,000, so one part = 8,000 ÷ 4 = ₦2,000\n- Emeka: 7 × 2,000 = **₦14,000**\n- Fatima: 3 × 2,000 = **₦6,000**\n\n**Check:** 14,000 − 6,000 = 8,000. Correct.\n\n## Type 4: comparing prices\n\nIn a shop in Oyingbo market, the ratio of the price of a bag of beans to the price of a bag of rice is 2 : 3. A bag of rice costs ₦90,000. What does a bag of beans cost?\n\n- Rice is 3 parts, so 3 parts = ₦90,000\n- One part: 90,000 ÷ 3 = ₦30,000\n- Beans: 2 × 30,000 = **₦60,000**\n\n## Tips\n\n- Check which person or item comes **first** in the ratio.\n- Before you divide, ask: is this amount the total, one share or the difference?\n- Always check your answer with the information in the question.\n\n## Answers to Before you start\n\n1. Total parts 5, one part 4, so the shares are 4 and 16. 2. 250k."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Simplify 45 : 60.\n2. Find √0.09.\n\n## Example 1: simplifying with money\n\nExpress ₦1.20 : 80k in its simplest form.\n\n**Step 1:** Same units. ₦1.20 = 120k.\n\n**Step 2:** The ratio is 120 : 80.\n\n**Step 3:** The HCF of 120 and 80 is 40. 120 ÷ 40 : 80 ÷ 40 = **3 : 2**.\n\n## Example 2: sharing among three people\n\nMusa, Ifeoma and Bisi share ₦45,000 in the ratio 2 : 3 : 4. How much does each get?\n\n**Step 1:** Total parts: 2 + 3 + 4 = 9\n\n**Step 2:** One part: 45,000 ÷ 9 = ₦5,000\n\n**Step 3:**\n\n- Musa: 2 × 5,000 = **₦10,000**\n- Ifeoma: 3 × 5,000 = **₦15,000**\n- Bisi: 4 × 5,000 = **₦20,000**\n\n**Check:** 10,000 + 15,000 + 20,000 = 45,000. Correct.\n\n## Example 3: one quantity is known\n\nIn a school choir the ratio of boys to girls is 5 : 6. There are 30 boys. How many girls are there, and how many members altogether?\n\n**Step 1:** Boys are 5 parts, so 5 parts = 30.\n\n**Step 2:** One part: 30 ÷ 5 = 6\n\n**Step 3:** Girls: 6 × 6 = **36 girls**\n\n**Step 4:** Altogether: 30 + 36 = **66 members** (or 11 parts × 6 = 66).\n\n## Example 4: the difference is known\n\nNgozi and Ifeoma share some money in the ratio 5 : 2. Ngozi gets ₦9,000 more than Ifeoma. Find each share and the total amount.\n\n**Step 1:** Difference in parts: 5 − 2 = 3 parts\n\n**Step 2:** 3 parts = ₦9,000, so one part = 9,000 ÷ 3 = ₦3,000\n\n**Step 3:** Ngozi: 5 × 3,000 = **₦15,000**. Ifeoma: 2 × 3,000 = **₦6,000**.\n\n**Step 4:** Total: 15,000 + 6,000 = **₦21,000**\n\n**Check:** 15,000 − 6,000 = 9,000. Correct.\n\n## Answers to Before you start\n\n1. The HCF of 45 and 60 is 15, so 45 : 60 = 3 : 4. 2. 0.09 = 9/100, so √0.09 = 3/10 = 0.3."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Express 12 : 16 in its simplest form.",
+      "options": [
+        "A 3 : 4",
+        "B 4 : 3",
+        "C 6 : 8",
+        "D 2 : 3"
+      ],
+      "answer": "A",
+      "explanation": "The HCF of 12 and 16 is 4. 12 ÷ 4 : 16 ÷ 4 = 3 : 4. (6 : 8 is equivalent but not the simplest form, because 6 and 8 can still both be divided by 2.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A class has 18 boys and 12 girls. What is the ratio of girls to boys in its simplest form?",
+      "options": [
+        "A 3 : 2",
+        "B 2 : 3",
+        "C 18 : 12",
+        "D 6 : 1"
+      ],
+      "answer": "B",
+      "explanation": "Girls to boys means girls first: 12 : 18. The HCF is 6, so 12 : 18 = 2 : 3. (3 : 2 is boys to girls, which is the wrong order.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which ratio is equivalent to 2 : 5?",
+      "options": [
+        "A 5 : 2",
+        "B 4 : 7",
+        "C 6 : 15",
+        "D 10 : 20"
+      ],
+      "answer": "C",
+      "explanation": "Multiply both numbers by 3: 2 × 3 : 5 × 3 = 6 : 15. (4 : 7 adds 2 to both numbers, which changes the ratio.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Express 30 cm : 1 m in its simplest form.",
+      "options": [
+        "A 30 : 1",
+        "B 3 : 10",
+        "C 3 : 1",
+        "D 1 : 30"
+      ],
+      "answer": "B",
+      "explanation": "Change to the same unit: 1 m = 100 cm. 30 : 100. The HCF is 10, so the ratio is 3 : 10. (30 : 1 forgets to change the units.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Express 75k : ₦3 in its simplest form.",
+      "options": [
+        "A 25 : 1",
+        "B 75 : 3",
+        "C 1 : 4",
+        "D 4 : 1"
+      ],
+      "answer": "C",
+      "explanation": "Change to the same unit: ₦3 = 300k. 75 : 300. The HCF is 75, so the ratio is 1 : 4. (75 : 3 and 25 : 1 forget to change naira to kobo.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Express 1/4 : 1/6 as a ratio of whole numbers in its simplest form.",
+      "options": [
+        "A 3 : 2",
+        "B 2 : 3",
+        "C 4 : 6",
+        "D 1 : 10"
+      ],
+      "answer": "A",
+      "explanation": "Multiply both by 12, the LCM of 4 and 6: 12/4 : 12/6 = 3 : 2. (2 : 3 is a common mistake: 1/4 is bigger than 1/6, so the first number must be bigger.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ada and Yusuf share 48 mangoes in the ratio 5 : 3. How many mangoes does Ada get?",
+      "options": [
+        "A 18",
+        "B 30",
+        "C 16",
+        "D 24"
+      ],
+      "answer": "B",
+      "explanation": "Total parts: 5 + 3 = 8. One part: 48 ÷ 8 = 6. Ada: 5 × 6 = 30. Check: Yusuf gets 3 × 6 = 18, and 30 + 18 = 48. (18 is Yusuf's share.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Express 20 : 30 : 45 in its simplest form.",
+      "options": [
+        "A 2 : 3 : 4",
+        "B 4 : 6 : 8",
+        "C 2 : 3 : 9",
+        "D 4 : 6 : 9"
+      ],
+      "answer": "D",
+      "explanation": "The HCF of 20, 30 and 45 is 5. 20 ÷ 5 : 30 ÷ 5 : 45 ÷ 5 = 4 : 6 : 9. (2 : 3 : 9 divides the first two numbers by 10 but the last by 5, which is not allowed.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi and Musa share ₦18,000 in the ratio 4 : 5. How much does Musa get?",
+      "options": [
+        "A ₦8,000",
+        "B ₦4,500",
+        "C ₦10,000",
+        "D ₦3,600"
+      ],
+      "answer": "C",
+      "explanation": "Total parts: 4 + 5 = 9. One part: 18,000 ÷ 9 = ₦2,000. Musa: 5 × 2,000 = ₦10,000. Check: Ngozi gets ₦8,000, and 8,000 + 10,000 = 18,000. (₦3,600 is 18,000 ÷ 5, which divides by one number of the ratio instead of the total parts.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In a drama club the ratio of boys to girls is 2 : 7. There are 14 girls. How many boys are there?",
+      "options": [
+        "A 49",
+        "B 7",
+        "C 18",
+        "D 4"
+      ],
+      "answer": "D",
+      "explanation": "Girls are 7 parts, so 7 parts = 14. One part: 14 ÷ 7 = 2. Boys: 2 × 2 = 4. (49 is 14 × 7 ÷ 2, which mixes up the two numbers in the ratio.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka and Tunde share a profit in the ratio 3 : 5. Tunde gets ₦6,000 more than Emeka. What is the total profit?",
+      "options": [
+        "A ₦24,000",
+        "B ₦9,000",
+        "C ₦15,000",
+        "D ₦48,000"
+      ],
+      "answer": "A",
+      "explanation": "Difference in parts: 5 − 3 = 2 parts = ₦6,000, so one part = ₦3,000. Total = 3 + 5 = 8 parts = 8 × 3,000 = ₦24,000. Check: Emeka ₦9,000, Tunde ₦15,000, and 15,000 − 9,000 = 6,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "₦63,000 is shared among three traders in the ratio 1 : 2 : 4. What is the largest share?",
+      "options": [
+        "A ₦9,000",
+        "B ₦18,000",
+        "C ₦21,000",
+        "D ₦36,000"
+      ],
+      "answer": "D",
+      "explanation": "Total parts: 1 + 2 + 4 = 7. One part: 63,000 ÷ 7 = ₦9,000. Largest share: 4 × 9,000 = ₦36,000. Check: 9,000 + 18,000 + 36,000 = 63,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Bisi and Yusuf share ₦56,000 in the ratio 3 : 4. How much does each of them get?",
+      "answer": "Bisi: ₦24,000. Yusuf: ₦32,000.",
+      "explanation": "Total parts: 3 + 4 = 7.\n\nOne part: 56,000 ÷ 7 = ₦8,000.\n\nBisi: 3 × 8,000 = ₦24,000. Yusuf: 4 × 8,000 = ₦32,000.\n\nCheck: 24,000 + 32,000 = 56,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Express each ratio in its simplest form.\n\n(a) 400 g : 2 kg\n(b) 0.6 : 1.5",
+      "answer": "(a) 1 : 5\n(b) 2 : 5",
+      "explanation": "(a) Same units: 2 kg = 2,000 g. 400 : 2,000. The HCF is 400, so the ratio is 1 : 5.\n\n(b) Multiply both by 10 to remove the decimals: 6 : 15. The HCF is 3, so the ratio is 2 : 5.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Mrs Okafor shares some money among Ifeoma, Emeka and Chidi in the ratio 3 : 4 : 6. Ifeoma gets ₦12,000.\n\n(a) How much do Emeka and Chidi each get?\n(b) How much money did Mrs Okafor share altogether?",
+      "answer": "(a) Emeka: ₦16,000. Chidi: ₦24,000.\n(b) ₦52,000",
+      "explanation": "(a) Ifeoma has 3 parts, so 3 parts = ₦12,000 and one part = 12,000 ÷ 3 = ₦4,000.\n\nEmeka: 4 × 4,000 = ₦16,000. Chidi: 6 × 4,000 = ₦24,000.\n\n(b) Total: 12,000 + 16,000 + 24,000 = ₦52,000. (Or 13 parts × 4,000 = ₦52,000.)",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Express 21 : 28 in its simplest form.",
+      "options": [
+        "A 3 : 4",
+        "B 4 : 3",
+        "C 7 : 4",
+        "D 3 : 7"
+      ],
+      "answer": "A",
+      "explanation": "The HCF of 21 and 28 is 7. 21 ÷ 7 : 28 ÷ 7 = 3 : 4.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "On a bus from Ibadan to Lagos there are 14 men and 10 women. What is the ratio of women to men in its simplest form?",
+      "options": [
+        "A 7 : 5",
+        "B 5 : 7",
+        "C 5 : 2",
+        "D 2 : 5"
+      ],
+      "answer": "B",
+      "explanation": "Women to men means women first: 10 : 14. The HCF is 2, so 10 : 14 = 5 : 7. (7 : 5 is men to women, the wrong order.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which ratio is equivalent to 3 : 7?",
+      "options": [
+        "A 7 : 3",
+        "B 9 : 21",
+        "C 6 : 10",
+        "D 5 : 9"
+      ],
+      "answer": "B",
+      "explanation": "Multiply both numbers by 3: 3 × 3 : 7 × 3 = 9 : 21. (5 : 9 adds 2 to both numbers, which changes the ratio.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Express 25 minutes : 1 hour in its simplest form.",
+      "options": [
+        "A 5 : 12",
+        "B 25 : 1",
+        "C 1 : 4",
+        "D 12 : 5"
+      ],
+      "answer": "A",
+      "explanation": "Same units: 1 hour = 60 minutes. 25 : 60. The HCF is 5, so the ratio is 5 : 12. (1 : 4 comes from wrongly taking 1 hour as 100 minutes.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Express ₦1.50 : 60k in its simplest form.",
+      "options": [
+        "A 1 : 40",
+        "B 2 : 5",
+        "C 5 : 2",
+        "D 3 : 2"
+      ],
+      "answer": "C",
+      "explanation": "Same units: ₦1.50 = 150k. 150 : 60. The HCF is 30, so the ratio is 5 : 2. (2 : 5 is the right numbers in the wrong order.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Express 2/3 : 3/4 as a ratio of whole numbers in its simplest form.",
+      "options": [
+        "A 2 : 3",
+        "B 9 : 8",
+        "C 8 : 9",
+        "D 6 : 12"
+      ],
+      "answer": "C",
+      "explanation": "Multiply both by 12, the LCM of 3 and 4: 12 × 2/3 : 12 × 3/4 = 8 : 9. (9 : 8 is the wrong order: 2/3 is smaller than 3/4, so the first number must be smaller.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima and Chidi share 72 oranges in the ratio 7 : 5. How many oranges does Chidi get?",
+      "options": [
+        "A 42",
+        "B 30",
+        "C 36",
+        "D 14"
+      ],
+      "answer": "B",
+      "explanation": "Total parts: 7 + 5 = 12. One part: 72 ÷ 12 = 6. Chidi: 5 × 6 = 30. Check: Fatima gets 42, and 42 + 30 = 72. (42 is Fatima's share.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde, Bisi and Emeka share ₦40,000 in the ratio 1 : 3 : 4. How much does Emeka get?",
+      "options": [
+        "A ₦20,000",
+        "B ₦15,000",
+        "C ₦10,000",
+        "D ₦5,000"
+      ],
+      "answer": "A",
+      "explanation": "Total parts: 1 + 3 + 4 = 8. One part: 40,000 ÷ 8 = ₦5,000. Emeka: 4 × 5,000 = ₦20,000. Check: 5,000 + 15,000 + 20,000 = 40,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The ratio of Ngozi's savings to Aisha's savings is 5 : 8. Aisha saved ₦24,000. How much did Ngozi save?",
+      "options": [
+        "A ₦38,400",
+        "B ₦3,000",
+        "C ₦19,000",
+        "D ₦15,000"
+      ],
+      "answer": "D",
+      "explanation": "Aisha has 8 parts, so 8 parts = ₦24,000 and one part = 24,000 ÷ 8 = ₦3,000. Ngozi: 5 × 3,000 = ₦15,000. (₦3,000 is only one part. ₦38,400 mixes up the two numbers in the ratio.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Two traders share a profit in the ratio 9 : 4. The first trader gets ₦15,000 more than the second. How much does the second trader get?",
+      "options": [
+        "A ₦27,000",
+        "B ₦39,000",
+        "C ₦3,000",
+        "D ₦12,000"
+      ],
+      "answer": "D",
+      "explanation": "Difference in parts: 9 − 4 = 5 parts = ₦15,000, so one part = ₦3,000. Second trader: 4 × 3,000 = ₦12,000. Check: the first gets 9 × 3,000 = ₦27,000, and 27,000 − 12,000 = 15,000. (₦27,000 is the first trader's share and ₦39,000 is the total.)",
+      "difficulty": 3
+    }
+  ]
+}
