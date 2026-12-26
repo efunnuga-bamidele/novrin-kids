@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.novrin.kids.study.contract.Op
 import org.novrin.kids.study.contract.StudyContract
+import org.novrin.kids.study.contract.StudyError
 import org.novrin.kids.study.contract.SubmitTestResponse
 import org.novrin.kids.study.contract.TopicResponse
 import org.novrin.kids.sync.Backend
@@ -37,18 +38,19 @@ class StudyLogicTest {
     private val queued = mutableListOf<Pair<String, JsonObject>>()
     private val credited = mutableListOf<Int>()
     private var ids = 0
+    private var blocked = false
     private val file = MemoryFile(content)
     private val settings = Settings(MemoryStore())
     private val logic = logic(file)
 
     private fun logic(f: TextFile) = StudyLogic(StudyCache(f), settings, { now }, { p, r -> queued += p to r }, { 0.5 }, { credited += it },
-        { "child-1" }, { "device-1" }, { "id-${++ids}" })
+        { "child-1" }, { "device-1" }, { blocked }, { "id-${++ids}" })
 
-    private fun session(l: StudyLogic = logic): String =
-        StudyContract.json.parseToJsonElement(l.handle(Op.START_SESSION, """{"topicId":"t1"}""").json!!).jsonObject.getValue("sessionId").jsonPrimitive.content
+    private fun session(l: StudyLogic = logic, topic: String = "t1"): String =
+        StudyContract.json.parseToJsonElement(l.handle(Op.START_SESSION, """{"topicId":"$topic"}""").json!!).jsonObject.getValue("sessionId").jsonPrimitive.content
 
-    private fun submit(sid: String, right: Int, l: StudyLogic = logic): SubmitTestResponse =
-        StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), l.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(right)}}""").json!!)
+    private fun submit(sid: String, right: Int, l: StudyLogic = logic, q: String = "q"): SubmitTestResponse =
+        StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), l.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(right, q)}}""").json!!)
 
     private fun ok(op: String, json: String = "{}"): String {
         val r = logic.handle(op, json)
@@ -56,7 +58,15 @@ class StudyLogicTest {
         return r.json!!
     }
 
-    private fun answers(right: Int) = (1..10).joinToString(",", "[", "]") { """{"questionId":"q$it","chosen":"${if (it <= right) "C" else "A"}"}""" }
+    private fun answers(right: Int, q: String = "q") = (1..10).joinToString(",", "[", "]") { """{"questionId":"$q$it","chosen":"${if (it <= right) "C" else "A"}"}""" }
+
+    /** [content] with a second topic, t2, whose test questions are r1..r10 (answer C). */
+    private fun withSecondTopic() {
+        file.text = content
+            .replace("\"title\":\"Fractions\"}]", "\"title\":\"Fractions\"},{\"id\":\"t2\",\"subject_id\":\"s1\",\"term\":1,\"week\":3,\"ord\":1,\"title\":\"Decimals\"}]")
+            .replace("],\n        \"progress\"", "," + (1..10).joinToString(",") { """{"id":"r$it","topic_id":"t2","kind":"objective","body":"R$it?","options":["A","B","C","D"],"answer":"C","explanation":"x","is_topic_test":true}""" } + "],\n        \"progress\"")
+        check(file.text!!.contains("\"r10\"") && file.text!!.contains("Decimals"))
+    }
 
     @Test fun `topic hides every topic-test answer and explanation`() {
         val json = ok(Op.TOPIC, """{"topicId":"t1"}""")
@@ -217,5 +227,61 @@ class StudyLogicTest {
         assertEquals(SubmitTestResponse(60, true, 20), submit(sid, 6, l))
         assertEquals(listOf(20), credited)
         assertTrue(queued.any { it.first == StudyLogic.RECORD_TOPIC_PROGRESS })
+    }
+
+    // STUDY_APP.md 6.1: one open session per child.
+    @Test fun `two sessions open for an hour earn one session's worth, not two`() {
+        withSecondTopic()
+        val a = session(topic = "t1")
+        val b = session(topic = "t2") // closes a
+        now += 60 * 60_000L
+        assertEquals("unknown session", logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$a","answers":${answers(6)}}""").error)
+        assertEquals(40, submit(b, 6, q = "r").earnedMinutes) // 60 active minutes at 0.5 = 30, + the first-mastery bonus 10
+        assertEquals(listOf(40), credited) // before the rule: 40 + 40
+    }
+
+    // STUDY_APP.md 6.1: no time is credited twice (last_credit_end).
+    @Test fun `time already credited is not credited again after the clock goes back`() {
+        withSecondTopic()
+        val a = session(topic = "t1"); now += 60 * 60_000L
+        assertEquals(40, submit(a, 6).earnedMinutes)
+        assertEquals(start + 60 * 60_000L, settings.studyLastCreditEnd)
+        now = start // the clock is set back an hour
+        val b = session(topic = "t2"); now += 60 * 60_000L
+        assertEquals(10, submit(b, 6, q = "r").earnedMinutes) // only t2's first-mastery bonus: that hour was already credited
+        assertEquals(0, queued.last { it.first == StudyLogic.STUDY_SESSION }.second.int("active_minutes"))
+        assertEquals(listOf(40, 10), credited)
+    }
+
+    // STUDY_APP.md 6.1: at most 3 topic-test submits per topic per calendar day.
+    @Test fun `a fourth submit of a topic in a day is refused with try_tomorrow, the next day is allowed`() {
+        repeat(3) { val sid = session(); now += 5 * 60_000L; assertEquals(50, submit(sid, 5).score) }
+        val sid = session(); now += 5 * 60_000L
+        val r = logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(10)}}""")
+        assertEquals(StudyError.TRY_TOMORROW, r.error)
+        assertNull(r.json)
+        assertTrue(credited.isEmpty())
+        assertEquals(3, queued.count { it.first == StudyLogic.STUDY_SESSION })
+        now = Instant.parse("2027-03-10T23:30:00Z").toEpochMilli() // 00:30 on 11 March in Lagos
+        val next = session(); now += 5 * 60_000L
+        assertEquals(100, submit(next, 10).score)
+    }
+
+    // STUDY_APP.md 6.1: when Novrin Study is BLOCKED every op is refused with blocked and nothing is credited.
+    @Test fun `a blocked Novrin Study is refused every op and credits nothing`() {
+        val sid = session(); now += 20 * 60_000L
+        blocked = true
+        for (op in Op.ALL) assertEquals(StudyError.BLOCKED, logic.handle(op, "{}").error, op)
+        assertEquals(StudyError.BLOCKED, logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(10)}}""").error)
+        assertTrue(credited.isEmpty())
+        assertTrue(queued.isEmpty())
+    }
+
+    @Test fun `Novrin Study is blocked only when the cached rule_set says so`() {
+        assertTrue(StudyLogic.studyBlocked("""[{"app_categories":{"org.novrin.study":"blocked"}}]"""))
+        assertTrue(StudyLogic.studyBlocked("""{"app_categories":{"org.novrin.study":"blocked"}}"""))
+        assertFalse(StudyLogic.studyBlocked("""[{"app_categories":{"org.novrin.study":"study","com.game":"blocked"}}]"""))
+        assertFalse(StudyLogic.studyBlocked(null))
+        assertFalse(StudyLogic.studyBlocked("not json"))
     }
 }

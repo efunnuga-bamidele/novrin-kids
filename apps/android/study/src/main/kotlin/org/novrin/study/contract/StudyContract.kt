@@ -17,8 +17,8 @@ import kotlinx.serialization.json.Json
  *   Novrin Study's reply `Messenger`, and a data `Bundle` holding two strings: [KEY_OP] (one of [Op]) and [KEY_JSON]
  *   (the request below, encoded with [json]; `{}` for calls without arguments).
  * - **Reply:** a `Message` with `what` = [WHAT_REPLY], the same `arg1`, and a data `Bundle` holding either [KEY_JSON]
- *   (the response below) or [KEY_ERROR] (a short reason the call was refused, for logs only; the child sees
- *   "Please wait, Novrin is updating").
+ *   (the response below) or [KEY_ERROR] (a short reason the call was refused). The reasons in [StudyError] get their
+ *   own calm message; any other reason is for logs only, and the child sees "Please wait, Novrin is updating".
  *
  * **Who decides what.** Novrin Kids only serves topics the parent approved. It holds the topic-test answers and does
  * all grading, session timing and earned-minute arithmetic (SHARED_RULES §2); Novrin Study only shows results.
@@ -46,6 +46,14 @@ object StudyContract {
         encodeDefaults = true
         explicitNulls = true
     }
+}
+
+/** The [StudyContract.KEY_ERROR] reasons Novrin Study shows the child (docs/specs/STUDY_APP.md 6.1). */
+object StudyError {
+    /** `submitTest`: this topic's test was already submitted 3 times today. */
+    const val TRY_TOMORROW = "try_tomorrow"
+    /** Every call: the parent BLOCKED Novrin Study, so nothing is served or credited. */
+    const val BLOCKED = "blocked"
 }
 
 /** The calls, by their [StudyContract.KEY_OP] name. Each lists its request and response class. */

@@ -78,6 +78,9 @@ fun StudyApp(study: StudyState) {
             when (screen) {
                 Screen.Loading -> Centered { CircularProgressIndicator() }
                 Screen.Unavailable -> UnavailableScreen(onRetry = { study.start() })
+                Screen.Blocked -> Centered {
+                    Text(StudyState.BLOCKED, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                }
                 is Screen.Home -> HomeScreen(screen, onSubject = { study.openSubject(it) })
                 is Screen.Subject -> SubjectScreen(screen, onTopic = { study.openTopic(it) })
                 is Screen.Notes -> NotesScreen(screen, study)

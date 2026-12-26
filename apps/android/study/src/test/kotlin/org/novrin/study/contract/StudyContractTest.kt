@@ -65,4 +65,12 @@ class StudyContractTest {
         assertThrows(StudyUnavailable::class.java) { StudyWire.decode(Op.PROFILE, ProfileResponse.serializer(), "{not json", null) }
         assertThrows(StudyUnavailable::class.java) { StudyWire.decode(Op.PROFILE, ProfileResponse.serializer(), """{"firstName":"x"}""", null) }
     }
+
+    @Test fun `the try_tomorrow and blocked refusals reach the app as their codes`() {
+        assertEquals("try_tomorrow", StudyError.TRY_TOMORROW)
+        assertEquals("blocked", StudyError.BLOCKED)
+        val e = assertThrows(StudyUnavailable::class.java) { StudyWire.decode(Op.SUBMIT_TEST, SubmitTestResponse.serializer(), null, StudyError.TRY_TOMORROW) }
+        assertEquals(StudyError.TRY_TOMORROW, e.code)
+        assertEquals(null, assertThrows(StudyUnavailable::class.java) { StudyWire.decode(Op.PROFILE, ProfileResponse.serializer(), null, null) }.code)
+    }
 }
