@@ -24,6 +24,8 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Shared rules vectors (Novrin.Rules.Tests)
         run: dotnet test apps/windows/tests/Novrin.Rules.Tests/Novrin.Rules.Tests.csproj --logger "console;verbosity=normal"
+      - name: Study logic (Novrin.Study.Tests)
+        run: dotnet test apps/windows/tests/Novrin.Study.Tests/Novrin.Study.Tests.csproj --logger "console;verbosity=normal"
       - name: Agent logic (Novrin.Agent.Tests)
         run: dotnet test apps/windows/tests/Novrin.Agent.Tests/Novrin.Agent.Tests.csproj --logger "console;verbosity=normal"
 
