@@ -109,6 +109,35 @@ class UpdateLogicTest {
         assertFalse(verifyChecksum(apk, apk.name, "$listed  some-other.apk\n"))
     }
 
+    @Test
+    fun `an automatic check is due once 10 minutes have passed since the last one`() {
+        val last = 1_000_000_000L
+        val minute = 60_000L
+        assertTrue(autoCheckDue(nowMillis = last, lastCheckMillis = 0))
+        assertFalse(autoCheckDue(last, last))
+        assertFalse(autoCheckDue(last + 9 * minute, last))
+        assertFalse(autoCheckDue(last + 10 * minute - 1, last))
+        assertTrue(autoCheckDue(last + 10 * minute, last))
+        assertTrue(autoCheckDue(last + 60 * minute, last))
+    }
+
+    @Test
+    fun `an automatic check is due if the clock went back`() {
+        assertTrue(autoCheckDue(nowMillis = 1_000L, lastCheckMillis = 2_000L))
+    }
+
+    @Test
+    fun `a check from Settings says what it found`() {
+        assertNull(updateCheckMessage(UpdateCheck.Idle, "0.4.1"))
+        assertEquals("Checking…", updateCheckMessage(UpdateCheck.Checking, "0.4.1"))
+        assertEquals("You have the latest version (v0.4.1)", updateCheckMessage(UpdateCheck.UpToDate, "0.4.1"))
+        assertEquals("You have the latest version (v0.4.1)", updateCheckMessage(UpdateCheck.UpToDate, "v0.4.1"))
+        assertEquals("Update v0.5.0 available", updateCheckMessage(UpdateCheck.Available("v0.5.0"), "0.4.1"))
+        assertEquals("Couldn't check — no internet", updateCheckMessage(UpdateCheck.NoInternet, "0.4.1"))
+        assertEquals("Couldn't check — try again later", updateCheckMessage(UpdateCheck.Failed, "0.4.1"))
+        assertEquals("This test copy does not update itself.", updateCheckMessage(UpdateCheck.Off, "0.4.1-test"))
+    }
+
     private fun release(
         tag: String,
         apkTag: String = tag,
@@ -120,23 +149,5 @@ class UpdateLogicTest {
             """{"name": "$it", "size": 10, "browser_download_url": "$base/$tag/$it"}"""
         }
         return """{"tag_name": "$tag", "name": "Novrin $tag", $extra "assets": [$assets], "body": "notes"}"""
-    }
-
-    @Test
-    fun `a manual check skips the daily limit, the launch check keeps it`() {
-        val day = 24L * 60 * 60 * 1000
-        assertTrue(checkDue(manual = true, lastCheckMillis = 1_000, nowMillis = 2_000, intervalMs = day))
-        assertFalse(checkDue(manual = false, lastCheckMillis = 1_000, nowMillis = 2_000, intervalMs = day))
-        assertTrue(checkDue(manual = false, lastCheckMillis = 1_000, nowMillis = 1_000 + day, intervalMs = day))
-    }
-
-    @Test
-    fun `a manual check also takes a metered Wi-Fi, never mobile data`() {
-        assertTrue(networkAllowed(manual = true, internet = true, wifi = true, cellular = false, unmetered = false))
-        assertFalse(networkAllowed(manual = false, internet = true, wifi = true, cellular = false, unmetered = false))
-        assertTrue(networkAllowed(manual = false, internet = true, wifi = true, cellular = false, unmetered = true))
-        assertFalse(networkAllowed(manual = true, internet = true, wifi = false, cellular = true, unmetered = true))
-        assertFalse(networkAllowed(manual = true, internet = true, wifi = false, cellular = true, unmetered = false))
-        assertFalse(networkAllowed(manual = true, internet = false, wifi = true, cellular = false, unmetered = true))
     }
 }

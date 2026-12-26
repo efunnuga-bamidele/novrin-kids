@@ -10,7 +10,6 @@ import org.novrin.parent.ui.AppViewModel
 import org.novrin.parent.ui.NovrinApp
 import org.novrin.parent.ui.NovrinTheme
 import org.novrin.parent.notify.RequestsWorker
-import org.novrin.parent.update.CheckResult
 import org.novrin.parent.update.Updater
 
 /** Novrin Parent: the native app (docs/specs/PARENT_NATIVE.md). A link to the website opens its tab here. */
@@ -22,9 +21,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) openLink(intent)
-        setContent { NovrinTheme { NovrinApp(vm) } }
+        // Checks for an update in onResume, so on launch and whenever the app comes back to the front.
         updater = Updater(this)
-        updater.checkOnLaunch()
+        setContent { NovrinTheme { NovrinApp(vm, updater) } }
         RequestsWorker.schedule(this)
     }
 
@@ -39,9 +38,6 @@ class MainActivity : ComponentActivity() {
         val url = intent.dataString ?: return
         if (Links.isSite(url)) vm.select(Links.tabFor(url))
     }
-
-    /** "Check for updates" on the More page: checks now, skipping the daily limit; [onResult] on the UI thread. */
-    fun checkForUpdates(onResult: (CheckResult) -> Unit) = updater.check(manual = true, onResult)
 
     override fun onResume() {
         super.onResume()

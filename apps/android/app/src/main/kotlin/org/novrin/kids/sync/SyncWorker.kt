@@ -15,7 +15,9 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import androidx.work.await
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.novrin.kids.BuildConfig
 import org.novrin.kids.data.DataFirewall
@@ -51,6 +53,7 @@ import java.util.concurrent.TimeUnit
  * - every run takes [SyncLock] (inside SyncEngine and Enroller), so overlapping jobs run one after another;
  * - "now" runs after enrolment, boot and setup are plain one-off jobs, not expedited: expedited work on
  *   Android 10 and 11 needs a foreground-service notification.
+ * - pulling down the status screen runs one sync now and starts an app-update check ([checkNow]); there is no push.
  */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
@@ -67,8 +70,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             }
             // Released: the jobs were cancelled and must stay so.
             val released = try { settings.released } catch (e: RuntimeException) { false }
-            // Not schedule(): its one-off check would ask GitHub on every Wi-Fi sync, once a minute.
-            if (!released) try { UpdateWorker.ensureDaily(applicationContext) } catch (e: RuntimeException) { Log.w(TAG, "update job not scheduled", e) }
+            // Not schedule(): its one-off check would ask GitHub on every sync, once a minute on Wi-Fi.
+            if (!released) try { UpdateWorker.ensurePeriodic(applicationContext) } catch (e: RuntimeException) { Log.w(TAG, "update job not scheduled", e) }
             if (!released && (inputData.getBoolean(KEY_FAST, false) || isUnmetered())) scheduleFast(applicationContext, renew = inputData.getBoolean(KEY_FAST, false))
         }
     }
@@ -181,6 +184,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         private const val PERIODIC = "novrin-sync-periodic"
         private const val FAST = "novrin-sync-wifi"
         private const val NOW = "novrin-sync-now"
+        private const val CHECK = "novrin-sync-check"
         private const val KEY_FAST = "fast"
 
         fun backend(settings: Settings) =
@@ -200,15 +204,35 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 NOW, ExistingWorkPolicy.REPLACE,
                 OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(connected(NetworkType.CONNECTED)).build(),
             )
-            // Boot, provisioning and enrolment all come through here: also check for an app update (Wi-Fi only).
+            // Boot, provisioning and enrolment all come through here: also check for an app update (any network).
             UpdateWorker.schedule(context)
             DataFirewallWorker.schedule(context)
+        }
+
+        /**
+         * Pull-down "check now" on the status screen: one sync as soon as there is a network; returns when it has ended.
+         * KEEP, never REPLACE: a check already waiting or running is joined, not cancelled, and the other sync jobs are
+         * left alone ([SyncLock] runs it after one in progress). Also starts an app-update check, which is not waited
+         * for. A released phone starts nothing.
+         */
+        suspend fun checkNow(context: Context) {
+            val released = withContext(Dispatchers.IO) {
+                try { Settings(KeystoreStore(context)).released } catch (e: RuntimeException) { false }
+            }
+            if (released) return
+            UpdateWorker.checkNow(context)
+            val wm = WorkManager.getInstance(context)
+            wm.enqueueUniqueWork(
+                CHECK, ExistingWorkPolicy.KEEP,
+                OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(connected(NetworkType.CONNECTED)).build(),
+            ).await()
+            wm.getWorkInfosForUniqueWorkFlow(CHECK).first { infos -> infos.all { it.state.isFinished } }
         }
 
         /** After a release: every job of the app (sync, update, setup-mode end) is cancelled. */
         fun cancelAll(context: Context) {
             val wm = WorkManager.getInstance(context)
-            for (name in listOf(PERIODIC, FAST, NOW)) wm.cancelUniqueWork(name)
+            for (name in listOf(PERIODIC, FAST, NOW, CHECK)) wm.cancelUniqueWork(name)
             UpdateWorker.cancel(context)
             SetupModeWorker.cancelEnd(context)
             DataFirewallWorker.cancel(context)

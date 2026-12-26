@@ -19,19 +19,11 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   and Windows, with topic progress merged on the server.
 
 ### Updates
-- Novrin Kids (status screen) and Novrin Parent (**More** page) show their version and a **Check for updates** button
-  that checks at once and says the result in plain words. A check started by hand also works on Wi-Fi marked as metered
-  (many MiFi routers), never on mobile data; automatic checks stay on unmetered networks only.
-- Novrin Kids makes sure its daily update check is scheduled on every background sync, so phones that block start-up
+- Novrin Kids' status screen shows its version and a **Check for updates** button that checks at once and says the
+  result in plain words (at most one check every 2 minutes). It is the same check as the hourly one, on any network.
+  Novrin Parent's **Check for updates** stays in Settings (v0.4.1).
+- Novrin Kids makes sure its hourly update check is scheduled on every background sync, so phones that block start-up
   broadcasts (Xiaomi without Autostart) still update.
-
-### Parents
-- Website: **Invite a parent**. Settings lists the family's parents and makes a one-time 8-digit code (24 hours, used
-  once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
-  see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries; a child device's sign-in can never join. Database checks:
-  `supabase/tests/parent_invite.sql`. See
-  `docs/ADR/0001-parent-invite.md`. Migration `20261226120000_parent_invite.sql` was applied on 26 December 2026.
-- Novrin Parent (phone): the same **Invite a parent** in Settings and **Join a family** on the first screen.
 
 ### Linking a device
 - `enrol-device`: a device that retries its setup within 5 minutes now gets its own sign-in email back, so it can sign
@@ -41,7 +33,34 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 - Install guide: how to create the child's Standard account during install, and why the password must be typed in the
   same window (not through `powershell -File`).
 
-## v0.4.0 (26 December 2026)
+## v0.4.1 (2026-12-26)
+
+### Parents
+- Website: **Invite a parent**. Settings lists the family's parents and makes a one-time 8-digit code (24 hours, used
+  once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
+  see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries; a child device's sign-in can never join. Database checks:
+  `supabase/tests/parent_invite.sql`. See
+  `docs/ADR/0001-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
+- Novrin Parent (Android): **Invite a parent** in Settings (Share or Copy the code) and **Join a family** on the
+  first screen for a parent who has no family yet.
+
+### Novrin Parent updates
+- Novrin Parent (Android) checks for an update every time it opens or comes back to the front, on any network
+  including mobile data (no Wi-Fi-only rule, no once-a-day limit). Automatic checks are at most one every 10 minutes,
+  to stay under GitHub's limit of 60 unauthenticated requests an hour. Settings has **Check for updates**, which checks
+  at once and says "Checking…", "You have the latest version (vX.Y.Z)", "Update vX.Y.Z available" (then the usual
+  download and install), or "Couldn't check — no internet". The checksum check and Android's install confirmation are
+  unchanged. Checks: `apps/android/parent/src/test/kotlin/org/novrin/parent/update/UpdateLogicTest.kt`.
+
+### Child's phone (Novrin Kids)
+- Pull down the status screen to check for the parent's commands now; it shows "Last checked HH:mm" and "Up to date"
+  or "No internet — try again". No push: see `docs/ADR/0002-no-push-manual-check.md`.
+- Updates on any network, Wi-Fi or mobile data: the phone checks for a new release every hour (was once a day, on
+  Wi-Fi only), after each restart or enrolment, and on every pull down of the status screen. Phones that already had
+  the daily Wi-Fi check move to the hourly one by themselves. The SHA-256 check and the Device Owner silent install
+  are unchanged.
+
+## v0.4.0 (2026-12-26)
 
 ### Linking a device
 - Website and Novrin Parent: "Add a device" reuses a device that is still waiting and renews its code. The code is shown as

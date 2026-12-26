@@ -36,7 +36,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,6 +62,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.novrin.kids.BuildConfig
 import org.novrin.kids.R
@@ -166,6 +169,37 @@ const val ENROL_WAITING_MESSAGE =
         "in a few minutes. If this phone is not linked within 30 minutes, tap Get a new code on this phone in Novrin " +
         "Parent (it says Waiting to be set up) and type the new code below."
 
+/** How a pull-down "check now" ended. */
+enum class CheckResult { UP_TO_DATE, OFFLINE }
+
+/** Up to date when a sync with the server ended OK ([Status.syncedAt]) at or after the pull started; offline otherwise. */
+fun checkResult(startedAt: Long, syncedAt: Long): CheckResult =
+    if (syncedAt > 0L && syncedAt >= startedAt) CheckResult.UP_TO_DATE else CheckResult.OFFLINE
+
+fun checkResultLine(r: CheckResult): String = when (r) {
+    CheckResult.UP_TO_DATE -> "Up to date"
+    CheckResult.OFFLINE -> "No internet — try again"
+}
+
+/** Pull-down checks for new commands once the phone is linked, or while a QR setup code waits; never after a release. */
+fun canCheckNow(s: Status): Boolean =
+    !s.released && (s.enrolment == EnrolmentState.ENROLLED || enrolWaitingLine(s) != null)
+
+/** "Last checked 14:05 · Up to date": when the phone last reached the server, then how a pull just ended; null if neither. */
+fun checkLine(s: Status, result: CheckResult?, zone: ZoneId = ZoneId.systemDefault()): String? {
+    if (s.released) return null
+    return listOfNotNull(lastCheckedLine(s, zone), result?.let(::checkResultLine)).joinToString(" · ").ifEmpty { null }
+}
+
+private const val CHECK_RESULT_SHOWN_MS = 10_000L
+
+/** "Last checked 14:05" (local time) for a linked phone; null before it is linked. */
+private fun lastCheckedLine(s: Status, zone: ZoneId): String? {
+    if (s.enrolment != EnrolmentState.ENROLLED) return null
+    if (s.syncedAt <= 0L) return "Not checked yet"
+    return "Last checked " + DateTimeFormatter.ofPattern("HH:mm").format(Instant.ofEpochMilli(s.syncedAt).atZone(zone))
+}
+
 /** Keeps only the digits 0-9 of what was typed or pasted, at most the 8 a setup code has. */
 fun cleanSetupCode(raw: String): String = raw.filter { it in '0'..'9' }.take(SETUP_CODE_LENGTH)
 
@@ -178,9 +212,8 @@ fun updateResult(outcome: Updater.Outcome): SetupResult = when (outcome) {
         "A new version was found and is installing now; Novrin Kids restarts by itself in a minute.",
         ok = true,
     )
-    Updater.Outcome.METERED -> SetupResult("Connect to Wi-Fi and try again. Updates never use mobile data.", ok = false)
     Updater.Outcome.OFFLINE -> SetupResult(
-        "Could not reach the update server. Check the Wi-Fi works, then try again later.",
+        "Could not reach the update server. Check the internet connection, then try again later.",
         ok = false,
     )
     Updater.Outcome.NO_RELEASE -> SetupResult(
@@ -209,34 +242,67 @@ fun StatusScreen(
     enrol: suspend (String) -> SetupResult,
     uninstall: () -> Unit,
     askInstall: suspend (String, String) -> AskResult,
+    checkNow: suspend () -> CheckResult = { CheckResult.OFFLINE },
     checkUpdate: suspend () -> SetupResult,
     openSetup: () -> Unit = {},
 ) {
+    val scope = rememberCoroutineScope()
+    var checking by remember { mutableStateOf(false) }
+    var checked by remember { mutableStateOf<CheckResult?>(null) }
+    // The result of a pull is brief: afterwards only "Last checked" stays.
+    LaunchedEffect(checked) {
+        if (checked != null) {
+            delay(CHECK_RESULT_SHOWN_MS)
+            checked = null
+        }
+    }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(
-            Modifier
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Header()
-            MoodCard(moodOf(s))
-            if (!s.released) scheduleLine(s)?.let { Text(it, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth()) }
-            if (s.released) {
-                // Nothing else applies any more: the only thing left to do is uninstall.
-                Button(onClick = uninstall, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                    Text("Uninstall Novrin Kids")
+        // Pull down: fetch the parent's commands now instead of waiting for the next scheduled sync.
+        PullToRefreshBox(
+            isRefreshing = checking,
+            onRefresh = {
+                if (!checking) {
+                    checking = true
+                    scope.launch {
+                        try {
+                            checked = checkNow()
+                        } finally {
+                            checking = false
+                        }
+                    }
                 }
-            } else {
-                if (s.offerPhoneSetup) PhoneSetupCard(s.deviceOwner, openSetup)
-                // Shown only until the phone is enrolled (DEVICE_SYNC.md section 1).
-                enrolWaitingLine(s)?.let { Text(it, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth()) }
-                if (s.enrolment == EnrolmentState.NOT_ENROLLED) SetupCodeEntry(enrol)
-                AskInstallCard(s.enrolment == EnrolmentState.ENROLLED, askInstall)
-                ProtectedCard(s)
-                GrownUpsCard(s)
-                UpdateCard(checkUpdate)
+            },
+            enabled = canCheckNow(s),
+            modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
+        ) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Header()
+                MoodCard(moodOf(s))
+                if (!s.released) scheduleLine(s)?.let { Text(it, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth()) }
+                checkLine(s, checked)?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth())
+                }
+                if (s.released) {
+                    // Nothing else applies any more: the only thing left to do is uninstall.
+                    Button(onClick = uninstall, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                        Text("Uninstall Novrin Kids")
+                    }
+                } else {
+                    if (s.offerPhoneSetup) PhoneSetupCard(s.deviceOwner, openSetup)
+                    // Shown only until the phone is enrolled (DEVICE_SYNC.md section 1).
+                    enrolWaitingLine(s)?.let { Text(it, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth()) }
+                    if (s.enrolment == EnrolmentState.NOT_ENROLLED) SetupCodeEntry(enrol)
+                    AskInstallCard(s.enrolment == EnrolmentState.ENROLLED, askInstall)
+                    ProtectedCard(s)
+                    GrownUpsCard(s)
+                    UpdateCard(checkUpdate)
+                }
             }
         }
     }
@@ -622,7 +688,7 @@ private fun GrownUpsCard(s: Status) {
     if (showLicences) LicencesDialog { showLicences = false }
 }
 
-/** The installed version and "Check for updates": runs the update check now, on any Wi-Fi, never mobile data. */
+/** The installed version and "Check for updates": runs the update check now, on any network (as the hourly job). */
 @Composable
 private fun UpdateCard(checkUpdate: suspend () -> SetupResult) {
     var result by remember { mutableStateOf<SetupResult?>(null) }

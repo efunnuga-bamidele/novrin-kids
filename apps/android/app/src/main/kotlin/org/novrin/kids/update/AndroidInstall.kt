@@ -111,7 +111,7 @@ class InstallResultReceiver : BroadcastReceiver() {
         when (status) {
             PackageInstaller.STATUS_SUCCESS -> Log.i(TAG, "update installed: ${intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME)}")
             // Only a Device Owner installs, so this should not happen. The child is never shown the prompt: the
-            // session is dropped and the next daily check tries again.
+            // session is dropped and the next hourly check tries again.
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 Log.w(TAG, "update needs user action; abandoned: $message")
                 val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)

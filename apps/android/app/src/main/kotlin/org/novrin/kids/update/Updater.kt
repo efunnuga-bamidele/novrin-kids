@@ -33,7 +33,7 @@ fun interface ApkInstaller {
  * only logged: [run] reports Novrin Kids' outcome. Once installed, policy.NovrinStudyTrust decides its protection; the
  * install status receiver re-applies the protections, which runs that check. A Study not signed by Novrin is never
  * replaced, and a Study versionCode tried [StudyInstallFailures.MAX] times without being installed is skipped until the
- * release's versionCode changes: no daily download, and no daily lift of the install restriction.
+ * release's versionCode changes: no download, and no lift of the install restriction, on every check.
  */
 class Updater(
     private val http: HttpClient,
@@ -42,8 +42,6 @@ class Updater(
     private val installedVersionName: String,
     private val cacheDir: File,
     private val isDeviceOwner: () -> Boolean,
-    /** Whether this run may use the network now (UpdateCheck.kt networkAllowed): never mobile data. */
-    private val networkAllowed: () -> Boolean,
     private val restriction: InstallRestriction,
     /** Installs Novrin Study's APK (its own package name on the session). */
     private val studyInstaller: ApkInstaller,
@@ -54,7 +52,7 @@ class Updater(
     /** Holds [Settings.studyInstallFailures]. */
     private val settings: Settings,
 ) {
-    enum class Outcome { NOT_DEVICE_OWNER, METERED, BUSY, OFFLINE, NO_RELEASE, UP_TO_DATE, SKIPPED, NO_CHECKSUM, CHECKSUM_MISMATCH, INSTALL_FAILED, INSTALL_COMMITTED }
+    enum class Outcome { NOT_DEVICE_OWNER, BUSY, OFFLINE, NO_RELEASE, UP_TO_DATE, SKIPPED, NO_CHECKSUM, CHECKSUM_MISMATCH, INSTALL_FAILED, INSTALL_COMMITTED }
 
     fun run(log: (String) -> Unit = {}): Outcome {
         if (!isDeviceOwner()) return Outcome.NOT_DEVICE_OWNER
@@ -74,8 +72,6 @@ class Updater(
         val apk = File(cacheDir, APK_FILE)
         apk.delete()
         File(cacheDir, STUDY_APK_FILE).delete()
-        // Never on mobile data: WorkManager's UNMETERED constraint can be met when the job starts and lost later.
-        if (!networkAllowed()) return Outcome.METERED
         val response = try {
             http.send(HttpRequest("GET", LATEST_URL, HEADERS))
         } catch (e: IOException) {
@@ -143,7 +139,6 @@ class Updater(
         }
         val expected = sums.takeIf { it.code == 200 }?.let { sha256For(it.body, apkName) } ?: return Outcome.NO_CHECKSUM
 
-        if (!networkAllowed()) return Outcome.METERED
         cacheDir.mkdirs()
         try {
             try {
@@ -179,7 +174,7 @@ class Updater(
         const val STUDY_APK_FILE = "study.apk"
         private val HEADERS = mapOf("User-Agent" to USER_AGENT, "Accept" to "application/vnd.github+json")
 
-        /** One update at a time per process: the daily job and the after-boot job can start together. Guards the two below. */
+        /** One update at a time per process: the hourly job and the one-off check can start together. Guards the two below. */
         private val lock = Any()
         private var running = false
 

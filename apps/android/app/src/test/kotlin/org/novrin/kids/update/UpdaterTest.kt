@@ -35,7 +35,6 @@ class UpdaterTest {
     private var studyServed = "signed study apk bytes".toByteArray()
     private val installed = mutableListOf<ByteArray>()
     private var deviceOwner = true
-    private var unmetered = true
     private var installerAction: () -> Unit = {}
     private var downloaderAction: () -> Unit = {}
     private val log = mutableListOf<String>()
@@ -66,7 +65,6 @@ class UpdaterTest {
         installedVersionName = version,
         cacheDir = File(dir, "cache"),
         isDeviceOwner = { deviceOwner },
-        networkAllowed = { unmetered },
         restriction = restriction,
         studyInstaller = { apk -> studyInstallerAction(); studyInstalled += apk.readBytes() },
         installedStudyVersionCode = { studyVersionCode },
@@ -149,14 +147,6 @@ class UpdaterTest {
     }
 
     @Test
-    fun `never downloads on a metered network`() {
-        unmetered = false
-        assertEquals(Updater.Outcome.METERED, updater().run())
-        assertTrue(http.requests.isEmpty())
-        assertTrue(downloads.isEmpty())
-    }
-
-    @Test
     fun `network failures and missing releases install nothing`() {
         http.offline = true
         assertEquals(Updater.Outcome.OFFLINE, updater().run())
@@ -199,15 +189,6 @@ class UpdaterTest {
         leftover.writeBytes(apkBytes)
         assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
         assertFalse(leftover.exists())
-    }
-
-    @Test
-    fun `losing Wi-Fi after the checksum fetch stops before the download`() {
-        val dropsWifi = HttpClient { request -> http.send(request).also { if (request.url == sumsUrl) unmetered = false } }
-        assertEquals(Updater.Outcome.METERED, updater(client = dropsWifi).run())
-        assertEquals(listOf(Updater.LATEST_URL, sumsUrl), http.requests.map { it.url })
-        assertTrue(downloads.isEmpty())
-        assertTrue(installed.isEmpty())
     }
 
     @Test
@@ -421,17 +402,6 @@ class UpdaterTest {
         served = "tampered apk bytes".toByteArray()
         assertEquals(Updater.Outcome.CHECKSUM_MISMATCH, updater("0.1.1").run())
         assertEquals(listOf(apkUrl), downloads)
-        assertTrue(studyInstalled.isEmpty())
-    }
-
-    @Test
-    fun `never fetches Novrin Study on a metered network`() {
-        latestWithStudy()
-        studyVersionCode = null
-        unmetered = false
-        assertEquals(Updater.Outcome.METERED, updater("0.1.2").run())
-        assertTrue(http.requests.isEmpty())
-        assertTrue(downloads.isEmpty())
         assertTrue(studyInstalled.isEmpty())
     }
 

@@ -7,6 +7,7 @@ import org.novrin.kids.store.EnrolmentState
 import org.novrin.kids.sync.Enroller
 import org.novrin.kids.update.Updater
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -138,7 +139,48 @@ class StatusScreenLogicTest {
     fun `every update check outcome has its own plain words`() {
         assertTrue(updateResult(Updater.Outcome.UP_TO_DATE).ok)
         assertTrue(updateResult(Updater.Outcome.INSTALL_COMMITTED).ok)
-        assertEquals("Connect to Wi-Fi and try again. Updates never use mobile data.", updateResult(Updater.Outcome.METERED).message)
+        assertEquals("Could not reach the update server. Check the internet connection, then try again later.", updateResult(Updater.Outcome.OFFLINE).message)
         assertTrue(Updater.Outcome.entries.filter { it != Updater.Outcome.UP_TO_DATE && it != Updater.Outcome.INSTALL_COMMITTED }.none { updateResult(it).ok })
+    }
+
+    @Test
+    fun `the check line shows when the phone last reached the server, in local time`() {
+        val at = Instant.parse("2027-03-10T14:05:00Z").toEpochMilli()
+        assertEquals("Last checked 14:05", checkLine(allGood.copy(syncedAt = at), null, ZoneOffset.UTC))
+        assertEquals("Last checked 15:05", checkLine(allGood.copy(syncedAt = at), null, ZoneOffset.ofHours(1)))
+        assertEquals("Not checked yet", checkLine(allGood, null, ZoneOffset.UTC))
+    }
+
+    @Test
+    fun `after a pull the check line adds how it ended`() {
+        val at = Instant.parse("2027-03-10T14:05:00Z").toEpochMilli()
+        assertEquals("Last checked 14:05 · Up to date", checkLine(allGood.copy(syncedAt = at), CheckResult.UP_TO_DATE, ZoneOffset.UTC))
+        assertEquals("Last checked 14:05 · No internet — try again", checkLine(allGood.copy(syncedAt = at), CheckResult.OFFLINE, ZoneOffset.UTC))
+    }
+
+    @Test
+    fun `no check line before the phone is linked or after a release, except a pull's result while a setup code waits`() {
+        val notLinked = allGood.copy(enrolment = EnrolmentState.NOT_ENROLLED)
+        assertNull(checkLine(notLinked, null, ZoneOffset.UTC))
+        assertEquals("No internet — try again", checkLine(notLinked.copy(enrolCodeWaiting = true), CheckResult.OFFLINE, ZoneOffset.UTC))
+        assertNull(checkLine(allGood.copy(released = true, syncedAt = 1L), CheckResult.OFFLINE, ZoneOffset.UTC))
+    }
+
+    @Test
+    fun `a pull is up to date only when a sync ended OK after it started`() {
+        assertEquals(CheckResult.UP_TO_DATE, checkResult(startedAt = 1_000L, syncedAt = 1_000L))
+        assertEquals(CheckResult.UP_TO_DATE, checkResult(startedAt = 1_000L, syncedAt = 5_000L))
+        // An older success (or none) means this pull did not reach the server.
+        assertEquals(CheckResult.OFFLINE, checkResult(startedAt = 1_000L, syncedAt = 999L))
+        assertEquals(CheckResult.OFFLINE, checkResult(startedAt = 1_000L, syncedAt = 0L))
+    }
+
+    @Test
+    fun `pull-down is offered once linked or while a setup code waits, never after a release`() {
+        assertTrue(canCheckNow(allGood))
+        assertTrue(canCheckNow(allGood.copy(enrolment = EnrolmentState.NOT_ENROLLED, enrolCodeWaiting = true)))
+        assertFalse(canCheckNow(allGood.copy(enrolment = EnrolmentState.NOT_ENROLLED)))
+        assertFalse(canCheckNow(allGood.copy(enrolment = EnrolmentState.STORE_UNREADABLE)))
+        assertFalse(canCheckNow(allGood.copy(released = true)))
     }
 }

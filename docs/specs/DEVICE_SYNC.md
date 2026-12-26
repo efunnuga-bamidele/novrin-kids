@@ -82,7 +82,8 @@ Where the code comes from:
 ## 3. Sync cycle
 
 A device syncs when online: every **60 s on Wi-Fi**, every **15 min on mobile data** (data is scarce), and at once
-after boot, after enrolment and after an `apply_rules` command. Each cycle, in this order:
+after boot, after enrolment and after an `apply_rules` command. There is no push: on Android, pulling down the Novrin
+Kids status screen runs one sync now (joining one already running, never cancelling it). Each cycle, in this order:
 
 1. **Heartbeat:** `POST /rest/v1/rpc/device_heartbeat` `{"p_battery": 0-100 | null, "p_push_token": null, "p_protected": true | false | null}`.
    `p_protected` (optional) is true when the device's protections are really on: on Android, Device Owner with

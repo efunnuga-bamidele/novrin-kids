@@ -29,6 +29,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.novrin.kids.policy.PhoneSchedule
 import org.novrin.kids.policy.ScheduleStatus
 import org.novrin.kids.policy.Protection
@@ -72,6 +73,8 @@ data class Status(
     val schedule: ScheduleStatus? = null,
     /** A setup code from the QR setup waits to be redeemed by the sync job ([Settings.pendingEnrolCode]). */
     val enrolCodeWaiting: Boolean = false,
+    /** When a sync with the server last ended OK ([Settings.syncedAt]); 0 when never. */
+    val syncedAt: Long = 0L,
 )
 
 /** The checklist is offered until Novrin is Device Owner, and after that only while accounts wait to be signed back in. */
@@ -85,6 +88,8 @@ class MainActivity : ComponentActivity() {
         /** A child pressing "Check for updates" again and again must not use up GitHub's hourly limit for the home. */
         const val MANUAL_CHECK_COOLDOWN_MS = 2 * 60 * 1000L
         @Volatile var lastManualCheckAt = 0L
+        /** A pull-down check stops its spinner after this long; the sync itself goes on when there is a network. */
+        const val CHECK_TIMEOUT_MS = 30_000L
     }
 
     private var status by mutableStateOf<Status?>(null)
@@ -108,7 +113,7 @@ class MainActivity : ComponentActivity() {
                 if (showSetup) {
                     SetupScreen(setupActions(), resumes)
                 } else {
-                    status?.let { StatusScreen(it, ::enrol, ::uninstall, ::askInstall, ::checkUpdate) { showSetup = true } }
+                    status?.let { StatusScreen(it, ::enrol, ::uninstall, ::askInstall, ::checkNow, ::checkUpdate) { showSetup = true } }
                 }
             }
         }
@@ -128,20 +133,37 @@ class MainActivity : ComponentActivity() {
         return result
     }
 
-    /** "Check for updates": one update check now, off the main thread, on any Wi-Fi (never mobile data). */
+    /** "Check for updates": one update check now, off the main thread, on any network (as the hourly job). */
     private suspend fun checkUpdate(): SetupResult = try {
         val now = System.currentTimeMillis()
         if (now - lastManualCheckAt in 0 until MANUAL_CHECK_COOLDOWN_MS) {
             SetupResult("Checked a moment ago. Try again in a couple of minutes.", ok = false)
         } else {
             lastManualCheckAt = now
-            updateResult(withContext(Dispatchers.IO) { UpdateWorker.check(this@MainActivity, null, manual = true) })
+            updateResult(withContext(Dispatchers.IO) { UpdateWorker.check(this@MainActivity) })
         }
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {   // IOException too: reading the downloaded file can fail, and nothing above us catches it
         Log.w(TAG, "update check failed", e)
         SetupResult("Could not check for updates. Try again later.", ok = false)
+    }
+
+    /**
+     * Pull-down "check now": one sync through WorkManager (joined if one is already running), then the screen is refreshed.
+     * An app-update check starts too ([SyncWorker.checkNow]); the spinner does not wait for it.
+     */
+    private suspend fun checkNow(): CheckResult {
+        val startedAt = System.currentTimeMillis()
+        try {
+            withTimeoutOrNull(CHECK_TIMEOUT_MS) { SyncWorker.checkNow(this@MainActivity) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "check now failed", e)
+        }
+        refresh()
+        return checkResult(startedAt, status?.syncedAt ?: 0L)
     }
 
     /** "Enter setup code": redeems the code off the main thread, then refreshes the screen and syncs. */
@@ -300,6 +322,7 @@ class MainActivity : ComponentActivity() {
                 setupModeUntil = settings.setupModeUntil,
                 released = settings.released,
                 enrolCodeWaiting = settings.pendingEnrolCode != null,
+                syncedAt = settings.syncedAt,
                 offerPhoneSetup = offerPhoneSetup(
                     base.deviceOwner, settings.released, StoreSetupNotes(KeystoreStore(this)).savedAccounts != null,
                 ),

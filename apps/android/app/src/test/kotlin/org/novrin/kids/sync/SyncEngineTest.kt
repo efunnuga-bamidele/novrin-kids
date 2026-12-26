@@ -219,6 +219,17 @@ class SyncEngineTest {
     }
 
     @Test
+    fun `only a cycle that reached the server records when it last synced`() {
+        http.offline = true
+        assertEquals(SyncEngine.Outcome.OFFLINE, engine.cycle())
+        assertEquals(0L, settings.syncedAt)
+
+        http.offline = false
+        assertEquals(SyncEngine.Outcome.OK, engine.cycle())
+        assertEquals(now, settings.syncedAt)
+    }
+
+    @Test
     fun `an empty or unusable parent number list keeps the local one and flags it`() {
         settings.parentNumbers = setOf("+2348031234567")
         http.on("GET", "/rest/v1/parent_number", 200, "[]")

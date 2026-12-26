@@ -9,8 +9,8 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * The parts of the in-app update that need no Android: reading GitHub's latest-release JSON, comparing versions,
- * and checking the downloaded APK against SHA256SUMS-android.txt. [Updater] does the network, dialog and install.
+ * The parts of the in-app update that need no Android: when to check, what a check from Settings says, reading
+ * GitHub's latest-release JSON, comparing versions, and checking the downloaded APK against SHA256SUMS-android.txt. [Updater] does the network, dialog and install.
  */
 
 /** Name of the checksum file the release workflow attaches to every Android release. */
@@ -40,6 +40,39 @@ fun isNewer(tag: String, current: String): Boolean {
     val t = Version.parse(tag) ?: return false
     val c = Version.parse(current) ?: return false
     return t > c
+}
+
+/**
+ * Least time between two automatic update checks. GitHub allows 60 unauthenticated API requests an hour from one
+ * address; this keeps the app far below that however often it is opened.
+ */
+const val AUTO_CHECK_INTERVAL_MS = 10L * 60 * 1000
+
+/** True if an automatic check is due: none in the last [AUTO_CHECK_INTERVAL_MS], or the clock has gone back. */
+fun autoCheckDue(nowMillis: Long, lastCheckMillis: Long): Boolean =
+    nowMillis - lastCheckMillis !in 0 until AUTO_CHECK_INTERVAL_MS
+
+/** Where a check for updates started from Settings has got to. */
+sealed interface UpdateCheck {
+    data object Idle : UpdateCheck
+    data object Checking : UpdateCheck
+    data object UpToDate : UpdateCheck
+    data class Available(val tag: String) : UpdateCheck
+    data object NoInternet : UpdateCheck
+    data object Failed : UpdateCheck
+    /** A build that never updates itself (the debug test copy). */
+    data object Off : UpdateCheck
+}
+
+/** What Settings shows for [check]; null when there is nothing to say. [currentVersion] is the installed version. */
+fun updateCheckMessage(check: UpdateCheck, currentVersion: String): String? = when (check) {
+    UpdateCheck.Idle -> null
+    UpdateCheck.Checking -> "Checking…"
+    UpdateCheck.UpToDate -> "You have the latest version (v${currentVersion.removePrefix("v")})"
+    is UpdateCheck.Available -> "Update ${check.tag} available"
+    UpdateCheck.NoInternet -> "Couldn't check — no internet"
+    UpdateCheck.Failed -> "Couldn't check — try again later"
+    UpdateCheck.Off -> "This test copy does not update itself."
 }
 
 /** A release that can update this app: its tag and the download URLs of the APK and the checksum file. */
@@ -106,27 +139,3 @@ fun verifyChecksum(file: File, fileName: String, sums: String): Boolean {
     val expected = checksumFor(sums, fileName) ?: return false
     return sha256Hex(file) == expected
 }
-
-/** What one update check found, for "Check for updates" on the More page. */
-enum class CheckResult { LATEST, FOUND, NO_WIFI, UNREACHABLE, NOT_DUE, DISABLED }
-
-/** The words "Check for updates" shows for [result]. */
-fun checkMessage(result: CheckResult): String = when (result) {
-    CheckResult.LATEST -> "You have the latest version"
-    CheckResult.FOUND -> "Update found — tap Update"
-    CheckResult.NO_WIFI -> "Connect to Wi-Fi to check"
-    CheckResult.UNREACHABLE -> "Couldn't reach GitHub, try again later"
-    CheckResult.NOT_DUE -> "Checked recently, try again later"
-    CheckResult.DISABLED -> "This copy of Novrin Parent updates through the app store"
-}
-
-/** Whether to ask GitHub now: a manual check always; the launch check at most once per [intervalMs]. */
-fun checkDue(manual: Boolean, lastCheckMillis: Long, nowMillis: Long, intervalMs: Long): Boolean =
-    manual || (nowMillis - lastCheckMillis) !in 0 until intervalMs
-
-/**
- * Whether a check may use the active network. The launch check: unmetered only. A manual check: any Wi-Fi, metered
- * or not (MiFi routers often are), or another unmetered network. Never mobile data.
- */
-fun networkAllowed(manual: Boolean, internet: Boolean, wifi: Boolean, cellular: Boolean, unmetered: Boolean): Boolean =
-    internet && if (manual) !cellular && (wifi || unmetered) else unmetered
