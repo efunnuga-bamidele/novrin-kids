@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 9,
+  "ord": 1,
+  "topic_title": "Commercial arithmetic II",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Simple interest",
+      "body": "# Simple interest\n\n## Before you start\n\n1. Find 8% of ₦25,000.\n2. A trader bought a bag for ₦6,000 and sold it for ₦7,500. What was her profit?\n\n## Key words\n\nWhen you save money in a bank or borrow money from a cooperative, extra money called **interest** is added.\n\n| Word | Meaning |\n|---|---|\n| Principal (P) | The money saved or borrowed |\n| Rate (R) | The percentage charged each year, for example 5% per annum |\n| Time (T) | How long the money is kept, in **years** |\n| Interest (I) | The extra money paid or earned |\n| Amount (A) | Principal + interest |\n\n**Per annum** means 'each year'.\n\n## The formula\n\nWith **simple interest**, the interest is the same every year. For one year it is R% of P. For T years, multiply by T.\n\n```\nI = P × R × T ÷ 100\nA = P + I\n```\n\n## Example: years\n\nChidi saves ₦40,000 in a bank at 5% per annum simple interest for 3 years. Find the interest and the amount.\n\n- I = 40,000 × 5 × 3 ÷ 100 = 600,000 ÷ 100 = **₦6,000**\n- A = 40,000 + 6,000 = **₦46,000**\n\n## Example: months\n\nTime must be in years. Change months to years by dividing by 12.\n\nAisha borrows ₦60,000 at 10% per annum for 9 months.\n\n- T = 9/12 = 3/4 of a year\n- I = 60,000 × 10 × 3/4 ÷ 100 = 450,000 ÷ 100 = **₦4,500**\n- A = 60,000 + 4,500 = **₦64,500**\n\n## Finding the rate\n\nFind the interest for one year first, then write it as a percentage of the principal.\n\n**Example:** ₦80,000 earns ₦12,000 simple interest in 3 years. Find the rate.\n\n- Interest for 1 year = 12,000 ÷ 3 = ₦4,000\n- Rate = 4,000/80,000 × 100 = **5% per annum**\n\n## Finding the time\n\n**Example:** How long will ₦50,000 take to earn ₦9,000 simple interest at 6% per annum?\n\n- Interest for 1 year = 6% of 50,000 = ₦3,000\n- Time = 9,000 ÷ 3,000 = **3 years**\n\n## Answers to Before you start\n\n1. ₦2,000. 2. ₦1,500."
+    },
+    {
+      "ord": 2,
+      "title": "Discount, commission and VAT",
+      "body": "# Discount, commission and VAT\n\n## Before you start\n\n1. Decrease ₦5,000 by 20%.\n2. Change 7.5% to a decimal.\n\n## Discount\n\nA **discount** is money taken off the marked price of an item. Shops give discounts to sell goods quickly or to reward customers.\n\n```\nprice paid = marked price − discount\n```\n\n**Example:** A pair of shoes is marked ₦18,000. The shop gives a 15% discount. How much does the buyer pay?\n\n- Discount = 15% of 18,000 = ₦2,700\n- Price paid = 18,000 − 2,700 = **₦15,300**\n- Or: 85% of 18,000 = 0.85 × 18,000 = **₦15,300**\n\n**Discount as a percentage:** a bag marked ₦20,000 is sold with ₦2,500 off.\n\nPercentage discount = 2,500/20,000 × 100 = **12.5%**. Always divide by the marked price.\n\n## Commission\n\n**Commission** is money paid to an agent or salesperson for selling goods or services. It is usually a percentage of the value of what they sell.\n\n**Example:** A sales agent for a soap company earns 4% commission. In one month she sells goods worth ₦350,000. Find her commission.\n\nCommission = 4% of 350,000 = 0.04 × 350,000 = **₦14,000**\n\n## VAT\n\n**VAT** (Value Added Tax) is a tax added to the price of many goods and services. The buyer pays it and the seller passes it on to the government. In Nigeria, VAT is charged at **7.5%**.\n\n```\nprice with VAT = price before VAT + VAT\n```\n\n**Example:** A blender costs ₦24,000 before VAT. Find the VAT and the total price.\n\n- VAT = 7.5% of 24,000 = 0.075 × 24,000 = ₦1,800\n- Total = 24,000 + 1,800 = **₦25,800**\n\n**Quick method:** 7.5% = 5% + 2.5%. 5% of 24,000 = 1,200 and 2.5% = 600 (half of 5%). 1,200 + 600 = 1,800.\n\n## Do not mix them up\n\n- A discount **lowers** the price.\n- VAT **raises** the price.\n- Commission is paid **to the seller's agent**, not taken from the buyer's price.\n\n## Answers to Before you start\n\n1. ₦4,000. 2. 0.075."
+    },
+    {
+      "ord": 3,
+      "title": "Bills and receipts",
+      "body": "# Bills and receipts\n\n## Before you start\n\n1. Work out 4 × ₦750.\n2. Find 7.5% of ₦2,000.\n\n## Bills and receipts\n\n- A **bill** tells you how much you **owe** for goods or services, for example an electricity bill, a water bill or a school fees bill.\n- A **receipt** is **proof that you have paid**. Keep receipts in case you need to return goods or check a payment.\n\nA receipt usually shows the seller's name, the date, each item, the quantity, the unit price (price of one), the amount for each item, the total and the amount paid.\n\n## Working out a receipt\n\nFor each line: **amount = quantity × unit price**. Then add the amounts to get the total.\n\n**Example:** Emeka buys school items at a bookshop in Owerri.\n\n| Item | Qty | Unit price (₦) | Amount (₦) |\n|---|---|---|---|\n| Exercise book | 6 | 450 | 2,700 |\n| Biro | 5 | 150 | 750 |\n| Mathematical set | 1 | 2,500 | 2,500 |\n| **Total** | | | **5,950** |\n\nHe pays with ₦10,000. Change = 10,000 − 5,950 = **₦4,050**.\n\n## Electricity bill\n\nAn electricity meter counts **units** of electricity. The units used are found from two readings.\n\n```\nunits used = present reading − previous reading\ncost       = units used × rate per unit\n```\n\n**Example:** The previous meter reading at Mrs Bello's house was 4,520 units. The present reading is 4,770 units. Suppose the rate is ₦60 per unit and VAT of 7.5% is added. (Real rates are different. This rate is only for practice.)\n\n- Units used = 4,770 − 4,520 = 250 units\n- Cost of units = 250 × 60 = ₦15,000\n- VAT = 7.5% of 15,000 = ₦1,125\n- Total bill = 15,000 + 1,125 = **₦16,125**\n\n## Paying part of a bill\n\nIf you pay only part of a bill, the money still owed is called the **balance**.\n\n**Example:** A school fees bill is ₦85,000. A parent pays ₦50,000. Balance = 85,000 − 50,000 = **₦35,000**.\n\n## Check every bill\n\n- Multiply each quantity by its unit price again.\n- Add the amounts again.\n- Check that the change or balance is correct.\n\n## Answers to Before you start\n\n1. ₦3,000. 2. ₦150."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Write 3/20 as a percentage.\n2. A cooker bought for ₦12,000 is sold at a profit of 10%. Find the selling price.\n\n## Example 1: a cooperative loan\n\nMrs Okon borrows ₦250,000 from a cooperative at 8% per annum simple interest for 2 years 6 months.\n\n**(a) Find the interest.**\n\n**Step 1:** T = 2 years 6 months = 2 6/12 = 2.5 years.\n**Step 2:** I = 250,000 × 8 × 2.5 ÷ 100 = 5,000,000 ÷ 100 = **₦50,000**.\n\n**(b) She pays back the amount in 30 equal monthly payments. How much is each payment?**\n\n**Step 1:** A = 250,000 + 50,000 = ₦300,000.\n**Step 2:** 2 years 6 months = 30 months. 300,000 ÷ 30 = **₦10,000** each month.\n\n## Example 2: discount, then VAT\n\nA television is marked ₦160,000. The shop gives a 10% discount, then adds VAT of 7.5% on the price after discount. How much does the buyer pay?\n\n**Step 1:** Discount = 10% of 160,000 = ₦16,000.\n**Step 2:** Price after discount = 160,000 − 16,000 = ₦144,000.\n**Step 3:** VAT = 7.5% of 144,000 = 0.075 × 144,000 = ₦10,800.\n**Step 4:** Price paid = 144,000 + 10,800 = **₦154,800**.\n\n## Example 3: commission\n\nMusa is a sales agent. He earns a basic pay of ₦60,000 a month plus 2% commission on all he sells. In May he sells goods worth ₦1,850,000. Find his total pay for May.\n\n**Step 1:** Commission = 2% of 1,850,000 = 0.02 × 1,850,000 = ₦37,000.\n**Step 2:** Total pay = 60,000 + 37,000 = **₦97,000**.\n\n## Example 4: a receipt\n\nFatima buys these items at a provision shop and pays with ₦20,000. Complete the receipt and find her change.\n\n| Item | Qty | Unit price (₦) | Amount (₦) |\n|---|---|---|---|\n| Tin of milk | 3 | 1,250 | 3,750 |\n| Packet of sugar | 2 | 1,800 | 3,600 |\n| Bag of rice (5 kg) | 1 | 9,500 | 9,500 |\n| **Total** | | | **16,850** |\n\n**Step 1:** Amounts: 3 × 1,250 = 3,750; 2 × 1,800 = 3,600; 1 × 9,500 = 9,500.\n**Step 2:** Total = 3,750 + 3,600 + 9,500 = ₦16,850.\n**Step 3:** Change = 20,000 − 16,850 = **₦3,150**.\n\n**Check:** 16,850 + 3,150 = 20,000. Correct.\n\n## Answers to Before you start\n\n1. 15%. 2. ₦13,200."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In simple interest, the money that is saved or borrowed is called the",
+      "options": [
+        "A rate",
+        "B principal",
+        "C amount",
+        "D interest"
+      ],
+      "answer": "B",
+      "explanation": "The principal (P) is the money saved or borrowed. The amount is principal + interest.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find the simple interest on ₦20,000 at 5% per annum for 1 year.",
+      "options": [
+        "A ₦100",
+        "B ₦10,000",
+        "C ₦1,000",
+        "D ₦21,000"
+      ],
+      "answer": "C",
+      "explanation": "I = 20,000 × 5 × 1 ÷ 100 = ₦1,000. (₦21,000 is the amount, not the interest.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A shirt marked ₦9,000 is sold with a discount of ₦1,500. How much does the buyer pay?",
+      "options": [
+        "A ₦7,500",
+        "B ₦10,500",
+        "C ₦1,500",
+        "D ₦8,500"
+      ],
+      "answer": "A",
+      "explanation": "Price paid = marked price − discount = 9,000 − 1,500 = ₦7,500. A discount lowers the price, so ₦10,500 cannot be right.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "At what rate is VAT charged in Nigeria?",
+      "options": [
+        "A 5%",
+        "B 10%",
+        "C 7.5%",
+        "D 75%"
+      ],
+      "answer": "C",
+      "explanation": "VAT in Nigeria is charged at 7.5% of the price of the goods or service.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find the simple interest on ₦30,000 at 6% per annum for 4 years.",
+      "options": [
+        "A ₦7,200",
+        "B ₦1,800",
+        "C ₦720",
+        "D ₦37,200"
+      ],
+      "answer": "A",
+      "explanation": "I = 30,000 × 6 × 4 ÷ 100 = 720,000 ÷ 100 = ₦7,200. (₦1,800 is the interest for only 1 year.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi saves ₦45,000 at 8% per annum simple interest for 3 years. What amount will she have at the end?",
+      "options": [
+        "A ₦10,800",
+        "B ₦55,800",
+        "C ₦48,600",
+        "D ₦56,000"
+      ],
+      "answer": "B",
+      "explanation": "I = 45,000 × 8 × 3 ÷ 100 = ₦10,800. Amount = 45,000 + 10,800 = ₦55,800. (₦10,800 is only the interest; ₦48,600 is the amount after 1 year.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A handbag marked ₦12,000 is sold at a discount of 15%. What is the price paid?",
+      "options": [
+        "A ₦1,800",
+        "B ₦13,800",
+        "C ₦11,985",
+        "D ₦10,200"
+      ],
+      "answer": "D",
+      "explanation": "Discount = 15% of 12,000 = ₦1,800. Price paid = 12,000 − 1,800 = ₦10,200. (₦13,800 adds the discount instead of taking it off.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An agent earns 5% commission on her sales. She sells goods worth ₦240,000. What is her commission?",
+      "options": [
+        "A ₦1,200",
+        "B ₦48,000",
+        "C ₦120,000",
+        "D ₦12,000"
+      ],
+      "answer": "D",
+      "explanation": "Commission = 5% of 240,000 = 0.05 × 240,000 = ₦12,000. (₦48,000 is 240,000 ÷ 5, which is 20%, not 5%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An electric iron costs ₦18,000 before VAT. VAT of 7.5% is added. What is the total price?",
+      "options": [
+        "A ₦19,350",
+        "B ₦1,350",
+        "C ₦18,075",
+        "D ₦16,650"
+      ],
+      "answer": "A",
+      "explanation": "VAT = 7.5% of 18,000 = 0.075 × 18,000 = ₦1,350. Total = 18,000 + 1,350 = ₦19,350. (₦16,650 subtracts the VAT, but VAT raises the price.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A meter reading was 2,345 units last month and 2,525 units this month. Electricity costs ₦70 per unit. Find the cost of the units used.",
+      "options": [
+        "A ₦176,750",
+        "B ₦1,260",
+        "C ₦12,600",
+        "D ₦11,900"
+      ],
+      "answer": "C",
+      "explanation": "Units used = 2,525 − 2,345 = 180 units. Cost = 180 × 70 = ₦12,600. (₦176,750 wrongly multiplies the whole reading 2,525 by 70.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find the simple interest on ₦60,000 at 12% per annum for 8 months.",
+      "options": [
+        "A ₦57,600",
+        "B ₦4,800",
+        "C ₦7,200",
+        "D ₦64,800"
+      ],
+      "answer": "B",
+      "explanation": "Time must be in years: T = 8/12 = 2/3 of a year. I = 60,000 × 12 × 2/3 ÷ 100 = 480,000 ÷ 100 = ₦4,800. (₦57,600 wrongly uses T = 8 years; ₦7,200 is the interest for a whole year.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "₦75,000 earns ₦18,000 simple interest in 4 years. What is the rate per annum?",
+      "options": [
+        "A 24%",
+        "B 4.5%",
+        "C 1.5%",
+        "D 6%"
+      ],
+      "answer": "D",
+      "explanation": "Interest for 1 year = 18,000 ÷ 4 = ₦4,500. Rate = 4,500/75,000 × 100 = 6% per annum. (24% is the interest for all 4 years as a percentage; it must be divided by 4.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Ngozi borrows ₦120,000 from a cooperative at 9% per annum simple interest for 2 years.\n\n(a) Find the interest.\n(b) Find the total amount she must pay back.\n(c) She pays it back in 24 equal monthly payments. How much is each payment?",
+      "answer": "(a) ₦21,600\n(b) ₦141,600\n(c) ₦5,900",
+      "explanation": "(a) I = 120,000 × 9 × 2 ÷ 100 = 2,160,000 ÷ 100 = ₦21,600.\n\n(b) A = 120,000 + 21,600 = ₦141,600.\n\n(c) 141,600 ÷ 24 = ₦5,900. Check: 5,900 × 24 = 141,600.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A shop gives a 20% discount on a gas cooker marked ₦90,000. It then adds VAT of 7.5% on the price after discount.\n\n(a) Find the price after discount.\n(b) Find the VAT.\n(c) Find the price the buyer pays.",
+      "answer": "(a) ₦72,000\n(b) ₦5,400\n(c) ₦77,400",
+      "explanation": "(a) Discount = 20% of 90,000 = ₦18,000. Price after discount = 90,000 − 18,000 = ₦72,000.\n\n(b) VAT = 7.5% of 72,000 = 0.075 × 72,000 = ₦5,400.\n\n(c) Price paid = 72,000 + 5,400 = ₦77,400.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Yusuf buys these items at a market in Kaduna:\n\n- 2 bags of rice (5 kg) at ₦8,500 each\n- 3 bottles of groundnut oil at ₦2,400 each\n- 6 tins of tomato paste at ₦450 each\n\n(a) Find the amount for each item and the total.\n(b) He pays with ₦30,000. How much change does he get?",
+      "answer": "(a) Rice ₦17,000; oil ₦7,200; tomato paste ₦2,700; total ₦26,900\n(b) ₦3,100",
+      "explanation": "(a) Amount = quantity × unit price.\nRice: 2 × 8,500 = ₦17,000.\nOil: 3 × 2,400 = ₦7,200.\nTomato paste: 6 × 450 = ₦2,700.\nTotal = 17,000 + 7,200 + 2,700 = ₦26,900.\n\n(b) Change = 30,000 − 26,900 = ₦3,100. Check: 26,900 + 3,100 = 30,000.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "In simple interest, the principal plus the interest is called the",
+      "options": [
+        "A amount",
+        "B rate",
+        "C discount",
+        "D commission"
+      ],
+      "answer": "A",
+      "explanation": "Amount = principal + interest.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find the simple interest on ₦65,000 at 4% per annum for 1 year.",
+      "options": [
+        "A ₦260",
+        "B ₦26,000",
+        "C ₦67,600",
+        "D ₦2,600"
+      ],
+      "answer": "D",
+      "explanation": "I = 65,000 × 4 × 1 ÷ 100 = ₦2,600. (₦67,600 is the amount, not the interest.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A receipt is",
+      "options": [
+        "A a list of goods you plan to buy",
+        "B proof that payment has been made",
+        "C money paid to a sales agent",
+        "D a tax added to the price of goods"
+      ],
+      "answer": "B",
+      "explanation": "A receipt is proof that you have paid. Money paid to a sales agent is commission, and a tax added to the price is VAT.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find the simple interest on ₦70,000 at 7% per annum for 3 years.",
+      "options": [
+        "A ₦4,900",
+        "B ₦84,700",
+        "C ₦14,700",
+        "D ₦1,470"
+      ],
+      "answer": "C",
+      "explanation": "I = 70,000 × 7 × 3 ÷ 100 = 1,470,000 ÷ 100 = ₦14,700. (₦4,900 is the interest for 1 year; ₦84,700 is the amount.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A pair of sandals marked ₦7,500 is sold at a discount of 20%. How much does the buyer pay?",
+      "options": [
+        "A ₦1,500",
+        "B ₦6,000",
+        "C ₦9,000",
+        "D ₦7,480"
+      ],
+      "answer": "B",
+      "explanation": "Discount = 20% of 7,500 = ₦1,500. Price paid = 7,500 − 1,500 = ₦6,000. (₦7,480 takes off ₦20 instead of 20%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A salesman earns 3% commission. He sells goods worth ₦900,000. Find his commission.",
+      "options": [
+        "A ₦27,000",
+        "B ₦2,700",
+        "C ₦270,000",
+        "D ₦30,000"
+      ],
+      "answer": "A",
+      "explanation": "Commission = 3% of 900,000 = 0.03 × 900,000 = ₦27,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A school bag costs ₦16,000 before VAT. Find the VAT at 7.5%.",
+      "options": [
+        "A ₦17,200",
+        "B ₦120",
+        "C ₦1,600",
+        "D ₦1,200"
+      ],
+      "answer": "D",
+      "explanation": "VAT = 7.5% of 16,000 = 0.075 × 16,000 = ₦1,200. (₦17,200 is the price with VAT, and ₦1,600 is 10%, not 7.5%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "At a restaurant, a family's bill is 4 plates of rice at ₦2,200 each and 4 bottles of water at ₦350 each. What is the total bill?",
+      "options": [
+        "A ₦10,200",
+        "B ₦2,550",
+        "C ₦9,150",
+        "D ₦11,200"
+      ],
+      "answer": "A",
+      "explanation": "Rice: 4 × 2,200 = ₦8,800. Water: 4 × 350 = ₦1,400. Total = 8,800 + 1,400 = ₦10,200. (₦9,150 counts only one bottle of water; ₦2,550 is one plate and one bottle.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find the simple interest on ₦36,000 at 10% per annum for 5 months.",
+      "options": [
+        "A ₦18,000",
+        "B ₦3,600",
+        "C ₦37,500",
+        "D ₦1,500"
+      ],
+      "answer": "D",
+      "explanation": "T = 5/12 of a year. I = 36,000 × 10 × 5/12 ÷ 100 = 150,000 ÷ 100 = ₦1,500. (₦18,000 wrongly uses T = 5 years; ₦3,600 is the interest for a whole year.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "How long will it take ₦25,000 to earn ₦6,000 simple interest at 8% per annum?",
+      "options": [
+        "A 2 years",
+        "B 4 years",
+        "C 3 years",
+        "D 8 years"
+      ],
+      "answer": "C",
+      "explanation": "Interest for 1 year = 8% of 25,000 = ₦2,000. Time = 6,000 ÷ 2,000 = 3 years. Check: 25,000 × 8 × 3 ÷ 100 = 6,000.",
+      "difficulty": 3
+    }
+  ]
+}

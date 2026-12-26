@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 8,
+  "ord": 1,
+  "topic_title": "Commercial arithmetic I",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Cost price, selling price, profit and loss",
+      "body": "# Cost price, selling price, profit and loss\n\n## Before you start\n\n1. Find 20% of ₦3,500.\n2. Work out ₦45,000 − ₦38,750.\n\n## Key words\n\n| Word | Meaning |\n|---|---|\n| Cost price (CP) | What it costs a trader to get the goods ready to sell |\n| Selling price (SP) | The price the trader sells the goods for |\n| Profit | Money gained when SP is more than CP |\n| Loss | Money lost when SP is less than CP |\n\nThe cost price includes **all** the money spent to get the goods ready to sell, such as transport and repairs.\n\n## Formulas\n\n```\nProfit = SP − CP   (when SP is more than CP)\nLoss   = CP − SP   (when CP is more than SP)\n```\n\nIf SP = CP, there is no profit and no loss.\n\n## Example: profit\n\nBisi buys a basket of oranges for ₦9,500 and pays ₦500 for a keke to bring it to her shop. She sells all the oranges for ₦12,800.\n\n- CP = 9,500 + 500 = ₦10,000\n- SP = ₦12,800\n- SP is more than CP, so it is a profit.\n- Profit = 12,800 − 10,000 = **₦2,800**\n\n## Example: loss\n\nYusuf buys a used phone for ₦38,000. He sells it for ₦33,500.\n\n- CP is more than SP, so it is a loss.\n- Loss = 38,000 − 33,500 = **₦4,500**\n\n## Buying in bulk, selling one by one\n\nTraders often buy many items together and sell them one at a time.\n\n**Example:** A shopkeeper in Aba buys a carton of 24 tins of tomato paste for ₦7,200. She sells each tin for ₦350.\n\n- CP of one tin = 7,200 ÷ 24 = ₦300\n- Profit on one tin = 350 − 300 = ₦50\n- Profit on the carton = 50 × 24 = **₦1,200**\n\n**Check:** SP of 24 tins = 350 × 24 = ₦8,400. 8,400 − 7,200 = 1,200. Correct.\n\n## Finding SP or CP\n\nUse the same formulas the other way round.\n\n- SP = CP + profit. A bag bought for ₦6,000 is sold at a profit of ₦1,500. SP = **₦7,500**.\n- SP = CP − loss. A chair bought for ₦15,000 is sold at a loss of ₦2,000. SP = **₦13,000**.\n- CP = SP − profit. A tray sold for ₦4,200 gives a profit of ₦700. CP = **₦3,500**.\n\n## Answers to Before you start\n\n1. ₦700. 2. ₦6,250."
+    },
+    {
+      "ord": 2,
+      "title": "Percentage profit and percentage loss",
+      "body": "# Percentage profit and percentage loss\n\n## Before you start\n\n1. Express 15 as a percentage of 60.\n2. A trader buys a pot for ₦2,000 and sells it for ₦2,600. What is her profit?\n\n## Why use percentages?\n\nA profit of ₦5,000 on a car is very small, but a profit of ₦5,000 on a pencil is huge. A percentage compares the profit or loss with the cost price, so we can see how good or bad a sale was.\n\n## Formulas\n\n```\n% profit = profit ÷ CP × 100\n% loss   = loss ÷ CP × 100\n```\n\n**Always divide by the cost price**, not by the selling price.\n\n## Example: percentage profit\n\nEmeka buys a goat for ₦40,000 and sells it for ₦50,000.\n\n- Profit = 50,000 − 40,000 = ₦10,000\n- % profit = 10,000/40,000 × 100 = **25%**\n\n## Example: percentage loss\n\nIfeoma buys a sewing machine for ₦75,000. She sells it for ₦63,000.\n\n- Loss = 75,000 − 63,000 = ₦12,000\n- % loss = 12,000/75,000 × 100 = 1,200,000 ÷ 75,000 = **16%**\n\n## Common mistake\n\nIn Emeka's sale, 10,000/50,000 × 100 = 20% is **wrong**, because it divides by the selling price. The correct answer is 25%.\n\n## Example: buying in bulk\n\nFatima buys 50 oranges for ₦4,000. She sells them at ₦96 each. Find her percentage profit.\n\n**Method 1: one orange**\n\n- CP of one orange = 4,000 ÷ 50 = ₦80\n- Profit on one orange = 96 − 80 = ₦16\n- % profit = 16/80 × 100 = **20%**\n\n**Method 2: all the oranges**\n\n- SP of 50 oranges = 96 × 50 = ₦4,800\n- Profit = 4,800 − 4,000 = ₦800\n- % profit = 800/4,000 × 100 = **20%**\n\nBoth methods give the same answer.\n\n## Answers to Before you start\n\n1. 25%. 2. ₦600."
+    },
+    {
+      "ord": 3,
+      "title": "Finding the cost price and the selling price",
+      "body": "# Finding the cost price and the selling price\n\n## Before you start\n\n1. Increase ₦6,000 by 10%.\n2. 120% of a number is 360. What is the number?\n\n## Finding SP from CP and a percentage\n\nThe cost price is always **100%**.\n\n- A profit of 15% means SP = 100% + 15% = **115% of CP**.\n- A loss of 10% means SP = 100% − 10% = **90% of CP**.\n\n**Example:** Tunde buys a bag of maize for ₦32,000. He wants to make a profit of 15%. What should he sell it for?\n\n- SP = 115% of 32,000 = 1.15 × 32,000 = **₦36,800**\n- Or: profit = 15% of 32,000 = ₦4,800, so SP = 32,000 + 4,800 = **₦36,800**\n\n**Example:** A trader buys a wall clock for ₦18,000 and sells it at a loss of 10%. Find the selling price.\n\n- SP = 90% of 18,000 = 0.9 × 18,000 = **₦16,200**\n\n## Finding CP from SP and a percentage\n\nThis time you know the selling price. Find what 1% (or 10%) is, then 100%.\n\n**Example:** Aisha sold a handbag for ₦13,800 and made a profit of 15%. Find the cost price.\n\n- SP is 115% of CP, so 115% → ₦13,800\n- 1% → 13,800 ÷ 115 = ₦120\n- 100% → 120 × 100 = **₦12,000**\n\n**Check:** 15% of 12,000 = 1,800. 12,000 + 1,800 = 13,800. Correct.\n\n**Example:** Musa sold a used bicycle for ₦21,000 at a loss of 30%. Find the cost price.\n\n- SP is 100% − 30% = 70% of CP, so 70% → ₦21,000\n- 10% → 21,000 ÷ 7 = ₦3,000\n- 100% → 3,000 × 10 = **₦30,000**\n\n**Check:** 30% of 30,000 = 9,000. 30,000 − 9,000 = 21,000. Correct.\n\n## Common mistake\n\nDo **not** work out the percentage on the selling price. 15% of ₦13,800 is ₦2,070, and 13,800 − 2,070 = ₦11,730, which is wrong. The percentage profit is always worked out on the cost price.\n\n## Prices in naira and kobo\n\nSometimes the answer has kobo. Write the kobo with two digits after the point.\n\n**Example:** A pencil costs a shopkeeper ₦85. She sells it at a profit of 30%. SP = 130% of 85 = 1.3 × 85 = **₦110.50**.\n\n## Answers to Before you start\n\n1. ₦6,600. 2. 300."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Write 0.35 as a percentage.\n2. Find 30% of ₦5,000.\n\n## Example 1: profit with transport cost\n\nA trader in Onitsha Main Market buys 20 bags of cement at ₦9,500 each. She pays ₦10,000 to transport them. She sells each bag for ₦10,800. Find her profit and her percentage profit.\n\n**Step 1:** Cost of the bags = 9,500 × 20 = ₦190,000.\n**Step 2:** CP = 190,000 + 10,000 = ₦200,000.\n**Step 3:** SP = 10,800 × 20 = ₦216,000.\n**Step 4:** Profit = 216,000 − 200,000 = **₦16,000**.\n**Step 5:** % profit = 16,000/200,000 × 100 = **8%**.\n\n## Example 2: loss after repairs\n\nNgozi buys a used laptop for ₦120,000 and spends ₦30,000 repairing it. She sells it for ₦135,000. Find her percentage profit or loss.\n\n**Step 1:** CP = 120,000 + 30,000 = ₦150,000.\n**Step 2:** SP (₦135,000) is less than CP, so it is a loss.\n**Step 3:** Loss = 150,000 − 135,000 = ₦15,000.\n**Step 4:** % loss = 15,000/150,000 × 100 = **10% loss**.\n\nIf you forget the repairs, you would wrongly think she made a profit.\n\n## Example 3: finding the cost price\n\nMr Adamu sells a generator for ₦94,500 and makes a profit of 5%. How much did he buy it for?\n\n**Step 1:** SP = 100% + 5% = 105% of CP, so 105% → ₦94,500.\n**Step 2:** 1% → 94,500 ÷ 105 = ₦900.\n**Step 3:** 100% → 900 × 100 = **₦90,000**.\n\n**Check:** 5% of 90,000 = 4,500. 90,000 + 4,500 = 94,500. Correct.\n\n## Example 4: choosing a selling price\n\nBisi buys 40 loaves of bread for ₦48,000.\n\n**(a) At what price should she sell each loaf to make a 25% profit?**\n\n**Step 1:** CP of one loaf = 48,000 ÷ 40 = ₦1,200.\n**Step 2:** SP = 125% of 1,200 = 1.25 × 1,200 = **₦1,500**.\n\n**(b) 4 loaves go bad. She sells the rest at ₦1,500 each. Find her percentage profit.**\n\n**Step 1:** Loaves sold = 40 − 4 = 36.\n**Step 2:** SP = 36 × 1,500 = ₦54,000.\n**Step 3:** Profit = 54,000 − 48,000 = ₦6,000.\n**Step 4:** % profit = 6,000/48,000 × 100 = **12.5%**.\n\nThe CP is still ₦48,000, because she paid for all 40 loaves.\n\n## Answers to Before you start\n\n1. 35%. 2. ₦1,500."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "The cost price of a bag is ₦5,000 and the selling price is ₦6,200. What is the profit?",
+      "options": [
+        "A ₦1,200",
+        "B ₦11,200",
+        "C ₦1,800",
+        "D ₦800"
+      ],
+      "answer": "A",
+      "explanation": "Profit = SP − CP = 6,200 − 5,000 = ₦1,200. (₦11,200 adds the prices instead of subtracting.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Musa bought a chair for ₦14,000 and sold it for ₦11,500. Find his loss.",
+      "options": [
+        "A ₦3,500",
+        "B ₦2,500",
+        "C ₦25,500",
+        "D ₦2,000"
+      ],
+      "answer": "B",
+      "explanation": "CP is more than SP, so it is a loss. Loss = CP − SP = 14,000 − 11,500 = ₦2,500.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is the correct way to find percentage profit?",
+      "options": [
+        "A profit ÷ selling price × 100",
+        "B selling price ÷ cost price × 100",
+        "C profit ÷ cost price × 100",
+        "D cost price ÷ profit × 100"
+      ],
+      "answer": "C",
+      "explanation": "Percentage profit compares the profit with the cost price: % profit = profit ÷ CP × 100. Dividing by the selling price is a common mistake.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A trader buys a bag of onions for ₦28,000 and pays ₦2,000 to transport it to her shop. What is her cost price?",
+      "options": [
+        "A ₦26,000",
+        "B ₦30,000",
+        "C ₦28,000",
+        "D ₦2,800"
+      ],
+      "answer": "B",
+      "explanation": "The cost price includes all the money spent to get the goods ready to sell, so CP = 28,000 + 2,000 = ₦30,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A goat bought for ₦60,000 is sold for ₦72,000. Find the percentage profit.",
+      "options": [
+        "A 12%",
+        "B 16 2/3%",
+        "C 120%",
+        "D 20%"
+      ],
+      "answer": "D",
+      "explanation": "Profit = 72,000 − 60,000 = ₦12,000. % profit = 12,000/60,000 × 100 = 20%. (16 2/3% comes from dividing by the selling price, which is wrong.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A bicycle bought for ₦50,000 is sold for ₦42,000. Find the percentage loss.",
+      "options": [
+        "A 16%",
+        "B 8%",
+        "C 84%",
+        "D 18%"
+      ],
+      "answer": "A",
+      "explanation": "Loss = 50,000 − 42,000 = ₦8,000. % loss = 8,000/50,000 × 100 = 16%. (84% is the SP as a percentage of the CP, not the loss.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A trader buys a crate of 30 eggs for ₦4,500 and sells each egg for ₦200. What is her profit on the crate?",
+      "options": [
+        "A ₦50",
+        "B ₦4,300",
+        "C ₦1,500",
+        "D ₦6,000"
+      ],
+      "answer": "C",
+      "explanation": "SP of 30 eggs = 200 × 30 = ₦6,000. Profit = 6,000 − 4,500 = ₦1,500. Or: CP of one egg = 4,500 ÷ 30 = ₦150, profit per egg = ₦50, and 50 × 30 = ₦1,500. (₦50 is the profit on only one egg.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima buys a dress for ₦16,000. She wants to make a profit of 25%. What should she sell it for?",
+      "options": [
+        "A ₦16,025",
+        "B ₦4,000",
+        "C ₦12,000",
+        "D ₦20,000"
+      ],
+      "answer": "D",
+      "explanation": "Profit = 25% of 16,000 = ₦4,000. SP = 16,000 + 4,000 = ₦20,000. Or SP = 125% of 16,000 = 1.25 × 16,000 = 20,000. (₦4,000 is only the profit; ₦12,000 is a 25% loss.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A phone bought for ₦80,000 is sold at a loss of 15%. What is the selling price?",
+      "options": [
+        "A ₦12,000",
+        "B ₦68,000",
+        "C ₦92,000",
+        "D ₦65,000"
+      ],
+      "answer": "B",
+      "explanation": "Loss = 15% of 80,000 = ₦12,000. SP = 80,000 − 12,000 = ₦68,000. Or SP = 85% of 80,000 = 0.85 × 80,000 = 68,000. (₦92,000 is a 15% profit, not a loss.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde sold a radio for ₦23,000 and made a profit of 15%. What was the cost price?",
+      "options": [
+        "A ₦19,550",
+        "B ₦26,450",
+        "C ₦20,000",
+        "D ₦3,450"
+      ],
+      "answer": "C",
+      "explanation": "SP = 115% of CP, so 115% → 23,000. 1% → 23,000 ÷ 115 = 200, so 100% → ₦20,000. Check: 15% of 20,000 = 3,000 and 20,000 + 3,000 = 23,000. (₦19,550 wrongly takes 15% of the selling price.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf buys 40 exercise books for ₦12,000 and sells them at ₦360 each. Find his percentage profit.",
+      "options": [
+        "A 20%",
+        "B 16 2/3%",
+        "C 2.4%",
+        "D 120%"
+      ],
+      "answer": "A",
+      "explanation": "SP = 360 × 40 = ₦14,400. Profit = 14,400 − 12,000 = ₦2,400. % profit = 2,400/12,000 × 100 = 20%. Or: CP of one book = ₦300, profit per book = ₦60, and 60/300 × 100 = 20%.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A trader sold a standing fan for ₦17,500 and made a loss of 30%. What was the cost price?",
+      "options": [
+        "A ₦22,750",
+        "B ₦12,250",
+        "C ₦5,250",
+        "D ₦25,000"
+      ],
+      "answer": "D",
+      "explanation": "SP = 100% − 30% = 70% of CP, so 70% → 17,500. 10% → 17,500 ÷ 7 = 2,500, so 100% → ₦25,000. Check: 30% of 25,000 = 7,500 and 25,000 − 7,500 = 17,500. (₦22,750 wrongly adds 30% of the selling price.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Ada buys a basket of 120 mangoes for ₦9,600. She sells them at ₦90 each.\n\n(a) Find the cost price of one mango.\n(b) Find her total profit.\n(c) Find her percentage profit.",
+      "answer": "(a) ₦80\n(b) ₦1,200\n(c) 12.5%",
+      "explanation": "(a) CP of one mango = 9,600 ÷ 120 = ₦80.\n\n(b) SP of 120 mangoes = 90 × 120 = ₦10,800. Profit = 10,800 − 9,600 = ₦1,200.\n\n(c) % profit = 1,200/9,600 × 100 = 12.5%. (Check with one mango: profit ₦10 on CP ₦80, and 10/80 × 100 = 12.5%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Mr Okafor bought a used television for ₦85,000. He spent ₦15,000 repairing it and then sold it for ₦92,000. Did he make a profit or a loss? Find the percentage.",
+      "answer": "A loss of 8%.",
+      "explanation": "CP = 85,000 + 15,000 = ₦100,000 (the repairs are part of the cost price).\n\nSP = ₦92,000 is less than CP, so it is a loss.\n\nLoss = 100,000 − 92,000 = ₦8,000.\n\n% loss = 8,000/100,000 × 100 = 8%.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Mrs Eze sold a deep freezer for ₦168,000 and made a profit of 12%.\n\n(a) How much did she buy the freezer for?\n(b) What price should she have sold it for to make a profit of 20%?",
+      "answer": "(a) ₦150,000\n(b) ₦180,000",
+      "explanation": "(a) SP = 100% + 12% = 112% of CP, so 112% → 168,000. 1% → 168,000 ÷ 112 = 1,500. 100% → 1,500 × 100 = ₦150,000. Check: 12% of 150,000 = 18,000 and 150,000 + 18,000 = 168,000.\n\n(b) SP = 120% of 150,000 = 1.2 × 150,000 = ₦180,000.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "A pair of shoes has a cost price of ₦2,750 and a selling price of ₦3,100. What is the profit?",
+      "options": [
+        "A ₦350",
+        "B ₦5,850",
+        "C ₦450",
+        "D ₦250"
+      ],
+      "answer": "A",
+      "explanation": "Profit = SP − CP = 3,100 − 2,750 = ₦350.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A trader makes a loss when",
+      "options": [
+        "A the selling price is more than the cost price",
+        "B the selling price is equal to the cost price",
+        "C the selling price is less than the cost price",
+        "D the cost price includes transport"
+      ],
+      "answer": "C",
+      "explanation": "A loss happens when the trader sells for less than the goods cost her (SP less than CP). If SP equals CP there is no profit and no loss.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Bala bought a table for ₦22,500 and sold it for ₦19,000. What was his loss?",
+      "options": [
+        "A ₦41,500",
+        "B ₦3,500",
+        "C ₦2,500",
+        "D ₦4,500"
+      ],
+      "answer": "B",
+      "explanation": "Loss = CP − SP = 22,500 − 19,000 = ₦3,500.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A ram was bought for ₦46,000 and sold for ₦52,900. Find the percentage profit.",
+      "options": [
+        "A 6%",
+        "B 15%",
+        "C 85%",
+        "D 115%"
+      ],
+      "answer": "B",
+      "explanation": "Profit = 52,900 − 46,000 = ₦6,900. % profit = 6,900/46,000 × 100 = 15%. (115% is the SP as a percentage of the CP, not the profit.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A refrigerator bought for ₦56,000 is sold for ₦49,000. Find the percentage loss.",
+      "options": [
+        "A 12.5%",
+        "B 7%",
+        "C 87.5%",
+        "D 14%"
+      ],
+      "answer": "A",
+      "explanation": "Loss = 56,000 − 49,000 = ₦7,000. % loss = 7,000/56,000 × 100 = 12.5%. (87.5% is the SP as a percentage of the CP.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chinedu buys 60 pens for ₦9,000 and sells each pen for ₦200. What is his total profit?",
+      "options": [
+        "A ₦50",
+        "B ₦21,000",
+        "C ₦8,800",
+        "D ₦3,000"
+      ],
+      "answer": "D",
+      "explanation": "SP of 60 pens = 200 × 60 = ₦12,000. Profit = 12,000 − 9,000 = ₦3,000. (₦50 is the profit on one pen: 9,000 ÷ 60 = 150 and 200 − 150 = 50.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A sack of garri is bought for ₦36,000. At what price must it be sold to make a profit of 10%?",
+      "options": [
+        "A ₦36,010",
+        "B ₦32,400",
+        "C ₦39,600",
+        "D ₦3,600"
+      ],
+      "answer": "C",
+      "explanation": "Profit = 10% of 36,000 = ₦3,600. SP = 36,000 + 3,600 = ₦39,600. (₦32,400 is a 10% loss.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A wristwatch bought for ₦24,000 is sold at a loss of 25%. What is the selling price?",
+      "options": [
+        "A ₦30,000",
+        "B ₦6,000",
+        "C ₦23,975",
+        "D ₦18,000"
+      ],
+      "answer": "D",
+      "explanation": "Loss = 25% of 24,000 = ₦6,000. SP = 24,000 − 6,000 = ₦18,000. Or 75% of 24,000 = 18,000. (₦6,000 is only the loss.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Zainab sold a school bag for ₦7,800 and made a profit of 20%. What was the cost price?",
+      "options": [
+        "A ₦6,500",
+        "B ₦6,240",
+        "C ₦9,360",
+        "D ₦1,560"
+      ],
+      "answer": "A",
+      "explanation": "SP = 120% of CP, so 120% → 7,800. 1% → 7,800 ÷ 120 = 65, so 100% → ₦6,500. Check: 20% of 6,500 = 1,300 and 6,500 + 1,300 = 7,800. (₦6,240 wrongly takes 20% off the selling price.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A carpenter sold a chair for ₦13,600 at a loss of 15%. What was the cost price?",
+      "options": [
+        "A ₦11,560",
+        "B ₦16,000",
+        "C ₦15,640",
+        "D ₦2,040"
+      ],
+      "answer": "B",
+      "explanation": "SP = 100% − 15% = 85% of CP, so 85% → 13,600. 1% → 13,600 ÷ 85 = 160, so 100% → ₦16,000. Check: 15% of 16,000 = 2,400 and 16,000 − 2,400 = 13,600. (₦15,640 wrongly adds 15% of the selling price.)",
+      "difficulty": 3
+    }
+  ]
+}

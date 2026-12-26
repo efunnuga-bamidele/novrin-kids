@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 7,
+  "ord": 1,
+  "topic_title": "Fractions, decimals and percentages",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Converting between the three forms",
+      "body": "# Converting between the three forms\n\n## Before you start\n\n1. Change 3/4 to a decimal.\n2. Simplify the ratio 12 : 18.\n\n## What is a percentage?\n\n**Per cent** means 'out of 100'. We use the sign **%**.\n\n- 35% means 35 out of 100, which is 35/100.\n- 100% means the whole thing.\n- More than 100% means more than the whole, for example 150%.\n\nFractions, decimals and percentages are three ways of writing the same amount. Half a loaf of bread is 1/2, or 0.5, or 50% of the loaf.\n\n## Percentage to fraction\n\nWrite the number over 100, then simplify (divide the top and bottom by their HCF).\n\n- 40% = 40/100 = **2/5** (divide by 20)\n- 12% = 12/100 = **3/25** (divide by 4)\n- 150% = 150/100 = 3/2 = **1 1/2** (divide by 50)\n\n## Fraction to percentage\n\nMultiply the fraction by 100.\n\n- 3/5 × 100 = 300 ÷ 5 = **60%**\n- 1/8 × 100 = 100 ÷ 8 = **12.5%**\n\n**Shortcut:** if the bottom number goes into 100, make the fraction 'out of 100'. 7/20 = 35/100 = **35%** (multiply the top and bottom by 5).\n\n## Decimal to percentage\n\nMultiply by 100: move the point **2 places to the right**.\n\n- 0.45 = **45%**\n- 0.6 = 0.60 = **60%**\n- 1.2 = 1.20 = **120%**\n- 0.075 = **7.5%**\n\n## Percentage to decimal\n\nDivide by 100: move the point **2 places to the left**.\n\n- 28% = **0.28**\n- 5% = **0.05** (not 0.5)\n- 2.5% = **0.025**\n\n## Fraction to decimal\n\nYou learnt this in week 1: divide the top by the bottom. For example, 3/8 = 3 ÷ 8 = 0.375.\n\n## Values to know\n\n| Fraction | Decimal | Percentage |\n|---|---|---|\n| 1/2 | 0.5 | 50% |\n| 1/4 | 0.25 | 25% |\n| 3/4 | 0.75 | 75% |\n| 1/5 | 0.2 | 20% |\n| 1/10 | 0.1 | 10% |\n| 1/8 | 0.125 | 12.5% |\n| 1/3 | 0.333… | 33 1/3% |\n\n## Comparing amounts\n\nTo compare amounts written in different forms, change them all to percentages.\n\n**Example:** Which is the largest: 3/5, 0.58 or 62%?\n\n- 3/5 = 60%\n- 0.58 = 58%\n- 62% = 62%\n\nThe largest is **62%**. From smallest to largest: 0.58, 3/5, 62%.\n\n## Answers to Before you start\n\n1. 0.75. 2. 2 : 3."
+    },
+    {
+      "ord": 2,
+      "title": "Percentage of a quantity",
+      "body": "# Percentage of a quantity\n\n## Before you start\n\n1. Change 45% to a fraction in its lowest terms.\n2. Work out 0.35 × 200.\n\n## Finding a percentage of a quantity\n\nIn maths, **of** means **multiply**. To find a percentage of an amount:\n\n1. Change the percentage to a fraction (over 100) or to a decimal.\n2. Multiply it by the amount.\n\n**Example:** Find 20% of ₦4,500.\n\n20/100 × 4,500 = (4,500 ÷ 100) × 20 = 45 × 20 = **₦900**.\n\n**Example:** Find 35% of 60 kg.\n\n0.35 × 60 = **21 kg**.\n\n## A quick method: 10% and 1%\n\n- 10% of an amount = amount ÷ 10\n- 5% = half of 10%\n- 1% of an amount = amount ÷ 100\n\n**Example:** Find 15% of ₦2,400.\n\n- 10% of 2,400 = 240\n- 5% of 2,400 = 120 (half of 240)\n- 15% = 240 + 120 = **₦360**\n\n## One quantity as a percentage of another\n\nWrite the first quantity as a fraction of the second, then multiply by 100. **Both quantities must be in the same unit.**\n\n**Example:** Chidi scored 42 out of 60 in a test. What is his percentage score?\n\n42/60 × 100 = 4,200 ÷ 60 = **70%**.\n\n**Example:** Express 45 cm as a percentage of 2 m.\n\nFirst make the units the same: 2 m = 200 cm.\n\n45/200 × 100 = 4,500 ÷ 200 = **22.5%**.\n\n## Finding the whole from a part\n\n**Example:** 30% of the pupils in a class wear glasses. That is 12 pupils. How many pupils are in the class?\n\n- 30% → 12 pupils\n- 10% → 12 ÷ 3 = 4 pupils\n- 100% → 4 × 10 = **40 pupils**\n\n**Check:** 30% of 40 = 0.3 × 40 = 12. Correct.\n\n## The rest of the whole\n\nThe whole is 100%. If 35% of the pupils in a school walk to school, then 100% − 35% = **65%** of them do not walk.\n\n## Answers to Before you start\n\n1. 9/20. 2. 70."
+    },
+    {
+      "ord": 3,
+      "title": "Percentage increase and decrease",
+      "body": "# Percentage increase and decrease\n\n## Before you start\n\n1. Find 10% of ₦8,000.\n2. Express 18 as a percentage of 72.\n\n## Percentage increase\n\nWhen an amount goes up by a percentage, find the increase and **add** it.\n\n**Example:** A bag of garri cost ₦12,000. The price increased by 15%. What is the new price?\n\n**Method 1: find the increase, then add**\n\n- Increase = 15% of 12,000 = 0.15 × 12,000 = ₦1,800\n- New price = 12,000 + 1,800 = **₦13,800**\n\n**Method 2: one multiplication**\n\nThe old price is 100%. After a 15% increase, the new price is 100% + 15% = 115% of the old price.\n\n115% of 12,000 = 1.15 × 12,000 = **₦13,800**\n\n## Percentage decrease\n\nWhen an amount goes down by a percentage, find the decrease and **subtract** it.\n\n**Example:** A phone cost ₦85,000. Its price was reduced by 20%. What is the new price?\n\n- Decrease = 20% of 85,000 = ₦17,000\n- New price = 85,000 − 17,000 = **₦68,000**\n\nOr in one step: 100% − 20% = 80%, and 80% of 85,000 = 0.8 × 85,000 = **₦68,000**.\n\n## Finding the percentage change\n\n```\npercentage change = change ÷ original amount × 100\n```\n\nThe **original** amount is the amount **before** the change.\n\n**Example:** The keke fare from the market to Ade's house went up from ₦200 to ₦250. Find the percentage increase.\n\n- Increase = 250 − 200 = ₦50\n- Percentage increase = 50/200 × 100 = **25%**\n\n**Example:** A school club had 40 members. Now it has 34. Find the percentage decrease.\n\n- Decrease = 40 − 34 = 6\n- Percentage decrease = 6/40 × 100 = **15%**\n\n**Common mistake:** dividing by the new amount. In the keke example, 50/250 × 100 = 20% is **wrong**. Always divide by the original amount.\n\n## Finding the original amount\n\n**Example:** After a 25% increase, the price of a bag of sugar is ₦5,000. What was the price before?\n\nThe new price is 100% + 25% = 125% of the old price.\n\n- 125% → ₦5,000\n- 1% → 5,000 ÷ 125 = ₦40\n- 100% → 40 × 100 = **₦4,000**\n\n**Check:** 25% of 4,000 = 1,000, and 4,000 + 1,000 = 5,000. Correct.\n\n**Do not** just take 25% off ₦5,000. That gives ₦3,750, which is wrong, because the 25% was worked out on the old price, not on the new one.\n\n## Answers to Before you start\n\n1. ₦800. 2. 25%."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Change 3/8 to a percentage.\n2. Share ₦600 between two people in the ratio 1 : 2.\n\n## Example 1: ordering\n\nArrange from smallest to largest: 3/4, 0.72, 69%, 7/10.\n\n**Step 1:** Change each one to a percentage.\n\n- 3/4 = 75%\n- 0.72 = 72%\n- 69% = 69%\n- 7/10 = 70/100 = 70%\n\n**Step 2:** Order the percentages: 69%, 70%, 72%, 75%.\n\n**Answer:** 69%, 7/10, 0.72, 3/4.\n\n## Example 2: comparing test scores\n\nAisha scored 54 out of 60 in Mathematics and 63 out of 75 in English. In which subject did she do better?\n\n**Step 1:** Mathematics: 54/60 × 100 = 5,400 ÷ 60 = 90%.\n**Step 2:** English: 63/75 × 100 = 6,300 ÷ 75 = 84%.\n**Step 3:** 90% is more than 84%.\n\n**Answer:** She did better in **Mathematics**, even though her English mark (63) is the bigger number.\n\n## Example 3: percentage of a quantity\n\nA school in Kano has 640 pupils. 45% of them are boys. How many girls are in the school?\n\n**Step 1:** Girls = 100% − 45% = 55% of the pupils.\n**Step 2:** 55% of 640 = 0.55 × 640 = 352.\n\n**Answer:** **352 girls**.\n\n**Check:** Boys = 45% of 640 = 288. 288 + 352 = 640. Correct.\n\n## Example 4: increase, then decrease\n\nA bag of rice cost ₦60,000. In January the price went up by 12%. In March the new price came down by 10%. What was the price after March?\n\n**Step 1:** January: 12% of 60,000 = 0.12 × 60,000 = ₦7,200. New price = 60,000 + 7,200 = ₦67,200.\n**Step 2:** March: 10% of 67,200 = ₦6,720. New price = 67,200 − 6,720 = ₦60,480.\n\n**Answer:** **₦60,480**.\n\n**Note:** You cannot just say 'up 12% and down 10% is up 2%'. Up 2% would give ₦61,200. The 10% decrease was worked out on ₦67,200, not on ₦60,000.\n\n## Answers to Before you start\n\n1. 37.5%. 2. ₦200 and ₦400."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Change 65% to a decimal.",
+      "options": [
+        "A 6.5",
+        "B 0.065",
+        "C 0.65",
+        "D 65.0"
+      ],
+      "answer": "C",
+      "explanation": "To change a percentage to a decimal, divide by 100 (move the point 2 places to the left): 65 ÷ 100 = 0.65.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 2/5 as a percentage.",
+      "options": [
+        "A 25%",
+        "B 40%",
+        "C 20%",
+        "D 52%"
+      ],
+      "answer": "B",
+      "explanation": "Multiply the fraction by 100: 2/5 × 100 = 200 ÷ 5 = 40%. (20% is 1/5, not 2/5.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 36% as a fraction in its lowest terms.",
+      "options": [
+        "A 9/25",
+        "B 4/9",
+        "C 18/50",
+        "D 36/10"
+      ],
+      "answer": "A",
+      "explanation": "36% = 36/100. The HCF of 36 and 100 is 4, so divide both by 4: 36/100 = 9/25. (18/50 is equal to it but is not in its lowest terms.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 0.08 as a percentage.",
+      "options": [
+        "A 80%",
+        "B 0.8%",
+        "C 0.08%",
+        "D 8%"
+      ],
+      "answer": "D",
+      "explanation": "Multiply by 100 (move the point 2 places to the right): 0.08 × 100 = 8%. (80% would be 0.8.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find 15% of ₦6,000.",
+      "options": [
+        "A ₦900",
+        "B ₦400",
+        "C ₦90",
+        "D ₦9,000"
+      ],
+      "answer": "A",
+      "explanation": "10% of 6,000 = 600 and 5% = 300 (half of 600). 15% = 600 + 300 = ₦900. Or 0.15 × 6,000 = 900. (₦400 is 6,000 ÷ 15, which is the wrong operation.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi scored 36 out of 45 in a test. What is her percentage score?",
+      "options": [
+        "A 36%",
+        "B 81%",
+        "C 75%",
+        "D 80%"
+      ],
+      "answer": "D",
+      "explanation": "36/45 × 100 = 3,600 ÷ 45 = 80%. (You can also simplify first: 36/45 = 4/5 = 80%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is the largest: 0.63, 5/8, 61%, 16/25?",
+      "options": [
+        "A 0.63",
+        "B 5/8",
+        "C 61%",
+        "D 16/25"
+      ],
+      "answer": "D",
+      "explanation": "Change all to percentages: 0.63 = 63%, 5/8 = 62.5%, 61% = 61%, 16/25 = 64/100 = 64%. The largest is 64%, which is 16/25.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Express 30 minutes as a percentage of 2 hours.",
+      "options": [
+        "A 15%",
+        "B 25%",
+        "C 30%",
+        "D 60%"
+      ],
+      "answer": "B",
+      "explanation": "Same units first: 2 hours = 120 minutes. 30/120 × 100 = 3,000 ÷ 120 = 25%. (15% comes from wrongly using 200 minutes for 2 hours.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A shirt cost ₦8,000. Its price increased by 5%. What is the new price?",
+      "options": [
+        "A ₦8,005",
+        "B ₦8,400",
+        "C ₦8,040",
+        "D ₦12,000"
+      ],
+      "answer": "B",
+      "explanation": "Increase = 5% of 8,000 = 0.05 × 8,000 = ₦400. New price = 8,000 + 400 = ₦8,400. (₦8,005 adds 5 naira instead of 5%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The bus fare from Enugu to Nsukka went up from ₦1,500 to ₦1,800. What is the percentage increase?",
+      "options": [
+        "A 20%",
+        "B 16 2/3%",
+        "C 30%",
+        "D 18%"
+      ],
+      "answer": "A",
+      "explanation": "Increase = 1,800 − 1,500 = ₦300. Percentage increase = 300/1,500 × 100 = 20%. Divide by the original fare (₦1,500). Dividing by ₦1,800 gives 16 2/3%, which is wrong.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "40% of a number is 18. What is the number?",
+      "options": [
+        "A 7.2",
+        "B 72",
+        "C 45",
+        "D 58"
+      ],
+      "answer": "C",
+      "explanation": "40% → 18, so 10% → 18 ÷ 4 = 4.5, and 100% → 4.5 × 10 = 45. Check: 40% of 45 = 0.4 × 45 = 18. (7.2 is 40% of 18, which is the wrong way round.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "After a 10% decrease, a radio costs ₦27,000. What was its price before the decrease?",
+      "options": [
+        "A ₦24,300",
+        "B ₦29,700",
+        "C ₦30,000",
+        "D ₦2,700"
+      ],
+      "answer": "C",
+      "explanation": "After a 10% decrease, the new price is 90% of the old price. 90% → 27,000, so 10% → 27,000 ÷ 9 = 3,000, and 100% → ₦30,000. Check: 10% of 30,000 = 3,000 and 30,000 − 3,000 = 27,000. (₦29,700 wrongly adds 10% of the new price.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Copy and complete by writing each amount in the other two forms.\n\n(a) 7/25\n(b) 0.45\n(c) 62.5%",
+      "answer": "(a) 7/25 = 0.28 = 28%\n(b) 0.45 = 9/20 = 45%\n(c) 62.5% = 5/8 = 0.625",
+      "explanation": "(a) 7/25 = 28/100 (multiply top and bottom by 4), so it is 28% and 0.28.\n\n(b) 0.45 × 100 = 45%. 45/100 = 9/20 (divide by 5).\n\n(c) 62.5 ÷ 100 = 0.625. 0.625 = 625/1,000 = 5/8 (divide top and bottom by 125).",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A school has 1,200 pupils. 35% are in JSS1, 30% are in JSS2 and the rest are in JSS3.\n\n(a) How many pupils are in JSS2?\n(b) What percentage of the pupils are in JSS3?\n(c) How many pupils are in JSS3?",
+      "answer": "(a) 360 pupils\n(b) 35%\n(c) 420 pupils",
+      "explanation": "(a) 30% of 1,200 = 0.3 × 1,200 = 360.\n\n(b) The whole school is 100%. JSS3 = 100% − 35% − 30% = 35%.\n\n(c) 35% of 1,200 = 0.35 × 1,200 = 420.\n\nCheck: JSS1 = 35% of 1,200 = 420. 420 + 360 + 420 = 1,200.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A crate of tomatoes cost ₦20,000 in May and ₦26,000 in June.\n\n(a) Find the percentage increase from May to June.\n(b) In July the June price fell by 25%. Find the July price.\n(c) Find the percentage change from May to July. Say whether it is an increase or a decrease.",
+      "answer": "(a) 30%\n(b) ₦19,500\n(c) 2.5% decrease",
+      "explanation": "(a) Increase = 26,000 − 20,000 = 6,000. 6,000/20,000 × 100 = 30%.\n\n(b) 25% of 26,000 = 6,500. July price = 26,000 − 6,500 = ₦19,500. (Or 75% of 26,000 = 0.75 × 26,000 = 19,500.)\n\n(c) The July price is lower than the May price, so it is a decrease. Decrease = 20,000 − 19,500 = 500. 500/20,000 × 100 = 2.5%. Use the May price because it is the original amount.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Change 0.9 to a percentage.",
+      "options": [
+        "A 9%",
+        "B 0.9%",
+        "C 90%",
+        "D 900%"
+      ],
+      "answer": "C",
+      "explanation": "Multiply by 100: 0.9 = 0.90, so 0.9 × 100 = 90%. (9% would be 0.09.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 85% as a fraction in its lowest terms.",
+      "options": [
+        "A 17/20",
+        "B 17/25",
+        "C 85/10",
+        "D 4/5"
+      ],
+      "answer": "A",
+      "explanation": "85% = 85/100. The HCF of 85 and 100 is 5, so 85/100 = 17/20.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Write 9/50 as a percentage.",
+      "options": [
+        "A 9%",
+        "B 41%",
+        "C 0.18%",
+        "D 18%"
+      ],
+      "answer": "D",
+      "explanation": "Make it out of 100: 9/50 = 18/100 (multiply top and bottom by 2), so 9/50 = 18%. (0.18 is the decimal, not the percentage.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find 25% of ₦14,800.",
+      "options": [
+        "A ₦370",
+        "B ₦3,700",
+        "C ₦7,400",
+        "D ₦11,100"
+      ],
+      "answer": "B",
+      "explanation": "25% = 1/4, so 14,800 ÷ 4 = ₦3,700. (₦7,400 is 50% and ₦11,100 is 75%.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Express 27 cm as a percentage of 1.5 m.",
+      "options": [
+        "A 18%",
+        "B 1.8%",
+        "C 27%",
+        "D 15%"
+      ],
+      "answer": "A",
+      "explanation": "Same units first: 1.5 m = 150 cm. 27/150 × 100 = 2,700 ÷ 150 = 18%.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is the smallest: 0.42, 2/5, 41%, 9/20?",
+      "options": [
+        "A 0.42",
+        "B 2/5",
+        "C 41%",
+        "D 9/20"
+      ],
+      "answer": "B",
+      "explanation": "Change all to percentages: 0.42 = 42%, 2/5 = 40%, 41% = 41%, 9/20 = 45/100 = 45%. The smallest is 40%, which is 2/5.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Last year a farmer in Benue harvested 250 tubers of yam. This year the harvest rose by 8%. How many tubers did he harvest this year?",
+      "options": [
+        "A 258",
+        "B 230",
+        "C 270",
+        "D 20"
+      ],
+      "answer": "C",
+      "explanation": "Increase = 8% of 250 = 0.08 × 250 = 20 tubers. New harvest = 250 + 20 = 270. (258 adds 8 tubers instead of 8%, and 20 is only the increase.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The price of a textbook fell from ₦4,000 to ₦3,400. What is the percentage decrease?",
+      "options": [
+        "A 6%",
+        "B 85%",
+        "C 60%",
+        "D 15%"
+      ],
+      "answer": "D",
+      "explanation": "Decrease = 4,000 − 3,400 = ₦600. Percentage decrease = 600/4,000 × 100 = 15%. (85% is the new price as a percentage of the old price, not the decrease.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "27 pupils make up 75% of the members of a drama club. How many members does the club have?",
+      "options": [
+        "A 36",
+        "B 20.25",
+        "C 102",
+        "D 48"
+      ],
+      "answer": "A",
+      "explanation": "75% → 27, so 25% → 27 ÷ 3 = 9, and 100% → 9 × 4 = 36. Check: 75% of 36 = 0.75 × 36 = 27. (20.25 is 75% of 27, the wrong way round.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "After a 20% increase, a bag of beans costs ₦66,000. What was the price before the increase?",
+      "options": [
+        "A ₦52,800",
+        "B ₦79,200",
+        "C ₦46,000",
+        "D ₦55,000"
+      ],
+      "answer": "D",
+      "explanation": "After a 20% increase the new price is 120% of the old price. 120% → 66,000, so 1% → 66,000 ÷ 120 = 550, and 100% → ₦55,000. Check: 20% of 55,000 = 11,000 and 55,000 + 11,000 = 66,000. (₦52,800 wrongly takes 20% off the new price.)",
+      "difficulty": 3
+    }
+  ]
+}
