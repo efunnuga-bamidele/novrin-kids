@@ -119,6 +119,8 @@ class Updater(private val activity: Activity) {
 
     private fun download(update: AvailableUpdate) {
         if (downloading) return
+        // The parent may tap Update long after the check, by then on mobile data: downloads never use it.
+        if (!networkOk(manual = true)) { toast(R.string.update_needs_wifi); return }
         downloading = true
         toast(R.string.update_downloading)
         executor.execute {

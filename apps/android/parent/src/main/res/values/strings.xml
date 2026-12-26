@@ -12,6 +12,7 @@
     <string name="update_allow_install">Allow Novrin Parent to install apps, then go back.</string>
     <string name="update_needs_permission">Update not installed: Novrin Parent is not allowed to install apps.</string>
     <string name="update_downloading">Downloading the update…</string>
+    <string name="update_needs_wifi">Connect to Wi-Fi to download the update. Updates never use mobile data.</string>
     <string name="update_checksum_failed">Update not installed: the download did not match its checksum.</string>
     <string name="update_failed">Update not installed. Novrin Parent will offer it again tomorrow.</string>
 </resources>

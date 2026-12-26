@@ -82,6 +82,9 @@ fun offerPhoneSetup(deviceOwner: Boolean, released: Boolean, accountsWaiting: Bo
 class MainActivity : ComponentActivity() {
     private companion object {
         const val TAG = "NovrinUi"
+        /** A child pressing "Check for updates" again and again must not use up GitHub's hourly limit for the home. */
+        const val MANUAL_CHECK_COOLDOWN_MS = 2 * 60 * 1000L
+        @Volatile var lastManualCheckAt = 0L
     }
 
     private var status by mutableStateOf<Status?>(null)
@@ -127,10 +130,16 @@ class MainActivity : ComponentActivity() {
 
     /** "Check for updates": one update check now, off the main thread, on any Wi-Fi (never mobile data). */
     private suspend fun checkUpdate(): SetupResult = try {
-        updateResult(withContext(Dispatchers.IO) { UpdateWorker.check(this@MainActivity, null, manual = true) })
+        val now = System.currentTimeMillis()
+        if (now - lastManualCheckAt in 0 until MANUAL_CHECK_COOLDOWN_MS) {
+            SetupResult("Checked a moment ago. Try again in a couple of minutes.", ok = false)
+        } else {
+            lastManualCheckAt = now
+            updateResult(withContext(Dispatchers.IO) { UpdateWorker.check(this@MainActivity, null, manual = true) })
+        }
     } catch (e: CancellationException) {
         throw e
-    } catch (e: RuntimeException) {
+    } catch (e: Exception) {   // IOException too: reading the downloaded file can fail, and nothing above us catches it
         Log.w(TAG, "update check failed", e)
         SetupResult("Could not check for updates. Try again later.", ok = false)
     }

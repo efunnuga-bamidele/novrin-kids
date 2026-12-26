@@ -175,12 +175,16 @@ private const val SETUP_CODE_LENGTH = 8
 fun updateResult(outcome: Updater.Outcome): SetupResult = when (outcome) {
     Updater.Outcome.UP_TO_DATE -> SetupResult("Novrin Kids is up to date.", ok = true)
     Updater.Outcome.INSTALL_COMMITTED -> SetupResult(
-        "A new version was found. It is downloading and installing now; Novrin Kids restarts by itself in a minute.",
+        "A new version was found and is installing now; Novrin Kids restarts by itself in a minute.",
         ok = true,
     )
     Updater.Outcome.METERED -> SetupResult("Connect to Wi-Fi and try again. Updates never use mobile data.", ok = false)
-    Updater.Outcome.OFFLINE, Updater.Outcome.NO_RELEASE -> SetupResult(
+    Updater.Outcome.OFFLINE -> SetupResult(
         "Could not reach the update server. Check the Wi-Fi works, then try again later.",
+        ok = false,
+    )
+    Updater.Outcome.NO_RELEASE -> SetupResult(
+        "The update server did not answer properly (it may be busy). Try again later.",
         ok = false,
     )
     Updater.Outcome.SKIPPED -> SetupResult("There is no update to install right now. Try again later.", ok = false)
