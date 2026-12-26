@@ -1,5 +1,8 @@
 package org.novrin.parent.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,20 +43,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import org.novrin.parent.Links
 import org.novrin.parent.domain.Devices
+import org.novrin.parent.domain.ParentInvite
 
 /** A page from More open on top of the tabs. */
 sealed interface MorePage {
-    class Settings(val state: SettingsState) : MorePage
+    class Settings(val state: SettingsState, val invite: InviteState) : MorePage
     class Curriculum(val state: CurriculumState) : MorePage
 }
 
 @Composable
 fun MorePageScreen(page: MorePage, back: () -> Unit) = when (page) {
-    is MorePage.Settings -> SettingsScreen(page.state, back)
+    is MorePage.Settings -> SettingsScreen(page.state, page.invite, back)
     is MorePage.Curriculum -> CurriculumScreen(page.state, back)
 }
 
@@ -85,15 +91,17 @@ private fun LazyListScope.loadingOrError(error: String?, retry: () -> Unit) = it
 
 private val muted @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
-/** The website's Settings page: parent numbers that may send SMS commands to the children's phones. */
+/** The website's Settings page: the family's parents, invite a parent, and parent numbers that may send SMS commands. */
 @Composable
-fun SettingsScreen(holder: SettingsState, back: () -> Unit) {
+fun SettingsScreen(holder: SettingsState, invite: InviteState, back: () -> Unit) {
     val s by holder.state.collectAsState()
+    val inv by invite.state.collectAsState()
+    LaunchedEffect(invite) { if (inv.parents == null) invite.refresh() }
     var phone by rememberSaveable { mutableStateOf("") }
     var canSend by rememberSaveable { mutableStateOf(true) }
     LaunchedEffect(holder) { if (s.numbers == null) holder.refresh() }
     LaunchedEffect(s.added) { if (s.added > 0) { phone = ""; canSend = true } }
-    PageFrame("Settings", back, s.loading && s.numbers != null, { holder.refresh() }) {
+    PageFrame("Settings", back, s.loading && s.numbers != null, { holder.refresh(); invite.refresh() }) {
         s.notice?.let { n ->
             item {
                 val (fg, bg) = toneColors(if (s.noticeIsError) Devices.Tone.DANGER else Devices.Tone.OK)
@@ -105,6 +113,7 @@ fun SettingsScreen(holder: SettingsState, back: () -> Unit) {
             loadingOrError(s.error) { holder.refresh() }
             return@PageFrame
         }
+        parentsAndInvite(inv, invite)
         item { Text("Parent numbers", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
         item {
             AppCard {
@@ -139,6 +148,63 @@ fun SettingsScreen(holder: SettingsState, back: () -> Unit) {
                 Button({ holder.add(phone, canSend) }, Modifier.fillMaxWidth().height(52.dp), enabled = !s.busy && phone.isNotBlank()) {
                     Text(if (s.busy) "Saving…" else "Add number")
                 }
+            }
+        }
+    }
+}
+
+/** Settings' "Parents" and "Invite a parent": make a one-time code, then share or copy the message with it. */
+private fun LazyListScope.parentsAndInvite(inv: InviteState.State, invite: InviteState) {
+    item { Text("Parents", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+    item {
+        AppCard {
+            val parents = inv.parents
+            when {
+                parents != null -> parents.forEachIndexed { i, p ->
+                    if (i > 0) HorizontalDivider()
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(p.name, fontWeight = FontWeight.SemiBold)
+                        if (p.you) Text("You", color = muted)
+                    }
+                }
+                inv.parentsError != null -> Text(inv.parentsError, color = MaterialTheme.colorScheme.error)
+                else -> Text("Loading…", color = muted)
+            }
+        }
+    }
+    item { Text("Invite a parent", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+    item {
+        val context = LocalContext.current
+        AppCard {
+            Text(
+                "Give the other parent their own sign-in. They sign in with their own email, choose Join a family and type " +
+                    "this code. They will see and manage all your children.",
+                color = muted,
+            )
+            inv.invite?.let { code ->
+                Text(ParentInvite.format(code.code), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text((ParentInvite.validUntil(code.expiresAt)?.let { "$it. " } ?: "") + "Works once. A new code replaces this one.", color = muted)
+                val message = ParentInvite.message(Links.SITE_HOST, code.code)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button({
+                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
+                        context.startActivity(Intent.createChooser(send, "Send the invite"))
+                    }, Modifier.weight(1f)) { Text("Share") }
+                    OutlinedButton({
+                        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Novrin invite", message))
+                    }, Modifier.weight(1f)) { Text("Copy") }
+                }
+            }
+            inv.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            val label = when {
+                inv.busy -> "Making a code…"
+                inv.invite != null -> "Make a new code"
+                else -> "Create invite code"
+            }
+            if (inv.invite == null) {
+                Button({ invite.create() }, Modifier.fillMaxWidth().height(52.dp), enabled = !inv.busy) { Text(label) }
+            } else {
+                OutlinedButton({ invite.create() }, Modifier.fillMaxWidth().height(52.dp), enabled = !inv.busy) { Text(label) }
             }
         }
     }

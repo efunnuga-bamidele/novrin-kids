@@ -35,6 +35,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val children = ChildrenState(deps.children, viewModelScope, ::forgetEverything)
     /** The Requests tab. */
     val requests = RequestsState(deps.requests, viewModelScope, ::forgetEverything)
+    /** Home's "Join a family" while the parent has no family yet. */
+    val joinFamily = JoinFamilyState(deps.parentInvite, viewModelScope, ::forgetEverything, onJoined = { refreshHome() })
     private val _device = MutableStateFlow<DeviceScreenState?>(null)
     /** The device page on top of the tabs, or null. */
     val device: StateFlow<DeviceScreenState?> = _device.asStateFlow()
@@ -148,7 +150,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _data.value = null
     }
 
-    fun openSettings() { _morePage.value = MorePage.Settings(SettingsState(deps.settings, viewModelScope, ::forgetEverything)) }
+    fun openSettings() {
+        _morePage.value = MorePage.Settings(
+            SettingsState(deps.settings, viewModelScope, ::forgetEverything),
+            InviteState(deps.parentInvite, viewModelScope, ::forgetEverything),
+        )
+    }
 
     fun openCurriculum() { _morePage.value = MorePage.Curriculum(CurriculumState(deps.curriculum, viewModelScope, ::forgetEverything)) }
 
@@ -227,6 +234,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         devices.reset()
         children.reset()
         requests.reset()
+        joinFamily.reset()
         _signInState.value = SignInState()
         _tab.value = Tab.HOME
         _signedIn.value = false
