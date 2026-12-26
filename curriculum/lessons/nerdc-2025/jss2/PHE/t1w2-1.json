@@ -262,15 +262,15 @@
     },
     {
       "kind": "objective",
-      "body": "Why should the legs, not the back, be used to lift a heavy load?",
+      "body": "Kemi has to put a heavy bag of rice down on the floor. What is the safe way to do it?",
       "options": [
-        "A The legs are shorter than the back",
-        "B The leg muscles are big and strong",
-        "C The back has no muscles",
-        "D The legs never get tired"
+        "A Bend from the waist with her legs straight",
+        "B Bend her knees and keep her back straight as she lowers it",
+        "C Drop it from waist height",
+        "D Twist her body and let it fall to one side"
       ],
       "answer": "B",
-      "explanation": "The leg muscles are big and strong, while the lower back muscles are smaller and easily strained. The back does have muscles, and legs can get tired.",
+      "explanation": "A load is put down the same way it is lifted: bend the knees, keep the back straight and let the strong leg muscles do the work. Bending from the waist, dropping or twisting can strain the back.",
       "difficulty": 2
     },
     {
