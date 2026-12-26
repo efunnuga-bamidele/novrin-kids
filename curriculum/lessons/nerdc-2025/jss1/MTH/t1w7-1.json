@@ -228,15 +228,15 @@
     },
     {
       "kind": "objective",
-      "body": "Write 0.03 as a fraction.",
+      "body": "Write 0.09 as a fraction.",
       "options": [
-        "A 3/10",
-        "B 3/1000",
-        "C 3/100",
-        "D 30/100"
+        "A 9/10",
+        "B 9/1000",
+        "C 9/100",
+        "D 90/100"
       ],
       "answer": "C",
-      "explanation": "There are 2 digits after the point, so it is hundredths: 0.03 = 3/100. (3/10 would be 0.3.)",
+      "explanation": "There are 2 digits after the point, so it is hundredths: 0.09 = 9/100. (9/10 would be 0.9.)",
       "difficulty": 1
     },
     {
