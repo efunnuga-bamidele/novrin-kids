@@ -100,11 +100,11 @@
       "options": [
         "A Monogamous family",
         "B Polygamous family",
-        "C Extended family",
+        "C One-parent family",
         "D Community"
       ],
       "answer": "B",
-      "explanation": "A man married to more than one wife has a polygamous family. It is not extended because no other relatives, such as grandparents or cousins, live with them.",
+      "explanation": "A man married to more than one wife has a polygamous family. A one-parent family has only one parent, but here there is a father and two wives.",
       "difficulty": 2
     },
     {
@@ -210,28 +210,28 @@
   "topic_test": [
     {
       "kind": "objective",
-      "body": "A family made up of a mother, a father, their children, a grandmother and two cousins living together is",
+      "body": "Which of these people is found in an extended family but NOT in a nuclear family?",
       "options": [
-        "A a nuclear family",
-        "B an extended family",
-        "C a polygamous family",
-        "D a small family"
+        "A A father",
+        "B A mother",
+        "C Their children",
+        "D A grandmother"
       ],
-      "answer": "B",
-      "explanation": "The grandmother and cousins are relatives beyond parents and children, so it is an extended family. It is not polygamous because there is only one wife.",
+      "answer": "D",
+      "explanation": "A nuclear family has only a father, a mother and their children. An extended family adds other relatives such as grandparents, uncles, aunts and cousins.",
       "difficulty": 1
     },
     {
       "kind": "objective",
-      "body": "Chief Okon is married to three wives. His family is a",
+      "body": "Which pair of words groups families by the number of wives?",
       "options": [
-        "A polygamous family",
-        "B monogamous family",
-        "C family with only one parent",
-        "D community"
+        "A Nuclear and extended",
+        "B Monogamous and polygamous",
+        "C Father and mother",
+        "D Village and town"
       ],
-      "answer": "A",
-      "explanation": "Polygamous means more than one wife. Three wives is more than one.",
+      "answer": "B",
+      "explanation": "Monogamous (one wife) and polygamous (more than one wife) group families by the number of wives. Nuclear and extended group them by who lives in the family.",
       "difficulty": 1
     },
     {
