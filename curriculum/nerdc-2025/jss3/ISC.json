@@ -1,0 +1,502 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "ISC",
+  "subject_name": "Intermediate Science",
+  "status": "draft",
+  "sources": [
+    "https://classbasic.com/first-term-second-term-and-third-term-basic-science-scheme-of-work-for-jss-3/",
+    "https://schoolings.org/scheme-of-work-for-basic-science-jss-3/",
+    "https://syllabus.ng/jss3-scheme-of-work/basic-science/",
+    "https://schemeofwork.com/?p=14211",
+    "https://www.scribd.com/document/666604183/JSS3-Basic-Science-3rd-Term",
+    "https://classhall.com/lesson/first-term-scheme-of-work-for-jss3-basic-technology/",
+    "https://www.headteacher.ng/lesson-note-on-drawing-practices-pictorial-drawing-and-oblique-drawing-for-jss-3/"
+  ],
+  "notes": "Intermediate Science merges the old Basic Science and Basic Technology. Search summaries of the old JSS3 Basic Science schemes list family traits and genetics, deforestation, desertification, drug abuse (Delta), metabolism, sense organs, reproductive health, atomic structure, chemical symbols, formulae and equations, sound, magnetism, electrical energy, crude oil, radioactivity and family life education. Soil erosion, flooding and bush burning are left out because JSS1 already covered them. Magnetism and electricity were in JSS2, so JSS3 moves on to electromagnetism and electrical energy. I added blood groups and genotypes, the nervous system and the periodic table. The Basic Technology topics in term 3 (isometric, oblique and orthographic drawing, building construction, electronics and maintenance) come from search summaries of old JSS3 Basic Technology schemes. Term 3 week 11 is BECE revision, which is my addition. The scheme pages could not be opened from this session because the network blocked the education sites. Topics were drafted from search-result summaries of the schemes listed in sources, plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not checked against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Family traits and heredity",
+              "subtopics": [
+                "Meaning of heredity and family traits",
+                "Dominant and recessive traits",
+                "How traits pass from parents to children",
+                "Simple genetic crosses"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Genetics and variation",
+              "subtopics": [
+                "Genes and chromosomes",
+                "Variation within a species",
+                "Uses of genetics in agriculture and health"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Blood groups and genotypes",
+              "subtopics": [
+                "ABO blood groups and blood transfusion",
+                "Genotypes AA, AS and SS",
+                "Sickle cell disease and genotype testing"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Environmental hazards: deforestation",
+              "subtopics": [
+                "Causes of deforestation",
+                "Effects on climate, soil and wildlife",
+                "Afforestation and reforestation"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Environmental hazards: desertification",
+              "subtopics": [
+                "Causes of desertification in northern Nigeria",
+                "Effects on farming and settlement",
+                "The Great Green Wall and other control measures"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Drug and substance abuse",
+              "subtopics": [
+                "Meaning of drugs, drug use and drug abuse",
+                "Commonly abused substances",
+                "Effects on health, school and family"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Preventing drug abuse",
+              "subtopics": [
+                "Signs of drug abuse",
+                "Resisting peer pressure",
+                "Role of NDLEA and NAFDAC",
+                "Where to get help"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Reproductive health",
+              "subtopics": [
+                "Changes at puberty",
+                "Personal hygiene in adolescence",
+                "Sexually transmitted infections and their prevention"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Family life education",
+              "subtopics": [
+                "Responsible behaviour in adolescence",
+                "Abstinence and making safe choices",
+                "Healthy relationships and family values"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Metabolism in the human body",
+              "subtopics": [
+                "Meaning of metabolism",
+                "Anabolism and catabolism",
+                "Factors affecting metabolic rate",
+                "Balanced diet and exercise"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Sense organs I: the eye and the ear",
+              "subtopics": [
+                "Structure and function of the eye",
+                "Structure and function of the ear",
+                "Common eye and ear defects and their care"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Sense organs II: nose, tongue and skin",
+              "subtopics": [
+                "Smell and taste",
+                "The skin as a sense organ",
+                "Care of the sense organs"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The nervous system",
+              "subtopics": [
+                "Brain, spinal cord and nerves",
+                "Reflex and voluntary actions",
+                "Keeping the nervous system healthy"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Atomic structure",
+              "subtopics": [
+                "Protons, neutrons and electrons",
+                "Atomic number and mass number",
+                "Electron arrangement of the first 20 elements"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Introduction to the periodic table",
+              "subtopics": [
+                "Groups and periods",
+                "Metals, non-metals and metalloids",
+                "The first 20 elements"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Chemical symbols and valency",
+              "subtopics": [
+                "Symbols of common elements",
+                "Valency of elements and radicals",
+                "Rules for writing symbols"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Chemical formulae",
+              "subtopics": [
+                "Writing formulae of compounds",
+                "Naming simple compounds",
+                "Formulae of common substances"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Chemical equations",
+              "subtopics": [
+                "Word equations",
+                "Balancing simple chemical equations",
+                "Types of chemical reaction"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Sound energy: echoes and musical instruments",
+              "subtopics": [
+                "Reflection of sound and echoes",
+                "Pitch, loudness and quality",
+                "Musical instruments and other uses of sound"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Electromagnetism",
+              "subtopics": [
+                "Magnetic effect of an electric current",
+                "Electromagnets and their uses",
+                "Electric bells, motors and generators"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Electrical energy: generation and distribution",
+              "subtopics": [
+                "Sources of electrical energy",
+                "Power stations in Nigeria",
+                "Transmission and distribution of electricity"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Electrical energy: consumption and safety",
+              "subtopics": [
+                "Electrical power and the kilowatt-hour",
+                "Calculating electricity bills",
+                "Electrical safety at home"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Radioactivity",
+              "subtopics": [
+                "Meaning of radioactivity",
+                "Alpha, beta and gamma radiation",
+                "Uses and dangers of radioactive substances"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Crude oil and petrochemicals",
+              "subtopics": [
+                "Formation and extraction of crude oil",
+                "Fractional distillation and its products",
+                "Petrochemicals and oil spills"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Technical drawing: isometric and oblique drawing",
+              "subtopics": [
+                "Isometric axes and drawing a block",
+                "Oblique drawing: cabinet and cavalier",
+                "Pictorial drawing of simple objects"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Technical drawing: orthographic projection",
+              "subtopics": [
+                "Principal planes and views",
+                "First-angle projection",
+                "Third-angle projection"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Building construction",
+              "subtopics": [
+                "Parts of a building",
+                "Foundations, walls and roofs",
+                "Building materials and processes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Basic electronics",
+              "subtopics": [
+                "Resistors, capacitors and diodes",
+                "Simple electronic circuits",
+                "Electronic devices at home"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Maintenance of tools and machines",
+              "subtopics": [
+                "Types of maintenance",
+                "Cleaning and lubrication",
+                "Maintenance schedules and records"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision: science and technology",
+              "subtopics": [
+                "Key concepts from JSS1 to JSS3",
+                "Past question practice",
+                "Practical and examination skills"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}
