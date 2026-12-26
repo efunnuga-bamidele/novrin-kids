@@ -171,10 +171,12 @@ public class StudyServiceTests
     [Fact]
     public void A_short_session_with_no_practice_earns_nothing_but_practice_makes_it_count()
     {
+        _studyStore.Content!.EarnRate = 2;   // one active minute would earn 2
         Assert.Equal(0, Pass(T0, TimeSpan.FromSeconds(90)));
         Assert.Equal(30, _engine.Ledger.Balance);
         Assert.Empty(_engine.PendingUploads().Ledger);
-        Assert.Equal(AgentEngine.MasteryBonus, Pass(T0.AddDays(1), TimeSpan.FromSeconds(90), practice: true));
+        // The topic was mastered by the first test (it counts for mastery), so no bonus here, as on Android.
+        Assert.Equal(2, Pass(T0.AddDays(1), TimeSpan.FromSeconds(90), practice: true));
     }
 
     [Fact]
