@@ -1,0 +1,499 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "CRS",
+  "subject_name": "Christian Religious Studies",
+  "status": "draft",
+  "sources": [
+    "https://syllabus.ng/jss3-scheme-of-work/christian-religious-studies",
+    "https://classbasic.com/?p=31400",
+    "https://classhall.com/lesson/crs-scheme-of-work-for-jss3-second-term/",
+    "https://www.tansicollege.edu.ng/content/scheme-work-christian-religious-studies-jss3-3rd-term",
+    "https://classhall.com/lesson/pauls-first-missionary-journey/",
+    "https://edupadi.com/classroom/lessons/jss3/christian-religious-studies/lesson/topics"
+  ],
+  "notes": "Search summaries of old JSS3 CRS schemes list the promise of the Holy Spirit (Acts 1:6-11; John 14:15-26), the significance of the Holy Spirit, fellowship in the early church (Acts 1:15-26; 2:41-47; 4:32-37), the ministry of Peter including Cornelius (Acts 11:1-18), Paul's persecution of the church and conversion (Acts 9:1-19), the first missionary journey (Acts 13-14), the Council of Jerusalem (Acts 15:1-35) and the second and third journeys. So term 1 and 2 follow Acts in order. Stephen, Philip, Peter at Lydda and Joppa, the church in Antioch, Paul's arrest, trials and journey to Rome, and all of term 3's teaching from Paul's letters (Romans, 1 Corinthians, Galatians, Ephesians, Colossians, Philippians) are my additions; I found no JSS3 scheme entry for the letters in search results. Some schemes also have indigenous churches (Cherubim and Seraphim, Celestial Church of Christ, CAC), the growth of the church and the Great Commission; these are left out because the Great Commission was in JSS2 and indigenous churches would need their own careful wording. Term 3 week 11 is BECE revision, which is my addition. Bible references are my own and must be checked against a Bible. The scheme pages could not be opened from this session because the network blocked the education sites. Topics were drafted from search-result summaries of the schemes listed in sources, plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not checked against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The promise of the Holy Spirit (Acts 1:6-11; John 14:15-26)",
+              "subtopics": [
+                "Jesus promises the Holy Spirit",
+                "The Ascension of Jesus",
+                "The disciples wait in Jerusalem"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The coming of the Holy Spirit at Pentecost (Acts 2:1-13)",
+              "subtopics": [
+                "The feast of Pentecost",
+                "Signs of the coming of the Holy Spirit",
+                "Reactions of the crowd"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Peter's sermon at Pentecost (Acts 2:14-42)",
+              "subtopics": [
+                "Main points of Peter's sermon",
+                "Response of the people",
+                "Lessons for Christians today"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The work and gifts of the Holy Spirit (John 16:7-15; 1 Corinthians 12:1-11)",
+              "subtopics": [
+                "The Holy Spirit as helper and teacher",
+                "Functions of the Holy Spirit",
+                "Gifts of the Holy Spirit"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Fellowship in the early church (Acts 2:41-47; 4:32-5:11)",
+              "subtopics": [
+                "How the early believers lived together",
+                "Sharing of possessions",
+                "Ananias and Sapphira"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Peter heals the lame man (Acts 3:1-26)",
+              "subtopics": [
+                "The healing at the Beautiful Gate",
+                "Peter's speech in Solomon's Portico",
+                "Lessons on faith"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Peter and John before the Council (Acts 4:1-31)",
+              "subtopics": [
+                "Arrest of Peter and John",
+                "Their boldness before the Council",
+                "The prayer of the believers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The choosing of the seven (Acts 6:1-7)",
+              "subtopics": [
+                "The complaint of the Greek-speaking widows",
+                "Qualities of the seven chosen men",
+                "Importance of service in the church"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Stephen, the first Christian martyr (Acts 6:8-8:1)",
+              "subtopics": [
+                "Stephen's ministry and arrest",
+                "Stephen's speech",
+                "Stephen's death and forgiveness"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Philip's ministry (Acts 8:4-40)",
+              "subtopics": [
+                "Philip preaches in Samaria",
+                "Peter, John and Simon the magician",
+                "Philip and the Ethiopian official"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Saul persecutes the church (Acts 7:58-8:3; 9:1-2)",
+              "subtopics": [
+                "Who Saul was",
+                "Why Saul persecuted the believers",
+                "Effects of the persecution on the church"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The conversion of Saul (Acts 9:1-19)",
+              "subtopics": [
+                "Saul on the road to Damascus",
+                "Ananias and Saul",
+                "Lessons from Saul's conversion"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Saul's early ministry (Acts 9:19-31)",
+              "subtopics": [
+                "Preaching in Damascus",
+                "Escape from Damascus",
+                "Barnabas brings Saul to the apostles"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Peter at Lydda and Joppa (Acts 9:32-43)",
+              "subtopics": [
+                "The healing of Aeneas",
+                "Dorcas (Tabitha) raised to life",
+                "Lessons on good works"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Peter and Cornelius (Acts 10:1-11:18)",
+              "subtopics": [
+                "Cornelius's vision",
+                "Peter's vision",
+                "The Holy Spirit comes on the Gentiles",
+                "Peter explains to the church in Jerusalem"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The church in Antioch and Peter's escape (Acts 11:19-30; 12:1-19)",
+              "subtopics": [
+                "Believers first called Christians",
+                "Barnabas and Saul in Antioch",
+                "Peter's escape from prison"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's first missionary journey (Acts 13-14)",
+              "subtopics": [
+                "Barnabas and Saul set apart",
+                "Cyprus and Elymas",
+                "Lystra and the return to Antioch"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The Council of Jerusalem (Acts 15:1-35)",
+              "subtopics": [
+                "The question of circumcision",
+                "Decisions of the Council",
+                "The letter to the Gentile believers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's second missionary journey (Acts 15:36-18:22)",
+              "subtopics": [
+                "Paul and Silas",
+                "The call to Macedonia and Philippi",
+                "Athens and Corinth"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's third missionary journey (Acts 18:23-21:16)",
+              "subtopics": [
+                "Paul in Ephesus",
+                "Paul's farewell to the Ephesian elders",
+                "The journey to Jerusalem"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's arrest and trials (Acts 21:17-26:32)",
+              "subtopics": [
+                "Paul's arrest in Jerusalem",
+                "Paul before Felix and Festus",
+                "Paul before King Agrippa"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's journey to Rome (Acts 27-28)",
+              "subtopics": [
+                "The voyage and shipwreck",
+                "Paul on Malta",
+                "Paul preaches in Rome"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Justification by faith (Romans 3:21-31; 5:1-11)",
+              "subtopics": [
+                "Meaning of justification",
+                "The faith of Abraham (Romans 4)",
+                "Peace with God"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's teaching on love (1 Corinthians 13)",
+              "subtopics": [
+                "Qualities of love",
+                "Love as the greatest gift",
+                "Showing love in daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The church as one body (1 Corinthians 12:12-31)",
+              "subtopics": [
+                "The body and its parts",
+                "Unity in diversity",
+                "Each member's role in the church"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Paul's teaching on the resurrection (1 Corinthians 15)",
+              "subtopics": [
+                "The witnesses of the resurrection",
+                "The resurrection of believers",
+                "Christian hope"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Freedom and life in the Spirit (Galatians 5)",
+              "subtopics": [
+                "Freedom in Christ",
+                "Works of the flesh",
+                "Fruit of the Spirit"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Christian living in the family (Ephesians 5:21-6:9; Colossians 3:18-21)",
+              "subtopics": [
+                "Husbands and wives",
+                "Children and parents",
+                "Employers and workers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The armour of God and Christian conduct (Ephesians 6:10-18; Philippians 4:4-9)",
+              "subtopics": [
+                "The whole armour of God",
+                "Rejoicing and prayer",
+                "Thinking about what is good"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision: Christian religious studies",
+              "subtopics": [
+                "Key themes from JSS1 to JSS3",
+                "Past question practice",
+                "Answering objective and essay questions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

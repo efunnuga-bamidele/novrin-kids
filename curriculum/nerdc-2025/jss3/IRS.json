@@ -1,0 +1,497 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "IRS",
+  "subject_name": "Islamic Studies",
+  "status": "draft",
+  "sources": [
+    "https://syllabus.ng/jss3-scheme-of-work/islamic-religious-studies",
+    "https://syllabus.ng/?p=4471",
+    "https://osun.schemeofwork.com/?p=17825",
+    "https://schemeofwork.com/?p=21570"
+  ],
+  "notes": "Search summaries of old JSS3 IRS schemes show Suratul-Mulk starting in term 1 week 1 (Q. 67:1-5) and continuing with Q. 67:11-15 in term 2, Hadith 15 and 16 of An-Nawawi's collection in term 2 week 2, and Hadith 20 and 21 in term 3. The rest follows on from JSS2, which ended at Hadith 10 and the conquest of Makkah: the remaining verses of Suratul-Mulk in five-verse parts, Hadith 11-21 in order, Zakat, Hajj and Umrah, the four Rightly Guided Caliphs, the spread of Islam in Nigeria, Shaykh Uthman dan Fodio and the Sokoto Caliphate, and honesty and trustworthiness. These were not shown in the search results and come from the long-standing JSS3 (Basic 9) schemes and my own judgement, so their term placement is the least certain. Hadith themes in subtopics are my summaries and must be checked against the text. The Sokoto reform movement is worded neutrally and lessons on it need balanced writing. Term 3 week 11 is BECE revision, which is my addition. The scheme pages could not be opened from this session because the network blocked the education sites. Topics were drafted from search-result summaries of the schemes listed in sources, plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not checked against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Suratul-Mulk (Q. 67:1-5)",
+              "subtopics": [
+                "Reading and memorisation",
+                "Meaning of the verses",
+                "Lessons on Allah's power and creation"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 11 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Leaving what is doubtful",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Zakat: meaning and importance",
+              "subtopics": [
+                "Meaning of Zakat",
+                "Zakat as a pillar of Islam",
+                "Benefits of Zakat to the giver and society"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Zakat: payers, items and recipients",
+              "subtopics": [
+                "Conditions for paying Zakat and the Nisab",
+                "Items on which Zakat is due",
+                "The eight groups of recipients (Q. 9:60)",
+                "Zakat and Sadaqah compared"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Suratul-Mulk (Q. 67:6-10)",
+              "subtopics": [
+                "Reading and memorisation",
+                "Meaning of the verses",
+                "Lessons on accountability"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 12 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Leaving what does not concern you",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Abu Bakr As-Siddiq, the first Caliph",
+              "subtopics": [
+                "Early life and acceptance of Islam",
+                "His caliphate and achievements",
+                "Lessons from his life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 13 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Loving for others what you love for yourself",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Umar ibn al-Khattab, the second Caliph",
+              "subtopics": [
+                "Early life and acceptance of Islam",
+                "His caliphate and achievements",
+                "Lessons from his life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 14 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "The sanctity of human life",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Suratul-Mulk (Q. 67:11-15)",
+              "subtopics": [
+                "Reading and memorisation",
+                "Meaning of the verses",
+                "Lessons learnt"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 15 and 16 of An-Nawawi's collection",
+              "subtopics": [
+                "Hadith 15: good speech and kindness to neighbours and guests",
+                "Hadith 16: controlling anger",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hajj: meaning and conditions",
+              "subtopics": [
+                "Hajj as a pillar of Islam",
+                "Conditions for performing Hajj",
+                "Types of Hajj"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hajj: the rites",
+              "subtopics": [
+                "Ihram and Tawaf",
+                "Sa'i, Arafat and Muzdalifah",
+                "Stoning, sacrifice and Eid al-Adha"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Uthman ibn Affan, the third Caliph",
+              "subtopics": [
+                "Early life and acceptance of Islam",
+                "His caliphate and the compilation of the Qur'an",
+                "Lessons from his life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Suratul-Mulk (Q. 67:16-20)",
+              "subtopics": [
+                "Reading and memorisation",
+                "Meaning of the verses",
+                "Lessons learnt"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Ali ibn Abi Talib, the fourth Caliph",
+              "subtopics": [
+                "Early life and acceptance of Islam",
+                "His caliphate and achievements",
+                "Lessons from his life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 17 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Doing everything well (Ihsan)",
+                "Kindness to animals"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Umrah",
+              "subtopics": [
+                "Meaning of Umrah",
+                "Rites of Umrah",
+                "Differences between Hajj and Umrah"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 18 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Following a bad deed with a good one",
+                "Good character towards people"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Suratul-Mulk (Q. 67:21-25)",
+              "subtopics": [
+                "Reading and memorisation",
+                "Meaning of the verses",
+                "Lessons learnt"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "The spread of Islam in Nigeria",
+              "subtopics": [
+                "Islam in Kanem-Borno",
+                "Islam in Hausaland",
+                "Islam in Yorubaland and other parts of Nigeria"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Shaykh Uthman dan Fodio: life and teaching",
+              "subtopics": [
+                "Birth, family and education",
+                "His preaching and teaching",
+                "His writings"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Shaykh Uthman dan Fodio and the Sokoto Caliphate",
+              "subtopics": [
+                "The reform movement of 1804",
+                "Founding and organisation of the Sokoto Caliphate",
+                "His contribution to learning in Nigeria"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 19 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Being mindful of Allah",
+                "Trust in Allah"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Suratul-Mulk (Q. 67:26-30)",
+              "subtopics": [
+                "Reading and memorisation",
+                "Meaning of the verses",
+                "Lessons from the whole surah"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 20 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Modesty (Al-Haya')",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Hadith 21 of An-Nawawi's collection",
+              "subtopics": [
+                "Text and translation",
+                "Faith and steadfastness (Istiqamah)",
+                "Lessons for daily life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Honesty and trustworthiness in Islam",
+              "subtopics": [
+                "Honesty (As-Sidq)",
+                "Trustworthiness (Al-Amanah)",
+                "Examples from the life of the Prophet (SAW)"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE revision: Islamic studies",
+              "subtopics": [
+                "Key topics from JSS1 to JSS3",
+                "Past question practice",
+                "Qur'an and Hadith recitation review"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}
