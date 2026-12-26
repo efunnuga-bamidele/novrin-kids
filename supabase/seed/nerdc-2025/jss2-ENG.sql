@@ -42,7 +42,6 @@ select (select id from public.subject where curriculum_id = 'NERDC-2025' and cla
 (3,13,'exam')
 ) as v(term, week, kind)
 on conflict (subject_id, term, week) do update set kind = excluded.kind;
-delete from public.topic where subject_id = (select id from public.subject where curriculum_id = 'NERDC-2025' and class_level = 'JSS2' and code = 'ENG') and status = 'draft';
 insert into public.topic (subject_id, term, week, ord, title, subtopics, status)
 select (select id from public.subject where curriculum_id = 'NERDC-2025' and class_level = 'JSS2' and code = 'ENG'), v.term, v.week, v.ord, v.title, v.subtopics, v.status from (values
 (1,1,1,'Speech work and parts of speech revisited',array['Revision of pure vowels','Parts of speech: nouns, pronouns, verbs, adjectives']::text[],'draft'),
@@ -107,3 +106,22 @@ select (select id from public.subject where curriculum_id = 'NERDC-2025' and cla
 (3,11,2,'Consolidation: reading, writing and literature',array['Summary and comprehension practice','Review of poetry and drama']::text[],'draft')
 ) as v(term, week, ord, title, subtopics, status)
 on conflict (subject_id, term, week, ord) do update set title = excluded.title, subtopics = excluded.subtopics;
+do $topics$
+declare r record;
+begin
+  for r in select t.id, t.term, t.week, t.ord, t.title from public.topic t
+   where t.subject_id = (select id from public.subject where curriculum_id = 'NERDC-2025' and class_level = 'JSS2' and code = 'ENG')
+     and (t.term, t.week, t.ord) not in (values (1,1,1),(1,1,2),(1,2,1),(1,2,2),(1,3,1),(1,3,2),(1,4,1),(1,4,2),(1,5,1),(1,5,2),(1,7,1),(1,7,2),(1,8,1),(1,8,2),(1,9,1),(1,9,2),(1,10,1),(1,10,2),(1,11,1),(1,11,2),(2,1,1),(2,1,2),(2,2,1),(2,2,2),(2,3,1),(2,3,2),(2,4,1),(2,4,2),(2,5,1),(2,5,2),(2,7,1),(2,7,2),(2,8,1),(2,8,2),(2,9,1),(2,9,2),(2,10,1),(2,10,2),(2,11,1),(2,11,2),(3,1,1),(3,1,2),(3,2,1),(3,2,2),(3,3,1),(3,3,2),(3,4,1),(3,4,2),(3,5,1),(3,5,2),(3,7,1),(3,7,2),(3,8,1),(3,8,2),(3,9,1),(3,9,2),(3,10,1),(3,10,2),(3,11,1),(3,11,2))
+  loop
+    if exists (select 1 from public.lesson where topic_id = r.id) or exists (select 1 from public.question where topic_id = r.id) then
+      raise notice 'topic seed: kept % % term % week % topic % (%): no longer in the topic list but it has lessons or questions', 'JSS2', 'ENG', r.term, r.week, r.ord, r.title;
+    else
+      begin
+        delete from public.topic where id = r.id;
+      exception when foreign_key_violation then
+        raise notice 'topic seed: kept % % term % week % topic % (%): no longer in the topic list but other rows refer to it', 'JSS2', 'ENG', r.term, r.week, r.ord, r.title;
+      end;
+    end if;
+  end loop;
+end
+$topics$;

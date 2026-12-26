@@ -106,3 +106,59 @@ test('a repeated question body fails', () => {
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /topic_test\[0\]: same question as practice\[0\]/);
 });
+
+test('11 practice questions fail', () => {
+  const t = validTopic();
+  t.practice.pop();
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /need 12-30 practice questions \(got 11\)/);
+});
+
+test('31 practice questions fail', () => {
+  const t = validTopic();
+  for (let i = 0; i < 19; i++) t.practice.push(objective(i + 201));
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /need 12-30 practice questions \(got 31\)/);
+});
+
+test('an objective question with 3 options fails', () => {
+  const t = validTopic();
+  t.practice[2].options.pop();
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /practice\[2\]: objective question needs exactly 4 options/);
+});
+
+test('an option without its letter prefix fails', () => {
+  const t = validTopic();
+  t.topic_test[1].options[0] = t.topic_test[1].options[0].slice(2);
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /topic_test\[1\]: option 1 must start with "A " followed by text/);
+});
+
+test('a week that differs from the file name fails', () => {
+  const t = validTopic();
+  t.week = 2;
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /week 2 does not match file name \(w1\)/);
+});
+
+test('difficulty 4 fails', () => {
+  const t = validTopic();
+  t.practice[4].difficulty = 4;
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /practice\[4\]: difficulty must be 1, 2 or 3/);
+});
+
+test('a lesson ord above 32767 fails', () => {
+  const t = validTopic();
+  t.lessons[0].ord = 32768;
+  const r = run(t);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /lessons\[0\]: ord must be a whole number from 1 to 32767/);
+});

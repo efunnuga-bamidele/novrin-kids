@@ -103,7 +103,7 @@ export function checkLessonFile(file, root) {
     const ords = new Set();
     d.lessons.forEach((l, i) => {
       const where = `lessons[${i}]`;
-      if (!isInt(l?.ord) || l.ord < 1) errs.push(`${where}: ord must be a positive whole number`);
+      if (!isInt(l?.ord) || l.ord < 1 || l.ord > 32767) errs.push(`${where}: ord must be a whole number from 1 to 32767`);
       else if (ords.has(l.ord)) errs.push(`${where}: duplicate ord ${l.ord}`);
       else ords.add(l.ord);
       if (!nonEmpty(l?.title)) errs.push(`${where}: missing title`);

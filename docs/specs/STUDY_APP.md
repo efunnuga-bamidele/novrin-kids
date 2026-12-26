@@ -63,9 +63,14 @@ Notes → Worked examples → Practice (instant feedback and explanation) → To
 }
 ```
 
-Rules checked by `scripts/check-lessons.mjs` (runs in CI): the topic exists in the topic list; 12–30
-practice questions; exactly 10 objective test questions; 4 options each; answer is one of A–D; every
-question has an explanation; Nigerian names, Naira and local examples (checked by a reviewer, not code).
+Rules checked by `scripts/check-lessons.mjs` (runs in CI): the file's path and fields agree (class,
+subject, term, week, ord) and the file name has no leading zeros (`t1w1-1.json`); the topic exists in the
+topic list with the same title; at least 1 lesson, each with a title, a body and an `ord` from 1 to 32767,
+not repeated; 12–30 practice questions; exactly 10 topic test questions, all objective; objective
+questions have exactly 4 options starting `A `, `B `, `C `, `D ` and an answer from A–D; theory
+questions have a model answer; every question has an explanation; `difficulty` is 1–3 if given; no
+question body appears twice in a topic (ignoring case and spacing). Nigerian names, Naira and local
+examples are checked by a reviewer, not code.
 
 ## 4. Data model
 
@@ -86,7 +91,10 @@ Existing tables, unchanged in shape:
    a rejection.
 3. Policies: a reviewer may **read all** rows of `lesson` and `question` and **update only `status` and
    `review_note`** (through a `review_topic(topic_id, decision, note)` function, `security definer`, that
-   checks `can_review` and sets every lesson and question of the topic at once).
+   checks `can_review` and sets every **draft** lesson and question of the topic at once; approving
+   needs at least 12 practice and exactly 10 topic test questions among the drafts and approves the
+   topic, rejecting sets the topic back to draft; approved and rejected rows never change). The lesson
+   seed skips topics with approved content and otherwise replaces a topic's draft and rejected rows.
 4. `request.kind` gains `'content_report'` so "This looks wrong" reaches the parent's Requests page.
 
 Nothing is removed and no existing row changes.

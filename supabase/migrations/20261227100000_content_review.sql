@@ -40,24 +40,36 @@ alter table public.question add column review_note text;
 create policy "reviewers read all" on public.lesson   for select to authenticated using (private.is_reviewer());
 create policy "reviewers read all" on public.question for select to authenticated using (private.is_reviewer());
 
--- Approve or reject every lesson and question of one topic at once. Approving also approves the topic;
--- topic.status has no 'rejected' value, so a rejection leaves the topic's status as it is.
+-- Approve or reject the DRAFT lessons and questions of one topic at once. Rows already approved or rejected
+-- are never changed, so approving a redraft cannot re-publish a rejected version (the lesson seed deletes
+-- rejected rows when it loads a redraft). Approving also approves the topic; topic.status has no 'rejected'
+-- value, so a rejection sets it back to 'draft'.
 create function public.review_topic(p_topic uuid, p_decision text, p_note text)
 returns void language plpgsql security definer set search_path = '' as $$
+declare
+  n_practice integer;
+  n_test integer;
 begin
   if not private.is_reviewer() then raise exception 'not a reviewer'; end if;
   if p_decision is null or p_decision not in ('approved', 'rejected') then
     raise exception 'decision must be approved or rejected';
   end if;
-  if not exists (select 1 from public.lesson where topic_id = p_topic) then
-    raise exception 'topic not found or has no lessons';
+  if not exists (select 1 from public.lesson where topic_id = p_topic and status = 'draft') then
+    raise exception 'topic not found or has no draft lessons';
+  end if;
+  if p_decision = 'approved' then
+    select count(*) filter (where not is_topic_test), count(*) filter (where is_topic_test)
+      into n_practice, n_test
+      from public.question where topic_id = p_topic and status = 'draft';
+    if n_practice < 12 or n_test <> 10 then
+      raise exception 'cannot approve: the draft has % practice questions (need at least 12) and % topic test questions (need exactly 10)',
+        n_practice, n_test;
+    end if;
   end if;
 
-  update public.lesson   set status = p_decision, review_note = p_note where topic_id = p_topic;
-  update public.question set status = p_decision, review_note = p_note where topic_id = p_topic;
-  if p_decision = 'approved' then
-    update public.topic set status = 'approved' where id = p_topic;
-  end if;
+  update public.lesson   set status = p_decision, review_note = p_note where topic_id = p_topic and status = 'draft';
+  update public.question set status = p_decision, review_note = p_note where topic_id = p_topic and status = 'draft';
+  update public.topic set status = case when p_decision = 'approved' then 'approved' else 'draft' end where id = p_topic;
 end;
 $$;
 revoke execute on function public.review_topic(uuid, text, text) from public, anon;

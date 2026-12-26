@@ -35,11 +35,12 @@ for (const cl of CLASSES) {
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     const sid = `(select id from public.subject where curriculum_id = ${q(CUR)} and class_level = ${q(cl)} and code = ${q(d.subject_code)})`;
-    const weekRows = [], topicRows = [];
+    const weekRows = [], topicRows = [], topicKeys = [];
     for (const t of d.terms) for (const w of t.weeks) {
       weekRows.push(`(${t.term},${w.week},${q(w.kind)})`);
       w.topics.forEach((tp, i) => {
         topicRows.push(`(${t.term},${w.week},${i + 1},${q(tp.title)},${arr(tp.subtopics)},${q(d.status)})`);
+        topicKeys.push(`(${t.term},${w.week},${i + 1})`);
         checkLines.push([cl, d.subject_code, t.term, w.week, i + 1, tp.title, tp.subtopics.join('~')].join('|'));
       });
     }
@@ -47,9 +48,23 @@ for (const cl of CLASSES) {
     const sql = `-- ${cl} ${d.subject_name} (${d.status})\n` +
       `insert into public.curriculum_week (subject_id, term, week, kind)\nselect ${sid}, v.term, v.week, v.kind from (values\n${weekRows.join(',\n')}\n) as v(term, week, kind)\n` +
       `on conflict (subject_id, term, week) do update set kind = excluded.kind;\n` +
-      `delete from public.topic where subject_id = ${sid} and status = 'draft';\n` +
+      // Topics keep their ids (lessons, questions and progress hang off them); an existing topic's status is
+      // left as it is (approval is the reviewer's).
       `insert into public.topic (subject_id, term, week, ord, title, subtopics, status)\nselect ${sid}, v.term, v.week, v.ord, v.title, v.subtopics, v.status from (values\n${topicRows.join(',\n')}\n) as v(term, week, ord, title, subtopics, status)\n` +
-      `on conflict (subject_id, term, week, ord) do update set title = excluded.title, subtopics = excluded.subtopics;\n`;
+      `on conflict (subject_id, term, week, ord) do update set title = excluded.title, subtopics = excluded.subtopics;\n` +
+      // Topics no longer in the file are deleted only when nothing hangs off them; kept ones get a NOTICE.
+      `do $topics$\ndeclare r record;\nbegin\n` +
+      `  for r in select t.id, t.term, t.week, t.ord, t.title from public.topic t\n` +
+      `   where t.subject_id = ${sid}\n` +
+      `     and (t.term, t.week, t.ord) not in (values ${topicKeys.length ? topicKeys.join(',') : '(0,0,0)'})\n` +
+      `  loop\n` +
+      `    if exists (select 1 from public.lesson where topic_id = r.id) or exists (select 1 from public.question where topic_id = r.id) then\n` +
+      `      raise notice 'topic seed: kept % % term % week % topic % (%): no longer in the topic list but it has lessons or questions', ${q(cl)}, ${q(d.subject_code)}, r.term, r.week, r.ord, r.title;\n` +
+      `    else\n` +
+      `      begin\n        delete from public.topic where id = r.id;\n` +
+      `      exception when foreign_key_violation then\n` +
+      `        raise notice 'topic seed: kept % % term % week % topic % (%): no longer in the topic list but other rows refer to it', ${q(cl)}, ${q(d.subject_code)}, r.term, r.week, r.ord, r.title;\n` +
+      `      end;\n    end if;\n  end loop;\nend\n$topics$;\n`;
     fs.writeFileSync(path.join(outDir, `${cl.toLowerCase()}-${d.subject_code}.sql`), sql);
   }
 }
