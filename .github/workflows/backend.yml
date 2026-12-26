@@ -2,9 +2,9 @@ name: backend
 
 on:
   push:
-    paths: ['supabase/**', 'curriculum/**', 'scripts/validate-curriculum.mjs', 'scripts/check-lessons.mjs', 'scripts/check-lessons.test.mjs', 'scripts/build-lesson-seed.mjs', 'scripts/build-lesson-seed.test.mjs', '.github/workflows/backend.yml']
+    paths: ['supabase/**', 'curriculum/**', 'scripts/validate-curriculum.mjs', 'scripts/check-lessons.mjs', 'scripts/check-lessons.test.mjs', 'scripts/build-lesson-seed.mjs', 'scripts/build-lesson-seed.test.mjs', 'scripts/build-study-bundle.mjs', 'scripts/build-study-bundle.test.mjs', 'apps/study-bundle/**', '.github/workflows/backend.yml']
   pull_request:
-    paths: ['supabase/**', 'curriculum/**', 'scripts/validate-curriculum.mjs', 'scripts/check-lessons.mjs', 'scripts/check-lessons.test.mjs', 'scripts/build-lesson-seed.mjs', 'scripts/build-lesson-seed.test.mjs', '.github/workflows/backend.yml']
+    paths: ['supabase/**', 'curriculum/**', 'scripts/validate-curriculum.mjs', 'scripts/check-lessons.mjs', 'scripts/check-lessons.test.mjs', 'scripts/build-lesson-seed.mjs', 'scripts/build-lesson-seed.test.mjs', 'scripts/build-study-bundle.mjs', 'scripts/build-study-bundle.test.mjs', 'apps/study-bundle/**', '.github/workflows/backend.yml']
 
 jobs:
   edge-function-rules:
@@ -29,7 +29,9 @@ jobs:
           node-version: '22'
       - name: Topic lists
         run: node scripts/validate-curriculum.mjs
-      - name: Lesson checker and seed builder tests (node:test)
-        run: node --test scripts/check-lessons.test.mjs scripts/build-lesson-seed.test.mjs
+      - name: Lesson checker, seed builder and study bundle tests (node:test)
+        run: node --test scripts/check-lessons.test.mjs scripts/build-lesson-seed.test.mjs scripts/build-study-bundle.test.mjs
       - name: Lesson files
         run: node scripts/check-lessons.mjs
+      - name: Study lesson bundle matches the lesson files
+        run: node scripts/build-study-bundle.mjs --check

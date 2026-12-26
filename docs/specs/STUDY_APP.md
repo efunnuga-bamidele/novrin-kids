@@ -72,6 +72,37 @@ questions have a model answer; every question has an explanation; `difficulty` i
 question body appears twice in a topic (ignoring case and spacing). Nigerian names, Naira and local
 examples are checked by a reviewer, not code.
 
+### Bundled lessons
+
+The lessons ship inside the apps, so they work offline from the first install and nothing is loaded into
+the database for them. Every bundled topic for the child's class is visible (no per-topic approval); a
+parent can still hide a whole subject (`child_subject.hidden`).
+
+`apps/study-bundle/study-lessons.json` is generated from every lesson file by
+`node scripts/build-study-bundle.mjs` (run it after any lesson change and commit the result; it writes
+nothing if a lesson file is invalid). CI runs `node scripts/build-study-bundle.mjs --check`, which fails
+when the committed file differs from the lesson files. The file is compact JSON with one topic per line,
+topics sorted by class, subject, term, week and ord, so a lesson edit changes one line:
+
+```json
+{"format":1,"curriculum":"NERDC-2025","topics":[
+{"class_level":"JSS1","subject_code":"MTH","term":1,"week":1,"ord":1,"title":"...",
+ "lessons":[{"ord":1,"title":"...","body":"markdown ..."}],
+ "questions":[{"id":"JSS1-MTH-1-1-1-p01","kind":"objective","body":"...","options":["A ...","B ...","C ...","D ..."],
+   "answer":"B","explanation":"...","difficulty":2,"is_topic_test":false,"ord":1}, "..."]}
+]}
+```
+
+- `questions` holds the practice questions (`is_topic_test` false, `ord` 1..n) and then the topic test
+  (`is_topic_test` true, `ord` 101..110), in the lesson file's order.
+- Question ids are `<CLASS>-<CODE>-<term>-<week>-<ord>-p<NN>` for practice and `...-t<NN>` for the
+  topic test, `NN` being the question's place in its list from `01`. They are stable while the lesson
+  file keeps its questions in the same order.
+- Theory questions have `"options": null`; a missing `difficulty` becomes 2.
+- The server's `topic` rows stay the source of topic ids, so topic progress keeps working. The apps join
+  a bundled topic to its row by `class_level` → `subject.class_level`, `subject_code` → `subject.code`
+  (curriculum `NERDC-2025`), and `term`, `week`, `ord` → `topic.term`, `topic.week`, `topic.ord`.
+
 ## 4. Data model
 
 Existing tables, unchanged in shape:

@@ -10,9 +10,10 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   `docs/ADR/0001-novrin-study-separate-app.md` and `docs/specs/STUDY_APP.md`.
 - **Lessons for JSS1 and JSS2**, term 1 weeks 1-5, in every subject (120 topics: notes, worked examples, 15 practice
   questions and a 10-question topic test each), following the NERDC 2025 curriculum. Every topic was checked by a
-  separate reviewer for wrong answers, facts, safety and fairness to every religion and region. A child sees a topic
-  only after a parent approves it on the **Review** page. Migration `20261227100000_content_review.sql` was applied on 26 December 2026; load
-  the topic and lesson seeds in `supabase/seed/` once.
+  separate reviewer for wrong answers, facts, safety and fairness to every religion and region. The lessons ship
+  inside the apps and work offline from the first install: every topic for the child's class is visible without
+  loading anything into the database (a parent can still hide a whole subject). Migration
+  `20261227100000_content_review.sql` was applied on 26 December 2026.
 - Earning screen time by studying: minutes studied on the first pass of the day, +10 the first time a topic is mastered
   (score 60 or more), at most 3 topic-test tries a day, one open study session per child. The same rules on Android
   and Windows, with topic progress merged on the server.
