@@ -1,6 +1,7 @@
 name: android-release
 
-# Signed release of Novrin Kids plus its QR provisioning JSON (docs/ANDROID_PROVISIONING.md), and of Novrin Parent.
+# Signed release of Novrin Kids plus its QR provisioning JSON (docs/ANDROID_PROVISIONING.md), of Novrin Parent, and of
+# Novrin Study, which Novrin Kids installs and updates (docs/ADR/0001-novrin-study-separate-app.md).
 # A pushed v* tag publishes a release; a manual run creates a draft prerelease for the given tag.
 
 on:
@@ -88,16 +89,18 @@ jobs:
           VERSION_CODE: ${{ steps.version.outputs.versionCode }}
         run: |
           ./gradlew --console=plain -Pnovrin.versionName="$VERSION_NAME" -Pnovrin.versionCode="$VERSION_CODE" \
-            :rules:test :app:testDebugUnitTest :app:assembleRelease :parent:assembleRelease
+            :rules:test :app:testDebugUnitTest :study:testDebugUnitTest :app:assembleRelease :parent:assembleRelease \
+            :study:assembleRelease
 
-      # Both APKs must carry the tag's version, or phones would not take the release as an update.
+      # Every APK must carry the tag's version, or phones would not take the release as an update.
       - name: Check APK versions
         env:
           VERSION_NAME: ${{ steps.version.outputs.versionName }}
           VERSION_CODE: ${{ steps.version.outputs.versionCode }}
         run: |
           aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -n 1)
-          for apk in app/build/outputs/apk/release/app-release.apk parent/build/outputs/apk/release/parent-release.apk; do
+          for apk in app/build/outputs/apk/release/app-release.apk parent/build/outputs/apk/release/parent-release.apk \
+            study/build/outputs/apk/release/study-release.apk; do
             line=$("$aapt2" dump badging "$apk" | grep -m1 '^package:')
             echo "$apk: $line"
             case "$line" in *" versionCode='$VERSION_CODE' versionName='$VERSION_NAME'"*) ;; *)
@@ -123,6 +126,13 @@ jobs:
           ../../scripts/android-parent-release-asset.sh parent/build/outputs/apk/release/parent-release.apk \
             app/build/outputs/apk/release/app-release.apk "$TAG" "$RUNNER_TEMP/assets"
 
+      # Novrin Kids installs Novrin Study from this asset after checking its SHA-256 here; fails if it is unsigned or
+      # signed with another certificate than Novrin Kids.
+      - name: Verify Novrin Study signature and add it to the release assets
+        run: |
+          ../../scripts/android-signed-release-asset.sh Study study/build/outputs/apk/release/study-release.apk \
+            app/build/outputs/apk/release/app-release.apk "$TAG" "$RUNNER_TEMP/assets"
+
       - name: Self-test QR payload script
         run: |
           node ../../scripts/make-qr-payload.mjs --self-test
@@ -134,8 +144,8 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           cd "$RUNNER_TEMP/assets"
-          notes="Novrin Kids Android $TAG. For QR setup use provisioning-$TAG.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-$TAG.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md)."
-          files=("NovrinKids-Android-$TAG.apk" "provisioning-$TAG.json" "NovrinParent-Android-$TAG.apk" SHA256SUMS-android.txt)
+          notes="Novrin Kids Android $TAG. For QR setup use provisioning-$TAG.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-$TAG.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md). NovrinStudy-Android-$TAG.apk is Novrin Study, the children's lessons app: Novrin Kids installs and updates it by itself."
+          files=("NovrinKids-Android-$TAG.apk" "provisioning-$TAG.json" "NovrinParent-Android-$TAG.apk" "NovrinStudy-Android-$TAG.apk" SHA256SUMS-android.txt)
           # The Windows release workflow runs on the same tag and may create the release first: then add to it.
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber

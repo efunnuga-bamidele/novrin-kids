@@ -25,6 +25,12 @@ fun interface ApkInstaller {
  * One self-update check: latest GitHub release, compare, download, verify SHA-256, install.
  * Only a Device Owner installs without the child seeing a prompt, so anything else does nothing.
  * Android itself refuses an APK signed with another key or with a lower versionCode.
+ *
+ * When Novrin Kids needs no update from the release, the same check then ensures Novrin Study
+ * (docs/ADR/0001-novrin-study-separate-app.md, decision 2): installed and at the release's versionCode, verified against
+ * the same SHA256SUMS. Never in a run that updates Novrin Kids (Kids first; Study on the next run), and a Study failure is
+ * only logged: [run] reports Novrin Kids' outcome. Once installed, policy.NovrinStudyTrust decides its protection; the
+ * install status receiver re-applies the protections, which runs that check.
  */
 class Updater(
     private val http: HttpClient,
@@ -35,6 +41,10 @@ class Updater(
     private val isDeviceOwner: () -> Boolean,
     private val isUnmetered: () -> Boolean,
     private val restriction: InstallRestriction,
+    /** Installs Novrin Study's APK (its own package name on the session). */
+    private val studyInstaller: ApkInstaller,
+    /** Novrin Study's installed versionCode, or null when it is not installed. */
+    private val installedStudyVersionCode: () -> Long?,
 ) {
     enum class Outcome { NOT_DEVICE_OWNER, METERED, BUSY, OFFLINE, NO_RELEASE, UP_TO_DATE, SKIPPED, NO_CHECKSUM, CHECKSUM_MISMATCH, INSTALL_FAILED, INSTALL_COMMITTED }
 
@@ -55,6 +65,7 @@ class Updater(
         // A run killed mid-download leaves its file behind.
         val apk = File(cacheDir, APK_FILE)
         apk.delete()
+        File(cacheDir, STUDY_APK_FILE).delete()
         // Never on mobile data: WorkManager's UNMETERED constraint can be met when the job starts and lost later.
         if (!isUnmetered()) return Outcome.METERED
         val response = try {
@@ -69,30 +80,60 @@ class Updater(
         }
         val release = parseRelease(response.body) ?: return Outcome.NO_RELEASE
         val update = when (val d = decide(installedVersionName, release)) {
-            Decision.UpToDate -> return Outcome.UP_TO_DATE
+            Decision.UpToDate -> {
+                ensureStudy(release, log)
+                return Outcome.UP_TO_DATE
+            }
             is Decision.Skip -> { log(d.reason); return Outcome.SKIPPED }
             is Decision.Update -> d
         }
+        val outcome = verifiedInstall(update.apkName, update.apkUrl, update.sumsUrl, apk, installer, log)
+        if (outcome == Outcome.INSTALL_COMMITTED) log("installing ${update.tag} over $installedVersionName")
+        return outcome
+    }
+
+    /** Novrin Study from [release], when missing or older. Logs its outcome; never throws. */
+    private fun ensureStudy(release: Release, log: (String) -> Unit) {
+        val outcome = try {
+            when (val d = decideStudy(installedStudyVersionCode(), release)) {
+                StudyDecision.UpToDate -> Outcome.UP_TO_DATE
+                is StudyDecision.Skip -> { log("Novrin Study: ${d.reason}"); Outcome.SKIPPED }
+                is StudyDecision.Install -> verifiedInstall(d.apkName, d.apkUrl, d.sumsUrl, File(cacheDir, STUDY_APK_FILE), studyInstaller) {
+                    log("Novrin Study: $it")
+                }.also { if (it == Outcome.INSTALL_COMMITTED) log("Novrin Study: installing versionCode ${d.versionCode}") }
+            }
+        } catch (e: RuntimeException) {
+            log("Novrin Study: check failed: $e")
+            return
+        }
+        log("Novrin Study: $outcome")
+    }
+
+    /**
+     * Fetches the checksum of [apkName] from [sumsUrl], downloads [apkUrl] into [apk], verifies its SHA-256 and installs it
+     * with the install restriction lifted. Deletes the download in every case.
+     */
+    private fun verifiedInstall(apkName: String, apkUrl: String, sumsUrl: String, apk: File, installer: ApkInstaller, log: (String) -> Unit): Outcome {
         val sums = try {
-            http.send(HttpRequest("GET", update.sumsUrl, mapOf("User-Agent" to USER_AGENT)))
+            http.send(HttpRequest("GET", sumsUrl, mapOf("User-Agent" to USER_AGENT)))
         } catch (e: IOException) {
             log("checksum download failed: $e")
             return Outcome.OFFLINE
         }
-        val expected = sums.takeIf { it.code == 200 }?.let { sha256For(it.body, update.apkName) } ?: return Outcome.NO_CHECKSUM
+        val expected = sums.takeIf { it.code == 200 }?.let { sha256For(it.body, apkName) } ?: return Outcome.NO_CHECKSUM
 
         if (!isUnmetered()) return Outcome.METERED
         cacheDir.mkdirs()
         try {
             try {
-                downloader.download(update.apkUrl, apk)
+                downloader.download(apkUrl, apk)
             } catch (e: IOException) {
                 log("download failed: $e")
                 return Outcome.OFFLINE
             }
             val actual = sha256Hex(apk)
             if (actual != expected) {
-                log("checksum mismatch for ${update.apkName}: got $actual, expected $expected")
+                log("checksum mismatch for $apkName: got $actual, expected $expected")
                 return Outcome.CHECKSUM_MISMATCH
             }
             restriction.lift()
@@ -103,7 +144,6 @@ class Updater(
                 log("install failed: $e")
                 return Outcome.INSTALL_FAILED
             }
-            log("installing ${update.tag} over $installedVersionName")
             return Outcome.INSTALL_COMMITTED
         } finally {
             // The committed session holds its own copy.
@@ -115,6 +155,7 @@ class Updater(
         const val LATEST_URL = "https://api.github.com/repos/efunnuga-bamidele/novrin-kids/releases/latest"
         const val USER_AGENT = "NovrinKids"
         const val APK_FILE = "update.apk"
+        const val STUDY_APK_FILE = "study.apk"
         private val HEADERS = mapOf("User-Agent" to USER_AGENT, "Accept" to "application/vnd.github+json")
 
         /** One update at a time per process: the daily job and the after-boot job can start together. Guards the two below. */

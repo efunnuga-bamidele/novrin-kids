@@ -41,6 +41,9 @@ const val SUMS_ASSET = "SHA256SUMS-android.txt"
 
 fun apkAssetName(tag: String) = "NovrinKids-Android-$tag.apk"
 
+/** Novrin Study's APK in the same release (docs/ADR/0001-novrin-study-separate-app.md, decision 2). */
+fun studyApkAssetName(tag: String) = "NovrinStudy-Android-$tag.apk"
+
 /** Parses GET /repos/{owner}/{repo}/releases/latest. Null when the body is not a release. */
 fun parseRelease(json: String): Release? {
     val o = try {
@@ -94,4 +97,39 @@ fun decide(installedVersionName: String, release: Release): Decision {
     val apkUrl = release.assets[apkName] ?: return Decision.Skip("release ${release.tag} has no $apkName")
     val sumsUrl = release.assets[SUMS_ASSET] ?: return Decision.Skip("release ${release.tag} has no $SUMS_ASSET")
     return Decision.Update(release.tag, apkName, apkUrl, sumsUrl)
+}
+
+sealed interface StudyDecision {
+    /** Novrin Study is installed at the release's versionCode or later. */
+    data object UpToDate : StudyDecision
+
+    /** Nothing to do, with the reason for the log: no Study APK in the release (older releases), bad tag. */
+    data class Skip(val reason: String) : StudyDecision
+
+    data class Install(val versionCode: Long, val apkName: String, val apkUrl: String, val sumsUrl: String) : StudyDecision
+}
+
+/**
+ * versionCode MAJOR*10000 + MINOR*100 + PATCH, as the release workflow builds it (scripts/android-version.sh). Null
+ * when the script would refuse the version (MINOR or PATCH of 100 or more, MAJOR over 5 digits, 0.0.0).
+ */
+fun versionCode(v: Version): Long? {
+    if (v.minor >= 100 || v.patch >= 100 || v.major > 99_999) return null
+    val code = v.major * 10_000L + v.minor * 100L + v.patch
+    return code.takeIf { it in 1..2_100_000_000L }
+}
+
+/**
+ * Whether to install Novrin Study from [release], with [installedVersionCode] null when it is not installed. Called only
+ * once Novrin Kids itself needs no update from [release] ([decide] gave [Decision.UpToDate]), so Kids goes first.
+ */
+fun decideStudy(installedVersionCode: Long?, release: Release): StudyDecision {
+    val apkName = studyApkAssetName(release.tag)
+    val apkUrl = release.assets[apkName] ?: return StudyDecision.Skip("release ${release.tag} has no $apkName")
+    val sumsUrl = release.assets[SUMS_ASSET] ?: return StudyDecision.Skip("release ${release.tag} has no $SUMS_ASSET")
+    if ('-' in release.tag) return StudyDecision.Skip("release tag '${release.tag}' is a prerelease")
+    val offered = Version.parseTag(release.tag)?.let(::versionCode)
+        ?: return StudyDecision.Skip("release tag '${release.tag}' has no versionCode")
+    if (installedVersionCode != null && installedVersionCode >= offered) return StudyDecision.UpToDate
+    return StudyDecision.Install(offered, apkName, apkUrl, sumsUrl)
 }

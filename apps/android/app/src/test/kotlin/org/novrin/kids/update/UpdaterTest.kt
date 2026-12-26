@@ -32,12 +32,21 @@ class UpdaterTest {
     private val http = FakeHttp()
     private val downloads = mutableListOf<String>()
     private var served = apkBytes
+    private var studyServed = "signed study apk bytes".toByteArray()
     private val installed = mutableListOf<ByteArray>()
     private var deviceOwner = true
     private var unmetered = true
     private var installerAction: () -> Unit = {}
     private var downloaderAction: () -> Unit = {}
     private val log = mutableListOf<String>()
+
+    private val studyName = "NovrinStudy-Android-$tag.apk"
+    private val studyUrl = "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/$tag/$studyName"
+    private val studyBytes = "signed study apk bytes".toByteArray()
+    private val studyHash = MessageDigest.getInstance("SHA-256").digest(studyBytes).joinToString("") { "%02x".format(it) }
+    private val studyInstalled = mutableListOf<ByteArray>()
+    /** Novrin Study's installed versionCode; null: not installed. v0.1.2 is versionCode 102. */
+    private var studyVersionCode: Long? = 102L
 
     private val installApps = Protection.INSTALL_APPS.restriction
     private val gateway = FakeGateway(isDeviceOwner = true)
@@ -49,13 +58,15 @@ class UpdaterTest {
 
     private fun updater(version: String = "0.1.1", client: HttpClient = http) = Updater(
         http = client,
-        downloader = { url, dest -> downloaderAction(); downloads += url; dest.writeBytes(served) },
+        downloader = { url, dest -> downloaderAction(); downloads += url; dest.writeBytes(if (url == studyUrl) studyServed else served) },
         installer = { apk -> installerAction(); installed += apk.readBytes() },
         installedVersionName = version,
         cacheDir = File(dir, "cache"),
         isDeviceOwner = { deviceOwner },
         isUnmetered = { unmetered },
         restriction = restriction,
+        studyInstaller = { apk -> studyInstalled += apk.readBytes() },
+        installedStudyVersionCode = { studyVersionCode },
     )
 
     private fun latest(tagName: String = tag, assets: List<Pair<String, String>> = listOf(apkName to apkUrl, "SHA256SUMS-android.txt" to sumsUrl)) {
@@ -324,5 +335,108 @@ class UpdaterTest {
         assertTrue(Updater.unlessUpdating { restriction.reapplyUnlessInstalling() })
         assertTrue(protectionsApplied())
         assertTrue(installApps in gateway.restrictions)
+    }
+
+    /** v0.1.2 published with Novrin Study; Novrin Kids 0.1.2 is installed, so only Study can be due. */
+    private fun latestWithStudy() {
+        latest(assets = listOf(apkName to apkUrl, studyName to studyUrl, "SHA256SUMS-android.txt" to sumsUrl))
+        sums("$apkHash  $apkName\n$studyHash  $studyName\n")
+    }
+
+    @Test
+    fun `Novrin Study missing is downloaded, verified and installed with the install restriction lifted`() {
+        latestWithStudy()
+        studyVersionCode = null
+        val result = updater("0.1.2").run { log += it }
+        assertEquals(Updater.Outcome.UP_TO_DATE, result)
+        assertEquals(listOf(studyUrl), downloads)
+        assertEquals(1, studyInstalled.size)
+        assertTrue(studyInstalled[0].contentEquals(studyBytes))
+        assertTrue(installed.isEmpty())
+        assertFalse(installApps in gateway.restrictions)
+        assertEquals(now, settings.installRestrictionLiftedAt)
+        assertTrue(cacheEmpty())
+        assertTrue("Novrin Study: INSTALL_COMMITTED" in log)
+
+        // An older Study is updated the same way.
+        studyInstalled.clear()
+        settings.installRestrictionLiftedAt = 0L
+        studyVersionCode = 101L
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
+        assertEquals(1, studyInstalled.size)
+    }
+
+    @Test
+    fun `Novrin Study at the release's versionCode or later downloads nothing`() {
+        latestWithStudy()
+        studyVersionCode = 102L
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
+        studyVersionCode = 103L
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
+        assertTrue(downloads.isEmpty())
+        assertTrue(studyInstalled.isEmpty())
+        assertEquals(listOf(Updater.LATEST_URL, Updater.LATEST_URL), http.requests.map { it.url })
+    }
+
+    @Test
+    fun `a Novrin Study checksum mismatch never installs it`() {
+        latestWithStudy()
+        studyVersionCode = null
+        studyServed = "tampered study bytes".toByteArray()
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run { log += it })
+        assertEquals(listOf(studyUrl), downloads)
+        assertTrue(studyInstalled.isEmpty())
+        assertTrue(installApps in gateway.restrictions)
+        assertEquals(0L, settings.installRestrictionLiftedAt)
+        assertTrue(cacheEmpty())
+        assertTrue("Novrin Study: CHECKSUM_MISMATCH" in log)
+    }
+
+    @Test
+    fun `a release without a Novrin Study APK installs nothing for it`() {
+        studyVersionCode = null
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
+        assertTrue(downloads.isEmpty())
+        assertTrue(studyInstalled.isEmpty())
+        assertEquals(listOf(Updater.LATEST_URL), http.requests.map { it.url })
+    }
+
+    @Test
+    fun `a pending Novrin Kids update defers Novrin Study to the next run`() {
+        latestWithStudy()
+        studyVersionCode = null
+        assertEquals(Updater.Outcome.INSTALL_COMMITTED, updater("0.1.1").run())
+        assertEquals(listOf(apkUrl), downloads)
+        assertEquals(1, installed.size)
+        assertTrue(studyInstalled.isEmpty())
+
+        // A failed Kids update defers it too.
+        downloads.clear()
+        settings.installRestrictionLiftedAt = 0L
+        served = "tampered apk bytes".toByteArray()
+        assertEquals(Updater.Outcome.CHECKSUM_MISMATCH, updater("0.1.1").run())
+        assertEquals(listOf(apkUrl), downloads)
+        assertTrue(studyInstalled.isEmpty())
+    }
+
+    @Test
+    fun `never fetches Novrin Study on a metered network`() {
+        latestWithStudy()
+        studyVersionCode = null
+        unmetered = false
+        assertEquals(Updater.Outcome.METERED, updater("0.1.2").run())
+        assertTrue(http.requests.isEmpty())
+        assertTrue(downloads.isEmpty())
+        assertTrue(studyInstalled.isEmpty())
+    }
+
+    @Test
+    fun `Novrin Study versionCode follows the release workflow's scheme`() {
+        assertEquals(102L, versionCode(Version(0, 1, 2)))
+        assertEquals(10203L, versionCode(Version(1, 2, 3)))
+        assertEquals(null, versionCode(Version(1, 100, 0)))
+        assertEquals(null, versionCode(Version(0, 0, 0)))
+        val release = Release("v0.1.2-rc1", mapOf(studyName to studyUrl, SUMS_ASSET to sumsUrl))
+        assertTrue(decideStudy(null, release) is StudyDecision.Skip)
     }
 }

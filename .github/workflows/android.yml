@@ -118,7 +118,7 @@ jobs:
           test -n "$alias"
           export ANDROID_KEYSTORE_PATH="$ks" ANDROID_KEYSTORE_PASSWORD="$SMOKE_PASS" \
             ANDROID_KEY_ALIAS="$alias" ANDROID_KEY_PASSWORD="$SMOKE_PASS"
-          ./gradlew --console=plain :app:assembleRelease :parent:assembleRelease
+          ./gradlew --console=plain :app:assembleRelease :parent:assembleRelease :study:assembleRelease
           ../../scripts/android-release-assets.sh app/build/outputs/apk/release/app-release.apk v0.0.0-smoke "$RUNNER_TEMP/assets"
           expected=$(keytool -exportcert -alias "$alias" -keystore "$ks" -storepass:env SMOKE_PASS \
             | openssl dgst -sha256 -binary | basenc --base64url | tr -d '=')
@@ -145,6 +145,11 @@ jobs:
           ../../scripts/android-parent-release-asset.sh "$parent" "$kids" v0.0.0-smoke "$RUNNER_TEMP/assets"
           (cd "$RUNNER_TEMP/assets" && sha256sum -c SHA256SUMS-android.txt)
           grep -q ' NovrinParent-Android-v0.0.0-smoke.apk$' "$RUNNER_TEMP/assets/SHA256SUMS-android.txt"
+          # The release workflow's Novrin Study step: same key passes.
+          ../../scripts/android-signed-release-asset.sh Study study/build/outputs/apk/release/study-release.apk "$kids" \
+            v0.0.0-smoke "$RUNNER_TEMP/assets"
+          (cd "$RUNNER_TEMP/assets" && sha256sum -c SHA256SUMS-android.txt)
+          grep -q ' NovrinStudy-Android-v0.0.0-smoke.apk$' "$RUNNER_TEMP/assets/SHA256SUMS-android.txt"
 
           other="$RUNNER_TEMP/other.jks"
           keytool -genkeypair -keystore "$other" -storepass:env OTHER_PASS -alias other -keyalg RSA -keysize 2048 \

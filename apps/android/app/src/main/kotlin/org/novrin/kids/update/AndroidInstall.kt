@@ -6,9 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageInstaller
+import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import org.novrin.kids.policy.AndroidDevicePolicyGateway
+import org.novrin.kids.policy.NovrinStudyTrust
 import org.novrin.kids.store.KeystoreStore
 import org.novrin.kids.store.Settings
 import org.novrin.kids.store.StoreUnreadableException
@@ -20,6 +22,13 @@ import java.net.URL
 import java.net.URLConnection
 
 private const val TAG = "NovrinUpdate"
+
+/** Novrin Study's installed versionCode, or null when it is not installed. */
+fun installedStudyVersionCode(context: Context): Long? = try {
+    context.packageManager.getPackageInfo(NovrinStudyTrust.PACKAGE, 0).longVersionCode
+} catch (e: PackageManager.NameNotFoundException) {
+    null
+}
 
 /**
  * [Downloader] on [HttpURLConnection]; follows GitHub's redirect to its download host (both HTTPS). [open] makes the
@@ -60,7 +69,11 @@ fun deviceInstallRestriction(context: Context, settings: Settings): InstallRestr
  * (API 31+ also needs USER_ACTION_NOT_REQUIRED). [InstallResultReceiver] logs the outcome and puts the install
  * restriction back.
  */
-class PackageInstallerApkInstaller(context: Context) : ApkInstaller {
+class PackageInstallerApkInstaller(
+    context: Context,
+    /** The package the APK installs: this app's own by default, or Novrin Study's. */
+    private val packageName: String = context.applicationContext.packageName,
+) : ApkInstaller {
     private val app = context.applicationContext
 
     override fun install(apk: File) {
@@ -68,7 +81,7 @@ class PackageInstallerApkInstaller(context: Context) : ApkInstaller {
         var sessionId = -1
         try {
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-                setAppPackageName(app.packageName)
+                setAppPackageName(packageName)
                 setSize(apk.length())
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
@@ -96,7 +109,7 @@ class InstallResultReceiver : BroadcastReceiver() {
         val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
         when (status) {
-            PackageInstaller.STATUS_SUCCESS -> Log.i(TAG, "update installed")
+            PackageInstaller.STATUS_SUCCESS -> Log.i(TAG, "update installed: ${intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME)}")
             // Only a Device Owner installs, so this should not happen. The child is never shown the prompt: the
             // session is dropped and the next daily check tries again.
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
@@ -106,7 +119,8 @@ class InstallResultReceiver : BroadcastReceiver() {
             }
             else -> Log.w(TAG, "update install failed: status $status: $message")
         }
-        // Settings decide what is put back, so a parent's change made during the install is kept.
+        // Settings decide what is put back, so a parent's change made during the install is kept. Re-applying also
+        // runs policy.NovrinStudyTrust, so a Novrin Study just installed is protected (or not) by its signature.
         try {
             deviceInstallRestriction(context, Settings(KeystoreStore(context))).restore()
         } catch (e: StoreUnreadableException) {

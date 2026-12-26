@@ -18,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.novrin.kids.BuildConfig
 import org.novrin.kids.policy.AndroidDevicePolicyGateway
+import org.novrin.kids.policy.NovrinStudyTrust
 import org.novrin.kids.store.KeystoreStore
 import org.novrin.kids.store.Settings
 import org.novrin.kids.sync.UrlConnectionHttp
@@ -50,6 +51,8 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                 isDeviceOwner = { AndroidDevicePolicyGateway(app).isDeviceOwner },
                 isUnmetered = { net != null && isUnmetered(cm, net) },
                 restriction = deviceInstallRestriction(app, Settings(KeystoreStore(app))),
+                studyInstaller = PackageInstallerApkInstaller(app, NovrinStudyTrust.PACKAGE),
+                installedStudyVersionCode = { installedStudyVersionCode(app) },
             ).run { Log.i(TAG, it) }
             Log.i(TAG, "update check: $outcome")
         } catch (e: RuntimeException) {
