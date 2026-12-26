@@ -262,15 +262,15 @@
     },
     {
       "kind": "objective",
-      "body": "Bisi folds a sheet of paper away from herself, behind the sheet. What fold has she made?",
+      "body": "Bisi wants to join two pieces of paper together. Which of these is an adhesive?",
       "options": [
-        "A Valley fold",
-        "B Mountain fold",
-        "C Fan fold",
-        "D Score line"
+        "A Crepe paper",
+        "B Starch paste",
+        "C A ruler",
+        "D A craft knife"
       ],
       "answer": "B",
-      "explanation": "Folding away from you, behind the sheet, makes a crease that stands up like a mountain top: a mountain fold. A valley fold goes towards you.",
+      "explanation": "An adhesive is anything that sticks things together. Starch paste sticks paper. Crepe paper is a material to work with, and a ruler and a craft knife are tools.",
       "difficulty": 2
     },
     {
