@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 11,
+  "ord": 1,
+  "topic_title": "Spreadsheets: formulas and charts",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Formulas and the SUM function",
+      "body": "# Formulas and the SUM function\n\n## Before you start\n\n1. What is the address of the cell in column D and row 7?\n2. What is cloud computing?\n\n## What is a formula?\n\nA **formula** is an instruction that tells the spreadsheet to calculate. Every formula **starts with an equals sign (=)**.\n\n- Type `=5+3` in a cell and press Enter. The cell shows **8**.\n- If you forget the =, the spreadsheet treats what you typed as text. It shows it exactly as you typed it and does not calculate.\n\nThe cell shows the **result**. When you click the cell, the **formula bar** shows the formula itself.\n\n## Signs for calculating\n\nThe signs used in formulas are called **operators**.\n\n| Sign | Meaning | Example | Result |\n|---|---|---|---|\n| `+` | add | `=9+3` | 12 |\n| `-` | subtract | `=9-3` | 6 |\n| `*` | multiply | `=9*3` | 27 |\n| `/` | divide | `=9/3` | 3 |\n\nThe star `*` is used for multiply, not ×. The slash `/` is used for divide, not ÷.\n\n## Use cell addresses\n\nGood formulas use **cell addresses** instead of typing the numbers again.\n\n**Example:** Chidi sells pens. In B2 he types the price, ₦150. In C2 he types the number sold, 4. In D2 he types `=B2*C2`. The cell D2 shows **600**.\n\nNow Chidi sells 6 pens, so he changes C2 to 6. D2 changes to **900** by itself. The spreadsheet works out every formula again whenever the data changes. This is called **automatic recalculation**.\n\n## Order of working\n\nA spreadsheet follows the same order as in maths (BODMAS): **brackets** first, then **multiply and divide**, then **add and subtract**.\n\n- `=2+3*4` → multiply first: 3 × 4 = 12, then 2 + 12 = **14**.\n- `=(2+3)*4` → brackets first: 2 + 3 = 5, then 5 × 4 = **20**.\n\n## The SUM function\n\nA **function** is a ready-made formula with a name. The **SUM** function adds all the numbers in a range.\n\n`=SUM(B2:B6)` means \"add all the numbers from B2 to B6\".\n\n**Example:** Aisha writes her savings for one week in B2 to B6: ₦200, ₦350, ₦150, ₦400 and ₦300. In B7 she types `=SUM(B2:B6)`. The cell shows **1400**.\n\nThis is much shorter than typing `=B2+B3+B4+B5+B6`, and it gives the same answer.\n\nTo add cells that are **not** next to each other, separate them with commas. `=SUM(B2,B4)` adds only B2 and B4: 200 + 150 = 350.\n\n## The AutoSum button\n\n1. Click the empty cell just below (or just to the right of) the numbers.\n2. On the **Home** tab, click **AutoSum** (it shows the sign **Σ**).\n3. The spreadsheet guesses the range and shows a SUM formula. Check the range is correct, then press Enter.\n\n## Copying a formula with the fill handle\n\nThe **fill handle** is the small square at the bottom-right corner of the selected cell. Drag it down or across to copy a formula into the cells next to it. The cell addresses change to match each new row or column.\n\n**Example:** E2 holds `=SUM(B2:D2)`. Drag its fill handle down to E4.\n\n| Cell | Formula it gets |\n|---|---|\n| E2 | `=SUM(B2:D2)` |\n| E3 | `=SUM(B3:D3)` |\n| E4 | `=SUM(B4:D4)` |\n\nOn a phone app, you can copy the cell and paste it into the cells below. The addresses change in the same way.\n\n## Answers to Before you start\n\n1. D7. 2. Using services such as storage and programs over the internet instead of only on your own device, for example saving files in Google Drive."
+    },
+    {
+      "ord": 2,
+      "title": "The AVERAGE function",
+      "body": "# The AVERAGE function\n\n## Before you start\n\n1. Which sign must every formula start with?\n2. What makes a password strong?\n\n## What is an average?\n\nThe **average** (also called the **mean**) is the total of a set of numbers divided by **how many** numbers there are.\n\n**Example:** Tunde scored 60, 75, 90 and 55 in four tests.\n\n- Total: 60 + 75 + 90 + 55 = 280\n- How many scores: 4\n- Average: 280 ÷ 4 = **70**\n\n## The AVERAGE function\n\nThe **AVERAGE** function adds the numbers in a range and divides by how many numbers there are, all in one step.\n\nTunde's scores are in B2, C2, D2 and E2. In F2 he types `=AVERAGE(B2:E2)`. The cell shows **70**.\n\nYou can also click the small arrow next to the **AutoSum (Σ)** button and choose **Average**.\n\nThese formulas give the same answer:\n\n- `=AVERAGE(B2:E2)`\n- `=SUM(B2:E2)/4`\n- `=(B2+C2+D2+E2)/4`\n\nAVERAGE is the easiest. You do not need to count the cells yourself.\n\n## Careful with brackets\n\n`=B2+C2+D2+E2/4` is **wrong**. The spreadsheet divides first, so only E2 is divided by 4:\n\n60 + 75 + 90 + 13.75 = **238.75**. That is not an average.\n\nIf you work out an average with + and /, always put the adding inside brackets.\n\n## Empty cells and zeros\n\nAVERAGE **skips empty cells** and cells with text, but it **counts a zero** as a number.\n\n**Example:** Fatima scored 80 in B2 and 70 in C2. She was absent for the third test, so D2 is empty.\n\n- `=AVERAGE(B2:D2)` = (80 + 70) ÷ 2 = **75**\n- If someone types 0 in D2, the average becomes (80 + 70 + 0) ÷ 3 = **50**\n\nSo leave a cell empty when there is no score. Type 0 only when the score really is 0.\n\n## Too many decimal places\n\nAn average can have many decimal places, such as 66.666667. To show fewer, select the cell and click **Decrease Decimal** on the Home tab. This changes only how the number looks. The cell still keeps the full value.\n\n## Error messages\n\n| What you see | What it usually means |\n|---|---|\n| ##### | The column is too narrow |\n| #NAME? | A function name is spelt wrongly, e.g. `=AVERGE(B2:E2)` |\n| #DIV/0! | The formula divides by zero, e.g. an AVERAGE of empty cells only |\n\nTo fix an error, click the cell, correct the formula in the formula bar and press Enter. For #####, make the column wider.\n\n## Answers to Before you start\n\n1. The equals sign (=). 2. It is long and mixes capital letters, small letters, numbers and symbols."
+    },
+    {
+      "ord": 3,
+      "title": "Making bar and pie charts",
+      "body": "# Making bar and pie charts\n\n## Before you start\n\n1. Write a formula to find the average of C2 to C9.\n2. What is a network topology?\n\n## What is a chart?\n\nA **chart** (or graph) shows numbers as a picture. It helps you compare numbers quickly, without reading every cell.\n\n## Bar charts\n\nA **bar chart** uses bars. The longer the bar, the bigger the number. It is good for **comparing amounts**, such as the scores of different pupils or the sales of different items.\n\nIn Excel there are two kinds:\n\n- **Column chart:** the bars stand **upright**.\n- **Bar chart:** the bars lie **sideways**.\n\nBoth are bar graphs. Use the one that is easier to read.\n\n## Pie charts\n\nA **pie chart** is a circle cut into slices, like a cake. The whole circle stands for the **total**. Each slice shows one part's **share** of that total.\n\nUse a pie chart only when the numbers are **parts of one whole**, such as how a family's money is spent. Use one set of numbers and only a few groups. Too many slices are hard to read.\n\nThe share of a slice = part ÷ total × 100%.\n\n## Example data: favourite foods\n\nThe 40 pupils of JSS2B chose their favourite food.\n\n| Row | A | B |\n|---|---|---|\n| 1 | Food | Pupils |\n| 2 | Jollof rice | 14 |\n| 3 | Pounded yam | 10 |\n| 4 | Amala | 8 |\n| 5 | Moi moi | 4 |\n| 6 | Beans | 4 |\n\nIn a pie chart, jollof rice gets 14 ÷ 40 × 100% = **35%** of the circle. Pounded yam gets 10 ÷ 40 × 100% = **25%**.\n\n## Making a chart in Excel\n\n1. Select the data **with its headings**: A1:B6.\n2. Click the **Insert** tab.\n3. In the **Charts** group, click the **Column or Bar** chart button (or the **Pie** chart button) and pick the first style.\n4. The chart appears on the sheet.\n\nIn Google Sheets: select the data, click **Insert**, then **Chart**. Choose the chart type in the chart editor.\n\n**Tip:** to chart two columns that are not next to each other, select the first column, hold **Ctrl**, then select the second column.\n\n## Parts of a chart\n\n| Part | What it does |\n|---|---|\n| Chart title | Says what the chart is about |\n| Axes | The lines with labels: one shows the groups, the other shows the values |\n| Legend | Explains what each colour stands for |\n| Data labels | Numbers or percentages shown on the bars or slices |\n\nA pie chart has no axes. Its legend or data labels name the slices.\n\nTo add or remove parts in Excel, click the chart, then click the **+** button (Chart Elements) beside it. To change the title, click it and type a new one.\n\n## Changing a chart\n\n- **Move** it: drag its border.\n- **Resize** it: drag a corner.\n- **Change the type:** click the chart, open the **Chart Design** tab (called **Design** in older Excel) and click **Change Chart Type**.\n- **Delete** it: click its border and press Delete.\n\nIf you change a number in the data, the chart changes by itself.\n\n## Which chart should I use?\n\n| The question | Best chart |\n|---|---|\n| Which food did the most pupils choose? | Bar chart |\n| What share of the class chose jollof rice? | Pie chart |\n\n## Answers to Before you start\n\n1. `=AVERAGE(C2:C9)`. 2. The way the computers and other devices in a network are arranged and connected, for example star, bus or ring."
+    },
+    {
+      "ord": 4,
+      "title": "Spreadsheet project: class results",
+      "body": "# Spreadsheet project: class results\n\n## Before you start\n\n1. Which chart is best for showing how a whole is shared into parts?\n2. Give one rule for protecting personal data.\n\n## The task\n\nYou will build a results sheet for a small group of pupils. You will find each pupil's **total** and **average**, the **class average** for each subject, and then draw a **chart**.\n\nUse **made-up names**. Real pupils' scores are personal data.\n\n## Step 1: Plan the columns\n\n- A: Name\n- B: English\n- C: Maths\n- D: DGT\n- E: Total\n- F: Average\n\nType these headings in row 1.\n\n## Step 2: Enter the data\n\nType one pupil on each row, from row 2 to row 5.\n\n| Name | English | Maths | DGT |\n|---|---|---|---|\n| Ngozi | 72 | 65 | 80 |\n| Musa | 58 | 70 | 64 |\n| Ifeoma | 85 | 78 | 90 |\n| Yusuf | 66 | 81 | 75 |\n\n## Step 3: Totals\n\nIn E2 type `=SUM(B2:D2)`. Then drag the fill handle down to E5.\n\n| Cell | Formula | Result |\n|---|---|---|\n| E2 | `=SUM(B2:D2)` | 217 |\n| E3 | `=SUM(B3:D3)` | 192 |\n| E4 | `=SUM(B4:D4)` | 253 |\n| E5 | `=SUM(B5:D5)` | 222 |\n\n## Step 4: Averages\n\nIn F2 type `=AVERAGE(B2:D2)` and fill down to F5. The results are 72.33, 64, 84.33 and 74. (Use **Decrease Decimal** to show only two decimal places.)\n\n**Check one by hand:** Ngozi: 217 ÷ 3 = 72.33. Correct.\n\n## Step 5: Class average for each subject\n\nIn A6 type *Class average*. In B6 type `=AVERAGE(B2:B5)`. Drag the fill handle **across** to D6. This time the column letters change.\n\n| Cell | Formula | Result |\n|---|---|---|\n| B6 | `=AVERAGE(B2:B5)` | 70.25 |\n| C6 | `=AVERAGE(C2:C5)` | 73.5 |\n| D6 | `=AVERAGE(D2:D5)` | 77.25 |\n\n## Step 6: Format the sheet\n\n- Make row 1 bold and give it a fill colour.\n- Add **All Borders** to A1:F6.\n- Widen any column that shows #####.\n\n## Step 7: Draw a chart\n\nTo compare the pupils' averages:\n\n1. Select A1:A5, hold **Ctrl** and select F1:F5.\n2. Click **Insert**, then a **column chart**.\n3. Change the title to *Average scores*.\n\nA pie chart is **not** right here. The averages are not parts of one whole.\n\n## Step 8: Test, read and save\n\n- **Test the formulas:** change Musa's Maths score from 70 to 79. His total becomes 201 and his average becomes 67 by themselves. The chart changes too.\n- **Read the results:** Ifeoma has the highest average. DGT has the highest class average.\n- **Save** the workbook with a clear name, such as *Class results Term 1*.\n\n## Stay safe with results\n\n- Scores are personal data. Never post or share anyone's results.\n- **Ask a parent before you share any file** or **create an account** for an online app such as Google Sheets.\n\n## Answers to Before you start\n\n1. A pie chart. 2. Do not share it without permission, for example keep your home address and phone number private."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What does the fill handle do?\n2. Give one example of a web service.\n\n## Example 1: SUM and AVERAGE\n\n**Question:** Emeka recorded the number of exercise books his shop sold from Monday to Friday in B2 to B6: 24, 18, 30, 27 and 21. Each book costs ₦350, and this price is in D1.\n\n(a) Write the formula for B7 to find the total sold, and give the result.\n(b) Write the formula for B8 to find the average sold each day, and give the result.\n(c) Write a formula for B9 to find the money received, and give the result. *(6 marks)*\n\n**Model answer:**\n\n(a) `=SUM(B2:B6)`. Working: 24 + 18 + 30 + 27 + 21 = **120**.\n\n(b) `=AVERAGE(B2:B6)`. Working: 120 ÷ 5 = **24**.\n\n(c) `=B7*D1`. Working: 120 × 350 = **₦42,000**.\n\n**Check (b):** 24 × 5 = 120. Correct.\n\n## Example 2: find and fix the mistake\n\n**Question:** Bisi's scores are 60 in B2, 75 in C2 and 90 in D2. She types `=B2+C2+D2/3` to find her average. (a) What result does she get? (b) Explain the mistake. (c) Write two correct formulas. *(5 marks)*\n\n**Model answer:**\n\n(a) Divide first: 90 ÷ 3 = 30. Then add: 60 + 75 + 30 = **165**.\n\n(b) The spreadsheet divides before it adds, so only D2 was divided by 3. The adding must be inside brackets.\n\n(c) `=(B2+C2+D2)/3` or `=AVERAGE(B2:D2)`. Both give 225 ÷ 3 = **75**.\n\n**Does it make sense?** An average must lie between the smallest and largest score (60 and 90). 165 is too big, so it was wrong. 75 makes sense.\n\n## Example 3: choosing and making a chart\n\n**Question:** Fatima's family spends ₦100,000 a month: food ₦50,000, transport ₦15,000, school items ₦25,000 and savings ₦10,000.\n\n(a) Which chart best shows how the money is shared? Give a reason.\n(b) What percentage of the chart is each slice?\n(c) List the steps to make the chart in Excel. *(7 marks)*\n\n**Model answer:**\n\n(a) A **pie chart**, because the four amounts are parts of one whole, the ₦100,000.\n\n(b) Use part ÷ total × 100%:\n\n- Food: 50,000 ÷ 100,000 × 100% = **50%**\n- Transport: 15,000 ÷ 100,000 × 100% = **15%**\n- School items: 25,000 ÷ 100,000 × 100% = **25%**\n- Savings: 10,000 ÷ 100,000 × 100% = **10%**\n\n**Check:** 50 + 15 + 25 + 10 = 100%. Correct.\n\n(c) Type the items in column A and the amounts in column B, with headings. Select the data with the headings. Click **Insert**, then the **Pie** chart button, and choose a style. Add a chart title and data labels.\n\n## Example 4: a short-answer question\n\n**Question:** (a) What is a function in a spreadsheet? (b) What is the difference between `=SUM(A1:A4)` and `=SUM(A1,A4)`? *(3 marks)*\n\n**How to answer:** Give a clear definition, then explain each formula in one sentence.\n\n**Model answer:**\n\n(a) A function is a ready-made formula with a name, such as SUM or AVERAGE.\n\n(b) `=SUM(A1:A4)` adds all four cells A1, A2, A3 and A4, because the colon means a range. `=SUM(A1,A4)` adds only the two cells A1 and A4, because the comma separates single cells.\n\n## Answers to Before you start\n\n1. It copies a formula into the cells next to it and changes the cell addresses to match. 2. Email (others: web hosting, online learning, streaming, online banking)."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Every formula in a spreadsheet must begin with which sign?",
+      "options": [
+        "A *",
+        "B =",
+        "C #",
+        "D :"
+      ],
+      "answer": "B",
+      "explanation": "A formula always starts with the equals sign (=). Without it, the spreadsheet treats what you type as text and does not calculate.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What does the formula =SUM(C2:C8) do?",
+      "options": [
+        "A Adds all the numbers from C2 to C8",
+        "B Adds only the numbers in C2 and C8",
+        "C Finds the average of C2 to C8",
+        "D Counts the cells from C2 to C8"
+      ],
+      "answer": "A",
+      "explanation": "SUM adds numbers, and the colon in C2:C8 means the range from C2 to C8, so every cell in between is added. A comma (C2,C8) would add only the two cells. Finding an average needs AVERAGE.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which chart shows parts of a whole as slices of a circle?",
+      "options": [
+        "A Column chart",
+        "B Bar chart",
+        "C Pie chart",
+        "D Chart legend"
+      ],
+      "answer": "C",
+      "explanation": "A pie chart is a circle cut into slices. The whole circle is the total, and each slice is one part's share. Column and bar charts use bars, and a legend is only a part of a chart.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In a class results sheet, Hauwa's four subject scores are in B2 to E2. Which formula in F2 gives her total score?",
+      "options": [
+        "A =AVERAGE(B2:E2)",
+        "B =SUM(B2,E2)",
+        "C =SUM(B2:F2)",
+        "D =SUM(B2:E2)"
+      ],
+      "answer": "D",
+      "explanation": "A total means adding all four scores, so use SUM on the range B2:E2. AVERAGE divides by 4, =SUM(B2,E2) adds only two cells, and B2:F2 wrongly includes F2, the cell that holds the formula itself.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "B2 holds 40 and C2 holds 25. What does D2 show if it holds the formula =B2-C2?",
+      "options": [
+        "A 15",
+        "B 65",
+        "C 1000",
+        "D =B2-C2"
+      ],
+      "answer": "A",
+      "explanation": "The minus sign means subtract: 40 − 25 = 15. The cell shows the result, not the formula. (65 is what you get if you add, and 1000 if you multiply.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What result does the formula =4+6*2 give?",
+      "options": [
+        "A 20",
+        "B 12",
+        "C 16",
+        "D 48"
+      ],
+      "answer": "C",
+      "explanation": "The spreadsheet multiplies before it adds (BODMAS). First 6 × 2 = 12, then 4 + 12 = 16. Working from left to right gives 10 × 2 = 20, which is the common mistake.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A1, A2 and A3 hold 50, 70 and 90. What does =AVERAGE(A1:A3) give?",
+      "options": [
+        "A 210",
+        "B 70",
+        "C 90",
+        "D 3"
+      ],
+      "answer": "B",
+      "explanation": "Total: 50 + 70 + 90 = 210. There are 3 numbers, so the average is 210 ÷ 3 = 70. (210 is only the total, and 3 is only how many numbers there are.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "F4 holds =SUM(B4:E4). You drag its fill handle down one cell to F5. Which formula is now in F5?",
+      "options": [
+        "A =SUM(B4:E4)",
+        "B =SUM(C4:F4)",
+        "C =SUM(B4:E5)",
+        "D =SUM(B5:E5)"
+      ],
+      "answer": "D",
+      "explanation": "When you copy a formula down one row, the row numbers in its addresses go up by one. So B4:E4 becomes B5:E5, which adds the numbers in row 5. The column letters stay the same because you did not move across.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chinedu types SUM(B2:B5) in a cell without the equals sign and presses Enter. What does the cell show?",
+      "options": [
+        "A The text SUM(B2:B5)",
+        "B The total of B2 to B5",
+        "C The error #NAME?",
+        "D The error #DIV/0!"
+      ],
+      "answer": "A",
+      "explanation": "Without the = sign, the spreadsheet does not see a formula. It treats the entry as text and shows it exactly as typed. No calculation is done, so no total and no error appear.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "B2 holds 84, C2 is empty and D2 holds 66. What does =AVERAGE(B2:D2) give?",
+      "options": [
+        "A 50",
+        "B 150",
+        "C 75",
+        "D 84"
+      ],
+      "answer": "C",
+      "explanation": "AVERAGE skips empty cells. It adds 84 + 66 = 150 and divides by 2 numbers: 150 ÷ 2 = 75. Dividing by 3, as if the empty cell were 0, gives the wrong answer 50.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Kemi wants the average of the numbers in B2, C2 and D2. Which formula is correct?",
+      "options": [
+        "A =B2+C2+D2/3",
+        "B =(B2+C2+D2)/3",
+        "C =(B2+C2+D2)*3",
+        "D =SUM(B2:D2)+3"
+      ],
+      "answer": "B",
+      "explanation": "An average is the total divided by how many numbers. The brackets make the spreadsheet add first, then divide by 3. Without brackets (option A), only D2 is divided by 3. Options C and D multiply or add 3 instead of dividing.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A pie chart shows the favourite sports of 50 pupils. 20 pupils chose football. What percentage of the pie is the football slice?",
+      "options": [
+        "A 20%",
+        "B 30%",
+        "C 25%",
+        "D 40%"
+      ],
+      "answer": "D",
+      "explanation": "Share = part ÷ total × 100% = 20 ÷ 50 × 100% = 40%. (20% just copies the number of pupils, and 30 is the number who did not choose football.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Kelechi records the number of books five pupils read in B2 to B6: 4, 7, 3, 6 and 5.\n\n(a) Write the formula for B7 to find the total, and give the result.\n(b) Write the formula for B8 to find the average, and give the result.",
+      "answer": "(a) =SUM(B2:B6). Result: 25\n(b) =AVERAGE(B2:B6). Result: 5",
+      "explanation": "(a) SUM adds every number in the range B2:B6: 4 + 7 + 3 + 6 + 5 = 25.\n\n(b) AVERAGE adds the numbers and divides by how many there are: 25 ÷ 5 = 5. (=SUM(B2:B6)/5 or =B7/5 also give 5 and are acceptable.)\n\nCheck: 5 × 5 = 25.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) State two differences between a bar chart and a pie chart.\n(b) A shop wants to compare its sales in January, February and March. Which chart should it use? Give a reason.",
+      "answer": "(a) A bar chart uses bars whose lengths show the amounts; a pie chart is a circle cut into slices. A bar chart compares amounts; a pie chart shows each part's share of one whole.\n(b) A bar chart (or column chart), because it makes it easy to compare the three months and see which is highest.",
+      "explanation": "(a) Think about how each chart looks (bars or slices) and what each is for (comparing amounts, or showing shares of a total). Any two correct differences earn the marks.\n\n(b) The question asks to compare amounts, so bars of different lengths are clearest. A column chart is a kind of bar chart, so it is also correct.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Give two reasons why it is better to use formulas than to type in answers you worked out on a calculator. Then give one safety rule for a class results sheet.",
+      "answer": "Reasons: (1) If a number changes, the formula works out the answer again by itself (automatic recalculation). (2) You can copy one formula to many rows with the fill handle, which saves time and avoids typing mistakes.\nSafety rule: do not share anyone's scores, and ask a parent before sharing the file or creating an online account.",
+      "explanation": "A typed answer stays the same even when the data changes, so it can become wrong. A formula always uses the current numbers in the cells. Copying with the fill handle also means you only need to get one formula right.\n\nScores are personal data, so they must be kept private. Other correct reasons (fewer calculation mistakes) and rules (use made-up names for practice, keep the file password private) are also acceptable.",
+      "difficulty": 2
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which sign is used for division in a spreadsheet formula?",
+      "options": [
+        "A /",
+        "B ÷",
+        "C %",
+        "D :"
+      ],
+      "answer": "A",
+      "explanation": "Spreadsheets use the slash (/) for divide. The ÷ sign is not used in formulas, and the colon (:) is used to write a range.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In Excel, a chart whose bars lie sideways is called a",
+      "options": [
+        "A column chart",
+        "B pie chart",
+        "C bar chart",
+        "D chart title"
+      ],
+      "answer": "C",
+      "explanation": "In Excel, sideways bars make a bar chart, while upright bars make a column chart. A pie chart uses slices, and a chart title is only a part of a chart.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of a chart explains what each colour stands for?",
+      "options": [
+        "A Chart title",
+        "B Legend",
+        "C Data label",
+        "D Axis"
+      ],
+      "answer": "B",
+      "explanation": "The legend is the key that matches each colour to its group. The title says what the chart is about, and data labels show the numbers on the bars or slices.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "C3 holds 12 and D3 holds 8. What does the formula =C3*D3 give?",
+      "options": [
+        "A 20",
+        "B 4",
+        "C 1.5",
+        "D 96"
+      ],
+      "answer": "D",
+      "explanation": "The star sign means multiply: 12 × 8 = 96. (20 is adding, 4 is subtracting and 1.5 is dividing.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What result does the formula =(10+5)*3 give?",
+      "options": [
+        "A 45",
+        "B 25",
+        "C 18",
+        "D 30"
+      ],
+      "answer": "A",
+      "explanation": "Brackets come first: 10 + 5 = 15. Then 15 × 3 = 45. If you ignore the brackets and multiply first, you get 10 + 15 = 25, which is wrong.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "B2, B3, B4 and B5 hold 12, 15, 9 and 20. What does =SUM(B2:B5) give?",
+      "options": [
+        "A 14",
+        "B 32",
+        "C 56",
+        "D 4"
+      ],
+      "answer": "C",
+      "explanation": "SUM adds every number in the range: 12 + 15 + 9 + 20 = 56. (32 adds only B2 and B5, 14 is the average, and 4 is how many cells there are.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A2, B2, C2 and D2 hold 45, 55, 70 and 90. What does =AVERAGE(A2:D2) give?",
+      "options": [
+        "A 260",
+        "B 65",
+        "C 52",
+        "D 90"
+      ],
+      "answer": "B",
+      "explanation": "Total: 45 + 55 + 70 + 90 = 260. There are 4 numbers, so 260 ÷ 4 = 65. (260 is only the total, and 52 comes from dividing by 5 by mistake.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "C10 holds =SUM(C2:C9). You drag its fill handle across one cell to D10. Which formula is now in D10?",
+      "options": [
+        "A =SUM(C2:C9)",
+        "B =SUM(C2:D9)",
+        "C =SUM(D2:D9)",
+        "D =SUM(D3:D10)"
+      ],
+      "answer": "C",
+      "explanation": "Copying a formula across one column moves each column letter on by one, so C2:C9 becomes D2:D9. The row numbers do not change because the formula did not move down.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A pie chart shows how 25 pupils travel to school. 6 of them come by keke. What percentage of the pie is the keke slice?",
+      "options": [
+        "A 6%",
+        "B 24%",
+        "C 19%",
+        "D 4%"
+      ],
+      "answer": "B",
+      "explanation": "Share = part ÷ total × 100% = 6 ÷ 25 × 100% = 24%. (6% just copies the number of pupils, and 19 is the number who do not come by keke.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "B2, B3 and B4 all hold numbers. Which formula gives the same result as =SUM(B2:B4)/3?",
+      "options": [
+        "A =AVERAGE(B2:B4)",
+        "B =SUM(B2:B4)*3",
+        "C =B2+B3+B4/3",
+        "D =AVERAGE(B2,B4)"
+      ],
+      "answer": "A",
+      "explanation": "=SUM(B2:B4)/3 adds the three numbers and divides by 3, which is exactly what AVERAGE does for three cells. Option C divides only B4 by 3, and option D averages only two cells.",
+      "difficulty": 3
+    }
+  ]
+}
