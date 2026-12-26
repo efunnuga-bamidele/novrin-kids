@@ -2,9 +2,9 @@ name: windows
 
 on:
   push:
-    paths: ['apps/windows/**', 'shared/**', 'scripts/New-Sha256Sums.ps1', 'scripts/windows/**', '.github/workflows/windows.yml']
+    paths: ['apps/windows/**', 'apps/study-bundle/**', 'shared/**', 'scripts/New-Sha256Sums.ps1', 'scripts/windows/**', '.github/workflows/windows.yml']
   pull_request:
-    paths: ['apps/windows/**', 'shared/**', 'scripts/New-Sha256Sums.ps1', 'scripts/windows/**', '.github/workflows/windows.yml']
+    paths: ['apps/windows/**', 'apps/study-bundle/**', 'shared/**', 'scripts/New-Sha256Sums.ps1', 'scripts/windows/**', '.github/workflows/windows.yml']
 
 jobs:
   phone-setup-selftest:
@@ -567,6 +567,7 @@ jobs:
           Write-Host 'ok: Install-NovrinKids.ps1 parses with no errors'
           ./scripts/New-Sha256Sums.ps1 -Root publish
           if (-not (Select-String -LiteralPath publish/SHA256SUMS.txt -SimpleMatch '  study/Novrin.Study.exe' -Quiet)) { throw 'FAILED: SHA256SUMS.txt does not list study/Novrin.Study.exe' }
+          if (-not (Select-String -LiteralPath publish/SHA256SUMS.txt -SimpleMatch '  agent/study/study-lessons.json' -Quiet)) { throw 'FAILED: SHA256SUMS.txt does not list agent/study/study-lessons.json' }
           $good = Join-Path $env:RUNNER_TEMP 'verify-good'
           $bad = Join-Path $env:RUNNER_TEMP 'verify-bad'
           Copy-Item -Recurse publish $good

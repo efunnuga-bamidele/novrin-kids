@@ -67,23 +67,20 @@ public class StudyServiceTests
     }
 
     [Fact]
-    public void Practice_attempt_is_graded_and_queued_and_test_question_is_refused()
+    public void Practice_attempt_is_graded_but_not_uploaded_and_test_question_is_refused()
     {
         string session = Start();
         var r = _service.Handle(new("record_attempt", SessionId: session, QuestionId: "p1", Chosen: " b "));
         Assert.True(r.Ok);
         Assert.True(r.Correct);
         Assert.Equal("Two and two make four.", r.Explanation);
-        var row = _cache.Pending().Single();
-        Assert.Equal("attempt", row.Table);
-        Assert.Equal("p1", row.Row.GetProperty("question_id").GetString());
-        Assert.True(row.Row.GetProperty("correct").GetBoolean());
-        Assert.Equal(EnrolmentId, row.Row.GetProperty("enrolment_id").GetString());
+        // Bundled question ids are not rows of public.question, so an attempt row would be refused forever.
+        Assert.Empty(_cache.Pending());
 
         var test = _service.Handle(new("record_attempt", SessionId: session, QuestionId: "q0", Chosen: "A"));
         Assert.Equal("not_found", test.Error);
         Assert.Null(test.Explanation);
-        Assert.Single(_cache.Pending());
+        Assert.Empty(_cache.Pending());
         Assert.Equal("no_session", _service.Handle(new("record_attempt", SessionId: "nope", QuestionId: "p1", Chosen: "B")).Error);
     }
 
@@ -103,7 +100,7 @@ public class StudyServiceTests
         Assert.Equal(("earn", 20), (earn.Kind, earn.Minutes));
 
         var rows = _cache.Pending();
-        Assert.Equal(10, rows.Count(u => u.Table == "attempt"));
+        Assert.DoesNotContain(rows, u => u.Table == "attempt");
         var s = rows.Single(u => u.Table == "study_session").Row;
         Assert.Equal(session, s.GetProperty("id").GetString());
         Assert.Equal("s1", s.GetProperty("subject_id").GetString());
@@ -378,7 +375,24 @@ public class StudyServiceTests
         var r = _service.Handle(new("submit_test", SessionId: session, Answers: answers));
         Assert.True(r.Ok, r.Error);
         Assert.Equal(100, r.Score);
-        Assert.Equal(Enumerable.Range(0, 10).Select(i => $"q{i}"), _cache.Pending().Where(u => u.Table == "attempt").Select(u => u.Row.GetProperty("question_id").GetString()));
+    }
+
+    [Fact]
+    public void Bundled_string_question_ids_are_pinned_and_graded()
+    {
+        var c = _studyStore.Content!;
+        c.Questions = c.Questions.Select(q => q with { Id = q.IsTopicTest ? $"JSS1-MTH-1-1-1-t{q.Ord + 1:00}" : "JSS1-MTH-1-1-1-p01" }).ToList();
+        string session = Start();
+        Assert.True(_service.Handle(new("record_attempt", SessionId: session, QuestionId: "JSS1-MTH-1-1-1-p01", Chosen: "B")).Correct);
+        // A refresh reverses the test order; the test pinned at start is graded in its own order.
+        c.Questions = c.Questions.Select(q => q.IsTopicTest ? q with { Ord = 9 - q.Ord, Answer = q.Ord < 5 ? "A" : "C" } : q).ToList();
+        _time.Now = T0.AddMinutes(20);
+        var answers = Enumerable.Range(0, 10).Select(i => (string?)(i < 5 ? "A" : "C")).ToList();
+        var r = _service.Handle(new("submit_test", SessionId: session, Answers: answers));
+        Assert.True(r.Ok, r.Error);
+        Assert.Equal(100, r.Score);
+        Assert.DoesNotContain(_cache.Pending(), u => u.Table == "attempt");
+        Assert.Equal("t1", _cache.Pending().Single(u => u.Table == "rpc/record_topic_progress").Row.GetProperty("p_topic").GetString());
     }
 
     [Fact]
@@ -472,7 +486,7 @@ public class StudySyncTests
         Assert.Equal("/rest/v1/rpc/record_topic_progress", progress.Path);
         Assert.Null(progress.Prefer);
         Assert.Equal($"{{\"p_child\":\"{ChildId}\",\"p_enrolment\":\"33333333-3333-4333-8333-333333333333\",\"p_topic\":\"t1\",\"p_minutes\":0,\"p_score\":100,\"p_mastered\":true,\"p_session\":\"{session}\"}}", progress.Body);
-        Assert.Equal("resolution=ignore-duplicates", _server.To("/rest/v1/attempt").Single().Prefer);
+        Assert.Empty(_server.To("/rest/v1/attempt"));
         Assert.Single(_server.To("/rest/v1/study_session"));
         Assert.Empty(cache.Pending());
         Assert.Empty(studyStore.Outbox);

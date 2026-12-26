@@ -40,8 +40,10 @@ public sealed class AgentHost
         // A folder that cannot be created only stops the study cache from being saved; it stays in memory (StoreError).
         try { Directory.CreateDirectory(StudyDir); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { _log.LogError(ex, "Could not create {Dir}", StudyDir); }
-        Study = new StudyCache(new StudyFileStore(StudyDir));
+        // The lessons ship next to the agent (its version folder after a self-update), so they work offline.
+        Study = new StudyCache(new StudyFileStore(StudyDir), StudyCache.BundlePath(AppContext.BaseDirectory));
         Study.StoreError += ex => _log.LogWarning(ex, "Could not save the study cache; it stays in memory and is retried");
+        Study.BundleWarning += message => _log.LogError("Study lessons: {Message}", message);
         StudyService = new StudyService(Study, Engine, TimeProvider.System);
     }
 

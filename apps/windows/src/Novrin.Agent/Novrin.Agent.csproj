@@ -26,6 +26,12 @@
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.16" />
   </ItemGroup>
 
+  <!-- Novrin Study's lessons ship with the agent (STUDY_APP.md "Bundled lessons"): agent\study\study-lessons.json, listed
+       in SHA256SUMS.txt like every other installed file. -->
+  <ItemGroup>
+    <Content Include="..\..\..\study-bundle\study-lessons.json" Link="study\study-lessons.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Novrin.Agent.Core\Novrin.Agent.Core.csproj" />
   </ItemGroup>

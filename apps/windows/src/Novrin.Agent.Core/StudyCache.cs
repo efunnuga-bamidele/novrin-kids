@@ -12,7 +12,7 @@ public sealed record CachedQuestion(string Id, string TopicId, string Kind, stri
 /// <param name="MasteredAt">UTC, <see cref="Commands.FormatUtc"/>; null until first mastered.</param>
 public sealed record CachedProgress(string TopicId, int Minutes, int? BestScore, string? MasteredAt);
 
-/// <summary>Approved study content and progress for the enrolled child (study\content.json).</summary>
+/// <summary>Study content (bundled lessons joined to the server's topic rows) and progress for the enrolled child (study\content.json).</summary>
 public sealed class StudyContent
 {
     public string ChildId { get; set; } = "";
@@ -69,7 +69,7 @@ public sealed class StudyFileStore(string dir) : IStudyStore
 }
 
 /// <summary>
-/// The agent's copy of approved study content, refreshed each sync cycle (<see cref="RefreshAsync"/>), and the queue of
+/// The agent's copy of study content, refreshed each sync cycle (<see cref="RefreshAsync"/>), and the queue of
 /// study rows waiting for upload. A refresh that fails part-way keeps the last good content.
 /// </summary>
 public sealed class StudyCache
@@ -81,9 +81,17 @@ public sealed class StudyCache
     private StudyContent? _content;
     private readonly List<StudyUpload> _outbox;
 
-    public StudyCache(IStudyStore store)
+    /// <summary>The bundled lessons file inside an agent folder (copied there by Novrin.Agent.csproj).</summary>
+    public static string BundlePath(string agentBaseDir) => Path.Combine(agentBaseDir, "study", "study-lessons.json");
+
+    private readonly string? _bundlePath;
+    private string? _lastUnmatched;
+
+    /// <param name="bundlePath">The bundled lessons file (<see cref="BundlePath"/>); null or missing gives no topics.</param>
+    public StudyCache(IStudyStore store, string? bundlePath = null)
     {
         _store = store;
+        _bundlePath = bundlePath;
         _content = store.LoadContent();
         _outbox = store.LoadOutbox();
     }
@@ -91,11 +99,17 @@ public sealed class StudyCache
     /// <summary>Raised when the cache or the queue cannot be saved; it is kept in memory.</summary>
     public event Action<Exception>? StoreError;
 
+    /// <summary>Raised when the bundled lessons file is missing or unreadable (no topics are offered), or does not cover every topic.</summary>
+    public event Action<string>? BundleWarning;
+
     /// <summary>Null before the first successful refresh.</summary>
     public StudyContent? Content { get { lock (_lock) return _content; } }
 
     /// <summary>
-    /// Fetches the child's class, chosen subjects, approved topics, lessons and questions, progress and earn rate.
+    /// Fetches the child's class, chosen subjects, their topic rows, progress and earn rate, and joins the topics to the
+    /// lessons and questions bundled with the agent (STUDY_APP.md "Bundled lessons"): a topic row matches a bundled topic
+    /// of the same class (any case), subject code, term, week and ord. Rows with no bundled content are left out, and so
+    /// are bundled topics with no row (there is no id to record progress against; reported once through <see cref="BundleWarning"/>).
     /// <paramref name="getJson"/> GETs a "rest/v1/..." path and returns the body, or null when the server refused it.
     /// </summary>
     /// <returns>Whether the content was replaced; false keeps the last good content.</returns>
@@ -127,31 +141,42 @@ public sealed class StudyCache
 
         var chosen = await PagesAsync(getJson, $"rest/v1/child_subject?enrolment_id=eq.{enrol}&hidden=eq.false&select=subject_id&order=subject_id", ct);
         if (chosen is null) return false;
+        var classOf = new Dictionary<string, string>();
         var subjectIds = chosen.Select(x => Str(x, "subject_id")).Where(x => x.Length > 0).ToList();
         if (subjectIds.Count > 0)
         {
-            var subjects = await PagesAsync(getJson, $"rest/v1/subject?id=in.({In(subjectIds)})&select=id,code,name&order=code,id", ct);
+            var subjects = await PagesAsync(getJson, $"rest/v1/subject?id=in.({In(subjectIds)})&select=id,code,name,class_level&order=code,id", ct);
             if (subjects is null) return false;
             content.Subjects = subjects.Select(x => new CachedSubject(Str(x, "id"), Str(x, "code"), Str(x, "name"))).ToList();
+            foreach (var x in subjects) classOf[Str(x, "id")] = Str(x, "class_level");
         }
 
-        // Per subject, so the topic id lists in the lesson and question queries stay short.
+        var bundle = LoadBundle(content.ClassLevel);
+        var matched = new HashSet<(string, int, int, int)>();
         foreach (var subject in content.Subjects)
         {
-            var topics = await PagesAsync(getJson, $"rest/v1/topic?subject_id=eq.{Uri.EscapeDataString(subject.Id)}&status=eq.approved&select=id,subject_id,term,week,ord,title&order=term,week,ord,id", ct);
+            // Every topic row, whatever its status: the lessons are bundled, the row only gives the topic its id.
+            var topics = await PagesAsync(getJson, $"rest/v1/topic?subject_id=eq.{Uri.EscapeDataString(subject.Id)}&select=id,subject_id,term,week,ord,title&order=term,week,ord,id", ct);
             if (topics is null) return false;
-            var cached = topics.Select(x => new CachedTopic(Str(x, "id"), Str(x, "subject_id"), Int(x, "term"), Int(x, "week"), Int(x, "ord"), Str(x, "title"))).ToList();
-            if (cached.Count == 0) continue;
-            content.Topics.AddRange(cached);
-            string ids = In(cached.Select(t => t.Id));
-            var lessons = await PagesAsync(getJson, $"rest/v1/lesson?topic_id=in.({ids})&status=eq.approved&select=topic_id,ord,title,body&order=topic_id,ord,id", ct);
-            var questions = await PagesAsync(getJson, $"rest/v1/question?topic_id=in.({ids})&status=eq.approved&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test,ord&order=topic_id,is_topic_test,ord,id", ct);
-            if (lessons is null || questions is null) return false;
-            content.Lessons.AddRange(lessons.Select(x => new CachedLesson(Str(x, "topic_id"), Int(x, "ord"), Str(x, "title"), Str(x, "body"))));
-            content.Questions.AddRange(questions.Select(x => new CachedQuestion(Str(x, "id"), Str(x, "topic_id"), Str(x, "kind"), Str(x, "body"),
-                x.TryGetProperty("options", out var o) && o.ValueKind == JsonValueKind.Array ? o.EnumerateArray().Where(v => v.ValueKind == JsonValueKind.String).Select(v => v.GetString()!).ToList() : null,
-                Str(x, "answer"), x.TryGetProperty("explanation", out var ex) && ex.ValueKind == JsonValueKind.String ? ex.GetString() : null,
-                x.TryGetProperty("is_topic_test", out var t) && t.ValueKind == JsonValueKind.True, Int(x, "ord"))));
+            // A subject of another class gets no bundled content.
+            bool sameClass = string.Equals(classOf.GetValueOrDefault(subject.Id), content.ClassLevel, StringComparison.OrdinalIgnoreCase);
+            foreach (var x in topics)
+            {
+                var key = (subject.Code.ToUpperInvariant(), Int(x, "term"), Int(x, "week"), Int(x, "ord"));
+                if (!sameClass || !bundle.TryGetValue(key, out var b)) continue;   // nothing to study
+                if (!matched.Add(key)) continue;
+                string id = Str(x, "id");
+                content.Topics.Add(new CachedTopic(id, Str(x, "subject_id"), key.Item2, key.Item3, key.Item4, Str(x, "title") is { Length: > 0 } title ? title : b.Title ?? ""));
+                content.Lessons.AddRange((b.Lessons ?? []).Select(l => new CachedLesson(id, l.Ord, l.Title ?? "", l.Body ?? "")));
+                content.Questions.AddRange((b.Questions ?? []).Where(q => q.Id is { Length: > 0 }).Select(q =>
+                    new CachedQuestion(q.Id!, id, q.Kind ?? "", q.Body ?? "", q.Options, q.Answer ?? "", q.Explanation, q.IsTopicTest, q.Ord)));
+            }
+        }
+        var unmatched = bundle.Keys.Where(k => !matched.Contains(k)).Select(k => $"{k.Item1} {k.Item2}-{k.Item3}-{k.Item4}").ToList();
+        if (unmatched.Count > 0 && content.Subjects.Count > 0)
+        {
+            string report = $"{unmatched.Count} bundled {content.ClassLevel} topic(s) have no topic row on the server (or their subject is not chosen) and are left out: {string.Join(", ", unmatched)}";
+            if (report != _lastUnmatched) { _lastUnmatched = report; Warn(report); }
         }
 
         var progress = await PagesAsync(getJson, $"rest/v1/topic_progress?enrolment_id=eq.{enrol}&select=topic_id,minutes,best_score,mastered_at&order=topic_id", ct);
@@ -233,6 +258,47 @@ public sealed class StudyCache
             try { StoreError?.Invoke(ex); }
             catch (Exception) { }
         }
+    }
+
+    private void Warn(string message)
+    {
+        try { BundleWarning?.Invoke(message); }
+        catch (Exception) { }
+    }
+
+    private sealed record BundleFile(int Format, List<BundleTopic>? Topics);
+    private sealed record BundleTopic(string? ClassLevel, string? SubjectCode, int Term, int Week, int Ord, string? Title, List<BundleLesson>? Lessons, List<BundleQuestion>? Questions);
+    private sealed record BundleLesson(int Ord, string? Title, string? Body);
+    private sealed record BundleQuestion(string? Id, string? Kind, string? Body, List<string>? Options, string? Answer, string? Explanation, bool IsTopicTest, int Ord);
+
+    private static readonly JsonSerializerOptions BundleJson = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
+
+    /// <summary>
+    /// The bundled topics of one class, by (subject code in upper case, term, week, ord), read once per refresh. A missing
+    /// or unreadable file gives none, reported through <see cref="BundleWarning"/>, so the study app shows no topics rather
+    /// than the agent failing.
+    /// </summary>
+    private Dictionary<(string, int, int, int), BundleTopic> LoadBundle(string classLevel)
+    {
+        var topics = new Dictionary<(string, int, int, int), BundleTopic>();
+        BundleFile? file;
+        try
+        {
+            if (_bundlePath is null || !File.Exists(_bundlePath)) { Warn($"The bundled lessons file is missing ({_bundlePath ?? "no path"}); no topics are offered"); return topics; }
+            using var stream = File.OpenRead(_bundlePath);
+            file = JsonSerializer.Deserialize<BundleFile>(stream, BundleJson);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            Warn($"The bundled lessons file {_bundlePath} could not be read ({ex.Message}); no topics are offered");
+            return topics;
+        }
+        foreach (var t in file?.Topics ?? [])
+        {
+            if (!string.Equals(t.ClassLevel, classLevel, StringComparison.OrdinalIgnoreCase) || t.SubjectCode is not { Length: > 0 } code) continue;
+            topics.TryAdd((code.ToUpperInvariant(), t.Term, t.Week, t.Ord), t);
+        }
+        return topics;
     }
 
     /// <summary>Every page of a PostgREST list (limit/offset, <see cref="PageSize"/> rows each); null when one is refused.</summary>
