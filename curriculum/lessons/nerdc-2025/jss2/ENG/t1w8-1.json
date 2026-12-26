@@ -187,9 +187,9 @@
     },
     {
       "kind": "theory",
-      "body": "Join each pair of sentences with the conjunction in brackets.\n\n(a) Chidi was tired. He finished his homework. (although)\n(b) Mama went to the market. She bought yams. (and)\n(c) Do not open the gate. The dog is tied up. (until)",
-      "answer": "(a) Although Chidi was tired, he finished his homework.\n(b) Mama went to the market and bought yams.\n(c) Do not open the gate until the dog is tied up.",
-      "explanation": "(a) 'Although' shows contrast. The dependent clause comes first, so a comma follows it, and we do not add 'but'.\n\n(b) 'And' adds the second action. We can drop the repeated subject 'She'. 'Mama went to the market, and she bought yams' is also correct.\n\n(c) 'Until' shows time: the gate stays shut up to the moment the dog is tied up. The main clause comes first, so no comma is needed.",
+      "body": "Join each pair of sentences with the conjunction in brackets.\n\n(a) Chidi was tired. He finished his homework. (although)\n(b) Mama went to the market. She bought yams. (and)\n(c) Stay in the classroom. The bell rings. (until)",
+      "answer": "(a) Although Chidi was tired, he finished his homework.\n(b) Mama went to the market and bought yams.\n(c) Stay in the classroom until the bell rings.",
+      "explanation": "(a) 'Although' shows contrast. The dependent clause comes first, so a comma follows it, and we do not add 'but'.\n\n(b) 'And' adds the second action. We can drop the repeated subject 'She'. 'Mama went to the market, and she bought yams' is also correct.\n\n(c) 'Until' shows time: you stay up to the moment the bell rings. The main clause comes first, so no comma is needed.",
       "difficulty": 2
     },
     {
