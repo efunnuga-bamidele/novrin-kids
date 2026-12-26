@@ -30,7 +30,7 @@ You need:
 
 3. **Unzip it.** In File Explorer, right-click the zip, choose **Extract All...**, and extract it to your
    Downloads folder. You get a folder named like the zip that contains `Install-NovrinKids.ps1`, `install.ps1`,
-   `uninstall.ps1`, `SHA256SUMS.txt`, an `agent` folder and a `tray` folder.
+   `uninstall.ps1`, `SHA256SUMS.txt`, an `agent` folder, a `tray` folder and a `study` folder.
 
 4. **Open PowerShell as administrator.** Click Start, type `PowerShell`, right-click **Windows PowerShell** and
    choose **Run as administrator**. Click **Yes** when Windows asks.
@@ -116,6 +116,10 @@ is needed.
   It only does this in child accounts, never in a parent's, and only starts the tray from the protected install folder.
   It checks that the tray process exists, not that it responds: a tray that is suspended (for example with a debugger
   or a process tool) is not restarted.
+
+The laptop also has Novrin Study. The child opens it from the tray: right-click the Novrin icon and choose
+**Study** (it opens full screen; choosing it again brings the open window back). Lessons appear there once the
+parent approves them in Novrin Parent.
 
 ## Next: set the rules
 
@@ -253,7 +257,7 @@ The script uses only Windows PowerShell 5.1 built-ins (`Microsoft.PowerShell.Loc
 **Checks before anything changes** (the script stops with a message if one fails):
 
 - The process is elevated (member of Administrators with an elevated token), and 64-bit.
-- `agent\Novrin.Agent.exe` and `tray\Novrin.Tray.exe` exist next to the script.
+- `agent\Novrin.Agent.exe`, `tray\Novrin.Tray.exe` and `study\Novrin.Study.exe` exist next to the script.
 - `-EnrolCode`, if given, is 8 digits once spaces are removed.
 - `-ChildUser` is not the account running the script.
 - If `-ChildUser` exists, it is **not** a direct member of the local Administrators group (checked by SID). The
@@ -277,7 +281,7 @@ The script uses only Windows PowerShell 5.1 built-ins (`Microsoft.PowerShell.Loc
 |---|---|---|
 | 1 | Child account | If missing: `New-LocalUser` (password never expires, account never expires, description "Novrin Kids child account (standard user)"), then added to the local **Users** group (`S-1-5-32-545`) if not already a member. Never added to Administrators. An existing account is not otherwise changed. |
 | 2 | Stop the old version | If the `NovrinAgent` service exists it is stopped; running `Novrin.Tray` processes (all sessions) are closed, so their files can be replaced. |
-| 3 | Program folder | `-InstallDir` (default `C:\Program Files\Novrin`) created. ACL: owner Administrators, inheritance off, SYSTEM and Administrators Full control, Users Read & execute, inherited by everything inside. `agent\*` copied to `<InstallDir>\Agent`, `tray\*` to `<InstallDir>\Tray`; every file and folder inside reset to inherit only (owner Administrators); the Mark-of-the-Web (`Zone.Identifier` stream) removed with `Unblock-File`. Refused if the folder is a junction or symbolic link. |
+| 3 | Program folder | `-InstallDir` (default `C:\Program Files\Novrin`) created. ACL: owner Administrators, inheritance off, SYSTEM and Administrators Full control, Users Read & execute, inherited by everything inside. `agent\*` copied to `<InstallDir>\Agent`, `tray\*` to `<InstallDir>\Tray`, `study\*` to `<InstallDir>\Study`; every file and folder inside reset to inherit only (owner Administrators); the Mark-of-the-Web (`Zone.Identifier` stream) removed with `Unblock-File`. Refused if the folder is a junction or symbolic link. |
 | 4 | Data folder | `%ProgramData%\Novrin` created. ACL: owner Administrators, inheritance off, SYSTEM and Administrators Full control only, inherited by the files (the same ACL the service re-applies at every start). Every file in it except `secrets.json` and `rules.json` reset to inherit only, owner Administrators. An existing folder that is not ours (not owned by SYSTEM or Administrators, a link inside it, or itself a junction, symbolic link or file: a child may have created it before installation) is never walked or changed inside, because a child could swap it or something in it for a junction to a system folder. The installer and the service open the item at that name once, without following links, and work only through that handle: a link or file is deleted by name (a link's target is untouched); a real folder gets owner Administrators and a SYSTEM + Administrators ACL on itself only, and is renamed aside, unopened, to `%ProgramData%\Novrin.untrusted-<UTC time>`; then a new folder is created. The service records a `tamper` event naming the renamed folder. Check what is in it, then delete it. |
 | 5 | `secrets.json` | `%ProgramData%\Novrin\secrets.json` = every field of the enrolment answer (or the `-SecretsFile` contents), UTF-8 without BOM. ACL set on the empty file before the secrets are written: owner Administrators, inheritance off, **SYSTEM and Administrators Full control only**; the file is written in place (never replaced by a moved file), so it keeps that ACL, which is re-applied afterwards. An existing enrolled file (see the checks above) is kept as it is and only its ACL re-applied. |
 | 6 | `rules.json` | If missing: the default file shown in [WINDOWS_RULES_FORMAT.md](WINDOWS_RULES_FORMAT.md#the-default-file-written-by-the-installer) with `child_accounts: ["<ChildUser>"]`. If present and the child is not in `child_accounts`: the child is appended and the file rewritten (formatting is not preserved). If present but not readable by Windows PowerShell's `ConvertFrom-Json` (for example it has comments): left unchanged, with a warning. |
@@ -293,7 +297,7 @@ The script uses only Windows PowerShell 5.1 built-ins (`Microsoft.PowerShell.Loc
 `%ProgramData%\Novrin`; and keeps a marked block (`# BEGIN Novrin ...` to `# END Novrin`) of blocked sites in
 `C:\Windows\System32\drivers\etc\hosts`.
 
-**`uninstall.ps1`** (refuses to run unless elevated) reverses all of it: closes the tray, stops and deletes the
+**`uninstall.ps1`** (refuses to run unless elevated) reverses all of it: closes the tray and Novrin Study, stops and deletes the
 service (`sc.exe delete`), deletes both SafeBoot keys and the `NovrinTray` Run value, removes the service's block
 from the hosts file, and deletes `-InstallDir` and `%ProgramData%\Novrin`. It keeps the child accounts. Running it
 again when nothing is installed does nothing.

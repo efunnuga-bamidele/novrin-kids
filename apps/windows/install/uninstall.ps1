@@ -61,8 +61,8 @@ if (-not [Environment]::Is64BitProcess) {
     throw 'Run this script in the 64-bit "Windows PowerShell", not "Windows PowerShell (x86)".'
 }
 
-Write-Step 'Closing the tray'
-Get-Process -Name 'Novrin.Tray' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Write-Step 'Closing the tray and Novrin Study'
+Get-Process -Name 'Novrin.Tray', 'Novrin.Study' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
 if (Get-Service -Name $ServiceName -ErrorAction SilentlyContinue) {
     Write-Step "Stopping and deleting the $ServiceName service"
