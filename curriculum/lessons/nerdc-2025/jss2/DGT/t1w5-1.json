@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 5,
+  "ord": 1,
+  "topic_title": "Internet and web services",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Email, web hosting and online learning",
+      "body": "# Email, web hosting and online learning\n\n## Before you start\n\n1. In which topology is every node cabled to a central switch?\n2. Which protocols are used to receive email into your inbox?\n\n## Internet services\n\nThe internet gives us many **services**: useful things we can do with it. This week we look at email, web hosting, online learning, streaming, online banking, and mobile money and digital payments.\n\n## Email\n\n**Email** (electronic mail) is a message sent over the internet from one person's email account to another's. Common email services include Gmail, Yahoo Mail and Outlook.\n\nEvery email account has an **email address**, for example `aisha.musa@example.com`.\n\n| Part | Example | Meaning |\n|---|---|---|\n| Username | aisha.musa | The name of the account |\n| @ | @ | Read as 'at'; it separates the two parts |\n| Domain name | example.com | The email service or organisation |\n\nAn email address has **no spaces**, and it has exactly one @.\n\n**Parts of an email message**\n\n- **To:** the address of the main person you are writing to.\n- **Cc (carbon copy):** other people who get a copy. Everyone can see their addresses.\n- **Bcc (blind carbon copy):** people who get a copy, but the other receivers **cannot see** that they got it.\n- **Subject:** a short line that tells the reader what the email is about.\n- **Body:** the main message.\n- **Attachment:** a file sent with the email, such as a photo or a document.\n\n**Advantages of email:** it arrives in seconds, even in another country; it is cheap (it uses only data); one message can go to many people; files can be attached; it keeps a record of what was sent.\n\n**Disadvantages:** it needs the internet, and inboxes receive **spam** (unwanted junk email) and phishing emails (see week 1).\n\n## Web hosting\n\nA website must be stored on a **web server** that stays on day and night, so that people can visit it at any time.\n\n**Web hosting** is the service of storing a website's files on a web server and making the website available on the internet. A **web hosting company** (a web host) rents out space on its servers for a monthly or yearly fee.\n\nA website also needs a **domain name**, an easy-to-remember name such as `example.com`. The ending tells you something about the website:\n\n| Ending | Used for |\n|---|---|\n| .com | Businesses and general websites |\n| .org | Organisations |\n| .ng | Websites in Nigeria |\n| .gov.ng | The Nigerian government |\n| .edu.ng | Nigerian universities and other higher institutions |\n\nTo put a school website online, the school (1) registers a domain name, (2) pays a web host, and (3) uploads the website's files to the host's web server. Visitors then type the address, and the web server sends the pages to their browsers.\n\n## Online learning\n\n**Online learning** (e-learning) means learning with the internet and digital devices, not only in a classroom. It includes:\n\n- recorded video lessons;\n- live online classes held on video-call apps;\n- learning apps and websites with notes and quizzes;\n- school portals for assignments and results.\n\n**Distance learning** lets students study without coming to a campus every day. The National Open University of Nigeria (NOUN) teaches many students this way.\n\n**Advantages:** you can learn at any time and in any place; you can replay a lesson; many good resources are free; learning can continue when schools are closed.\n\n**Disadvantages:** it needs a device, data and electricity; it is easy to get distracted; there is less face-to-face time with teachers and classmates; not every family can afford data.\n\n## Answers to Before you start\n\n1. Star topology. 2. POP3 and IMAP."
+    },
+    {
+      "ord": 2,
+      "title": "Streaming and online banking",
+      "body": "# Streaming and online banking\n\n## Before you start\n\n1. Which topology is the most reliable, because data can take another route?\n2. What is web hosting?\n\n## Streaming\n\n**Streaming** means playing audio or video over the internet **while it is still arriving**, without waiting for the whole file to download first. Examples are watching videos on YouTube or listening to music on a music app.\n\n| Downloading | Streaming |\n|---|---|\n| Saves a full copy of the file on your device | Plays the file as it arrives |\n| You must wait for the download to finish | Starts playing after a few seconds |\n| Can be played later with no internet | Needs the internet all the time it plays |\n\n**Two kinds of streaming**\n\n- **On-demand:** recorded videos, songs or films that you can play whenever you like.\n- **Live streaming:** an event shown over the internet **as it happens**, such as a football match or a news programme.\n\n**Buffering.** Before playing, the app stores a few seconds of the video ahead in the device's memory. If the connection is slow, the video **pauses while it buffers**, often showing a spinning circle.\n\n**Data.** Streaming uses a lot of data. **High-quality (HD)** video uses **more data** than low-quality video. To save data, choose a lower quality or stream over Wi-Fi.\n\n## Online banking\n\n**Online banking** (internet banking) means using a bank's **website or mobile app** to do banking without going to the bank. With it, a customer can:\n\n- check the account balance and statement;\n- transfer money to other accounts;\n- pay bills, such as electricity, cable TV and school fees;\n- buy airtime and data;\n- block a lost debit card.\n\nEach payment or transfer is called a **transaction**.\n\n**Advantages:** it works 24 hours a day, every day; there are no queues and no transport costs; it is fast; there is a record of every transaction.\n\n**Disadvantages:** it needs a phone or computer and the internet; criminals try to steal money with fake bank websites and phishing messages; network problems can delay transfers.\n\n## Banking safely\n\n- Never share your **PIN**, password or **OTP**. An **OTP (one-time password)** is a short code the bank sends by SMS or email; it works only once, for a short time.\n- Bank staff will **never** ask for your PIN, password or OTP.\n- Use only the bank's **official app or website**, and check for **https** and the padlock.\n- **Log out** after use, and do not do banking on a public computer.\n- Every bank customer in Nigeria has a **Bank Verification Number (BVN)**, an 11-digit number linked to their fingerprints and photo. Keep it private.\n\n## Answers to Before you start\n\n1. Mesh topology. 2. The service of storing a website's files on a web server and making the website available on the internet."
+    },
+    {
+      "ord": 3,
+      "title": "Mobile money and digital payments in Nigeria",
+      "body": "# Mobile money and digital payments in Nigeria\n\n## Before you start\n\n1. What is the difference between streaming and downloading?\n2. What does OTP stand for?\n\n## Digital payments\n\nA **digital payment** is a payment made electronically, without handing over cash.\n\n| Method | How it works |\n|---|---|\n| Debit card (ATM card) | Used at an ATM, a POS terminal or an online shop |\n| Bank transfer | Money is sent from one account to another with a banking app or internet banking |\n| USSD | You dial a short code that starts with * and ends with #; it works on any phone, even without internet |\n| Mobile money wallet | Money is kept in an account linked to your phone number |\n| QR code | You scan a square code with a phone app to pay |\n\n## Mobile money\n\n**Mobile money** is a service that lets you **store, send and receive money with a mobile phone**. The account, called a **wallet**, is linked to your phone number.\n\n- It does **not need a smartphone**: USSD codes work on a basic phone.\n- **Agents** help customers: you give cash to an agent, who puts it in your wallet (**cash-in**), or the agent gives you cash from your wallet (**cash-out**).\n- In Nigeria, mobile money is offered by banks, **fintech** companies (financial technology companies, which use technology to give money services) and **Payment Service Banks**. The **Central Bank of Nigeria (CBN)** regulates them.\n\n## POS agents\n\nIn markets and streets across Nigeria, **POS agents** use a POS terminal to let people **withdraw cash, deposit money and make transfers** for a small fee. They help people who live far from a bank branch.\n\n## Why digital payments matter\n\n- **Safety:** people carry less cash.\n- **Convenience:** you can pay at any time and from almost anywhere.\n- **Speed:** most transfers arrive in seconds.\n- **Records:** every transaction is recorded.\n- **Financial inclusion:** people in villages without a bank branch can still save, send and receive money. Financial inclusion means making money services available to everyone.\n\n## Problems and how to stay safe\n\n- **Network failure:** a transfer may fail or be delayed. If money leaves your account but does not arrive, it is usually **reversed** (returned) to your account.\n- **Charges:** transfers, withdrawals and USSD sessions may cost a fee.\n- **Fake alerts:** criminals send fake SMS credit alerts. A seller should **check the bank app or account balance** to confirm that money has really arrived, not trust an SMS alone.\n- **Keep secrets secret:** never share your PIN or OTP, and keep your phone locked.\n- Digital payments need **network coverage** and a charged phone.\n\n## Answers to Before you start\n\n1. Streaming plays a file as it arrives and needs the internet all the time; downloading saves a full copy on your device to play later. 2. One-time password."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a digital payment?\n2. Name one factor a school should think about when choosing a network topology.\n\nThese model answers show you how to answer typical exam questions on internet and web services.\n\n## Example 1: email\n\n**Question:** (a) Name the parts of the email address `yusuf.bello@example.org`. (b) Mrs Adeyemi wants to send one notice to 30 parents without the parents seeing each other's addresses. Which field should she use? Explain.\n\n**Model answer:**\n\n(a) **yusuf.bello** is the username, **@** separates the two parts, and **example.org** is the domain name.\n\n(b) She should put the parents' addresses in **Bcc** (blind carbon copy). Everyone in Bcc gets a copy, but nobody can see the other addresses, so the parents' privacy is protected. If she used To or Cc, every parent would see all 30 addresses.\n\n## Example 2: streaming or downloading?\n\n**Question:** Tunde has Wi-Fi at home. He wants to watch a lesson video several times during a long bus journey to Ibadan, where the network is poor. Should he stream it or download it? Give two reasons.\n\n**Model answer:** He should **download** it at home over Wi-Fi.\n\n1. A downloaded video is **saved on his phone**, so he can play it on the bus **without any network**. Streaming would keep buffering or stop.\n2. If he streamed it several times, he would use data **each time**. Downloading once over Wi-Fi saves his mobile data.\n\n## Example 3: banking safely\n\n**Question:** Mr Okafor gets a phone call from a man who says he works for Mr Okafor's bank. The man asks for the OTP just sent to Mr Okafor's phone, 'to update your BVN'. What should Mr Okafor do, and why?\n\n**Model answer:** He should **refuse to give the OTP**, end the call and contact his bank using the **official number** on its website, app or card.\n\nReason: an OTP lets someone complete a transaction on his account, and real bank staff **never** ask for a PIN or OTP. The caller is almost certainly a fraudster trying to steal his money.\n\n## Example 4: mobile money in a village\n\n**Question:** Explain what mobile money is, and give two advantages for a farmer in a village far from a bank.\n\n**Model answer:** Mobile money is a service that lets people store, send and receive money using a mobile phone, with an account (wallet) linked to their phone number.\n\n1. The farmer can **receive payment** for crops, or money from family in a city, **without travelling** to a bank in town. A nearby agent can give cash-out.\n2. It works on a **basic phone using USSD**, so the farmer does not need a smartphone or internet data.\n\n(Also correct: it is safer than carrying large amounts of cash; there is a record of every payment.)\n\n## Answers to Before you start\n\n1. A payment made electronically, without handing over cash. 2. Any one of: cost, number of computers and future growth, reliability, ease of finding faults, size and layout of the buildings, speed."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In the email address bisi.ade@example.com, the part after the @ is the",
+      "options": [
+        "A username",
+        "B domain name",
+        "C subject",
+        "D attachment"
+      ],
+      "answer": "B",
+      "explanation": "The part after the @ (example.com) is the domain name, which names the email service. The part before the @ is the username.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Playing a video over the internet while it is still arriving, without waiting for the whole file, is called",
+      "options": [
+        "A streaming",
+        "B downloading",
+        "C web hosting",
+        "D printing"
+      ],
+      "answer": "A",
+      "explanation": "Streaming plays the file as it arrives. Downloading means waiting for the full file to be saved first, and web hosting is storing websites on a server.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The service of storing a website's files on a web server so that people can visit the website is called",
+      "options": [
+        "A online banking",
+        "B streaming",
+        "C web hosting",
+        "D mobile money"
+      ],
+      "answer": "C",
+      "explanation": "Web hosting keeps a website's files on a web server that is always on. The other options are services for money or for playing audio and video.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What does OTP stand for?",
+      "options": [
+        "A Online Transfer Payment",
+        "B Official Transaction PIN",
+        "C Open Transfer Protocol",
+        "D One-Time Password"
+      ],
+      "answer": "D",
+      "explanation": "OTP means one-time password: a short code the bank sends, which works only once and for a short time.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of an email carries a file such as a photo or a document?",
+      "options": [
+        "A Subject",
+        "B Attachment",
+        "C Cc",
+        "D Username"
+      ],
+      "answer": "B",
+      "explanation": "An attachment is a file sent with the email. The subject is the short title line, Cc sends copies to other people, and the username is part of an address.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka sends an email to his teacher and puts his father's address in the Bcc field. What does this mean?",
+      "options": [
+        "A His father gets a copy, but the teacher cannot see that he got it",
+        "B The teacher can see his father's address",
+        "C His father cannot open the email",
+        "D The email will be sent the next day"
+      ],
+      "answer": "A",
+      "explanation": "Bcc means blind carbon copy: the person gets a copy, but the other receivers cannot see their address. If the father were in Cc, the teacher would see his address.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A video keeps pausing and showing a spinning circle because the internet connection is slow. What is the video doing?",
+      "options": [
+        "A Hosting",
+        "B Phishing",
+        "C Buffering",
+        "D Booting"
+      ],
+      "answer": "C",
+      "explanation": "Buffering is storing a few seconds of video ahead before playing. On a slow connection the video pauses while it buffers. Phishing is a trick to steal information and booting is starting a computer.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these can a person NOT do with online banking?",
+      "options": [
+        "A Check the account balance",
+        "B Pay an electricity bill",
+        "C Transfer money to another account",
+        "D Collect paper money from the phone screen"
+      ],
+      "answer": "D",
+      "explanation": "Online banking can show balances, pay bills and transfer money, but it cannot give out physical cash. Cash comes from an ATM, a bank or a POS agent.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "One big advantage of USSD codes for mobile money is that they",
+      "options": [
+        "A work on a basic phone without internet data",
+        "B need a very fast internet connection",
+        "C work only on laptops",
+        "D work with no phone network at all"
+      ],
+      "answer": "A",
+      "explanation": "USSD codes (starting with * and ending with #) work on any phone without internet data. They still need a phone network signal, so D is wrong.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A caller says he is from your parent's bank and asks for the OTP just sent to the phone, 'so the account will not be blocked'. What is the right thing to do?",
+      "options": [
+        "A Give him the OTP quickly",
+        "B Give him only half of the OTP",
+        "C Send him the OTP by SMS instead",
+        "D Refuse, end the call and contact the bank through its official number"
+      ],
+      "answer": "D",
+      "explanation": "Bank staff never ask for an OTP, so the caller is a fraudster. Giving any part of the OTP, by voice or by SMS, could let him take money from the account.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A woman in a village far from any bank receives money from her son in Lagos on her phone, then collects cash from an agent nearby. Which service is she using?",
+      "options": [
+        "A Web hosting",
+        "B Streaming",
+        "C Mobile money",
+        "D Email"
+      ],
+      "answer": "C",
+      "explanation": "Mobile money lets people store, send and receive money with a phone, and agents give cash-out. The other services do not move money.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Musa sells phones in a market. A buyer shows him an SMS alert saying ₦85,000 has been sent to Musa's account. What should Musa do before handing over the phone?",
+      "options": [
+        "A Hand it over at once, because an SMS proves payment",
+        "B Check his bank app or account balance to confirm the money has arrived",
+        "C Ask the buyer to send a second SMS",
+        "D Delete the SMS"
+      ],
+      "answer": "B",
+      "explanation": "Criminals send fake SMS alerts, so an SMS alone does not prove payment. Only his own bank app or balance shows whether the ₦85,000 really arrived.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Give three advantages of sending an email instead of a letter by post.",
+      "answer": "Any three of:\n1. Email arrives in seconds, even in another country; a letter can take days.\n2. Email is cheap: it uses only data, with no stamp or transport cost.\n3. One email can be sent to many people at once.\n4. Files such as photos and documents can be attached.\n5. A copy of every email sent is kept as a record.",
+      "explanation": "Compare the two on speed, cost, number of receivers, attachments and record-keeping. Each point should show how email is better than a posted letter.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is online learning?\n(b) Give two advantages and two disadvantages of online learning for a pupil in Nigeria.",
+      "answer": "(a) Learning with the internet and digital devices, such as video lessons, live online classes, learning apps and school portals, not only in a classroom.\n(b) Advantages (any two): learn at any time and in any place; replay lessons; many free resources; learning continues when schools are closed.\nDisadvantages (any two): needs a device, data and electricity; easy to get distracted; less face-to-face time with teachers and classmates; some families cannot afford data.",
+      "explanation": "For (a), the key words are 'internet' and 'digital devices'. For (b), think about what online learning makes easier and what it depends on, such as power and data.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is mobile money?\n(b) Give two advantages of digital payments and two problems people may face when using them.",
+      "answer": "(a) A service that lets people store, send and receive money with a mobile phone, using an account (wallet) linked to their phone number.\n(b) Advantages (any two): less cash to carry, so it is safer; pay at any time from almost anywhere; transfers are fast; every transaction is recorded; people far from banks can be served.\nProblems (any two): network failure can delay or stop a transfer; charges and fees; fake alerts and other scams; needs network coverage and a charged phone.",
+      "explanation": "For (a), mention the phone and the wallet linked to the phone number. For (b), each advantage should be a real benefit and each problem a real risk or limitation.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which of these is a correctly written email address?",
+      "options": [
+        "A ngozi.eze@example.com",
+        "B ngozi.eze.example.com",
+        "C @ngozi.eze example",
+        "D ngozi eze@com"
+      ],
+      "answer": "A",
+      "explanation": "An email address is username@domain, with one @ and no spaces. B has no @, C starts with @ and has a space, and D has a space and no proper domain name.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma's relatives abroad watch her sister's wedding in Abuja on their phones at the same time as it happens. Which service are they using?",
+      "options": [
+        "A Web hosting",
+        "B Live streaming",
+        "C Mobile money",
+        "D Email"
+      ],
+      "answer": "B",
+      "explanation": "Live streaming shows an event over the internet as it happens. Web hosting stores websites, mobile money moves money and email sends messages.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which number links a bank customer in Nigeria to their fingerprints and photo?",
+      "options": [
+        "A BVN",
+        "B OTP",
+        "C URL",
+        "D IP address"
+      ],
+      "answer": "A",
+      "explanation": "The Bank Verification Number (BVN) is an 11-digit number linked to a customer's fingerprints and photo. An OTP is a one-time code, a URL is a web address and an IP address identifies a device on a network.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A caterer in Port Harcourt has built pages for her business website. What must she pay for so that the site is kept on a server that is always on and people can visit it?",
+      "options": [
+        "A Streaming",
+        "B Web hosting",
+        "C Mobile money",
+        "D Buffering"
+      ],
+      "answer": "B",
+      "explanation": "A web host stores the website's files on its web server, which stays on day and night. Streaming and buffering are about playing audio and video.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which domain ending shows a website of the Nigerian government?",
+      "options": [
+        "A .com",
+        "B .org",
+        "C .gov.ng",
+        "D .edu.ng"
+      ],
+      "answer": "C",
+      "explanation": ".gov.ng is used by the Nigerian government. .edu.ng is for Nigerian universities and higher institutions, .com for businesses and .org for organisations.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of an email is a short line telling the reader what the message is about?",
+      "options": [
+        "A Body",
+        "B Attachment",
+        "C Bcc",
+        "D Subject"
+      ],
+      "answer": "D",
+      "explanation": "The subject line sums up the email in a few words. The body is the main message, an attachment is a file, and Bcc sends hidden copies.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "At a shop in Kaduna, Yusuf's uncle pays by pointing his phone camera at a small printed square code. Which payment method is this?",
+      "options": [
+        "A USSD",
+        "B POS terminal",
+        "C Email",
+        "D QR code"
+      ],
+      "answer": "D",
+      "explanation": "Scanning a square code with a phone app is a QR code payment. USSD means dialling a code that starts with * and ends with #, and a POS terminal takes a card.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi's mother withdraws ₦15,000 from a POS agent who charges ₦100 for every ₦5,000. How much does she pay as the fee?",
+      "options": [
+        "A ₦100",
+        "B ₦150",
+        "C ₦300",
+        "D ₦500"
+      ],
+      "answer": "C",
+      "explanation": "₦15,000 / ₦5,000 = 3 lots, and 3 x ₦100 = ₦300. ₦100 is the fee for only one lot.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi's father makes a transfer, but the network goes down. The money leaves his account but never reaches the receiver. What usually happens next?",
+      "options": [
+        "A The money is lost for ever",
+        "B The money is reversed (returned) to his account",
+        "C The receiver gets the money twice",
+        "D The bank sends him a new debit card"
+      ],
+      "answer": "B",
+      "explanation": "When a transfer fails after money has left the account, it is usually reversed, which means returned to the sender's account.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A pupil in Jos misses a live online class because of a power cut. Which feature of online learning helps her most?",
+      "options": [
+        "A She can watch the recorded lesson later",
+        "B She can learn without any device",
+        "C She can join without electricity or data",
+        "D She can put her teacher in Bcc"
+      ],
+      "answer": "A",
+      "explanation": "Online lessons can be recorded and replayed, so she can catch up later. Online learning always needs a device, data and electricity, and Bcc is an email field.",
+      "difficulty": 3
+    }
+  ]
+}

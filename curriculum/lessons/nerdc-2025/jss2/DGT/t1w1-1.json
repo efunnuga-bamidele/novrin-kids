@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 1,
+  "ord": 1,
+  "topic_title": "Review of JSS1 work",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Hardware, software and word processing",
+      "body": "# Hardware, software and word processing\n\nWelcome to JSS2! This week we revise the main ideas from JSS1, because this term builds on them.\n\n## What a computer does\n\nA **computer** is an electronic machine that accepts **data**, **processes** it, **stores** it and gives out **information**.\n\n- **Input:** data goes in (you type, click or speak).\n- **Process:** the computer works on the data.\n- **Output:** the result comes out (on the screen, on paper or as sound).\n- **Storage:** the computer keeps data and results for later.\n\n## Hardware\n\n**Hardware** is the physical parts of a computer: the parts you can see and touch.\n\n| Group | Job | Examples |\n|---|---|---|\n| Input devices | Put data in | Keyboard, mouse, scanner, microphone, webcam |\n| Output devices | Give results out | Monitor, printer, speakers |\n| Processing | Works on the data | CPU (Central Processing Unit) |\n| Storage | Keeps data | RAM, ROM, hard disk, flash drive, memory card |\n\nThe **CPU** is often called the **brain** of the computer.\n\n**Primary storage** is the main memory inside the computer:\n\n- **RAM** (Random Access Memory) holds the work you are doing now. It is **volatile**: it loses everything when the power goes off.\n- **ROM** (Read Only Memory) holds start-up instructions. It keeps them even when the power is off.\n\n**Secondary storage** keeps files for a long time, even with the power off: hard disk, flash drive, memory card.\n\n## Software\n\n**Software** is the set of programs (instructions) that tell the hardware what to do. You cannot touch software.\n\n- **System software** runs the computer itself. The main one is the **operating system (OS)**, for example Windows, macOS, Linux, Android and iOS.\n- **Application software** helps you do a particular job, for example MS Word (typing), MS PowerPoint (presentations), Google Chrome (browsing the web), Canva and Paint 3D (design).\n\n## Word processing\n\nA **word processor** is application software for typing, editing, formatting, saving and printing documents. In JSS1 you used **MS Word**.\n\n| Shortcut | What it does |\n|---|---|\n| Ctrl + B | Bold |\n| Ctrl + I | Italic |\n| Ctrl + U | Underline |\n| Ctrl + C / Ctrl + X / Ctrl + V | Copy / Cut / Paste |\n| Ctrl + Z | Undo the last action |\n| Ctrl + S | Save |\n| Ctrl + P | Print |\n\n- **Save** keeps your changes in the same file.\n- **Save As** saves a copy with a new name or in a new place, and leaves the old file as it was.\n- **Alignment** places text on the left, in the centre, on the right, or **justified** (straight edges on both sides).\n- Always use **Print Preview** to see how a page will look before you print it.\n\n## Quick check\n\n1. Is a flash drive hardware or software?\n2. Which shortcut makes text italic?\n\n**Answers:** 1. Hardware (it is a storage device you can touch). 2. Ctrl + I."
+    },
+    {
+      "ord": 2,
+      "title": "Internet and online safety",
+      "body": "# Internet and online safety\n\n## The internet\n\nThe **internet** is a worldwide system of computers and other devices linked together so that they can share information. It is so large that it joins millions of smaller groups of computers all over the world.\n\nTo get on the internet you need:\n\n- a **device** such as a phone, tablet or computer;\n- an **Internet Service Provider (ISP)**, the company that gives you internet access, for example MTN, Airtel or Glo;\n- a **web browser**, the program for viewing web pages, for example Google Chrome, Mozilla Firefox, Microsoft Edge or Safari.\n\n## Words to remember\n\n- **World Wide Web (WWW):** all the web pages on the internet, joined by links.\n- **Website:** a group of related web pages, for example a school's website.\n- **URL (web address):** the address of a page, for example `https://www.nerdc.gov.ng`.\n- **Search engine:** a website that helps you find information, for example Google or Bing.\n\nThe end of a web address gives a clue about who runs it:\n\n| Ending | Usually means |\n|---|---|\n| .gov.ng | Nigerian government |\n| .edu.ng | Nigerian university or other higher institution |\n| .ng | Registered in Nigeria |\n| .com | Company or business |\n\nFor school work, prefer trusted sources such as government and education websites, and compare two or more sources.\n\n## Uses of the internet\n\nResearch for homework, email and chatting, video calls, e-learning, online banking, online shopping and reading the news.\n\n## Staying safe online\n\n1. **Keep personal details private.** Never share your home address, school, phone number or photos with people you only know online.\n2. **Use strong passwords.** Make them long, with capital and small letters, numbers and symbols. Do not share them with anyone except your parent.\n3. **Never agree to meet** someone you met online.\n4. **Think before you post.** Everything you post leaves a **digital footprint**, a trail that can stay online for years.\n5. **Do not open strange links or attachments**, even if a message says you have won a prize.\n6. **Log out** of your accounts when you use a shared computer, for example in a cyber café.\n7. **Tell a trusted adult** at once if anything online worries you.\n\n## Online dangers to know\n\n- **Phishing:** a fake message or website that tries to trick you into giving your password, PIN or bank details.\n- **Cyberbullying:** bullying with phones or computers, for example sending hurtful messages. Do not reply. Keep screenshots as evidence, block the bully and tell a trusted adult.\n- **Netiquette** means good manners online: be polite, do not type in ALL CAPITALS (it looks like shouting) and respect other people's views.\n\n## Quick check\n\n1. What is the job of an ISP?\n2. A message asks for your bank PIN so you can collect a prize. What is this called?\n\n**Answers:** 1. It gives you access to the internet. 2. Phishing."
+    },
+    {
+      "ord": 3,
+      "title": "Presentations and graphic design",
+      "body": "# Presentations and graphic design\n\n## Presentations\n\nA **presentation** is a set of **slides** used to share ideas with an audience, often shown on a big screen with a projector. In JSS1 you used **MS PowerPoint**, which is presentation software.\n\n| Term | Meaning |\n|---|---|\n| Slide | One page of a presentation |\n| Layout | How boxes for titles, text and pictures are arranged on a slide |\n| Theme (design) | A ready-made set of colours, fonts and backgrounds for all slides |\n| Transition | An effect when you move from one slide to the next |\n| Animation | An effect that makes text or a picture move on a slide |\n\n**Views:** **Normal view** is for editing one slide. **Slide Sorter view** shows small pictures of all slides so you can change their order.\n\n**Running a slide show:**\n\n- **F5** starts the show from the first slide.\n- **Shift + F5** starts from the slide you are on.\n- **Esc** ends the show and takes you back to editing.\n\n**Tips for good slides:** few words (short points, not long paragraphs), big clear fonts, the same theme on every slide, and only a few animations so they do not distract people.\n\n## Graphic design\n\n**Graphic design** is the art of sharing a message using pictures, words, colours and layout. Posters, flyers, logos and invitation cards are all graphic designs.\n\n**Elements** (the building blocks): line, shape, colour, text (type) and space.\n\n**Principles** (rules for using the elements well):\n\n- **Contrast:** make things stand out from each other, for example dark text on a light background.\n- **Alignment:** line items up neatly along the same edge or centre.\n- **Balance:** spread the weight of the design so one side is not overcrowded.\n- **Repetition:** use the same few fonts and colours throughout, so the design looks like one piece.\n\n## Designing with Canva\n\n**Canva** is an online design tool. To design a poster:\n\n1. Choose the poster size and a **template** (a ready-made design).\n2. Change the text to your own message.\n3. Add pictures and shapes by **drag and drop**.\n4. Check contrast, alignment, balance and repetition.\n5. **Download** it, for example as a PNG picture or a PDF file, or share the link.\n\nOnly use pictures you are allowed to use. Other people's work is protected by **copyright**.\n\n## Quick check\n\n1. Which key starts a slide show from the first slide?\n2. Which design principle is about lining items up neatly?\n\n**Answers:** 1. F5. 2. Alignment."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\nThese model answers show you how to answer typical exam questions on the JSS1 work.\n\n## Example 1: hardware or software?\n\n**Question:** Sort these into hardware and software, and say what kind each one is: *scanner, Android, speakers, MS Word, hard disk.*\n\n**Step 1:** Ask: can I touch it? If yes, it is hardware. If it is a program, it is software.\n\n**Step 2:** Decide the kind.\n\n| Item | Hardware or software | Kind |\n|---|---|---|\n| Scanner | Hardware | Input device |\n| Android | Software | System software (operating system) |\n| Speakers | Hardware | Output device |\n| MS Word | Software | Application software |\n| Hard disk | Hardware | Secondary storage |\n\n## Example 2: an online safety case\n\n**Question:** Ifeoma, aged 12, gets a friendly message from someone she met in an online game. He asks for her photo and the name of her school. What should she do? Give three steps.\n\n**Model answer:**\n\n1. She should **not** send her photo or school name, because these are personal details.\n2. She should **not reply** and should **block** the person.\n3. She should **tell a trusted adult**, such as her parent, and show them the messages.\n\n**Why this earns full marks:** each step is a clear action, and step 1 gives a reason.\n\n## Example 3: transition or animation?\n\n**Question:** State the difference between a transition and an animation in MS PowerPoint.\n\n**Model answer:** A **transition** is an effect that happens **between slides**, when one slide changes to the next. An **animation** is an effect on an **object inside a slide**, such as a picture or a line of text, for example making a title fly in.\n\n**Tip:** When a question says \"state the difference\", describe **both** things, not just one.\n\n## Example 4: improving a slide\n\n**Question:** Chidi's slide on \"Our school farm\" has 14 lines of small text, a different font on every line and five animations. Suggest three ways to improve it.\n\n**Model answer:**\n\n1. Cut the text to a few **short points** and move the rest to other slides or his speaking notes.\n2. Use **one or two fonts** throughout (repetition), in a **big, clear size**.\n3. Remove most of the animations and keep only one or two, so the audience is not distracted.\n\n**Why it works:** each suggestion names the problem and the fix."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which of these is an input device?",
+      "options": [
+        "A Printer",
+        "B Keyboard",
+        "C Speaker",
+        "D Monitor"
+      ],
+      "answer": "B",
+      "explanation": "A keyboard is used to put data into the computer, so it is an input device. A printer, a speaker and a monitor all give results out, so they are output devices.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Software is best described as",
+      "options": [
+        "A the programs that tell the computer what to do",
+        "B the parts of the computer you can touch",
+        "C the cables that join a computer to a printer",
+        "D the screen of a computer"
+      ],
+      "answer": "A",
+      "explanation": "Software is the set of programs (instructions) that tell the hardware what to do. The parts you can touch, cables and screens are hardware.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which shortcut makes selected text bold in MS Word?",
+      "options": [
+        "A Ctrl + I",
+        "B Ctrl + U",
+        "C Ctrl + S",
+        "D Ctrl + B"
+      ],
+      "answer": "D",
+      "explanation": "Ctrl + B makes text bold. Ctrl + I is italic, Ctrl + U is underline and Ctrl + S is save.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a web browser?",
+      "options": [
+        "A Windows",
+        "B MS Word",
+        "C Google Chrome",
+        "D Android"
+      ],
+      "answer": "C",
+      "explanation": "A web browser is a program for viewing web pages. Google Chrome is a browser. Windows and Android are operating systems, and MS Word is a word processor.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which memory loses everything stored in it when the power goes off?",
+      "options": [
+        "A RAM",
+        "B ROM",
+        "C Hard disk",
+        "D Flash drive"
+      ],
+      "answer": "A",
+      "explanation": "RAM is volatile, so it loses its contents when the power goes off. ROM, a hard disk and a flash drive keep their data without power.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is system software?",
+      "options": [
+        "A MS PowerPoint",
+        "B Canva",
+        "C Android",
+        "D Paint 3D"
+      ],
+      "answer": "C",
+      "explanation": "Android is an operating system, and an operating system is system software because it runs the device itself. PowerPoint, Canva and Paint 3D are application software for particular jobs.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha meets someone in an online chat group who asks for her home address so he can send her a gift. What should she do?",
+      "options": [
+        "A Send only the name of her street",
+        "B Refuse to share it and tell a trusted adult",
+        "C Send it, because he seems friendly",
+        "D Post her address in the group so everyone knows"
+      ],
+      "answer": "B",
+      "explanation": "A home address is personal information that must never be shared with people you only know online, even part of it. The safe action is to refuse and tell a trusted adult.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In MS PowerPoint, the effect you see when one slide changes to the next is called",
+      "options": [
+        "A an animation",
+        "B a theme",
+        "C a layout",
+        "D a transition"
+      ],
+      "answer": "D",
+      "explanation": "A transition happens between slides. An animation moves an object inside a slide, a theme is a set of colours and fonts, and a layout is how boxes are arranged on a slide.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is the strongest password?",
+      "options": [
+        "A tunde2012",
+        "B 12345678",
+        "C Ky7#rain!Moon42",
+        "D password"
+      ],
+      "answer": "C",
+      "explanation": "A strong password is long and mixes capital letters, small letters, numbers and symbols. Only option C does all of these. A name with a year, a run of numbers and the word 'password' are easy to guess.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka edited a letter. He wants to keep the old letter unchanged and also keep the new version under a different name. Which command should he use?",
+      "options": [
+        "A Save As",
+        "B Save",
+        "C Print",
+        "D Undo"
+      ],
+      "answer": "A",
+      "explanation": "Save As saves a copy with a new name and leaves the old file as it was. Save would replace the old letter with the changes.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A poster has light yellow writing on a white background, and it is hard to read. Which design principle has been used badly?",
+      "options": [
+        "A Repetition",
+        "B Alignment",
+        "C Balance",
+        "D Contrast"
+      ],
+      "answer": "D",
+      "explanation": "Contrast makes things stand out from each other. Light yellow on white has very little contrast, so the words do not stand out. Dark text on a light background would fix it.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Musa gets an email saying, \"You have won ₦500,000! Reply with your bank PIN to collect it.\" This email is an example of",
+      "options": [
+        "A cyberbullying",
+        "B phishing",
+        "C netiquette",
+        "D a digital footprint"
+      ],
+      "answer": "B",
+      "explanation": "Phishing is a fake message that tries to trick you into giving a password, PIN or bank details. Cyberbullying is hurtful messages, netiquette is good manners online and a digital footprint is the trail you leave online.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is the difference between hardware and software?\n(b) Give two examples of each.",
+      "answer": "(a) Hardware is the physical parts of a computer that you can see and touch. Software is the programs (instructions) that tell the hardware what to do; you cannot touch it.\n(b) Hardware: keyboard, printer (also mouse, monitor, flash drive). Software: Windows, MS Word (also Android, PowerPoint, Chrome).",
+      "explanation": "Use the 'can I touch it?' test. A keyboard and a printer are physical parts, so they are hardware. Windows and MS Word are programs, so they are software. Any two correct examples of each earn the marks.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "List four rules that help a young person stay safe online.",
+      "answer": "Any four of: keep personal details (address, school, phone number) private; use strong passwords and do not share them; never meet someone you only know online; think before you post; do not open strange links or attachments; log out on shared computers; tell a trusted adult if something online worries you.",
+      "explanation": "Each rule should be a clear action. A good answer covers different dangers, for example strangers (never meet), privacy (keep details private), passwords and asking an adult for help.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Bisi is designing a poster in Canva for her school's inter-house sports. Give three tips that will make her poster clear and attractive, and name the design principle behind each.",
+      "answer": "1. Use dark text on a light background, or light text on a dark one (contrast).\n2. Line up the title, date and venue neatly (alignment).\n3. Use the same two or three fonts and colours throughout (repetition).\n(Spreading pictures and text evenly so one side is not crowded, which is balance, is also correct.)",
+      "explanation": "Each tip must say what to do and name the matching principle: contrast makes text stand out, alignment keeps items neat, repetition makes the design look like one piece and balance stops one side being overcrowded.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "A projector shows a teacher's slides on a big screen. A projector is",
+      "options": [
+        "A an input device",
+        "B a storage device",
+        "C an output device",
+        "D system software"
+      ],
+      "answer": "C",
+      "explanation": "A projector gives results out from the computer as a picture, so it is an output device, like a monitor. It does not put data in or store it, and it is hardware, not software.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi wants to type a letter to her principal and print it. Which application should she use?",
+      "options": [
+        "A MS Word",
+        "B Paint 3D",
+        "C Google Chrome",
+        "D Windows"
+      ],
+      "answer": "A",
+      "explanation": "MS Word is a word processor, made for typing, formatting and printing documents. Paint 3D is for design, Chrome is a web browser and Windows is an operating system.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima has finished using a computer in a cyber café. What should she do before she leaves?",
+      "options": [
+        "A Leave her email open for the next person",
+        "B Let the browser remember her password",
+        "C Write her password on a paper beside the computer",
+        "D Log out of all her accounts"
+      ],
+      "answer": "D",
+      "explanation": "On a shared computer the next user could open any account left logged in or any saved password. Logging out keeps her accounts safe.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi is giving a talk and her slide show is running. She wants to stop the show and go back to editing her slides. Which key should she press?",
+      "options": [
+        "A F5",
+        "B Esc",
+        "C Ctrl + B",
+        "D Ctrl + P"
+      ],
+      "answer": "B",
+      "explanation": "Esc ends a slide show and returns to editing. F5 starts a show, Ctrl + B makes text bold and Ctrl + P prints.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi saves his project on a flash drive so that he can carry it to school. A flash drive is",
+      "options": [
+        "A secondary storage",
+        "B an input device",
+        "C an output device",
+        "D application software"
+      ],
+      "answer": "A",
+      "explanation": "A flash drive keeps files for a long time, even with the power off, so it is secondary storage. It is hardware, and it does not put data in or give results out.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these web addresses is most likely to belong to a Nigerian university?",
+      "options": [
+        "A www.shopnow.com",
+        "B www.funfacts.net",
+        "C www.unilag.edu.ng",
+        "D www.mygames.org"
+      ],
+      "answer": "C",
+      "explanation": "The ending .edu.ng is used by Nigerian universities and other higher institutions. Option C ends with .edu.ng; the others do not.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf's classmates keep posting unkind comments about him in their class chat group. What is the best thing for him to do first?",
+      "options": [
+        "A Reply with unkind comments of his own",
+        "B Say nothing to anyone and hope it stops",
+        "C Share his password so they can see he is innocent",
+        "D Keep screenshots, block the bullies and tell a trusted adult"
+      ],
+      "answer": "D",
+      "explanation": "This is cyberbullying. Replying makes it worse, staying silent leaves him alone with it and sharing a password is never safe. Keeping evidence, blocking and telling a trusted adult is the right action.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma wants a picture on her slide to spin when she clicks the mouse. Which feature should she add?",
+      "options": [
+        "A A transition",
+        "B An animation",
+        "C A new theme",
+        "D Slide Sorter view"
+      ],
+      "answer": "B",
+      "explanation": "An animation makes an object inside a slide move. A transition only works between slides, a theme changes colours and fonts and Slide Sorter view is for changing the order of slides.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A computer reads what you type, works on it, and then shows the result on the screen. Showing the result on the screen is the",
+      "options": [
+        "A output stage",
+        "B input stage",
+        "C processing stage",
+        "D storage stage"
+      ],
+      "answer": "A",
+      "explanation": "Typing is input, working on the data is processing, and showing the result is output. Storage is keeping data for later.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A poster for a school drama has the title, date and venue placed at different, random distances from the left edge, so it looks untidy. Which design principle should the designer use to fix this?",
+      "options": [
+        "A Contrast",
+        "B Balance",
+        "C Repetition",
+        "D Alignment"
+      ],
+      "answer": "D",
+      "explanation": "Alignment means lining items up neatly along the same edge or centre. Items placed at random distances are not aligned. Contrast is about standing out, balance about spreading weight and repetition about using the same fonts and colours.",
+      "difficulty": 3
+    }
+  ]
+}
