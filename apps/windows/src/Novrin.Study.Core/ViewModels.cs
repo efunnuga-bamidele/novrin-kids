@@ -144,8 +144,10 @@ public sealed class AppViewModel(IStudyClient client) : ObservableObject
 
     private async Task LoadTopicAsync(string topicId)
     {
-        if (await CallAsync(new StudyRequest("topic", TopicId: topicId)) is not { Topic: { } topic }) return;
+        // Session first: the agent pins the test questions when the session starts, so the topic fetched after it shows
+        // the same questions that will be graded.
         if (await CallAsync(new StudyRequest("start_session", TopicId: topicId)) is not { SessionId: { } session }) return;
+        if (await CallAsync(new StudyRequest("topic", TopicId: topicId)) is not { Topic: { } topic }) return;
         Current = new TopicViewModel(this, topic, session);
     }
 }
