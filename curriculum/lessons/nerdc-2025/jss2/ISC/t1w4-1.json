@@ -262,15 +262,15 @@
     },
     {
       "kind": "objective",
-      "body": "Gases from rotting plants in a swamp give off a bad smell. This shows that",
+      "body": "In the dry season, strong winds lift dust from bare open land and the air in a nearby village becomes dusty. Nobody caused the wind. This shows that",
       "options": [
         "A some pollution comes from natural sources",
         "B all pollution is caused by people",
-        "C rotting plants cause noise pollution",
+        "C wind causes noise pollution",
         "D swamps cannot be polluted"
       ],
       "answer": "A",
-      "explanation": "No person caused the plants to rot, yet bad-smelling gases enter the air. So some pollution comes from natural sources.",
+      "explanation": "No person made the wind or the dust, yet the air became polluted. So some pollution comes from natural sources.",
       "difficulty": 2
     },
     {
