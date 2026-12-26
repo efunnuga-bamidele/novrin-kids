@@ -11,6 +11,14 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   `supabase/tests/parent_invite.sql`. See
   `docs/ADR/0001-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
 
+### Instant commands
+- Server: when a parent queues a command, the child's phone gets an FCM "sync now" push and runs it within seconds
+  instead of at its next poll (up to 15 minutes on mobile data). The push carries no command content; polling stays as
+  the fallback. See `docs/ADR/0002-instant-push.md`. Checks: `supabase/functions/push-device/decide.test.ts`,
+  `supabase/tests/command_push.sql`. **Needs once**: migration `20261226140000_command_push.sql`;
+  `supabase functions deploy push-device --no-verify-jwt`; the edge function secret `FCM_SERVICE_ACCOUNT` (the Firebase
+  service-account JSON); and a Vault secret `project_url` set to the project URL (`https://<ref>.supabase.co`).
+
 ### Linking a device
 - Website and Novrin Parent: "Add a device" reuses a device that is still waiting and renews its code. The code is shown as
   `1234 5678` with a countdown, an "Expired" state, "Get a new code", Copy, and a "Linked" state once the device joins.

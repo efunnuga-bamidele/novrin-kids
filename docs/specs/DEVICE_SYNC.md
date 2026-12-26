@@ -134,6 +134,17 @@ Location, `device_location(device_id, lat, lng, accuracy_m, at)`: written only f
 `POST /rest/v1/device_location?on_conflict=device_id` (`Prefer: resolution=merge-duplicates`); `at` is the fix time,
 ISO 8601 UTC. The phone never logs coordinates. On release the location permissions are handed back.
 
+### 3.6 Push (instant sync)
+
+When a `queued` command is inserted, a database trigger (`private.push_command`, through pg_net) calls the
+`push-device` edge function with `{command_id}`. If the command is still queued, under 2 minutes old, and its device is
+`active` with a `push_token`, the function sends that token a high-priority FCM data message `{"kind": "sync"}`
+(TTL 120 s, collapse key `sync`). On receiving it the phone runs a sync cycle at once. The push carries no command
+content: the phone still fetches and verifies its signed commands (section 4), so a stray push only causes an extra
+sync. Polling stays as the fallback when push is not set up, the token is missing, or FCM is unreachable. A token FCM
+reports as dead (404, `UNREGISTERED`, invalid token) is cleared; the next heartbeat with a `p_push_token` restores it.
+See `docs/ADR/0002-instant-push.md`.
+
 ## 4. Commands and signatures
 
 Kinds and payloads (payload values are **strings, integers or booleans only**; no floats, no nesting):
