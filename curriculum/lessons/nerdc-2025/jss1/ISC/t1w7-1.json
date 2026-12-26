@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "ISC",
+  "term": 1,
+  "week": 7,
+  "ord": 1,
+  "topic_title": "Climate and weather",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Difference between weather and climate",
+      "body": "# Difference between weather and climate\n\n## Before you start\n\n1. Name the three main branches of science.\n2. What is the SI unit of length?\n\n## The air around us\n\nThe Earth is covered by a thick layer of air. This layer of air is called the **atmosphere**. Everything we call weather happens in the atmosphere, close to the ground where we live.\n\n## What is weather?\n\n**Weather** is the condition of the atmosphere at a particular place over a **short time**, such as a few hours or a few days.\n\nWe describe weather with words like **hot, cold, sunny, cloudy, rainy, windy** and **dusty**.\n\nWeather can change quickly. In Ibadan, the morning may be bright and sunny, and by afternoon dark clouds may bring heavy rain. Weather can also be different in two towns on the same day: it may be raining in Enugu while it is dry and sunny in Kano.\n\n## What is climate?\n\n**Climate** is the **average** weather pattern of a place over a **long time**, usually about **30 years or more**.\n\n(The **average** is the usual or typical value. You find it by adding the values together and dividing by how many there are.)\n\nClimate tells us what the weather of a place is **usually** like, year after year. For example:\n\n- **Jos** has a **cooler** climate than most parts of Nigeria, because it is on high land.\n- **Sokoto** has a **hot, dry** climate with a short rainy season.\n- **Port Harcourt** has a **wet** climate with a long rainy season.\n\nOne rainy day in Sokoto does not change its climate. Climate is about the pattern over many years.\n\n## Weather and climate compared\n\n| Feature | Weather | Climate |\n|---|---|---|\n| Time | Short (hours or days) | Long (about 30 years or more) |\n| Change | Changes quickly, even within a day | Stays almost the same for many years |\n| Example | \"It is raining in Owerri now.\" | \"Owerri usually has heavy rain from April to October.\" |\n\n## How to tell them apart\n\nAsk yourself one question: **is this about now (today, this week), or about what usually happens year after year?**\n\n- About now → **weather**\n- About what usually happens over many years → **climate**\n\n## Why weather and climate matter\n\n- **Farmers** plant their crops when the rainy season usually starts. That is using knowledge of **climate**.\n- **You** carry an umbrella to school because the sky is dark this morning. That is reacting to **weather**.\n- **Pilots** and **fishermen** check the weather before they travel, because strong winds and storms are dangerous.\n\nThe **Nigerian Meteorological Agency (NiMet)** studies the weather in Nigeria. It gives **weather forecasts**. A weather forecast is a statement of what the weather is expected to be like in the coming hours or days.\n\n## Answers to Before you start\n\n1. Biology, chemistry and physics. 2. The metre (m)."
+    },
+    {
+      "ord": 2,
+      "title": "Elements of weather",
+      "body": "# Elements of weather\n\n## Before you start\n\n1. What is the SI unit of mass?\n2. Is \"It is sunny in Abuja this morning\" about weather or climate?\n\n## What are elements of weather?\n\nThe **elements of weather** are the things we observe and measure to describe the weather of a place. The four main ones are:\n\n1. Temperature\n2. Rainfall\n3. Humidity\n4. Wind\n\n(Other elements include **sunshine** and **cloud cover**, but we focus on these four.)\n\n## 1. Temperature\n\n**Temperature** is how hot or how cold something is. For weather, it means how hot or cold the **air** is.\n\nTemperature is measured in **degrees Celsius (°C)**.\n\n- Pure water freezes (turns to ice) at **0 °C**.\n- Pure water boils at **100 °C**.\n- The higher the number, the hotter it is.\n\nThe air is usually **coolest** in the early morning, before sunrise, and **hottest** in the afternoon. Places on high land, such as **Jos** and the **Obudu** area, are cooler than places on low land.\n\n## 2. Rainfall\n\n**Rainfall** is water that falls from the clouds to the ground as drops.\n\nRainfall is measured in **millimetres (mm)**. The reading tells us how deep the rainwater would be if it stayed on flat ground without soaking in or flowing away.\n\nFor example, if 12 mm of rain falls in a day, the water would cover flat ground to a depth of 12 mm. A bigger number means more rain.\n\n## 3. Humidity\n\n**Humidity** is the amount of **water vapour** in the air.\n\n(**Water vapour** is water in the form of an invisible gas, mixed with the air.)\n\n| High humidity | Low humidity |\n|---|---|\n| Lots of water vapour in the air | Little water vapour in the air |\n| Air feels damp and sticky | Air feels very dry |\n| Sweat and wet clothes dry slowly | Wet clothes dry very fast |\n| Common in the rainy season and near the sea, e.g. Lagos | Common in the harmattan, especially in the north |\n\n## 4. Wind\n\n**Wind** is **moving air**.\n\nWind has two things we can describe:\n\n- **Direction** — where the wind is coming from.\n- **Speed** — how fast the air is moving. A gentle breeze moves slowly; a storm wind moves very fast and can blow off roofs.\n\nWinds are named after the direction they **come from**. A **north wind** blows **from** the north towards the south. A **south-west wind** blows **from** the south-west.\n\n(The four main compass directions are north (N), south (S), east (E) and west (W). Between them are north-east (NE), south-east (SE), south-west (SW) and north-west (NW).)\n\n## Summary\n\n| Element | Meaning | Unit or description |\n|---|---|---|\n| Temperature | How hot or cold the air is | Degrees Celsius (°C) |\n| Rainfall | Water falling from clouds | Millimetres (mm) |\n| Humidity | Amount of water vapour in air | High or low |\n| Wind | Moving air | Direction and speed |\n\n## Answers to Before you start\n\n1. The kilogram (kg). 2. Weather, because it is about this morning only."
+    },
+    {
+      "ord": 3,
+      "title": "Weather instruments",
+      "body": "# Weather instruments\n\n## Before you start\n\n1. Which laboratory instrument is used to measure the volume of a liquid?\n2. What is humidity?\n\n## Measuring the weather\n\nTo know the weather exactly, we use **weather instruments**. A place where weather instruments are kept and read every day is called a **weather station**. NiMet has weather stations across Nigeria, and some schools have small ones.\n\n## The thermometer\n\nA **thermometer** measures **temperature** in **°C**.\n\n**How it works:**\n\n- It is a thin glass tube with a liquid inside, usually **mercury** (a silvery liquid metal) or **coloured alcohol**.\n- When the air gets **warmer**, the liquid **rises** up the tube.\n- When the air gets **cooler**, the liquid **falls**.\n- You read the number on the scale where the top of the liquid stops. Keep your eye level with the top of the liquid.\n\n**Where it is kept:** In a weather station, thermometers are kept inside a **Stevenson screen**. This is a white wooden box with slatted sides, standing on legs above the ground. The white colour and the box keep direct sunlight off the thermometers, while the slats let air flow through. So the thermometer shows the true temperature of the air.\n\n**Highest and lowest temperature:** A special **maximum and minimum thermometer** records the highest and the lowest temperature of a day.\n\n**Daily temperature range** = highest temperature − lowest temperature.\n\nExample: highest 33 °C, lowest 22 °C. Range = 33 − 22 = **11 °C**.\n\n## The rain gauge\n\nA **rain gauge** measures **rainfall** in **mm**.\n\n**How it works:**\n\n- A **funnel** at the top catches the rain.\n- The rain runs down into a **collecting bottle** inside a metal case.\n- Each day, the water is poured into a special **measuring cylinder** marked in millimetres, and the reading is written down.\n- The bottle is then emptied, ready for the next day.\n\n**Where it is placed:**\n\n- In an **open space**, away from trees and buildings, so that leaves and roofs do not block or add rain.\n- Its top stands a little above the ground, so that rain splashing off the ground does not enter the funnel.\n- It is read at the **same time every day**.\n\n**Total rainfall** for a week = add the readings for all the days.\n\n## The wind vane\n\nA **wind vane** (also called a weather vane) shows **wind direction**.\n\n**How it works:**\n\n- It is an arrow that can turn freely on a pole. The tail of the arrow is wide; the head is narrow.\n- The wind pushes the wide tail away, so the **arrow head points to the direction the wind is coming from**.\n- Fixed letters N, S, E and W under the arrow show the directions.\n\nExample: if the arrow points to **NE**, the wind is coming **from the north-east**. It is a **north-east wind**.\n\n**Where it is placed:** high up, on a pole or roof, in an open place where buildings and trees do not block the wind.\n\nAt airports you may see a **windsock**: a cloth tube that fills with air and also shows wind direction.\n\n## Two more instruments\n\n- **Anemometer** — measures **wind speed**. It has small cups that spin faster when the wind is stronger.\n- **Hygrometer** — measures **humidity**.\n\n## Summary\n\n| Instrument | What it measures | Unit |\n|---|---|---|\n| Thermometer | Temperature | °C |\n| Rain gauge | Rainfall | mm |\n| Wind vane | Wind direction | N, S, E, W … |\n| Anemometer | Wind speed | — |\n| Hygrometer | Humidity | — |\n\n## Answers to Before you start\n\n1. The measuring cylinder. 2. The amount of water vapour in the air."
+    },
+    {
+      "ord": 4,
+      "title": "Nigerian seasons: rainy season, dry season and harmattan",
+      "body": "# Nigerian seasons: rainy season, dry season and harmattan\n\n## Before you start\n\n1. Name one cause of flooding.\n2. Which instrument measures rainfall?\n\n## Two main seasons\n\nA **season** is a part of the year with its own usual type of weather. Nigeria has two main seasons:\n\n1. The **rainy season** (wet season)\n2. The **dry season**\n\nThe **harmattan** is a special part of the dry season.\n\nWhich season comes depends mainly on which **wind** is blowing over Nigeria.\n\n## The rainy season\n\nThe rainy season is brought by a **moist south-west wind** that blows from the **Atlantic Ocean** in the south. It carries a lot of water vapour, which falls as rain.\n\n**When:**\n\n- In the **south**, rain starts early (around March or April) and ends late (around October or November).\n- In the **north**, rain starts later (around May or June) and ends earlier (around September or October).\n\nSo the **south** has a **longer** rainy season and gets **more rain** than the north, because the moist wind reaches the south first and stays there longer.\n\nIn parts of the south, especially the south-west, there is often a short drier spell in **August**, called the **August break**.\n\n**Features of the rainy season:**\n\n- Frequent rain, often with **thunder, lightning** and strong winds\n- **High humidity** — the air feels damp\n- Many cloudy days\n- Plants grow well and the land is green\n\n**Effects on people:**\n\n- Farmers **plant** crops such as maize, yam and rice.\n- Heavy rain can cause **erosion** and **flooding** (you learnt about these in weeks 3 and 4).\n- Stagnant water allows **mosquitoes** to breed, so there is more malaria.\n\n## The dry season\n\nThe dry season is brought by a **dry north-east wind** that blows from the **Sahara Desert** in the north. It carries very little water vapour, so there is little or no rain.\n\n**When:** in the south, around November to March; in the north it is longer, around October to May.\n\n**Features of the dry season:**\n\n- Little or no rain\n- **Low humidity**\n- Hot, sunny afternoons\n- Grass and leaves dry up\n\n**Effects on people:**\n\n- Farmers **harvest** and dry their crops.\n- In the north, some farmers grow vegetables by **irrigation** (bringing water to crops from rivers or wells).\n- Dry grass burns easily, so **bush fires** are common (week 5).\n\n## The harmattan\n\nThe **harmattan** is the cool, dry, dusty part of the dry season. It is felt mostly from about **late November to February**. It is strongest in the **north**, but it also reaches the south.\n\nThe north-east wind from the Sahara carries fine **dust** into Nigeria.\n\n**Features of the harmattan:**\n\n- A **dusty haze** in the sky, so you cannot see far; flights may be delayed\n- **Cold** mornings and nights, but hot afternoons\n- **Very low humidity** — the air is very dry\n- Dust settles on furniture, clothes and cars\n\n**Effects on health:** dry skin, cracked lips, catarrh, cough and eye irritation.\n\n**How to stay healthy:**\n\n- Drink plenty of water.\n- Use body cream and lip balm.\n- Wear warm clothes in the cold mornings and at night.\n- Cover your nose and mouth in very dusty weather.\n\n## Seasons at a glance\n\n| Season | Wind that brings it | Main features |\n|---|---|---|\n| Rainy | Moist SW wind from the Atlantic Ocean | Rain, high humidity, clouds |\n| Dry | Dry NE wind from the Sahara | Little rain, low humidity, hot afternoons |\n| Harmattan (part of dry) | Dusty NE wind from the Sahara | Dust haze, cold nights, very dry air |\n\n## Answers to Before you start\n\n1. Any one: heavy rainfall, blocked drains, building on waterways, or rivers overflowing their banks. 2. The rain gauge."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Name one effect of bush burning on the soil.\n2. What is the first step of the scientific method?\n\n## Example 1: rain gauge readings\n\nIfeoma's school in Enugu read its rain gauge every morning for one week. These were the readings:\n\n| Day | Rainfall (mm) |\n|---|---|\n| Monday | 12 |\n| Tuesday | 0 |\n| Wednesday | 27 |\n| Thursday | 9 |\n| Friday | 16 |\n| Saturday | 0 |\n| Sunday | 5 |\n\n**(a) What was the total rainfall for the week?**\n\nTotal means add all the readings:\n\n```\n12 + 0 + 27 + 9 + 16 + 0 + 5\n= 12 + 27 + 9 + 16 + 5\n= 69 mm\n```\n\n**Total = 69 mm.**\n\n**(b) Which was the wettest day?** The wettest day has the biggest reading: **Wednesday (27 mm)**.\n\n**(c) How many days had no rain?** Days with 0 mm: Tuesday and Saturday, so **2 days**.\n\n**(d) Which season was it most likely?** Rain fell on 5 of the 7 days, so it was most likely the **rainy season**.\n\n## Example 2: temperature range\n\nA maximum and minimum thermometer in Maiduguri showed a highest temperature of **37 °C** and a lowest temperature of **21 °C** on one day.\n\n**(a) What was the daily temperature range?**\n\n```\nRange = highest − lowest\n      = 37 − 21\n      = 16 °C\n```\n\n**(b) What was the average of the highest and lowest temperatures?**\n\nAdd the two values and divide by 2 (because there are 2 values):\n\n```\n(37 + 21) ÷ 2 = 58 ÷ 2 = 29 °C\n```\n\n**Check (a):** 21 + 16 = 37. Adding the range to the lowest gives the highest, so the answer is right.\n\n## Example 3: weather or climate?\n\n**Question:** Say whether each statement is about weather or climate, and give a reason.\n\n1. \"Strong wind and rain hit Warri this afternoon.\"\n2. \"Kano usually has a long dry season every year.\"\n\n**Model answer:**\n\n1. **Weather**, because it describes the condition of the air in one afternoon only, a short time.\n2. **Climate**, because the word \"usually\" and \"every year\" show it is the pattern over many years.\n\n**Tip:** Words like **today, now, this afternoon, tomorrow** point to weather. Words like **usually, every year, normally** point to climate.\n\n## Example 4: reading a wind vane\n\n**Question:** In December, Musa looks at the wind vane on the roof of his school in Kano. The arrow points to **NE**. The sky is hazy and dusty.\n\n(a) From which direction is the wind blowing?\n(b) What is the name of this wind?\n(c) Which season is it?\n\n**Model answer:**\n\n(a) The arrow head points to the direction the wind comes from, so the wind is blowing **from the north-east**.\n\n(b) It is a **north-east wind**. In Nigeria, this dry, dusty north-east wind from the Sahara is the **harmattan** wind.\n\n(c) It is the **dry season**, in its **harmattan** period. The month (December), the north-east wind and the dusty haze all point to the harmattan.\n\n## Answers to Before you start\n\n1. Any one: humus (rotted plant and animal remains) is burnt, earthworms and other soil living things die, the bare soil is washed or blown away by erosion, or the soil becomes hard and dry. 2. Observation (noticing something with your senses)."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Weather is the condition of the atmosphere at a place over",
+      "options": [
+        "A a short time, such as hours or days",
+        "B about 30 years or more",
+        "C a whole century",
+        "D the whole life of a person"
+      ],
+      "answer": "A",
+      "explanation": "Weather describes the air over a short time, such as a few hours or days. A long time, such as 30 years or more, is used for climate, not weather.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which instrument shows the direction of the wind?",
+      "options": [
+        "A Thermometer",
+        "B Rain gauge",
+        "C Wind vane",
+        "D Measuring cylinder"
+      ],
+      "answer": "C",
+      "explanation": "A wind vane has an arrow that turns so its head points to where the wind is coming from. A thermometer measures temperature, a rain gauge measures rainfall, and a measuring cylinder measures volume.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The amount of water vapour in the air is called",
+      "options": [
+        "A rainfall",
+        "B humidity",
+        "C temperature",
+        "D wind"
+      ],
+      "answer": "B",
+      "explanation": "Humidity is the amount of water vapour (invisible water gas) in the air. Rainfall is water falling as drops, temperature is hotness or coldness, and wind is moving air.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In which unit is air temperature measured?",
+      "options": [
+        "A Millimetres (mm)",
+        "B Kilograms (kg)",
+        "C Litres (L)",
+        "D Degrees Celsius (°C)"
+      ],
+      "answer": "D",
+      "explanation": "Temperature is measured in degrees Celsius (°C). Millimetres are used for rainfall, kilograms for mass and litres for volume.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these statements is about climate?",
+      "options": [
+        "A \"It is raining in Owerri right now.\"",
+        "B \"This morning in Kaduna was cloudy.\"",
+        "C \"Calabar usually has a long rainy season every year.\"",
+        "D \"There will be a storm in Abeokuta tonight.\""
+      ],
+      "answer": "C",
+      "explanation": "Climate is the usual weather pattern over many years. The words \"usually\" and \"every year\" show option C is about climate. The other three describe a short time (right now, this morning, tonight), so they are about weather.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Where is the best place to put a rain gauge in a school compound?",
+      "options": [
+        "A Under a big mango tree, so it is shaded",
+        "B Inside the classroom, so it is safe",
+        "C Right next to the wall of the school hall",
+        "D In an open space, away from trees and buildings"
+      ],
+      "answer": "D",
+      "explanation": "A rain gauge must be in an open space so that trees and roofs do not block the rain or drip extra water into it. Under a tree, inside a room or next to a wall, the reading would be wrong.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The arrow of a wind vane points to the south (S). What does this tell you?",
+      "options": [
+        "A The wind is blowing from the south",
+        "B The wind is blowing towards the south",
+        "C It is a north wind",
+        "D There is no wind"
+      ],
+      "answer": "A",
+      "explanation": "The arrow head of a wind vane points to the direction the wind comes from. So the wind is coming from the south; it is a south wind blowing towards the north. Options B and C make the common mistake of reading the arrow the wrong way round.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The harmattan wind blows into Nigeria from",
+      "options": [
+        "A the Atlantic Ocean",
+        "B the Sahara Desert",
+        "C the Niger Delta",
+        "D the Jos Plateau"
+      ],
+      "answer": "B",
+      "explanation": "The harmattan is a dry, dusty north-east wind that blows from the Sahara Desert, north of Nigeria. The wind from the Atlantic Ocean is the moist south-west wind that brings the rainy season.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a feature of the harmattan?",
+      "options": [
+        "A A dusty haze in the sky",
+        "B Cold mornings and nights",
+        "C Very high humidity",
+        "D Dry skin and cracked lips"
+      ],
+      "answer": "C",
+      "explanation": "The harmattan wind comes from the Sahara Desert and carries very little water vapour, so humidity is very LOW, not high. Dust haze, cold mornings and nights, and dry skin are all features of the harmattan.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A maximum and minimum thermometer in Lokoja showed a highest temperature of 31 °C and a lowest temperature of 23 °C. What was the daily temperature range?",
+      "options": [
+        "A 54 °C",
+        "B 8 °C",
+        "C 12 °C",
+        "D 23 °C"
+      ],
+      "answer": "B",
+      "explanation": "Range = highest − lowest = 31 − 23 = 8 °C. Check: 23 + 8 = 31. (54 °C is what you get if you add instead of subtract, and 23 °C is only the lowest temperature.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi's rain gauge recorded these readings from Monday to Friday: 5 mm, 10 mm, 0 mm, 20 mm and 7 mm. What was the total rainfall?",
+      "options": [
+        "A 42 mm",
+        "B 37 mm",
+        "C 20 mm",
+        "D 35 mm"
+      ],
+      "answer": "A",
+      "explanation": "Total means add all the readings: 5 + 10 + 0 + 20 + 7 = 42 mm. (20 mm is only the biggest single reading, the wettest day, not the total.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Why does southern Nigeria have a longer rainy season than northern Nigeria?",
+      "options": [
+        "A The south is closer to the Sahara Desert",
+        "B The harmattan blows longer in the south",
+        "C The south is on higher land than the north",
+        "D The moist south-west wind from the Atlantic Ocean reaches the south first and stays longer"
+      ],
+      "answer": "D",
+      "explanation": "Rain is brought by the moist south-west wind from the Atlantic Ocean, which is south of Nigeria. It reaches the south first and stays there longer, so the south gets a longer rainy season. The Sahara and the harmattan are in and from the north, and they bring dry weather.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is the difference between weather and climate?\n(b) Write one sentence about weather and one sentence about climate, using a Nigerian town.",
+      "answer": "(a) Weather is the condition of the atmosphere at a place over a short time (hours or days). Climate is the average weather pattern of a place over a long time, usually about 30 years or more.\n(b) Weather (any correct example): \"It is sunny and hot in Ilorin today.\" Climate (any correct example): \"Jos is usually cooler than most parts of Nigeria all year round.\"",
+      "explanation": "The key difference is time. Weather is about now or a few days; it changes quickly. Climate is about what usually happens year after year; it stays almost the same for many years. A weather sentence uses words like today, now or this week. A climate sentence uses words like usually, every year or normally.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Name the instrument used to measure each of these, and give the unit for (a) and (b):\n(a) temperature\n(b) rainfall\n(c) wind direction",
+      "answer": "(a) Thermometer; degrees Celsius (°C).\n(b) Rain gauge; millimetres (mm).\n(c) Wind vane (weather vane).",
+      "explanation": "A thermometer has a liquid that rises when the air is warmer and falls when it is cooler, read on a scale in °C. A rain gauge collects rain through a funnel, and the water is measured in mm. A wind vane has an arrow whose head points to the direction the wind is coming from.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A rain gauge in Owerri recorded these readings in one week: Monday 18 mm, Tuesday 0 mm, Wednesday 6 mm, Thursday 0 mm, Friday 11 mm.\n\n(a) What was the total rainfall for these five days?\n(b) Which was the wettest day?\n(c) On how many days was there no rain?",
+      "answer": "(a) 35 mm\n(b) Monday\n(c) 2 days (Tuesday and Thursday)",
+      "explanation": "(a) Add all the readings: 18 + 0 + 6 + 0 + 11 = 35 mm.\n\n(b) The wettest day has the biggest reading: Monday, 18 mm.\n\n(c) Days with 0 mm had no rain: Tuesday and Thursday, so 2 days.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Climate is the average weather pattern of a place over",
+      "options": [
+        "A one day",
+        "B one week",
+        "C about 30 years or more",
+        "D one month"
+      ],
+      "answer": "C",
+      "explanation": "Climate is the usual weather of a place over a long time, about 30 years or more. A day, a week or a month is too short; those describe weather.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which instrument is used to measure air temperature?",
+      "options": [
+        "A Wind vane",
+        "B Thermometer",
+        "C Rain gauge",
+        "D Windsock"
+      ],
+      "answer": "B",
+      "explanation": "A thermometer measures temperature in °C. A wind vane and a windsock show wind direction, and a rain gauge measures rainfall.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which unit is used when we record how much rain has fallen?",
+      "options": [
+        "A degrees Celsius",
+        "B millimetres",
+        "C kilograms",
+        "D seconds"
+      ],
+      "answer": "B",
+      "explanation": "Rainfall is measured in millimetres (mm): how deep the rainwater would be on flat ground. Degrees Celsius are for temperature, kilograms for mass and seconds for time.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Moving air is called",
+      "options": [
+        "A wind",
+        "B humidity",
+        "C rainfall",
+        "D temperature"
+      ],
+      "answer": "A",
+      "explanation": "Wind is moving air. Humidity is the water vapour in the air, rainfall is water falling from clouds, and temperature is how hot or cold the air is.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The radio says: \"Tomorrow afternoon will be cloudy with light rain in Ilorin.\" This is information about",
+      "options": [
+        "A climate",
+        "B weather",
+        "C humidity only",
+        "D a weather instrument"
+      ],
+      "answer": "B",
+      "explanation": "It describes the air over a short time (tomorrow afternoon), so it is about weather. It is a weather forecast. Climate would describe what usually happens year after year.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The arrow of a wind vane points to the west (W). Which statement is correct?",
+      "options": [
+        "A The wind is blowing from the east",
+        "B It is an east wind",
+        "C The wind is blowing towards the west",
+        "D The wind is blowing from the west"
+      ],
+      "answer": "D",
+      "explanation": "The arrow head of a wind vane points to the direction the wind comes from, so the wind is coming from the west. It is a west wind, blowing towards the east. Options A, B and C read the arrow the wrong way round.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which pair are BOTH features of the rainy season in Nigeria?",
+      "options": [
+        "A Dust haze and cracked lips",
+        "B Cold nights and a dry wind from the Sahara",
+        "C High humidity and thunderstorms",
+        "D Very low humidity and no clouds"
+      ],
+      "answer": "C",
+      "explanation": "The moist south-west wind from the Atlantic brings rain, so the rainy season has high humidity, many clouds, and rain with thunder and lightning. Dust haze, cracked lips, cold nights, a dry Sahara wind and very low humidity are features of the dry season and harmattan.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "At a weather station in Bauchi, the highest temperature one day was 34 °C and the lowest was 19 °C. What was the daily temperature range?",
+      "options": [
+        "A 15 °C",
+        "B 53 °C",
+        "C 19 °C",
+        "D 25 °C"
+      ],
+      "answer": "A",
+      "explanation": "Range = highest − lowest = 34 − 19 = 15 °C. Check: 19 + 15 = 34. (53 °C comes from adding instead of subtracting, and 19 °C is only the lowest temperature.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha's school rain gauge collected 13 mm on Monday, 8 mm on Tuesday and 19 mm on Wednesday. What was the total rainfall for the three days?",
+      "options": [
+        "A 32 mm",
+        "B 21 mm",
+        "C 19 mm",
+        "D 40 mm"
+      ],
+      "answer": "D",
+      "explanation": "Add all three readings: 13 + 8 + 19 = 40 mm. (32 mm leaves out Tuesday's 8 mm, 21 mm leaves out Wednesday's 19 mm, and 19 mm is only the wettest day.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In January, Yusuf in Katsina notices that wet clothes on the line dry very quickly and his lips crack easily. What is the best explanation?",
+      "options": [
+        "A The humidity is very low during the harmattan",
+        "B The humidity is very high during the rainy season",
+        "C The moist south-west wind is blowing from the Atlantic",
+        "D The rain gauge is collecting a lot of rain"
+      ],
+      "answer": "A",
+      "explanation": "January in the north is the harmattan period. The dry north-east wind from the Sahara has very little water vapour, so humidity is very low: water leaves wet clothes and skin quickly, so clothes dry fast and lips crack. High humidity, the moist south-west wind and heavy rain belong to the rainy season.",
+      "difficulty": 3
+    }
+  ]
+}
