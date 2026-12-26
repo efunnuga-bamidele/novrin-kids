@@ -113,7 +113,8 @@ public class StudyServiceTests
         Assert.Equal("2027-03-10T10:00:00Z", s.GetProperty("started_at").GetString());
         Assert.DoesNotContain(rows, u => u.Table == "topic_progress");
         var p = rows.Single(u => u.Table == "rpc/record_topic_progress").Row;
-        Assert.Equal(new[] { "p_child", "p_enrolment", "p_topic", "p_minutes", "p_score", "p_mastered" }, p.EnumerateObject().Select(x => x.Name));
+        Assert.Equal(new[] { "p_child", "p_enrolment", "p_topic", "p_minutes", "p_score", "p_mastered", "p_session" }, p.EnumerateObject().Select(x => x.Name));
+        Assert.Equal(session, p.GetProperty("p_session").GetString());   // the server ignores a resent call for a session already recorded
         Assert.Equal((ChildId, EnrolmentId, "t1"), (p.GetProperty("p_child").GetString(), p.GetProperty("p_enrolment").GetString(), p.GetProperty("p_topic").GetString()));
         Assert.Equal((20, 100, true), (p.GetProperty("p_minutes").GetInt32(), p.GetProperty("p_score").GetInt32(), p.GetProperty("p_mastered").GetBoolean()));
         Assert.Equal(new CachedProgress("t1", 20, 100, "2027-03-10T10:20:00Z"), _cache.Content!.Progress.Single());
@@ -428,7 +429,8 @@ public class StudySyncTests
         var studyStore = new MemoryStudyStore { Content = StudyServiceTests.NewContent() };
         var cache = new StudyCache(studyStore);
         var service = new StudyService(cache, _engine, _time);
-        service.Handle(new("submit_test", SessionId: service.Handle(new("start_session", TopicId: "t1")).SessionId, Answers: Enumerable.Repeat<string?>("A", 10).ToList()));
+        string session = service.Handle(new("start_session", TopicId: "t1")).SessionId!;
+        service.Handle(new("submit_test", SessionId: session, Answers: Enumerable.Repeat<string?>("A", 10).ToList()));
         _syncStore.SaveState(new SyncState { StudyRefreshedAt = T0 });
         using var sync = new SyncEngine(_engine, _syncStore, _server, _time, null, cache);
         _server.Bodies = c => c.Path.StartsWith("/rest/v1/enrolment") ? $"[{{\"id\":\"{cache.Content!.EnrolmentId}\",\"class_level\":\"JSS1\"}}]" : null;
@@ -440,7 +442,7 @@ public class StudySyncTests
         var progress = _server.To("/rest/v1/rpc/record_topic_progress").Single();
         Assert.Equal("/rest/v1/rpc/record_topic_progress", progress.Path);
         Assert.Null(progress.Prefer);
-        Assert.Equal($"{{\"p_child\":\"{ChildId}\",\"p_enrolment\":\"33333333-3333-4333-8333-333333333333\",\"p_topic\":\"t1\",\"p_minutes\":0,\"p_score\":100,\"p_mastered\":true}}", progress.Body);
+        Assert.Equal($"{{\"p_child\":\"{ChildId}\",\"p_enrolment\":\"33333333-3333-4333-8333-333333333333\",\"p_topic\":\"t1\",\"p_minutes\":0,\"p_score\":100,\"p_mastered\":true,\"p_session\":\"{session}\"}}", progress.Body);
         Assert.Equal("resolution=ignore-duplicates", _server.To("/rest/v1/attempt").Single().Prefer);
         Assert.Single(_server.To("/rest/v1/study_session"));
         Assert.Empty(cache.Pending());

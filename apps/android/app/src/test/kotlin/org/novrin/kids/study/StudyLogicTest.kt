@@ -108,6 +108,7 @@ class StudyLogicTest {
         assertEquals(listOf("child-1", "e1", "t1"), listOf(progress.text("p_child"), progress.text("p_enrolment"), progress.text("p_topic")))
         assertEquals(listOf(20, 60), listOf(progress.int("p_minutes"), progress.int("p_score")))
         assertEquals(true, progress.bool("p_mastered"))
+        assertEquals(sid, progress.text("p_session")) // the server ignores a resent call for a session already recorded
         assertEquals("2027-03-10T12:20:00Z", file.text!!.let { StudyContent(StudyContract.json.parseToJsonElement(it).jsonObject) }.progress.single().text("mastered_at"))
         assertTrue(ok(Op.TOPICS, """{"subjectCode":"MTH"}""").contains("\"mastered\":true"))
         assertNotNull(logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(10)}}""").error)

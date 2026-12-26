@@ -87,8 +87,17 @@ alter table public.request add constraint request_kind_check
 -- 5. Topic progress is merged on the server (docs/specs/STUDY_APP.md section 6.2). A device's cached copy may be
 --    hours old and a laptop may study the same topic, so devices never write topic_progress rows themselves: they
 --    queue this call. Minutes are added, the best score kept and the first mastery date kept.
+--    A device resends a queued call whose reply was lost, so each call carries its study session id (p_session) and a session
+--    already recorded is ignored: its minutes are never added twice.
+create table public.topic_progress_session (
+  session_id   uuid primary key,
+  child_id     uuid not null references public.child(id) on delete cascade,
+  recorded_at  timestamptz not null default now()
+);
+alter table public.topic_progress_session enable row level security;   -- no policies: written only by record_topic_progress
+
 create function public.record_topic_progress(
-  p_child uuid, p_enrolment uuid, p_topic uuid, p_minutes integer, p_score smallint, p_mastered boolean)
+  p_child uuid, p_enrolment uuid, p_topic uuid, p_minutes integer, p_score smallint, p_mastered boolean, p_session uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
   if p_child is null or not private.is_child_device(p_child) then
@@ -96,6 +105,13 @@ begin
   end if;
   if not exists (select 1 from public.enrolment e where e.id = p_enrolment and e.child_id = p_child) then
     raise exception 'enrolment does not belong to this child';
+  end if;
+  if p_session is null then
+    raise exception 'session is required';
+  end if;
+  insert into public.topic_progress_session (session_id, child_id) values (p_session, p_child) on conflict do nothing;
+  if not found then
+    return;   -- this session was already recorded: a resent call
   end if;
   insert into public.topic_progress (child_id, enrolment_id, topic_id, minutes, best_score, mastered_at, updated_at)
   values (p_child, p_enrolment, p_topic, least(greatest(coalesce(p_minutes, 0), 0), 60),
@@ -107,5 +123,5 @@ begin
     updated_at  = now();
 end;
 $$;
-revoke execute on function public.record_topic_progress(uuid, uuid, uuid, integer, smallint, boolean) from public, anon;
-grant execute on function public.record_topic_progress(uuid, uuid, uuid, integer, smallint, boolean) to authenticated;
+revoke execute on function public.record_topic_progress(uuid, uuid, uuid, integer, smallint, boolean, uuid) from public, anon;
+grant execute on function public.record_topic_progress(uuid, uuid, uuid, integer, smallint, boolean, uuid) to authenticated;
