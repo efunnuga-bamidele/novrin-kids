@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 3,
+  "ord": 1,
+  "topic_title": "Components of a computer network",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Clients, servers and network interface cards",
+      "body": "# Clients, servers and network interface cards\n\n## Before you start\n\n1. Which device joins a LAN to the internet?\n2. What is modem short for?\n\n## Parts of a network\n\nLast week you met devices that join networks: the modem, router and switch. This week we look at the other parts every network needs: **clients and servers**, the **network interface card**, the **transmission media** that carry the data, and the **protocols** (rules) the devices follow.\n\n## Clients and servers\n\n- A **client** is a computer or device that **asks for** a service or data from another computer.\n- A **server** is a computer that **provides** services or data to clients. Servers are usually powerful and stay on day and night.\n\n**Example:** when you check exam results online, your phone is the **client**. It asks for your result, and the exam body's **server** sends it back.\n\n| Type of server | What it provides |\n|---|---|\n| File server | Stores files that users on the network can open and save |\n| Print server | Manages printing for many computers |\n| Web server | Stores websites and sends web pages to browsers |\n| Email server | Receives, stores and sends email |\n\n## Client–server and peer-to-peer\n\n**Client–server network:** one or more servers serve the clients.\n\n- Files can be **backed up** and **managed in one central place**.\n- Better control of who can see what.\n- But servers are **expensive**, and if the server fails, clients cannot get its service.\n\n**Peer-to-peer network:** there is no server; every computer is **equal** and shares directly with the others.\n\n- **Cheap and easy** to set up, good for a few computers in a home or small office.\n- But files are spread over many computers, so they are harder to manage and back up.\n\n## Network interface card (NIC)\n\nA **network interface card (NIC)**, also called a network adapter, is the hardware that **lets a device connect to a network**. Without a NIC, a computer cannot join a network.\n\n- A **wired NIC** has a port for a network cable.\n- A **wireless NIC** uses a small antenna to join Wi-Fi.\n- Most laptops and phones have a NIC **built in**.\n\nEvery NIC has its own **MAC address** (Media Access Control address). It is a permanent hardware address given by the maker. It has 12 characters (the numbers 0 to 9 and the letters A to F), often written in six pairs, for example `00-1A-2B-3C-4D-5E`.\n\n## Answers to Before you start\n\n1. A router. 2. MOdulator-DEModulator."
+    },
+    {
+      "ord": 2,
+      "title": "Transmission media: cables and wireless",
+      "body": "# Transmission media: cables and wireless\n\n## Before you start\n\n1. What does NIC stand for?\n2. When your phone asks a website for a page, is the phone a client or a server?\n\n## What is a transmission medium?\n\nA **transmission medium** is the path that data travels along from one device to another. The plural is **media**. There are two groups:\n\n- **Guided (wired) media:** data travels along a **cable**.\n- **Unguided (wireless) media:** data travels through the **air or space**.\n\n## Cables\n\n**1. Twisted pair cable**\n\n- Pairs of thin copper wires **twisted** together. The twisting **reduces interference** (unwanted electrical noise).\n- This is the usual **Ethernet cable** in a LAN. Its plug is called an **RJ45** connector.\n- Cheap and easy to fit, but it carries data only over short distances, about 100 metres.\n\n**2. Coaxial cable**\n\n- A copper wire in the centre, covered by plastic, then a **woven metal shield**, then an outer cover.\n- The shield protects the signal well.\n- Used for **cable TV** and to join a **satellite dish to a TV decoder**.\n\n**3. Fibre optic cable**\n\n- Very thin strands of **glass or plastic** that carry data as **pulses of light**.\n- The **fastest** cable. It carries data over **very long distances** and is **not affected by electrical interference**.\n- But it is **expensive**, delicate and needs skilled workers to fit.\n- Huge undersea fibre optic cables that land in Lagos connect Nigeria to the internet in other continents.\n\n## Wireless media\n\n| Medium | How it works | Examples and notes |\n|---|---|---|\n| Radio waves | Spread out in all directions | Wi-Fi, Bluetooth, FM radio; can pass through walls |\n| Microwaves | Travel in a straight line | Links between telecom masts; nothing must block the path |\n| Infrared | Very short range, straight line | TV remote control; cannot pass through walls |\n| Satellite | Signals go up to a satellite in space and back down | Reaches very wide areas, even villages far from cables; heavy rain can weaken it |\n\n## Comparing the media\n\n- **Fastest and longest distance:** fibre optic.\n- **Cheapest for a LAN:** twisted pair.\n- **Moving around freely:** wireless (radio waves).\n- **Widest coverage:** satellite.\n\n## Answers to Before you start\n\n1. Network interface card. 2. A client."
+    },
+    {
+      "ord": 3,
+      "title": "Network protocols in simple terms",
+      "body": "# Network protocols in simple terms\n\n## Before you start\n\n1. Which cable carries data as pulses of light?\n2. Which wireless medium is used by a TV remote control?\n\n## What is a protocol?\n\nA **network protocol** is a **set of rules** that devices follow when they communicate on a network.\n\nThink of two people talking. They must speak the **same language**, take turns and know how to start and end the conversation. If one speaks Hausa and the other only understands Igbo, they will not understand each other. Computers are the same: they must follow the same rules.\n\n## Why protocols are needed\n\n- Devices made by **different companies** can understand each other.\n- Data reaches the **right place**.\n- Data arrives **complete and in the right order**, and errors can be found.\n\n## Important protocols\n\n**TCP/IP** is the main set of rules of the internet. It is two protocols working together:\n\n- **IP (Internet Protocol)** gives every device an **IP address**, like a house address, for example `192.168.1.5`, and moves the data towards that address.\n- **TCP (Transmission Control Protocol)** breaks data into small pieces called **packets**, numbers them, checks that they all arrive and puts them back **in the right order**.\n\n| Protocol | Full name | Job |\n|---|---|---|\n| HTTP | HyperText Transfer Protocol | Sends web pages from a web server to a browser |\n| HTTPS | HTTP Secure | The safe version of HTTP |\n| FTP | File Transfer Protocol | Moves files between computers |\n| SMTP | Simple Mail Transfer Protocol | Sends email |\n\n**POP3** and **IMAP** are protocols for **receiving** email from an email server into your inbox.\n\n## HTTPS and the padlock\n\nWith **HTTPS**, the data between your browser and the website is **encrypted**, which means scrambled so that other people cannot read it on the way. Your browser shows a **padlock** beside the address. Always look for HTTPS before typing a password on a website.\n\n## Answers to Before you start\n\n1. Fibre optic cable. 2. Infrared."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a network protocol?\n2. Give one advantage of a wired network.\n\nThese model answers show you how to answer typical exam questions on the parts of a network.\n\n## Example 1: client and server\n\n**Question:** Explain the difference between a client and a server, using an example.\n\n**Model answer:** A **client** asks for a service or data, while a **server** provides it. For example, in a company in Kano, each worker's laptop is a client. When a worker opens her inbox, the laptop asks the company's **email server** for her new messages, and the server sends them.\n\n**Tip:** Give both definitions first, then one clear example that shows who asks and who provides.\n\n## Example 2: choosing a transmission medium\n\n**Question:** Choose the best medium for each case and give a reason.\n\n(a) Joining 10 computers to a switch in one cyber café room.\n(b) Carrying internet data under the sea from Lagos to Europe.\n(c) Giving internet to workers on a ship far out at sea.\n\n**Model answer:**\n\n| Case | Best medium | Reason |\n|---|---|---|\n| (a) | Twisted pair cable | Cheap and easy to fit; the distances in one room are short |\n| (b) | Fibre optic cable | Fastest, and carries data over very long distances |\n| (c) | Satellite | No cables can reach a moving ship; a satellite covers a very wide area |\n\n## Example 3: protocols\n\n**Question:** What is a network protocol? Name three protocols and give the job of each.\n\n**Model answer:** A network protocol is a set of rules that devices follow to communicate on a network.\n\n1. **HTTP:** sends web pages from a web server to a browser.\n2. **SMTP:** sends email.\n3. **FTP:** moves files between computers.\n\n## Example 4: putting it all together\n\n**Question:** Aisha types a website address on her laptop at home. Describe how the parts of the network help her get the page.\n\n**Model answer:**\n\n1. Her laptop is the **client**. Its **wireless NIC** lets it join the home Wi-Fi.\n2. The request travels by **radio waves** to the router, and on to the internet.\n3. **TCP/IP** breaks the request into packets and uses **IP addresses** to send them to the right place.\n4. The website's **web server** receives the request and sends the page back using **HTTPS**, so it is encrypted on the way.\n5. TCP puts the packets back in order and her **browser** shows the page.\n\n## Answers to Before you start\n\n1. A set of rules that devices follow when they communicate on a network. 2. Any one of: usually faster, more reliable, harder for outsiders to get into."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "A computer that provides services or data to other computers on a network is called a",
+      "options": [
+        "A client",
+        "B modem",
+        "C server",
+        "D switch"
+      ],
+      "answer": "C",
+      "explanation": "A server provides services or data. A client is the device that asks for them. A modem changes signals and a switch joins devices in a LAN.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "NIC stands for",
+      "options": [
+        "A Network Interface Card",
+        "B New Internet Computer",
+        "C Network Internal Cable",
+        "D Node Information Centre"
+      ],
+      "answer": "A",
+      "explanation": "NIC means Network Interface Card, the hardware that lets a device connect to a network.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which cable carries data as pulses of light?",
+      "options": [
+        "A Twisted pair cable",
+        "B Coaxial cable",
+        "C Power cable",
+        "D Fibre optic cable"
+      ],
+      "answer": "D",
+      "explanation": "Fibre optic cable uses thin strands of glass or plastic that carry light. Twisted pair and coaxial cables carry electrical signals along copper.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A network protocol is",
+      "options": [
+        "A a type of network cable",
+        "B a set of rules that devices follow to communicate",
+        "C a device that joins networks",
+        "D a keyboard shortcut"
+      ],
+      "answer": "B",
+      "explanation": "A protocol is a set of rules for communication, like two people agreeing to speak the same language. A cable is a medium and a device that joins networks is a router.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which wireless medium works only over a short distance in a straight line and cannot pass through walls?",
+      "options": [
+        "A Radio waves",
+        "B Satellite",
+        "C Bluetooth",
+        "D Infrared"
+      ],
+      "answer": "D",
+      "explanation": "Infrared has a very short range, needs a straight path and is stopped by walls. Radio waves, including Bluetooth, can pass through walls, and satellite covers very wide areas.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which protocol sends web pages from a web server to a browser?",
+      "options": [
+        "A SMTP",
+        "B HTTP",
+        "C FTP",
+        "D IMAP"
+      ],
+      "answer": "B",
+      "explanation": "HTTP (HyperText Transfer Protocol) is for web pages. SMTP sends email, FTP moves files and IMAP is for receiving email.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the permanent hardware address that the maker gives to every network interface card?",
+      "options": [
+        "A MAC address",
+        "B IP address",
+        "C Web address",
+        "D Email address"
+      ],
+      "answer": "A",
+      "explanation": "The MAC (Media Access Control) address is fixed in the NIC by its maker. An IP address is given to a device by the network so data can reach it; it is not built into the card.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which cable is commonly used to join a satellite dish to a TV decoder?",
+      "options": [
+        "A Fibre optic cable",
+        "B Twisted pair cable",
+        "C Coaxial cable",
+        "D Printer cable"
+      ],
+      "answer": "C",
+      "explanation": "Coaxial cable, with its copper centre and metal shield, is used for cable TV and to join a satellite dish to a decoder.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "In a network, all the computers are equal and share files directly with each other. There is no server. This is a",
+      "options": [
+        "A client–server network",
+        "B peer-to-peer network",
+        "C file server network",
+        "D print server network"
+      ],
+      "answer": "B",
+      "explanation": "In a peer-to-peer network every computer is equal and there is no server. The other three options all depend on a server.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A browser shows a padlock and the address starts with https. What does this tell you?",
+      "options": [
+        "A Data between the browser and the website is encrypted",
+        "B The website is free to use",
+        "C The computer has no virus",
+        "D The page will open without the internet"
+      ],
+      "answer": "A",
+      "explanation": "HTTPS is the secure version of HTTP. The data is encrypted (scrambled) so other people cannot read it on the way. It says nothing about price, viruses or working offline.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "What is the job of TCP?",
+      "options": [
+        "A It sends email only",
+        "B It gives each NIC its MAC address",
+        "C It breaks data into packets, checks they all arrive and puts them in order",
+        "D It joins a satellite dish to a decoder"
+      ],
+      "answer": "C",
+      "explanation": "TCP (Transmission Control Protocol) breaks data into packets, numbers them, checks they arrive and puts them back in order. Email is sent with SMTP, and the MAC address comes from the maker.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A company wants a very fast link between two of its buildings 5 km apart. The link must not be affected by electrical interference. Which medium is best?",
+      "options": [
+        "A Infrared",
+        "B Twisted pair cable",
+        "C Bluetooth",
+        "D Fibre optic cable"
+      ],
+      "answer": "D",
+      "explanation": "Fibre optic is the fastest medium, works over long distances and is not affected by electrical interference. Infrared and Bluetooth have very short range, and twisted pair only reaches about 100 metres.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "State three differences between a client–server network and a peer-to-peer network.",
+      "answer": "1. A client–server network has one or more servers; a peer-to-peer network has no server.\n2. In client–server, files are managed and backed up in one central place; in peer-to-peer, files are spread over many computers.\n3. Client–server is more expensive to set up; peer-to-peer is cheap and easy.\n(Also correct: client–server gives better control of who can see what; in peer-to-peer every computer is equal.)",
+      "explanation": "Each difference should compare the two networks on the same point: whether there is a server, where files are kept, and cost.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Name three types of network cable and give one use of each.",
+      "answer": "1. Twisted pair cable: joins computers to a switch in a LAN (Ethernet cable).\n2. Coaxial cable: cable TV, or joining a satellite dish to a decoder.\n3. Fibre optic cable: very fast long-distance links, such as undersea internet cables.",
+      "explanation": "Match each cable to what it is good at: twisted pair is cheap for short LAN distances, coaxial has a strong shield for TV signals, and fibre optic is fastest over long distances.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a network protocol?\n(b) Name two protocols and state the job of each.",
+      "answer": "(a) A set of rules that devices follow when they communicate on a network.\n(b) Any two of: HTTP sends web pages from a web server to a browser; HTTPS is the secure, encrypted version of HTTP; FTP moves files between computers; SMTP sends email; POP3 or IMAP receives email; TCP/IP breaks data into packets and uses IP addresses to deliver them.",
+      "explanation": "For (a), the key words are 'set of rules' and 'communicate'. For (b), give the protocol's name and what it does; the full name is helpful but the job is what earns the mark.",
+      "difficulty": 1
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Bisi uses her laptop to ask the school's main computer for an assignment she saved there. Her laptop is acting as a",
+      "options": [
+        "A server",
+        "B client",
+        "C modem",
+        "D router"
+      ],
+      "answer": "B",
+      "explanation": "The device that asks for data is the client. The school's main computer, which provides the assignment, is the server.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which part must a computer have before it can join a network?",
+      "options": [
+        "A A speaker",
+        "B A scanner",
+        "C A webcam",
+        "D A network interface card"
+      ],
+      "answer": "D",
+      "explanation": "A network interface card (NIC) is the hardware that connects a device to a network. A speaker, scanner and webcam are output and input devices and do not connect it to a network.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A school keeps every pupil's project on one powerful computer, and pupils open and save their work on it from any lab computer. This computer is a",
+      "options": [
+        "A file server",
+        "B print server",
+        "C web server",
+        "D email server"
+      ],
+      "answer": "A",
+      "explanation": "A file server stores files that users on the network can open and save. A print server manages printing, a web server sends web pages and an email server handles email.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Two telecom masts on hills 20 km apart send data to each other through the air. A tall building is put up between them and the link stops working. Which medium were the masts using?",
+      "options": [
+        "A Satellite",
+        "B Infrared",
+        "C Microwaves",
+        "D Coaxial cable"
+      ],
+      "answer": "C",
+      "explanation": "Microwaves travel in a straight line between masts, so a building in the path blocks them. Infrared only works over a few metres, satellite signals go up to space and down instead of across the land, and coaxial cable is not sent through the air.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which protocol is used to send email?",
+      "options": [
+        "A SMTP",
+        "B HTTP",
+        "C FTP",
+        "D HTTPS"
+      ],
+      "answer": "A",
+      "explanation": "SMTP (Simple Mail Transfer Protocol) sends email. HTTP and HTTPS are for web pages and FTP is for moving files.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa needs to move a large set of files from his computer to another computer over a network. Which protocol is made for this job?",
+      "options": [
+        "A SMTP",
+        "B FTP",
+        "C IMAP",
+        "D HTTPS"
+      ],
+      "answer": "B",
+      "explanation": "FTP means File Transfer Protocol, the rules for moving files between computers. SMTP and IMAP are for email and HTTPS is for secure web pages.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Why are the copper wires in an Ethernet cable twisted together in pairs?",
+      "options": [
+        "A To make the cable carry light",
+        "B To make the cable wireless",
+        "C To reduce interference",
+        "D To give the cable a MAC address"
+      ],
+      "answer": "C",
+      "explanation": "Twisting the pairs reduces interference (unwanted electrical noise), so the data is carried more clearly. Light is carried by fibre optic, and MAC addresses belong to NICs, not cables.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Before a photo is sent over the internet, it is broken into small numbered pieces. What are these pieces called?",
+      "options": [
+        "A Ports",
+        "B Nodes",
+        "C Protocols",
+        "D Packets"
+      ],
+      "answer": "D",
+      "explanation": "TCP breaks data into packets and numbers them so they can be put back in order. A port is a socket, a node is a device on a network and a protocol is a set of rules.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which is an advantage of a client–server network over a peer-to-peer network?",
+      "options": [
+        "A It is cheaper to set up",
+        "B Files can be backed up and managed in one central place",
+        "C It works without any server",
+        "D The computers do not need NICs"
+      ],
+      "answer": "B",
+      "explanation": "In a client–server network files are kept on servers, so they can be managed and backed up centrally. It is more expensive, it needs a server, and every computer still needs a NIC.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A phone made by one company and a laptop made by another company can exchange data over the internet. This is mainly because they",
+      "options": [
+        "A are the same colour",
+        "B have the same screen size",
+        "C use the same keyboard",
+        "D follow the same protocols"
+      ],
+      "answer": "D",
+      "explanation": "Protocols are shared rules, so devices from different makers can understand each other when they follow the same protocols, such as TCP/IP.",
+      "difficulty": 3
+    }
+  ]
+}

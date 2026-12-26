@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 2,
+  "ord": 1,
+  "topic_title": "Computer communication networks",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Meaning and uses of networks",
+      "body": "# Meaning and uses of networks\n\n## Before you start\n\n1. Is RAM primary storage or secondary storage?\n2. What does ISP stand for?\n\n## What is a computer network?\n\nA **computer network** is two or more computers or other devices **connected together** so that they can **share data and resources** (such as printers and an internet connection).\n\nEach device on a network, such as a computer, phone or printer, is called a **node**.\n\nNetworks are all around you:\n\n- the computers in your school's computer lab;\n- the computers in a bank that link its branches and ATMs;\n- the mobile phone network that carries your calls;\n- the **internet**, the biggest network of all. It joins millions of smaller networks across the world.\n\n## Types of network by size\n\n| Type | Full name | Area covered | Example |\n|---|---|---|---|\n| PAN | Personal Area Network | Around one person | A smartwatch linked to a phone |\n| LAN | Local Area Network | One room, building or school | A school computer lab |\n| MAN | Metropolitan Area Network | One town or city | Offices of one company across Abuja |\n| WAN | Wide Area Network | Many cities or countries | The internet |\n\n## Uses of networks\n\n1. **Sharing files:** pupils can open work saved on another computer instead of carrying flash drives.\n2. **Sharing hardware:** many computers can use one printer or scanner, which saves money.\n3. **Sharing an internet connection:** one connection can serve a whole office or home.\n4. **Communication:** email, chat and video calls all travel over networks.\n5. **Keeping files in one place:** important files can be stored and backed up (copied for safety) in one place.\n6. **Online services:** online banking, POS payments in shops and checking exam results all depend on networks.\n\n## Disadvantages of networks\n\n- A **virus** (a harmful program) can spread from one computer to the others.\n- Buying the devices and cables and setting them up **costs money**.\n- If a main device stops working, **many users** can lose the network at once.\n- A network needs someone with skill to **manage** it.\n- Without care, other people may see **private information**.\n\n## Answers to Before you start\n\n1. Primary storage. 2. Internet Service Provider."
+    },
+    {
+      "ord": 2,
+      "title": "Network devices: router, switch, modem",
+      "body": "# Network devices: router, switch, modem\n\n## Before you start\n\n1. What does LAN stand for?\n2. Give one use of a computer network.\n\n## Network devices\n\nSpecial devices are needed to connect computers into a network and to the internet. Three important ones are the **modem**, the **router** and the **switch**.\n\nA **port** is a socket on a device where you plug in a cable.\n\n## Modem\n\n**Modem** is short for **MOdulator-DEModulator**.\n\n- Computers work with **digital** signals.\n- Telephone lines, TV cables and mobile networks carry signals in a different form.\n- A modem **changes the computer's digital signals** into signals that can travel along these lines (**modulation**), and changes incoming signals back into digital signals (**demodulation**).\n\nThe modem connects you to your **ISP**, and so to the internet. Examples are a modem box supplied by an internet company and a small **USB modem** that plugs into a laptop and uses a mobile network.\n\n**Think of it as:** a translator between your computer and the line outside.\n\n## Router\n\nA **router** **connects different networks** together and **directs (routes) data** to the right network. It chooses a path for the data to travel.\n\n- At home or in school, the router connects the local network (LAN) to the internet.\n- Many routers also give out **Wi-Fi**, so phones and laptops can join without cables.\n- Some boxes are a modem and a router in one.\n\n**Think of it as:** a traffic warden at a junction, sending each vehicle down the right road.\n\n## Switch\n\nA **switch** **connects many devices inside one LAN** using cables. It has many ports.\n\n- A switch learns which device is plugged into each port.\n- It sends each piece of data **only to the device it is meant for**.\n- An older device called a **hub** did the same job less well: it sent every piece of data to **all** the devices, which slowed the network down.\n\n**Think of it as:** a messenger in one school building who takes each note to the right classroom.\n\n## How they work together\n\nIn a school computer lab, data travels like this:\n\n```\nISP line -> modem -> router -> switch -> lab computers\n```\n\nThe router can also send Wi-Fi to the teachers' laptops.\n\n| Device | Main job |\n|---|---|\n| Modem | Changes signals so data can travel to and from the ISP |\n| Router | Joins networks and directs data to the right network |\n| Switch | Joins devices in one LAN; sends data only to the right device |\n\n## Answers to Before you start\n\n1. Local Area Network. 2. Any one of: sharing files, sharing a printer, sharing an internet connection, communication such as email."
+    },
+    {
+      "ord": 3,
+      "title": "Wired and wireless networks",
+      "body": "# Wired and wireless networks\n\n## Before you start\n\n1. Which device sends data only to the device it is meant for: a hub or a switch?\n2. What does a modem do?\n\n## Wired networks\n\nIn a **wired network**, devices are joined by **cables**. For example, each computer in a lab is connected to a switch by an **Ethernet cable** (a network cable).\n\n**Advantages**\n\n- Usually **faster** and more **reliable** (steady).\n- Harder for outsiders to get into, so it is more **secure**.\n- Walls and other devices do not easily disturb the signal.\n\n**Disadvantages**\n\n- Cables cost money and take time to fix in place.\n- Devices **cannot move around** freely; they must stay near a cable.\n- Many cables can look untidy and people may trip over them.\n\n## Wireless networks\n\nIn a **wireless network**, devices send data through the air using **radio waves**, with no cables.\n\n- **Wi-Fi** links phones, laptops and other devices to a router. A Wi-Fi network is a **wireless LAN**.\n- **Bluetooth** links devices that are very close together, often within about 10 metres, for example a phone and a wireless speaker.\n- **Mobile data** (3G, 4G, 5G) connects phones to the internet through the masts of a mobile network.\n- A **hotspot** is a phone or small device that shares its mobile data with other devices through Wi-Fi.\n\n**Advantages**\n\n- Users can **move around** while connected.\n- It is **easy to add** new devices.\n- **No cables** are needed, which helps in places where cables are hard to fix.\n\n**Disadvantages**\n\n- Often **slower** and less steady than wired.\n- The signal gets **weaker** with distance and through thick walls.\n- Strangers nearby may try to join, so the network must have a **password**.\n\n## Wired or wireless?\n\n| Feature | Wired | Wireless |\n|---|---|---|\n| Connection | Cables | Radio waves |\n| Speed | Usually faster | Usually slower |\n| Moving around | Hard | Easy |\n| Security | Harder to break into | Needs a strong password |\n\nMany networks are **mixed**. In a school, desktop computers may be wired to a switch while teachers' laptops and phones use Wi-Fi from the router.\n\n## Answers to Before you start\n\n1. A switch. 2. It changes the computer's digital signals into signals that can travel along a telephone line, cable or mobile network, and changes them back."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Give one advantage of a wireless network.\n2. Which network covers one town or city?\n\nThese model answers show you how to answer typical exam questions on networks.\n\n## Example 1: uses of a network\n\n**Question:** State three ways a computer network helps a secondary school.\n\n**Model answer:**\n\n1. **Sharing a printer:** all the computers in the staff room can print on one printer, so the school does not buy many printers.\n2. **Sharing files:** a teacher can save notes on one computer and pupils in the lab can open them.\n3. **Sharing the internet:** one internet connection can serve the whole school.\n\n**Tip:** For each use, say what is shared and how it helps.\n\n## Example 2: choosing devices\n\n**Question:** Mr Okeke runs a business centre in Onitsha. He has 4 desktop computers and wants them to share files and connect to the internet. Name three devices he needs and the job of each.\n\n**Model answer:**\n\n| Device | Job in his shop |\n|---|---|\n| Modem | Connects to his ISP and changes signals so data can travel in and out |\n| Router | Joins his shop's LAN to the internet and directs data to the right network |\n| Switch | Joins the 4 computers with cables and sends data only to the right computer |\n\nHe also needs **Ethernet cables** to join each computer to the switch.\n\n## Example 3: wireless for customers\n\n**Question:** An eatery in Ibadan wants to give customers free internet on their phones. Should it use a wired or a wireless network? Give two advantages and one disadvantage of your choice.\n\n**Model answer:** A **wireless (Wi-Fi)** network, because customers' phones have no network cables.\n\n- Advantage 1: customers can sit anywhere and stay connected.\n- Advantage 2: there is no need to run cables to every table.\n- Disadvantage: strangers outside may try to use it, so it needs a password, and the signal may be weak far from the router.\n\n## Example 4: types of network\n\n**Question:** Name the type of network in each case.\n\n(a) The computers in one hospital building in Abeokuta.\n(b) The offices of a water company spread across one city.\n(c) The ATMs of a bank in every state of Nigeria.\n\n**Model answer:**\n\n(a) **LAN**, because it is one building.\n(b) **MAN**, because it covers one city.\n(c) **WAN**, because it covers the whole country.\n\n**Tip:** Look at the **area** each network covers.\n\n## Answers to Before you start\n\n1. Any one of: users can move around, it is easy to add devices, no cables are needed. 2. MAN (Metropolitan Area Network)."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "A computer network is",
+      "options": [
+        "A two or more computers connected to share data and resources",
+        "B one computer with many programs",
+        "C a list of keyboard shortcuts",
+        "D a type of printer"
+      ],
+      "answer": "A",
+      "explanation": "A network needs at least two connected devices that share data and resources. One computer on its own is not a network.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which type of network covers a single building, such as a school?",
+      "options": [
+        "A WAN",
+        "B MAN",
+        "C LAN",
+        "D PAN"
+      ],
+      "answer": "C",
+      "explanation": "A Local Area Network covers one room, building or school. A WAN covers many cities or countries, a MAN covers one city and a PAN covers the area around one person.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which device changes a computer's digital signals into signals that can travel along a telephone line or cable?",
+      "options": [
+        "A Switch",
+        "B Modem",
+        "C Monitor",
+        "D Hub"
+      ],
+      "answer": "B",
+      "explanation": "A modem changes digital signals into a form that can travel along the line (modulation) and back again (demodulation). A switch and a hub join devices in a LAN, and a monitor is an output device.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these sends data through the air using radio waves?",
+      "options": [
+        "A A wired LAN",
+        "B An Ethernet cable",
+        "C A printer cable",
+        "D Wi-Fi"
+      ],
+      "answer": "D",
+      "explanation": "Wi-Fi is wireless, so it uses radio waves. The other three all use cables.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The word 'modem' is short for",
+      "options": [
+        "A model demonstrator",
+        "B modulator-demodulator",
+        "C mobile device memory",
+        "D modern Ethernet machine"
+      ],
+      "answer": "B",
+      "explanation": "MOdem comes from MOdulator and DEModulator, the two jobs it does: changing signals for the line and changing them back.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which device joins a school's LAN to the internet and directs data to the right network?",
+      "options": [
+        "A Router",
+        "B Switch",
+        "C Hub",
+        "D Keyboard"
+      ],
+      "answer": "A",
+      "explanation": "A router connects different networks, such as the school LAN and the internet, and chooses the path for data. A switch and a hub only join devices inside one LAN.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a disadvantage of a computer network?",
+      "options": [
+        "A Files can be shared",
+        "B One printer can serve many computers",
+        "C Users can send email to each other",
+        "D A virus can spread from one computer to the others"
+      ],
+      "answer": "D",
+      "explanation": "Sharing files, sharing a printer and email are uses (advantages) of networks. Because the computers are connected, a virus on one can spread to the others, which is a disadvantage.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Why is a switch better than a hub?",
+      "options": [
+        "A A switch works without electricity",
+        "B A switch changes digital signals for the telephone line",
+        "C A switch sends data only to the device it is meant for",
+        "D A switch can print documents"
+      ],
+      "answer": "C",
+      "explanation": "A hub sends every piece of data to all devices, which slows the network. A switch learns which device is on each port and sends data only to the right one. Changing signals for the line is the modem's job.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which is an advantage of a wired network over a wireless network?",
+      "options": [
+        "A It is usually faster and more reliable",
+        "B It needs no cables",
+        "C Users can walk around while connected",
+        "D It is easier to add phones to it"
+      ],
+      "answer": "A",
+      "explanation": "Cables usually give a faster, steadier connection. Needing no cables, moving around and easily adding phones are advantages of wireless networks.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi turns on a setting so that her phone shares its mobile data with her brother's laptop through Wi-Fi. Her phone is acting as a",
+      "options": [
+        "A switch",
+        "B modem only",
+        "C hub",
+        "D hotspot"
+      ],
+      "answer": "D",
+      "explanation": "A hotspot is a phone or small device that shares its mobile data with other devices through Wi-Fi. A switch and a hub join devices with cables.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A bank connects the computers in its branches in Lagos, Kano and Port Harcourt. What type of network is this?",
+      "options": [
+        "A PAN",
+        "B WAN",
+        "C LAN",
+        "D MAN"
+      ],
+      "answer": "B",
+      "explanation": "The branches are in different cities far apart, so the network covers a wide area: a WAN. A MAN covers only one city and a LAN only one building.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In a school computer lab, in what order does data travel from the ISP line to the computers?",
+      "options": [
+        "A switch, then modem, then router",
+        "B router, then switch, then modem",
+        "C modem, then router, then switch",
+        "D modem, then switch, then router"
+      ],
+      "answer": "C",
+      "explanation": "The modem connects to the ISP line and changes the signals. The router joins the internet to the school's LAN. The switch then shares the connection among the lab computers.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a computer network?\n(b) State three uses of a computer network.",
+      "answer": "(a) A computer network is two or more computers or other devices connected together so that they can share data and resources.\n(b) Any three of: sharing files; sharing hardware such as printers; sharing an internet connection; communication such as email and video calls; keeping and backing up files in one place; online services such as banking.",
+      "explanation": "For (a), mention both parts: devices are connected, and they share data or resources. For (b), each use should name what is shared or what the network makes possible.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "State the main job of each of these network devices: (a) modem (b) router (c) switch.",
+      "answer": "(a) Modem: changes digital signals into signals that can travel along a telephone line, cable or mobile network, and changes them back, so a computer can connect to the ISP.\n(b) Router: connects different networks together, such as a LAN and the internet, and directs data to the right network.\n(c) Switch: connects many devices inside one LAN with cables and sends each piece of data only to the device it is meant for.",
+      "explanation": "A useful memory aid: the modem translates signals, the router directs data between networks like a traffic warden, and the switch delivers data to the right device inside one network like a messenger.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Mrs Adamu's family has three smartphones and one laptop, and they like to use them in different rooms of the house. Should they use a wired or a wireless network? Give two reasons and one disadvantage of your choice.",
+      "answer": "A wireless (Wi-Fi) network.\nReasons: (1) phones have no network cable sockets, but they all have Wi-Fi; (2) the family can move from room to room and stay connected.\nDisadvantage (any one): the signal may be weak far from the router or through thick walls; it may be slower than a wired network; strangers may try to join, so it needs a strong password.",
+      "explanation": "Match the choice to the family's needs: phones and moving around both point to wireless. Then give an honest disadvantage of wireless, such as weaker signal with distance or the need for a password.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "The network in Mrs Eze's office joins 6 laptops, 1 printer and 2 phones. How many nodes does the network have?",
+      "options": [
+        "A 6",
+        "B 7",
+        "C 8",
+        "D 9"
+      ],
+      "answer": "D",
+      "explanation": "Every device on a network is a node, not only the computers. 6 laptops + 1 printer + 2 phones = 9 nodes. (6 counts only the laptops, 7 leaves out the phones and 8 leaves out the printer.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka connects his wireless earbuds to his phone with Bluetooth. This small network around one person is a",
+      "options": [
+        "A LAN",
+        "B PAN",
+        "C WAN",
+        "D MAN"
+      ],
+      "answer": "B",
+      "explanation": "A network that covers only the area around one person is a Personal Area Network (PAN). A LAN covers a building, a MAN a city and a WAN many cities or countries.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The computers in the bursar's office of a school in Enugu are joined by cables to one device with many ports. The device sends each message only to the computer it is meant for. The device is a",
+      "options": [
+        "A switch",
+        "B modem",
+        "C hub",
+        "D projector"
+      ],
+      "answer": "A",
+      "explanation": "Joining devices in one LAN with cables and sending data only to the right device is the job of a switch. A hub would send every message to all the computers.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde plugs a small USB modem into his laptop. What does this allow the laptop to do?",
+      "options": [
+        "A Print documents",
+        "B Scan pictures",
+        "C Connect to the internet through a mobile network",
+        "D Store more files"
+      ],
+      "answer": "C",
+      "explanation": "A modem connects a device to the ISP, and so to the internet. A USB modem does this through a mobile network. It does not print, scan or add storage.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An airline links its booking computers in Abuja, Accra and London. This is a",
+      "options": [
+        "A LAN",
+        "B WAN",
+        "C PAN",
+        "D MAN"
+      ],
+      "answer": "B",
+      "explanation": "The computers are in different countries, so the network covers a very wide area: a WAN.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Why should a home Wi-Fi network have a password?",
+      "options": [
+        "A To make the signal travel further",
+        "B To make the router work as a switch",
+        "C To make the cables shorter",
+        "D To stop strangers nearby from using it"
+      ],
+      "answer": "D",
+      "explanation": "Wi-Fi signals pass through the air, so people nearby could join the network. A password keeps them out. It does not change the signal's distance or the router's job.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Five teachers in a staff room all print on one printer through the school network. This shows that networks help people to",
+      "options": [
+        "A share resources",
+        "B change digital signals",
+        "C make screens bigger",
+        "D make computers lighter"
+      ],
+      "answer": "A",
+      "explanation": "Using one printer from many computers is sharing a resource (hardware), one of the main uses of a network.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A school's exam office computers never move, and the school wants them to have the fastest and steadiest connection. What is the best choice?",
+      "options": [
+        "A Bluetooth",
+        "B A phone hotspot",
+        "C A wired network with Ethernet cables",
+        "D Wi-Fi from a router in another building"
+      ],
+      "answer": "C",
+      "explanation": "Wired networks are usually faster and more reliable, and the computers do not need to move, so cables are no problem. Bluetooth is very short range, a hotspot is shared mobile data and Wi-Fi gets weaker with distance and walls.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Data from a computer in Kaduna must pass through several networks to reach a computer in Lagos. Which device chooses the path the data takes between networks?",
+      "options": [
+        "A Switch",
+        "B Hub",
+        "C Modem",
+        "D Router"
+      ],
+      "answer": "D",
+      "explanation": "A router joins networks and directs (routes) data to the right network. A switch and a hub work inside one LAN, and a modem changes signals.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In Bisi's office every computer is joined to a switch by its own cable. The cable to one computer is cut. What is most likely to happen?",
+      "options": [
+        "A Only that computer loses its connection to the network",
+        "B Every computer in the office loses its connection",
+        "C The switch becomes a router",
+        "D The computer with the cut cable joins Bluetooth instead"
+      ],
+      "answer": "A",
+      "explanation": "Each computer has its own cable to the switch, so cutting one cable only affects that computer. The others still have their cables. A device does not change into another kind of device.",
+      "difficulty": 3
+    }
+  ]
+}
