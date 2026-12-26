@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 2,
+  "ord": 1,
+  "topic_title": "Number bases III: operations in other bases",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Addition in base two",
+      "body": "# Addition in base two\n\n## Before you start\n\n1. Convert 19 to base two.\n2. Convert 1001₂ to base ten.\n\n## The four addition facts\n\nIn base two there are only two digits, 0 and 1. The number two is written **10₂** (one two and no units), and three is written **11₂**.\n\n| Sum | Answer in base two | What you write |\n|---|---|---|\n| 0 + 0 | 0 | write 0 |\n| 0 + 1 or 1 + 0 | 1 | write 1 |\n| 1 + 1 | 10 | write 0, carry 1 |\n| 1 + 1 + 1 | 11 | write 1, carry 1 |\n\n## How to add\n\nAdd column by column from the **right**, just like in base ten. The only difference: you carry when a column reaches **two**, not ten.\n\n## Example: 1011₂ + 110₂\n\n```\n   1011\n +  110\n ------\n  10001\n```\n\n- Units: 1 + 0 = 1. Write 1.\n- Twos: 1 + 1 = 10. Write 0, carry 1.\n- Fours: 0 + 1 + 1 (carried) = 10. Write 0, carry 1.\n- Eights: 1 + 1 (carried) = 10. Write 0, carry 1.\n- The last carried 1 goes at the front.\n\nAnswer: **10001₂**.\n\n**Check in base ten:** 1011₂ = 11 and 110₂ = 6. 11 + 6 = 17, and 17 = 16 + 1 = 10001₂. Correct.\n\n## Example with three 1s: 1111₂ + 1011₂\n\n```\n   1111\n + 1011\n ------\n  11010\n```\n\n- Units: 1 + 1 = 10. Write 0, carry 1.\n- Twos: 1 + 1 + 1 = 11. Write 1, carry 1.\n- Fours: 1 + 0 + 1 = 10. Write 0, carry 1.\n- Eights: 1 + 1 + 1 = 11. Write 1, carry 1.\n\nAnswer: **11010₂**. Check: 15 + 11 = 26 = 16 + 8 + 2. Correct.\n\n## Common mistake\n\nDo not add as if it were base ten. 1011 + 110 in base ten is 1121, but the digit 2 does not exist in base two.\n\n## Answers to Before you start\n\n1. 10011₂. 2. 8 + 1 = 9."
+    },
+    {
+      "ord": 2,
+      "title": "Subtraction in base two",
+      "body": "# Subtraction in base two\n\n## Before you start\n\n1. In base two, what is 1 + 1?\n2. Work out 101₂ + 11₂.\n\n## The subtraction facts\n\n| Subtraction | Answer |\n|---|---|\n| 0 − 0 | 0 |\n| 1 − 0 | 1 |\n| 1 − 1 | 0 |\n| 0 − 1 | borrow first |\n\n## Borrowing in base two\n\nWhen the top digit is 0 and you must take away 1, **borrow** from the next column on the left. In base ten a borrowed 1 is worth ten. In base two it is worth **two**.\n\nSo after borrowing, the column has 10₂ (two), and 10₂ − 1 = **1**.\n\n## Example: 1101₂ − 110₂\n\n```\n   1101\n −  110\n ------\n    111\n```\n\n- Units: 1 − 0 = 1.\n- Twos: 0 − 1. Borrow from the fours column (its 1 becomes 0). Now 10₂ − 1 = 1.\n- Fours: now 0 − 1. Borrow from the eights column (its 1 becomes 0). 10₂ − 1 = 1.\n- Eights: now 0 − 0 = 0. We do not write a 0 at the front.\n\nAnswer: **111₂**. Check: 13 − 6 = 7 = 111₂. Correct.\n\n## Example: 10100₂ − 111₂\n\n```\n   10100\n −   111\n -------\n    1101\n```\n\nCheck in base ten: 20 − 7 = 13, and 13 = 8 + 4 + 1 = 1101₂. Correct.\n\n## Check by adding\n\nAdd your answer to the number you took away. You should get the first number back: 1101₂ + 111₂ = 10100₂.\n\n## Answers to Before you start\n\n1. 10₂. 2. 1000₂ (5 + 3 = 8)."
+    },
+    {
+      "ord": 3,
+      "title": "Multiplication in base two",
+      "body": "# Multiplication in base two\n\n## Before you start\n\n1. Work out 110₂ − 11₂.\n2. Convert 14 to base two.\n\n## The multiplication facts\n\n| Multiplication | Answer |\n|---|---|\n| 0 × 0 | 0 |\n| 0 × 1 | 0 |\n| 1 × 1 | 1 |\n\nThere is nothing to carry when you multiply single digits. The carrying happens when you **add** the rows.\n\n## How to multiply\n\nUse long multiplication, as in base ten.\n\n1. Multiply the top number by each digit of the bottom number, starting from the right. Each row is either the top number (digit 1) or all zeros (digit 0).\n2. Move each new row **one place to the left** (put a 0 at the end).\n3. **Add** the rows in base two.\n\n## Example: 101₂ × 11₂\n\n```\n     101\n   ×  11\n   -----\n     101    (101 × 1)\n    1010    (101 × 1, moved one place left)\n   -----\n    1111\n```\n\nAnswer: **1111₂**. Check: 5 × 3 = 15 = 1111₂. Correct.\n\n## Example: 1101₂ × 101₂\n\n```\n      1101\n   ×   101\n   -------\n      1101    (× 1)\n     00000    (× 0, moved one place)\n    110100    (× 1, moved two places)\n   -------\n   1000001\n```\n\nAdd 1101₂ + 110100₂ = **1000001₂**.\nCheck: 13 × 5 = 65 = 64 + 1 = 1000001₂. Correct.\n\n## A useful shortcut\n\nMultiplying by 10₂ (two) just puts a 0 at the end. For example, 111₂ × 10₂ = 1110₂ (7 × 2 = 14).\n\n## Answers to Before you start\n\n1. 11₂ (6 − 3 = 3). 2. 1110₂."
+    },
+    {
+      "ord": 4,
+      "title": "Word problems on number bases",
+      "body": "# Word problems on number bases\n\n## Before you start\n\n1. Work out 11₂ × 10₂.\n2. Convert 23 to base five.\n\n## Steps\n\n1. **Read** the problem and decide the operation (add, subtract or multiply).\n2. **Work** in base two, or change to base ten, work, and change back.\n3. **Give the answer in the base the question asks for.**\n4. **Check** by changing to base ten.\n\n## Example: adding\n\nA shop's computer recorded 1011₂ bags of sugar sold on Monday and 1110₂ bags on Tuesday. How many bags were sold altogether? Give your answer in base two.\n\n```\n   1011\n + 1110\n ------\n  11001\n```\n\n**11001₂ bags.** Check: 11 + 14 = 25 = 16 + 8 + 1. Correct.\n\n## Example: finding a missing number\n\nWhat number must be added to 111₂ to give 10010₂?\n\nUse the opposite operation: 10010₂ − 111₂. In base ten: 18 − 7 = 11, and 11 = 1011₂. **Answer: 1011₂.**\n\n## Example: base five in real life\n\nIfeoma has 43 oranges. She packs them in big bags of 25, small bags of 5, and leaves the rest loose. She uses as many big bags as she can, then as many small bags as she can. How many of each?\n\nThe place values in base five are 25, 5 and 1, so write 43 in base five.\n\n43 ÷ 5 = 8 r 3, 8 ÷ 5 = 1 r 3, 1 ÷ 5 = 0 r 1. So 43 = 133₅.\n\n**1 big bag, 3 small bags, 3 loose oranges.** Check: 25 + 15 + 3 = 43.\n\n## Answers to Before you start\n\n1. 110₂. 2. 43₅ (23 ÷ 5 = 4 r 3)."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Work out 1100₂ + 11₂.\n2. Which digits are used in base two?\n\n## Example 1: add, then subtract\n\nEvaluate 11011₂ + 1110₂ − 101₂.\n\n**Step 1: add.**\n\n```\n   11011\n + 01110\n -------\n  101001\n```\n\n**Step 2: subtract.**\n\n```\n   101001\n −    101\n --------\n   100100\n```\n\n**Answer: 100100₂.** Check in base ten: 27 + 14 − 5 = 36, and 36 = 32 + 4 = 100100₂. Correct.\n\n## Example 2: multiplication\n\nEvaluate 1011₂ × 110₂.\n\n```\n      1011\n   ×   110\n   -------\n      0000    (× 0)\n     10110    (× 1, moved one place)\n    101100    (× 1, moved two places)\n   -------\n   1000010\n```\n\n**Step:** 10110₂ + 101100₂ = 1000010₂.\n**Answer: 1000010₂.** Check: 11 × 6 = 66 = 64 + 2. Correct.\n\n## Example 3: a word problem\n\nMusa's school computer shows the number of pupils in JSS3A as 100110₂ and in JSS3B as 101011₂. How many pupils are in the two classes? Give your answer in base two and base ten.\n\n```\n   100110\n + 101011\n --------\n  1010001\n```\n\n**Base two: 1010001₂.** Base ten: 64 + 16 + 1 = **81 pupils**.\nCheck: 100110₂ = 38 and 101011₂ = 43. 38 + 43 = 81. Correct.\n\n## Example 4: missing number\n\nFind the number that must be added to 1001₂ to make 11000₂.\n\n**Step 1:** Use subtraction: 11000₂ − 1001₂.\n**Step 2:** In base ten: 24 − 9 = 15.\n**Step 3:** 15 = 8 + 4 + 2 + 1 = **1111₂**.\nCheck: 1001₂ + 1111₂ = 11000₂ (9 + 15 = 24). Correct.\n\n## Answers to Before you start\n\n1. 1111₂ (12 + 3 = 15). 2. 0 and 1."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "In base two, 1 + 1 is written as",
+      "options": [
+        "A 2",
+        "B 11",
+        "C 10",
+        "D 1"
+      ],
+      "answer": "C",
+      "explanation": "1 + 1 = two. In base two, two is written 10₂ (one two and no units). The digit 2 does not exist in base two.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In base two, 1 × 1 =",
+      "options": [
+        "A 1",
+        "B 10",
+        "C 11",
+        "D 0"
+      ],
+      "answer": "A",
+      "explanation": "1 × 1 = 1 in every base.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 110₂ + 11₂.",
+      "options": [
+        "A 121₂",
+        "B 1001₂",
+        "C 111₂",
+        "D 1101₂"
+      ],
+      "answer": "B",
+      "explanation": "Units: 0 + 1 = 1. Twos: 1 + 1 = 10, write 0 carry 1. Fours: 1 + 1 = 10, write 0 carry 1. Answer 1001₂. Check: 6 + 3 = 9 = 8 + 1. (121 is base ten adding, and 2 is not a base two digit.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 111₂ − 10₂.",
+      "options": [
+        "A 11₂",
+        "B 110₂",
+        "C 101₂",
+        "D 1001₂"
+      ],
+      "answer": "C",
+      "explanation": "Units: 1 − 0 = 1. Twos: 1 − 1 = 0. Fours: 1 − 0 = 1. Answer 101₂. Check: 7 − 2 = 5 = 101₂. (1001₂ is 9, which is adding instead of subtracting.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1011₂ + 111₂.",
+      "options": [
+        "A 1122₂",
+        "B 10110₂",
+        "C 1110₂",
+        "D 10010₂"
+      ],
+      "answer": "D",
+      "explanation": "Units: 1 + 1 = 10, write 0 carry 1. Twos: 1 + 1 + 1 = 11, write 1 carry 1. Fours: 0 + 1 + 1 = 10, write 0 carry 1. Eights: 1 + 1 = 10, write 0 carry 1. Answer 10010₂. Check: 11 + 7 = 18 = 16 + 2.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 11010₂ − 1011₂.",
+      "options": [
+        "A 1111₂",
+        "B 100101₂",
+        "C 10001₂",
+        "D 1101₂"
+      ],
+      "answer": "A",
+      "explanation": "In base ten: 11010₂ = 26 and 1011₂ = 11. 26 − 11 = 15 = 8 + 4 + 2 + 1 = 1111₂. Check by adding: 1111₂ + 1011₂ = 11010₂. (100101₂ is 37, which is adding instead of subtracting.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 111₂ × 11₂.",
+      "options": [
+        "A 1221₂",
+        "B 10101₂",
+        "C 10011₂",
+        "D 1111₂"
+      ],
+      "answer": "B",
+      "explanation": "Rows: 111 (× 1) and 1110 (× 1, moved one place). Add: 111₂ + 1110₂ = 10101₂. Check: 7 × 3 = 21 = 16 + 4 + 1. (1221 is base ten multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1101₂ × 10₂.",
+      "options": [
+        "A 1101₂",
+        "B 2202₂",
+        "C 11010₂",
+        "D 110100₂"
+      ],
+      "answer": "C",
+      "explanation": "Multiplying by 10₂ (two) puts a 0 at the end: 11010₂. Check: 13 × 2 = 26 = 16 + 8 + 2. (110100₂ is multiplying by 100₂, which is four.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What number must be added to 1011₂ to make 10000₂?",
+      "options": [
+        "A 111₂",
+        "B 11₂",
+        "C 1011₂",
+        "D 101₂"
+      ],
+      "answer": "D",
+      "explanation": "Use subtraction: 10000₂ − 1011₂. In base ten: 16 − 11 = 5 = 101₂. Check: 1011₂ + 101₂ = 10000₂ (11 + 5 = 16).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 10101₂ + 1111₂ + 110₂.",
+      "options": [
+        "A 101010₂",
+        "B 101110₂",
+        "C 100110₂",
+        "D 111010₂"
+      ],
+      "answer": "A",
+      "explanation": "In base ten: 21 + 15 + 6 = 42. 42 = 32 + 8 + 2 = 101010₂. Or add in base two: 10101₂ + 1111₂ = 100100₂, then 100100₂ + 110₂ = 101010₂.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1011₂ × 101₂.",
+      "options": [
+        "A 111011₂",
+        "B 101111₂",
+        "C 110101₂",
+        "D 110111₂"
+      ],
+      "answer": "D",
+      "explanation": "Rows: 1011 (× 1), 00000 (× 0), 101100 (× 1, moved two places). Add 1011₂ + 101100₂ = 110111₂. Check: 11 × 5 = 55 = 32 + 16 + 4 + 2 + 1.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A shopkeeper had 110010₂ bottles of water and sold 10111₂ bottles. How many bottles were left, in base ten?",
+      "options": [
+        "A 73",
+        "B 27",
+        "C 23",
+        "D 37"
+      ],
+      "answer": "B",
+      "explanation": "110010₂ = 32 + 16 + 2 = 50. 10111₂ = 16 + 4 + 2 + 1 = 23. 'Left' means subtract: 50 − 23 = 27. (73 is 50 + 23, adding instead of subtracting.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Evaluate, giving your answers in base two:\n\n(a) 11101₂ + 10111₂\n(b) 11101₂ − 10111₂",
+      "answer": "(a) 110100₂\n(b) 110₂",
+      "explanation": "(a) Units: 1 + 1 = 10, write 0 carry 1. Twos: 0 + 1 + 1 = 10, write 0 carry 1. Fours: 1 + 1 + 1 = 11, write 1 carry 1. Eights: 1 + 0 + 1 = 10, write 0 carry 1. Sixteens: 1 + 1 + 1 = 11, write 11. Answer 110100₂. Check: 29 + 23 = 52 = 32 + 16 + 4.\n\n(b) In base ten: 29 − 23 = 6 = 110₂. Check by adding: 110₂ + 10111₂ = 11101₂.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Evaluate 1110₂ × 101₂. Check your answer by changing to base ten.",
+      "answer": "1000110₂",
+      "explanation": "Rows: 1110 (× 1), 00000 (× 0), 111000 (× 1, moved two places).\n\nAdd: 1110₂ + 111000₂ = 1000110₂.\n\nCheck: 1110₂ = 14 and 101₂ = 5. 14 × 5 = 70, and 1000110₂ = 64 + 4 + 2 = 70. Correct.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Emeka has 117 mangoes. He packs them in big baskets of 25, small baskets of 5, and leaves the rest loose. He fills as many big baskets as he can, then as many small baskets as he can. Use base five to find how many big baskets, small baskets and loose mangoes there are.",
+      "answer": "117 = 432₅, so 4 big baskets, 3 small baskets and 2 loose mangoes.",
+      "explanation": "The place values in base five are 25, 5 and 1, which match the basket sizes.\n\n117 ÷ 5 = 23 r 2, 23 ÷ 5 = 4 r 3, 4 ÷ 5 = 0 r 4. Bottom up: 117 = 432₅.\n\nSo 4 big baskets (4 × 25 = 100), 3 small baskets (3 × 5 = 15) and 2 loose.\n\nCheck: 100 + 15 + 2 = 117.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Work out 1010₂ + 111₂.",
+      "options": [
+        "A 1121₂",
+        "B 10011₂",
+        "C 10001₂",
+        "D 1111₂"
+      ],
+      "answer": "C",
+      "explanation": "Units: 0 + 1 = 1. Twos: 1 + 1 = 10, write 0 carry 1. Fours: 0 + 1 + 1 = 10, write 0 carry 1. Eights: 1 + 1 = 10, write 0 carry 1. Answer 10001₂. Check: 10 + 7 = 17 = 16 + 1.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1110₂ − 100₂.",
+      "options": [
+        "A 1010₂",
+        "B 10010₂",
+        "C 1000₂",
+        "D 1110₂"
+      ],
+      "answer": "A",
+      "explanation": "Units: 0 − 0 = 0. Twos: 1 − 0 = 1. Fours: 1 − 1 = 0. Eights: 1 − 0 = 1. Answer 1010₂. Check: 14 − 4 = 10 = 8 + 2. (10010₂ is 18, which is adding.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 10010₂ + 101₂.",
+      "options": [
+        "A 10101₂",
+        "B 10111₂",
+        "C 11111₂",
+        "D 10011₂"
+      ],
+      "answer": "B",
+      "explanation": "Units: 0 + 1 = 1. Twos: 1 + 0 = 1. Fours: 0 + 1 = 1. Eights: 0. Sixteens: 1. Answer 10111₂. Check: 18 + 5 = 23 = 16 + 4 + 2 + 1.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1111₂ − 1010₂.",
+      "options": [
+        "A 11001₂",
+        "B 111₂",
+        "C 100₂",
+        "D 101₂"
+      ],
+      "answer": "D",
+      "explanation": "Units: 1 − 0 = 1. Twos: 1 − 1 = 0. Fours: 1 − 0 = 1. Eights: 1 − 1 = 0. Answer 101₂. Check: 15 − 10 = 5. (11001₂ is 25, which is adding.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 101₂ × 101₂.",
+      "options": [
+        "A 10201₂",
+        "B 1010₂",
+        "C 11001₂",
+        "D 10101₂"
+      ],
+      "answer": "C",
+      "explanation": "Rows: 101 (× 1), 000 (× 0), 10100 (× 1, moved two places). Add: 101₂ + 10100₂ = 11001₂. Check: 5 × 5 = 25 = 16 + 8 + 1. (10201 is base ten multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 100011₂ − 1101₂.",
+      "options": [
+        "A 10110₂",
+        "B 110000₂",
+        "C 11010₂",
+        "D 10010₂"
+      ],
+      "answer": "A",
+      "explanation": "In base ten: 100011₂ = 32 + 2 + 1 = 35 and 1101₂ = 13. 35 − 13 = 22 = 16 + 4 + 2 = 10110₂. Check by adding: 10110₂ + 1101₂ = 100011₂. (110000₂ is 48, which is adding.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 11100₂ + 10101₂.",
+      "options": [
+        "A 21201₂",
+        "B 101001₂",
+        "C 110011₂",
+        "D 110001₂"
+      ],
+      "answer": "D",
+      "explanation": "In base ten: 28 + 21 = 49 = 32 + 16 + 1 = 110001₂. In base two: units 0 + 1 = 1; twos 0 + 0 = 0; fours 1 + 1 = 10, write 0 carry 1; eights 1 + 0 + 1 = 10, write 0 carry 1; sixteens 1 + 1 + 1 = 11. Answer 110001₂.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A class has 10110₂ boys and 10001₂ girls. How many pupils are in the class, in base ten?",
+      "options": [
+        "A 29",
+        "B 39",
+        "C 5",
+        "D 49"
+      ],
+      "answer": "B",
+      "explanation": "10110₂ = 16 + 4 + 2 = 22. 10001₂ = 16 + 1 = 17. Total: 22 + 17 = 39. (5 is 22 − 17, subtracting instead of adding.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1001₂ × 111₂.",
+      "options": [
+        "A 111111₂",
+        "B 110111₂",
+        "C 1111111₂",
+        "D 101111₂"
+      ],
+      "answer": "A",
+      "explanation": "Rows: 1001 (× 1), 10010 (× 1, moved one place), 100100 (× 1, moved two places). Add: 1001₂ + 10010₂ + 100100₂ = 111111₂. Check: 9 × 7 = 63 = 32 + 16 + 8 + 4 + 2 + 1.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi's age is 1101₂ years and his father's age is 100111₂ years. How many years older is his father? Give your answer in base two.",
+      "options": [
+        "A 110100₂",
+        "B 11010₂",
+        "C 10110₂",
+        "D 11110₂"
+      ],
+      "answer": "B",
+      "explanation": "1101₂ = 8 + 4 + 1 = 13. 100111₂ = 32 + 4 + 2 + 1 = 39. 'How many years older' means subtract: 39 − 13 = 26. 26 = 16 + 8 + 2 = 11010₂. (110100₂ is 52, which is adding.)",
+      "difficulty": 3
+    }
+  ]
+}

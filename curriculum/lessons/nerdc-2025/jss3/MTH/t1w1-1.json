@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 1,
+  "ord": 1,
+  "topic_title": "Number bases II: converting between bases",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Converting base ten numbers to base two, five and eight",
+      "body": "# Converting base ten numbers to base two, five and eight\n\n## What is a base?\n\nThe **base** of a number system tells you how many digits it uses.\n\n| Base | Digits used |\n|---|---|\n| Base ten (denary) | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 |\n| Base eight (octal) | 0, 1, 2, 3, 4, 5, 6, 7 |\n| Base five | 0, 1, 2, 3, 4 |\n| Base two (binary) | 0, 1 |\n\nThe biggest digit is always **one less than the base**. So the digit 8 can never appear in a base eight number, and the digit 5 can never appear in a base five number.\n\nWe write the base as a small number after the digits. 11001₂ is read \"one, one, zero, zero, one, base two\". A number with no small base number is in base ten.\n\n## The method: repeated division\n\nYou met this for base two in JSS1. It works the same way for any base.\n\n1. **Divide** the number by the new base. Write the remainder at the side.\n2. **Divide the answer** by the base again. Write the remainder.\n3. **Keep going** until the answer is 0.\n4. **Read the remainders from the bottom to the top.**\n\n## Example: 25 to base two\n\n```\n2 | 25\n2 | 12  r 1\n2 |  6  r 0\n2 |  3  r 0\n2 |  1  r 1\n  |  0  r 1\n```\n\nReading the remainders from the bottom up: **25 = 11001₂**.\n\n## Example: 87 to base five\n\n```\n5 | 87\n5 | 17  r 2\n5 |  3  r 2\n  |  0  r 3\n```\n\nBottom up: **87 = 322₅**.\n\n## Example: 150 to base eight\n\n```\n8 | 150\n8 |  18  r 6\n8 |   2  r 2\n  |   0  r 2\n```\n\nBottom up: **150 = 226₈**.\n\n## Common mistakes\n\n- Reading the remainders from the **top down**. Always read from the **bottom up**.\n- Stopping too early. Keep dividing until the answer is 0.\n- A remainder can never be as big as the base. If you divide by 5 and get a remainder of 5 or more, you have made a mistake.\n\n## Quick check\n\n1. Which digits are used in base eight?\n2. Convert 12 to base five.\n\n**Answers:** 1. 0, 1, 2, 3, 4, 5, 6, 7. 2. 12 ÷ 5 = 2 r 2, then 2 ÷ 5 = 0 r 2, so 12 = 22₅."
+    },
+    {
+      "ord": 2,
+      "title": "Converting other bases to base ten",
+      "body": "# Converting other bases to base ten\n\n## Place values in other bases\n\nIn base ten, the place values are 1, 10, 100, 1,000, … Each place is **10 times** the one on its right.\n\nIn any base, each place is **base times** the one on its right.\n\n| Base | Place values (from the right) |\n|---|---|\n| Base two | 1, 2, 4, 8, 16, 32, 64 |\n| Base five | 1, 5, 25, 125, 625 |\n| Base eight | 1, 8, 64, 512 |\n\nA small raised number is a quick way to write repeated multiplication: 5² means 5 × 5 = 25, and 8³ means 8 × 8 × 8 = 512.\n\n## The method: multiply and add\n\n1. Write the place value under each digit, starting with 1 on the right.\n2. **Multiply** each digit by its place value.\n3. **Add** the results.\n\n## Example: 10110₂ to base ten\n\n| Digit | 1 | 0 | 1 | 1 | 0 |\n|---|---|---|---|---|---|\n| Place value | 16 | 8 | 4 | 2 | 1 |\n\n16 + 0 + 4 + 2 + 0 = **22**. So 10110₂ = 22.\n\n## Example: 243₅ to base ten\n\n(2 × 25) + (4 × 5) + (3 × 1) = 50 + 20 + 3 = **73**.\n\n## Example: 375₈ to base ten\n\n(3 × 64) + (7 × 8) + (5 × 1) = 192 + 56 + 5 = **253**.\n\n## From one base to another (not base ten)\n\nGo **through base ten**: first change to base ten, then use repeated division.\n\n**Example:** change 34₅ to base two.\n\n- Step 1: 34₅ = (3 × 5) + 4 = 19.\n- Step 2: 19 ÷ 2 = 9 r 1, 9 ÷ 2 = 4 r 1, 4 ÷ 2 = 2 r 0, 2 ÷ 2 = 1 r 0, 1 ÷ 2 = 0 r 1.\n- Bottom up: **34₅ = 10011₂**.\n\n## Checking your answer\n\nYou can check a conversion by changing back. In lesson 1, we found 87 = 322₅. Check: (3 × 25) + (2 × 5) + 2 = 75 + 10 + 2 = 87. Correct.\n\n## Quick check\n\n1. What are the first four place values in base five?\n2. Convert 21₈ to base ten.\n\n**Answers:** 1. 1, 5, 25, 125. 2. (2 × 8) + 1 = 17."
+    },
+    {
+      "ord": 3,
+      "title": "Binary numbers in computers",
+      "body": "# Binary numbers in computers\n\n## Why computers use base two\n\nA computer is built from millions of tiny electronic switches. Each switch has only **two states**: **on** or **off**. We write on as **1** and off as **0**. So computers store and work with every number in **base two (binary)**.\n\n## Bits and bytes\n\n- A **bit** is one binary digit: a single 0 or 1. (\"Bit\" is short for **bi**nary digi**t**.)\n- A **byte** is a group of **8 bits**, for example 01101001.\n\nLarger amounts of computer memory are measured in kilobytes, megabytes and gigabytes.\n\n## How many numbers can a group of bits hold?\n\n| Number of bits | Smallest | Largest | How many different numbers |\n|---|---|---|---|\n| 1 | 0 | 1 | 2 |\n| 2 | 00 = 0 | 11 = 3 | 4 |\n| 3 | 000 = 0 | 111 = 7 | 8 |\n| 4 | 0000 = 0 | 1111 = 15 | 16 |\n\nEach extra bit **doubles** how many different numbers can be stored.\n\nOne byte (8 bits) can store 256 different numbers, from 00000000 = 0 up to 11111111₂ = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = **255**.\n\n## Writing a number as a byte\n\nA byte always has 8 digits, so we put zeros in front to fill it up. Zeros in front do not change the value.\n\n**Example:** 21 = 10101₂. As a byte: **00010101**.\n\n## Letters are numbers too\n\nComputers store letters as numbers. In a common code called **ASCII**, the capital letter A is stored as the number **65**.\n\n65 = 64 + 1 = 1000001₂. As a byte: **01000001**.\n\n## Quick check\n\n1. How many bits make one byte?\n2. Write 6 as a byte.\n\n**Answers:** 1. 8 bits. 2. 6 = 110₂, so as a byte: 00000110."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Example 1: base ten to base eight and base five\n\nConvert 200 to (a) base eight (b) base five.\n\n**(a)**\n\n```\n8 | 200\n8 |  25  r 0\n8 |   3  r 1\n  |   0  r 3\n```\n\nBottom up: **200 = 310₈**.\nCheck: (3 × 64) + (1 × 8) + 0 = 192 + 8 = 200. Correct.\n\n**(b)**\n\n```\n5 | 200\n5 |  40  r 0\n5 |   8  r 0\n5 |   1  r 3\n  |   0  r 1\n```\n\nBottom up: **200 = 1300₅**.\nCheck: (1 × 125) + (3 × 25) + 0 + 0 = 125 + 75 = 200. Correct.\n\n## Example 2: base two to base ten\n\nConvert 110101₂ to base ten.\n\n**Step 1:** Place values from the right: 1, 2, 4, 8, 16, 32.\n**Step 2:** Add the place values where there is a 1: 32 + 16 + 4 + 1 = **53**.\n\n## Example 3: base five to base eight\n\nConvert 1423₅ to base eight.\n\n**Step 1 (to base ten):** (1 × 125) + (4 × 25) + (2 × 5) + 3 = 125 + 100 + 10 + 3 = 238.\n\n**Step 2 (to base eight):**\n\n```\n8 | 238\n8 |  29  r 6\n8 |   3  r 5\n  |   0  r 3\n```\n\nBottom up: **1423₅ = 356₈**.\nCheck: (3 × 64) + (5 × 8) + 6 = 192 + 40 + 6 = 238. Correct.\n\n## Example 4: a number as a byte\n\nTunde's computer stores the number 100. Write it as a byte.\n\n**Step 1:** 100 ÷ 2 = 50 r 0, 50 ÷ 2 = 25 r 0, 25 ÷ 2 = 12 r 1, 12 ÷ 2 = 6 r 0, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1.\n**Step 2:** Bottom up: 1100100₂. That is only 7 digits.\n**Step 3:** Put one zero in front: **01100100**.\nCheck: 64 + 32 + 4 = 100. Correct.\n\n## Quick check\n\n1. Convert 1001₂ to base ten.\n2. Convert 10 to base eight.\n\n**Answers:** 1. 8 + 1 = 9. 2. 10 ÷ 8 = 1 r 2, then 1 ÷ 8 = 0 r 1, so 10 = 12₈."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which digits are used in base five?",
+      "options": [
+        "A 0, 1, 2, 3, 4, 5",
+        "B 1, 2, 3, 4, 5",
+        "C 0, 1, 2, 3, 4",
+        "D 0 and 1 only"
+      ],
+      "answer": "C",
+      "explanation": "A base uses digits from 0 up to one less than the base. For base five that is 0, 1, 2, 3, 4. The digit 5 is not used.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a correct base eight number?",
+      "options": [
+        "A 4507",
+        "B 7773",
+        "C 1230",
+        "D 6182"
+      ],
+      "answer": "D",
+      "explanation": "Base eight uses only the digits 0 to 7. 6182 contains the digit 8, so it cannot be a base eight number.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 13 to base two.",
+      "options": [
+        "A 1101₂",
+        "B 1011₂",
+        "C 1110₂",
+        "D 111₂"
+      ],
+      "answer": "A",
+      "explanation": "13 ÷ 2 = 6 r 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Reading the remainders from the bottom up gives 1101₂. Check: 8 + 4 + 1 = 13. (1011₂ is what you get if you read from the top down.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How many bits make one byte?",
+      "options": [
+        "A 2",
+        "B 8",
+        "C 10",
+        "D 4"
+      ],
+      "answer": "B",
+      "explanation": "A byte is a group of 8 bits.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 11011₂ to base ten.",
+      "options": [
+        "A 23",
+        "B 54",
+        "C 31",
+        "D 27"
+      ],
+      "answer": "D",
+      "explanation": "Place values from the right are 1, 2, 4, 8, 16. Add those under a 1: 16 + 8 + 2 + 1 = 27.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 47 to base five.",
+      "options": [
+        "A 241₅",
+        "B 142₅",
+        "C 1042₅",
+        "D 92₅"
+      ],
+      "answer": "B",
+      "explanation": "47 ÷ 5 = 9 r 2, 9 ÷ 5 = 1 r 4, 1 ÷ 5 = 0 r 1. Bottom up: 142₅. Check: 25 + 20 + 2 = 47. (241₅ is the remainders read top down; 92₅ cannot be right because 9 is not a base five digit.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 90 to base eight.",
+      "options": [
+        "A 132₈",
+        "B 231₈",
+        "C 112₈",
+        "D 1011010₈"
+      ],
+      "answer": "A",
+      "explanation": "90 ÷ 8 = 11 r 2, 11 ÷ 8 = 1 r 3, 1 ÷ 8 = 0 r 1. Bottom up: 132₈. Check: 64 + 24 + 2 = 90. (112₈ comes from stopping after the first division and writing 11 and 2 side by side.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 324₅ to base ten.",
+      "options": [
+        "A 44",
+        "B 445",
+        "C 89",
+        "D 9"
+      ],
+      "answer": "C",
+      "explanation": "Place values in base five are 1, 5, 25. (3 × 25) + (2 × 5) + 4 = 75 + 10 + 4 = 89. (44 comes from using 10 instead of 25 for the third place.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 157₈ to base ten.",
+      "options": [
+        "A 63",
+        "B 157",
+        "C 160",
+        "D 111"
+      ],
+      "answer": "D",
+      "explanation": "Place values in base eight are 1, 8, 64. (1 × 64) + (5 × 8) + 7 = 64 + 40 + 7 = 111.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the largest number, in base ten, that can be stored using 6 bits?",
+      "options": [
+        "A 32",
+        "B 64",
+        "C 63",
+        "D 6"
+      ],
+      "answer": "C",
+      "explanation": "The largest 6-bit number is 111111₂ = 32 + 16 + 8 + 4 + 2 + 1 = 63. The number 64 is 1000000₂, which needs 7 bits.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 43₅ to base two.",
+      "options": [
+        "A 101011₂",
+        "B 10111₂",
+        "C 11101₂",
+        "D 10011₂"
+      ],
+      "answer": "B",
+      "explanation": "Go through base ten. 43₅ = (4 × 5) + 3 = 23. Then 23 ÷ 2 = 11 r 1, 11 ÷ 2 = 5 r 1, 5 ÷ 2 = 2 r 1, 2 ÷ 2 = 1 r 0, 1 ÷ 2 = 0 r 1. Bottom up: 10111₂. Check: 16 + 4 + 2 + 1 = 23. (101011₂ is 43 in base two, which forgets that 43₅ is not forty-three.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these numbers is the largest?",
+      "options": [
+        "A 63₈",
+        "B 140₅",
+        "C 110010₂",
+        "D 49"
+      ],
+      "answer": "A",
+      "explanation": "Change each to base ten. 63₈ = (6 × 8) + 3 = 51. 140₅ = 25 + 20 + 0 = 45. 110010₂ = 32 + 16 + 2 = 50. So 63₈ (51) is the largest.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Convert 58 to (a) base two (b) base five (c) base eight.",
+      "answer": "(a) 111010₂\n(b) 213₅\n(c) 72₈",
+      "explanation": "(a) 58 ÷ 2 = 29 r 0, 29 ÷ 2 = 14 r 1, 14 ÷ 2 = 7 r 0, 7 ÷ 2 = 3 r 1, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Bottom up: 111010₂. Check: 32 + 16 + 8 + 2 = 58.\n\n(b) 58 ÷ 5 = 11 r 3, 11 ÷ 5 = 2 r 1, 2 ÷ 5 = 0 r 2. Bottom up: 213₅. Check: 50 + 5 + 3 = 58.\n\n(c) 58 ÷ 8 = 7 r 2, 7 ÷ 8 = 0 r 7. Bottom up: 72₈. Check: 56 + 2 = 58.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Convert 2304₅ to base ten.\n(b) Write your answer to (a) in base eight.",
+      "answer": "(a) 329\n(b) 511₈",
+      "explanation": "(a) Place values in base five are 1, 5, 25, 125. (2 × 125) + (3 × 25) + (0 × 5) + 4 = 250 + 75 + 0 + 4 = 329.\n\n(b) 329 ÷ 8 = 41 r 1, 41 ÷ 8 = 5 r 1, 5 ÷ 8 = 0 r 5. Bottom up: 511₈. Check: (5 × 64) + (1 × 8) + 1 = 320 + 8 + 1 = 329.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Aisha is learning how computers store numbers.\n\n(a) How many bits are in 3 bytes?\n(b) Write 45 as a byte.\n(c) What is the largest number one byte can store? Give your answer in base ten.",
+      "answer": "(a) 24 bits\n(b) 00101101\n(c) 255",
+      "explanation": "(a) 1 byte = 8 bits, so 3 bytes = 3 × 8 = 24 bits.\n\n(b) 45 ÷ 2 = 22 r 1, 22 ÷ 2 = 11 r 0, 11 ÷ 2 = 5 r 1, 5 ÷ 2 = 2 r 1, 2 ÷ 2 = 1 r 0, 1 ÷ 2 = 0 r 1. Bottom up: 101101₂ (6 digits). Put two zeros in front to make 8 bits: 00101101. Check: 32 + 8 + 4 + 1 = 45.\n\n(c) The largest byte is 11111111₂ = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+      "difficulty": 2
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "What is the largest digit that can be used in base eight?",
+      "options": [
+        "A 8",
+        "B 6",
+        "C 7",
+        "D 9"
+      ],
+      "answer": "C",
+      "explanation": "Base eight uses the digits 0 to 7. The largest digit is always one less than the base: 8 − 1 = 7.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 11 to base two.",
+      "options": [
+        "A 1101₂",
+        "B 1011₂",
+        "C 10011₂",
+        "D 111₂"
+      ],
+      "answer": "B",
+      "explanation": "11 ÷ 2 = 5 r 1, 5 ÷ 2 = 2 r 1, 2 ÷ 2 = 1 r 0, 1 ÷ 2 = 0 r 1. Bottom up: 1011₂. Check: 8 + 2 + 1 = 11. (1101₂ is the remainders read top down.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In a computer, what is a bit?",
+      "options": [
+        "A A group of 8 binary digits",
+        "B The number 1,000",
+        "C A part of the computer screen",
+        "D A single binary digit, 0 or 1"
+      ],
+      "answer": "D",
+      "explanation": "'Bit' is short for binary digit. It is a single 0 or 1. A group of 8 bits is a byte.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 1110₂ to base ten.",
+      "options": [
+        "A 14",
+        "B 7",
+        "C 13",
+        "D 1110"
+      ],
+      "answer": "A",
+      "explanation": "Place values from the right are 1, 2, 4, 8. 8 + 4 + 2 + 0 = 14. (7 comes from reading the digits backwards as 0111₂.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 66 to base five.",
+      "options": [
+        "A 132₅",
+        "B 131₅",
+        "C 231₅",
+        "D 1000010₅"
+      ],
+      "answer": "C",
+      "explanation": "66 ÷ 5 = 13 r 1, 13 ÷ 5 = 2 r 3, 2 ÷ 5 = 0 r 2. Bottom up: 231₅. Check: (2 × 25) + (3 × 5) + 1 = 50 + 15 + 1 = 66. (132₅ is the remainders read top down.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 214₅ to base ten.",
+      "options": [
+        "A 29",
+        "B 59",
+        "C 7",
+        "D 214"
+      ],
+      "answer": "B",
+      "explanation": "Place values in base five are 1, 5, 25. (2 × 25) + (1 × 5) + 4 = 50 + 5 + 4 = 59. (29 comes from using 10 instead of 25 for the third place; 7 is just the sum of the digits.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 130 to base eight.",
+      "options": [
+        "A 202₈",
+        "B 220₈",
+        "C 162₈",
+        "D 10000010₈"
+      ],
+      "answer": "A",
+      "explanation": "130 ÷ 8 = 16 r 2, 16 ÷ 8 = 2 r 0, 2 ÷ 8 = 0 r 2. Bottom up: 202₈. Check: (2 × 64) + 0 + 2 = 130. (162₈ comes from stopping after the first division.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 246₈ to base ten.",
+      "options": [
+        "A 70",
+        "B 246",
+        "C 12",
+        "D 166"
+      ],
+      "answer": "D",
+      "explanation": "Place values in base eight are 1, 8, 64. (2 × 64) + (4 × 8) + 6 = 128 + 32 + 6 = 166. (70 comes from using 16 instead of 64 for the third place.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Convert 1101101₂ to base eight.",
+      "options": [
+        "A 155₈",
+        "B 109₈",
+        "C 551₈",
+        "D 145₈"
+      ],
+      "answer": "A",
+      "explanation": "Step 1: to base ten. 64 + 32 + 8 + 4 + 1 = 109. Step 2: 109 ÷ 8 = 13 r 5, 13 ÷ 8 = 1 r 5, 1 ÷ 8 = 0 r 1. Bottom up: 155₈. Check: 64 + 40 + 5 = 109. (109 is only the base ten value; 551₈ is the remainders read top down.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "How many different numbers can be stored using 5 bits?",
+      "options": [
+        "A 31",
+        "B 32",
+        "C 10",
+        "D 25"
+      ],
+      "answer": "B",
+      "explanation": "Each extra bit doubles how many numbers can be stored: 1 bit gives 2, 2 bits give 4, 3 bits give 8, 4 bits give 16, 5 bits give 32. They are 0 to 31, which is 32 numbers. (31 is the largest number, not how many numbers.)",
+      "difficulty": 3
+    }
+  ]
+}
