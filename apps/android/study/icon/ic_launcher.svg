@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Novrin Study</title>
+  <!-- Novrin Study app icon: a white open book under a yellow star on green, in the style of Novrin Parent's icon.
+       Everything sits inside the central circle of radius 204.8 (80%), so it also works as an adaptive icon. -->
+  <rect width="512" height="512" fill="#12724a"/>
+  <path d="M256 196 Q200 166 136 176 V356 Q200 346 256 376 Q312 346 376 356 V176 Q312 166 256 196 Z M256 196 V376" fill="none" stroke="#ffffff" stroke-width="32" stroke-linejoin="round"/>
+  <path d="M256 92 Q261 124 292 130 Q261 136 256 168 Q251 136 220 130 Q251 124 256 92 Z" fill="#f5c542"/>
+</svg>

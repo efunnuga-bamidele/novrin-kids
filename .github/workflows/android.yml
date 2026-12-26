@@ -52,7 +52,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Rules vectors, unit tests, debug APKs
-        run: ./gradlew --console=plain :rules:test :app:testDebugUnitTest :app:assembleDebug :parent:testDebugUnitTest :parent:assembleDebug
+        run: ./gradlew --console=plain :rules:test :app:testDebugUnitTest :app:assembleDebug :parent:testDebugUnitTest :parent:assembleDebug :study:testDebugUnitTest :study:assembleDebug
 
       # The Novrin Kids debug APK must carry the launcher icon (res/mipmap-*/ic_launcher).
       - name: Novrin Kids icon check
@@ -176,4 +176,5 @@ jobs:
             apps/android/rules/build/reports/tests/
             apps/android/app/build/reports/tests/
             apps/android/parent/build/reports/tests/
+            apps/android/study/build/reports/tests/
           if-no-files-found: ignore
