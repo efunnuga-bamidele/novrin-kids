@@ -386,9 +386,9 @@ public sealed class SyncEngine : IDisposable
         if (!await UploadBatchAsync("reward_ledger", rows, ct)) return;
         var asks = requests.Select(q => (Id: q.Id, Row: (object)new { id = q.Id, child_id = s.ChildId, kind = "more_time", detail = RequestDetail(q) })).ToList();
         if (!await UploadBatchAsync("request", asks, ct)) return;
-        // Study rows by table, in the order first queued; topic_progress rows are upserts on (enrolment_id, topic_id).
-        foreach (var group in study.GroupBy(u => (u.Table, u.OnConflict)))
-            if (!await UploadBatchAsync(group.Key.Table, group.Select(u => (u.Id, (object)u.Row)).ToList(), ct, group.Key.OnConflict)) return;
+        // Study rows by table, in the order first queued; record_topic_progress calls go one at a time with their arguments unchanged.
+        foreach (var group in study.GroupBy(u => u.Table))
+            if (!await UploadBatchAsync(group.Key, group.Select(u => (u.Id, (object)u.Row)).ToList(), ct)) return;
     }
 
     private static object RequestDetail(TimeRequest q)
@@ -396,34 +396,42 @@ public sealed class SyncEngine : IDisposable
 
     /// <summary>
     /// Sends all the rows as one JSON array insert. When the server refuses the array, each row is sent alone, so only a
-    /// row the server refuses counts towards being dropped.
+    /// row the server refuses counts towards being dropped. A function call (<see cref="StudyUpload.RpcPrefix"/>) is
+    /// always sent alone.
     /// </summary>
     /// <returns>False to stop uploading this cycle (session expired, server trouble); those rows stay queued.</returns>
-    private async Task<bool> UploadBatchAsync(string table, IReadOnlyList<(Guid Id, object Row)> rows, CancellationToken ct, string? onConflict = null)
+    private async Task<bool> UploadBatchAsync(string table, IReadOnlyList<(Guid Id, object Row)> rows, CancellationToken ct)
     {
         if (rows.Count == 0) return true;
-        var (result, code) = await PostRowsAsync(table, rows, ct, onConflict);
-        if (result == UploadResult.Stop) return false;
-        if (result == UploadResult.Uploaded || rows.Count == 1)
+        if (!table.StartsWith(StudyUpload.RpcPrefix, StringComparison.Ordinal))
         {
-            foreach (var row in rows) Settle(table, row.Id, result, code);
-            return true;
+            var (result, code) = await PostRowsAsync(table, rows, ct);
+            if (result == UploadResult.Stop) return false;
+            if (result == UploadResult.Uploaded || rows.Count == 1)
+            {
+                foreach (var row in rows) Settle(table, row.Id, result, code);
+                return true;
+            }
         }
         foreach (var row in rows)
         {
-            var (one, oneCode) = await PostRowsAsync(table, [row], ct, onConflict);
+            var (one, oneCode) = await PostRowsAsync(table, [row], ct);
             if (one == UploadResult.Stop) return false;
             Settle(table, row.Id, one, oneCode);
         }
         return true;
     }
 
-    /// <param name="onConflict">Set: an upsert that merges rows matching on these columns; otherwise an insert that ignores duplicate ids.</param>
-    private async Task<(UploadResult, HttpStatusCode)> PostRowsAsync(string table, IReadOnlyList<(Guid Id, object Row)> rows, CancellationToken ct, string? onConflict = null)
+    /// <summary>
+    /// An insert that ignores duplicate ids, or for a <see cref="StudyUpload.RpcPrefix"/> table one function call with
+    /// the single row as its JSON arguments and no Prefer header.
+    /// </summary>
+    private async Task<(UploadResult, HttpStatusCode)> PostRowsAsync(string table, IReadOnlyList<(Guid Id, object Row)> rows, CancellationToken ct)
     {
-        string path = "rest/v1/" + table + (onConflict is null ? "" : "?on_conflict=" + onConflict);
-        using var r = await SendAsync(HttpMethod.Post, path, rows.Select(x => x.Row).ToArray(), ct,
-            prefer: onConflict is null ? "resolution=ignore-duplicates" : "resolution=merge-duplicates");
+        string path = "rest/v1/" + table;
+        using var r = table.StartsWith(StudyUpload.RpcPrefix, StringComparison.Ordinal)
+            ? await SendAsync(HttpMethod.Post, path, rows.Single().Row, ct)
+            : await SendAsync(HttpMethod.Post, path, rows.Select(x => x.Row).ToArray(), ct, prefer: "resolution=ignore-duplicates");
         if (r.IsSuccessStatusCode) return (UploadResult.Uploaded, r.StatusCode);
         // Refused for the rows themselves (bad row, RLS refusal such as a retired device, conflict): retrying will not help.
         if (r.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Forbidden or HttpStatusCode.Conflict or HttpStatusCode.UnprocessableEntity)

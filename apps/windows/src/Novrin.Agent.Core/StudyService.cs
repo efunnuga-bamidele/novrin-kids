@@ -6,16 +6,30 @@ namespace Novrin.Agent.Core;
 /// <summary>
 /// Answers Novrin Study's requests (STUDY_APP.md section 6) from the agent's <see cref="StudyCache"/>. The agent notes
 /// when each session starts and grades topic tests itself, so neither a score nor active minutes can come from the
-/// study app; topic-test answers and explanations never leave the agent.
+/// study app; topic-test answers and explanations never leave the agent. Earning follows STUDY_APP.md 6.1
+/// (<see cref="AgentEngine.CreditTopicTest"/>).
 /// </summary>
-public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvider time)
+/// <param name="log">Told about a local cache file that could not be written; the result is still returned.</param>
+public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvider time, Action<Exception>? log = null)
 {
     /// <summary>Open sessions kept in memory; starting one more forgets the oldest.</summary>
     public const int MaxSessions = 60;
     /// <summary>A problem report's note is cut to this many characters.</summary>
     public const int MaxNoteLength = 1000;
 
-    private sealed record Session(string Id, string TopicId, DateTimeOffset StartedAt);
+    /// <summary>A session started longer ago than this is dropped; its test can no longer be submitted.</summary>
+    public static readonly TimeSpan SessionMaxAge = TimeSpan.FromHours(2);
+    /// <summary>A session with no practice answer must last this long before its test earns anything (STUDY_APP.md 6.1).</summary>
+    public static readonly TimeSpan MinNotesTime = TimeSpan.FromMinutes(2);
+    public const double MaxEarnRate = 2.0;
+
+    private sealed class Session(string id, string topicId, DateTimeOffset startedAt)
+    {
+        public string Id { get; } = id;
+        public string TopicId { get; } = topicId;
+        public DateTimeOffset StartedAt { get; } = startedAt;
+        public bool Practiced { get; set; }
+    }
 
     private readonly object _lock = new();
     private readonly List<Session> _sessions = [];
@@ -66,6 +80,7 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     private StudyResponse StartSession(StudyContent c, string? topicId)
     {
         if (c.Topics.FirstOrDefault(t => t.Id == topicId) is not { } topic) return Error("not_found");
+        PruneSessions();
         var session = new Session(Guid.NewGuid().ToString(), topic.Id, time.GetUtcNow());
         _sessions.Add(session);
         if (_sessions.Count > MaxSessions) _sessions.RemoveAt(0);
@@ -79,7 +94,8 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         if (Questions(c, session.TopicId, test: false).FirstOrDefault(q => q.Id == request.QuestionId) is not { } question) return Error("not_found");
         bool correct = Matches(request.Chosen, question.Answer);
         var now = time.GetUtcNow();
-        cache.Enqueue([AttemptRow(c, question.Id, correct, now)]);
+        session.Practiced = true;
+        Persist(() => cache.Enqueue([AttemptRow(c, question.Id, correct, now)]));
         return new(true, Correct: correct, Explanation: question.Explanation);
     }
 
@@ -89,13 +105,17 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         var test = Questions(c, session.TopicId, test: true).ToList();
         var answers = request.Answers ?? [];
         var now = time.GetUtcNow();
-        var grade = StudyGrading.GradeTopicTest(test.Select(q => q.Answer).ToList(), answers, session.StartedAt, now, c.EarnRate);
+        double rate = double.IsNaN(c.EarnRate) ? 0 : Math.Clamp(c.EarnRate, 0, MaxEarnRate);
+        var grade = StudyGrading.GradeTopicTest(test.Select(q => q.Answer).ToList(), answers, session.StartedAt, now, rate);
         if (grade.Result != TopicTestGrade.Ok) return Error("bad_answers");   // the session stays open for another try
         _sessions.Remove(session);
         int score = grade.Score!.Value;
         bool mastered = grade.Mastered!.Value;
         int active = grade.ActiveMinutes!.Value;
-        int earned = grade.EarnedMinutes!.Value;
+        // STUDY_APP.md 6.1. Credited before anything else is saved, so a later failure cannot lose earned minutes.
+        bool engaged = session.Practiced || now - session.StartedAt >= MinNotesTime;
+        var old = c.Progress.FirstOrDefault(p => p.TopicId == session.TopicId);
+        int earned = engine.CreditTopicTest(session.TopicId, mastered, engaged, old?.MasteredAt is not null, grade.EarnedMinutes!.Value, now);
 
         var rows = test.Select((q, i) => AttemptRow(c, q.Id, Matches(answers[i], q.Answer), now)).ToList();
         string? subjectId = c.Topics.FirstOrDefault(t => t.Id == session.TopicId)?.SubjectId;
@@ -106,17 +126,16 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
             active_minutes = active, quiz_score = score, earned_minutes = earned,
         }, Guid.TryParse(session.Id, out var sid) ? sid : Guid.NewGuid()));
 
-        var old = c.Progress.FirstOrDefault(p => p.TopicId == session.TopicId);
+        // STUDY_APP.md 6.2: the server merges this result; the cache may be hours old, so only this result is sent.
+        rows.Add(Upload(StudyUpload.RecordTopicProgress, new
+        {
+            p_child = c.ChildId, p_enrolment = c.EnrolmentId, p_topic = session.TopicId, p_minutes = active, p_score = score, p_mastered = mastered,
+        }, Guid.NewGuid()));
+        Persist(() => cache.Enqueue(rows));
+        // For display only: the server copy comes back with the next refresh.
         var progress = new CachedProgress(session.TopicId, (old?.Minutes ?? 0) + active, Math.Max(old?.BestScore ?? score, score),
             old?.MasteredAt ?? (mastered ? Commands.FormatUtc(now) : null));
-        rows.Add(Upload("topic_progress", new
-        {
-            child_id = c.ChildId, enrolment_id = c.EnrolmentId, topic_id = progress.TopicId, minutes = progress.Minutes,
-            best_score = progress.BestScore, mastered_at = progress.MasteredAt, updated_at = Commands.FormatUtc(now),
-        }, Guid.NewGuid(), "enrolment_id,topic_id"));
-        cache.SetProgress(progress);
-        cache.Enqueue(rows);
-        if (earned > 0) engine.AddEarned(earned, now);
+        Persist(() => cache.SetProgress(progress));
         return new(true, Score: score, Mastered: mastered, EarnedMinutes: earned);
     }
 
@@ -132,15 +151,36 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         string note = (request.Note ?? "").Trim();
         if (note.Length > MaxNoteLength) note = note[..MaxNoteLength];
         var id = Guid.NewGuid();
-        cache.Enqueue([Upload("request", new
+        Persist(() => cache.Enqueue([Upload("request", new
         {
             id, child_id = c.ChildId, kind = "content_report", status = "pending",
             detail = new { topic_id = topic.Id, question_id = questionId, note },
-        }, id)]);
+        }, id)]));
         return new(true);
     }
 
-    private Session? FindSession(string? id) => _sessions.FirstOrDefault(s => s.Id == id);
+    private Session? FindSession(string? id)
+    {
+        PruneSessions();
+        return _sessions.FirstOrDefault(s => s.Id == id);
+    }
+
+    private void PruneSessions()
+    {
+        var cutoff = time.GetUtcNow() - SessionMaxAge;
+        _sessions.RemoveAll(s => s.StartedAt < cutoff);
+    }
+
+    /// <summary>A local cache file that cannot be written is logged, never thrown out of the service.</summary>
+    private void Persist(Action save)
+    {
+        try { save(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            try { log?.Invoke(ex); }
+            catch (Exception) { }
+        }
+    }
 
     private static IEnumerable<CachedQuestion> Questions(StudyContent c, string topicId, bool test)
         => c.Questions.Where(q => q.TopicId == topicId && q.IsTopicTest == test).OrderBy(q => q.Ord);
@@ -162,8 +202,8 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         }, id);
     }
 
-    private static StudyUpload Upload(string table, object row, Guid id, string? onConflict = null)
-        => new(id, table, JsonSerializer.SerializeToElement(row), onConflict);
+    private static StudyUpload Upload(string table, object row, Guid id)
+        => new(id, table, JsonSerializer.SerializeToElement(row));
 
     private static string? Nullable(string s) => s.Length > 0 ? s : null;
 

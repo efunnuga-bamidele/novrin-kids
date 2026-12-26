@@ -41,6 +41,24 @@ public interface IControlStore
     void SaveControl(ControlState state);
 }
 
+/// <summary>What STUDY_APP.md section 6.1 needs remembered across restarts, saved as study_earn.json.</summary>
+public sealed class StudyEarnState
+{
+    /// <summary>Local day (rules' time zone, yyyy-MM-dd) that <see cref="PassedToday"/> belongs to.</summary>
+    public string Day { get; set; } = "";
+    /// <summary>Topics passed on <see cref="Day"/>: a later pass of one of them that day earns nothing.</summary>
+    public List<string> PassedToday { get; set; } = [];
+    /// <summary>Topics whose "topic mastered" bonus was paid; it is never paid twice.</summary>
+    public List<string> MasteryPaid { get; set; } = [];
+}
+
+/// <summary>Optional part of a store that keeps <see cref="StudyEarnState"/> across restarts (JsonAgentStore does).</summary>
+public interface IStudyEarnStore
+{
+    StudyEarnState LoadStudyEarn();
+    void SaveStudyEarn(StudyEarnState state);
+}
+
 public sealed record AgentEvent(DateTimeOffset At, string Kind, string Detail);
 
 /// <summary>
@@ -81,6 +99,8 @@ public sealed class AgentEngine
     private readonly HashSet<string> _reportedStoreErrors = [];
     private readonly ControlState _control;
     private bool _controlDirty;
+    private readonly StudyEarnState _studyEarn;
+    private bool _studyEarnDirty;
 
     public FunLedger Ledger { get; }
 
@@ -96,6 +116,7 @@ public sealed class AgentEngine
         _guard = new UnlockGuard(store as IUnlockStore);
         _exeInfo = new CachingExeInfo(exeInfo ?? FileVersionExeInfo.Instance);
         _control = (store as IControlStore)?.LoadControl() ?? new ControlState();
+        _studyEarn = (store as IStudyEarnStore)?.LoadStudyEarn() ?? new StudyEarnState();
     }
 
     /// <summary>
@@ -207,6 +228,45 @@ public sealed class AgentEngine
             Ledger.Entries.Add(new(now, "earn", minutes, "topic_test"));
             _ledgerDirty = true;
             Flush();
+        }
+    }
+
+    /// <summary>The "topic mastered" bonus (SHARED_RULES.md section 2), paid once per topic.</summary>
+    public const int MasteryBonus = 10;
+
+    /// <summary>
+    /// STUDY_APP.md section 6.1, for one graded topic test: <paramref name="gradeEarned"/> counts only for the first
+    /// pass of the topic on the local day (rules' time zone), only from an <paramref name="engaged"/> session; the
+    /// <see cref="MasteryBonus"/> is added the first time ever the topic is mastered (not when
+    /// <paramref name="masteredBefore"/>, and never twice). The minutes are credited before the remembered passes and
+    /// bonuses are saved, so a save failure can never lose them.
+    /// </summary>
+    /// <returns>Minutes credited.</returns>
+    public int CreditTopicTest(string topicId, bool passed, bool engaged, bool masteredBefore, int gradeEarned, DateTimeOffset now)
+    {
+        lock (_lock)
+        {
+            RollDayCore(now);
+            string today = Local(now).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            if (_studyEarn.Day != today)
+            {
+                _studyEarn.Day = today;
+                _studyEarn.PassedToday.Clear();
+                _studyEarnDirty = true;
+            }
+            bool firstPassToday = passed && !_studyEarn.PassedToday.Contains(topicId);
+            bool bonus = passed && engaged && !masteredBefore && !_studyEarn.MasteryPaid.Contains(topicId);
+            int earned = (firstPassToday && engaged ? Math.Max(gradeEarned, 0) : 0) + (bonus ? MasteryBonus : 0);
+            if (earned > 0)
+            {
+                Ledger.Balance += earned;
+                Ledger.Entries.Add(new(now, "earn", earned, "topic_test"));
+                _ledgerDirty = true;
+            }
+            if (firstPassToday) { _studyEarn.PassedToday.Add(topicId); _studyEarnDirty = true; }
+            if (bonus) { _studyEarn.MasteryPaid.Add(topicId); _studyEarnDirty = true; }
+            Flush();
+            return earned;
         }
     }
 
@@ -331,6 +391,11 @@ public sealed class AgentEngine
         try
         {
             if (_controlDirty) { (_store as IControlStore)?.SaveControl(_control); _controlDirty = false; }
+        }
+        catch (Exception ex) { failed = true; ReportStoreError(ex); }
+        try
+        {
+            if (_studyEarnDirty) { (_store as IStudyEarnStore)?.SaveStudyEarn(_studyEarn); _studyEarnDirty = false; }
         }
         catch (Exception ex) { failed = true; ReportStoreError(ex); }
         try

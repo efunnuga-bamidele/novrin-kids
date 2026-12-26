@@ -14,6 +14,15 @@ internal sealed class MemoryStudyStore : IStudyStore
     public void SaveOutbox(IReadOnlyList<StudyUpload> outbox) => Outbox = outbox.ToList();
 }
 
+/// <summary>A study store whose files cannot be written, like a file another process holds open.</summary>
+internal sealed class BrokenStudyStore(StudyContent content) : IStudyStore
+{
+    public StudyContent? LoadContent() => content;
+    public void SaveContent(StudyContent saved) => throw new IOException("in use");
+    public List<StudyUpload> LoadOutbox() => [];
+    public void SaveOutbox(IReadOnlyList<StudyUpload> outbox) => throw new IOException("in use");
+}
+
 public class StudyServiceTests
 {
     private const string ChildId = "22222222-2222-4222-8222-222222222222";
@@ -88,10 +97,10 @@ public class StudyServiceTests
         Assert.True(r.Ok);
         Assert.Equal(100, r.Score);
         Assert.True(r.Mastered);
-        Assert.Equal(10, r.EarnedMinutes);
-        Assert.Equal(40, _engine.Ledger.Balance);
+        Assert.Equal(10 + AgentEngine.MasteryBonus, r.EarnedMinutes);   // first mastery: +10 once
+        Assert.Equal(50, _engine.Ledger.Balance);
         var earn = _engine.PendingUploads().Ledger.Single();
-        Assert.Equal(("earn", 10), (earn.Kind, earn.Minutes));
+        Assert.Equal(("earn", 20), (earn.Kind, earn.Minutes));
 
         var rows = _cache.Pending();
         Assert.Equal(10, rows.Count(u => u.Table == "attempt"));
@@ -100,13 +109,14 @@ public class StudyServiceTests
         Assert.Equal("s1", s.GetProperty("subject_id").GetString());
         Assert.Equal(20, s.GetProperty("active_minutes").GetInt32());
         Assert.Equal(100, s.GetProperty("quiz_score").GetInt32());
-        Assert.Equal(10, s.GetProperty("earned_minutes").GetInt32());
+        Assert.Equal(20, s.GetProperty("earned_minutes").GetInt32());
         Assert.Equal("2027-03-10T10:00:00Z", s.GetProperty("started_at").GetString());
-        var p = rows.Single(u => u.Table == "topic_progress");
-        Assert.Equal("enrolment_id,topic_id", p.OnConflict);
-        Assert.Equal(20, p.Row.GetProperty("minutes").GetInt32());
-        Assert.Equal(100, p.Row.GetProperty("best_score").GetInt32());
-        Assert.Equal("2027-03-10T10:20:00Z", p.Row.GetProperty("mastered_at").GetString());
+        Assert.DoesNotContain(rows, u => u.Table == "topic_progress");
+        var p = rows.Single(u => u.Table == "rpc/record_topic_progress").Row;
+        Assert.Equal(new[] { "p_child", "p_enrolment", "p_topic", "p_minutes", "p_score", "p_mastered" }, p.EnumerateObject().Select(x => x.Name));
+        Assert.Equal((ChildId, EnrolmentId, "t1"), (p.GetProperty("p_child").GetString(), p.GetProperty("p_enrolment").GetString(), p.GetProperty("p_topic").GetString()));
+        Assert.Equal((20, 100, true), (p.GetProperty("p_minutes").GetInt32(), p.GetProperty("p_score").GetInt32(), p.GetProperty("p_mastered").GetBoolean()));
+        Assert.Equal(new CachedProgress("t1", 20, 100, "2027-03-10T10:20:00Z"), _cache.Content!.Progress.Single());
         Assert.True(_service.Handle(new("topics", SubjectCode: "MTH")).Topics!.Single().Mastered);
 
         Assert.Equal("no_session", _service.Handle(new("submit_test", SessionId: session, Answers: answers)).Error);
@@ -122,10 +132,78 @@ public class StudyServiceTests
         _time.Now = T0.AddMinutes(45);
         var r = _service.Handle(new("submit_test", SessionId: session, Answers: Enumerable.Repeat<string?>("B", 10).ToList()));
         Assert.Equal((0, false, 0), (r.Score!.Value, r.Mastered!.Value, r.EarnedMinutes!.Value));
-        var p = _cache.Pending().Single(u => u.Table == "topic_progress").Row;
-        Assert.Equal(15, p.GetProperty("minutes").GetInt32());
-        Assert.Equal(100, p.GetProperty("best_score").GetInt32());
-        Assert.Equal("2027-03-10T10:00:00Z", p.GetProperty("mastered_at").GetString());
+        // Each call carries only its own result; the server adds minutes, keeps the best score and the first mastery.
+        var calls = _cache.Pending().Where(u => u.Table == "rpc/record_topic_progress").Select(u => u.Row).ToList();
+        Assert.Equal(new[] { (0, 100, true), (15, 0, false) }, calls.Select(p => (p.GetProperty("p_minutes").GetInt32(), p.GetProperty("p_score").GetInt32(), p.GetProperty("p_mastered").GetBoolean())));
+        Assert.Equal(new CachedProgress("t1", 15, 100, "2027-03-10T10:00:00Z"), _cache.Content!.Progress.Single());
+    }
+
+    private int Pass(DateTimeOffset start, TimeSpan length, bool practice = false)
+    {
+        _time.Now = start;
+        string session = Start();
+        if (practice) _service.Handle(new("record_attempt", SessionId: session, QuestionId: "p1", Chosen: "B"));
+        _time.Now = start + length;
+        var r = _service.Handle(new("submit_test", SessionId: session, Answers: Enumerable.Repeat<string?>("A", 10).ToList()));
+        Assert.True(r.Mastered);
+        return r.EarnedMinutes!.Value;
+    }
+
+    [Fact]
+    public void Only_the_first_pass_of_a_topic_in_a_Lagos_day_earns_and_the_mastery_bonus_is_paid_once()
+    {
+        Assert.Equal(10 + AgentEngine.MasteryBonus, Pass(T0, TimeSpan.FromMinutes(20)));
+        Assert.Equal(0, Pass(T0.AddHours(1), TimeSpan.FromMinutes(20)));
+        // 22:30 UTC is 23:30 in Lagos: still the same day.
+        Assert.Equal(0, Pass(new(2027, 3, 10, 22, 30, 0, TimeSpan.Zero), TimeSpan.FromMinutes(20)));
+        // 23:30 UTC is 00:30 the next day in Lagos: earns again, without the bonus.
+        Assert.Equal(10, Pass(new(2027, 3, 10, 23, 10, 0, TimeSpan.Zero), TimeSpan.FromMinutes(20)));
+        Assert.Equal(30 + 20 + 10, _engine.Ledger.Balance);
+    }
+
+    [Fact]
+    public void Mastery_bonus_is_not_paid_when_the_topic_was_already_mastered()
+    {
+        _studyStore.Content!.Progress = [new("t1", 30, 80, "2027-03-01T10:00:00Z")];
+        Assert.Equal(10, Pass(T0, TimeSpan.FromMinutes(20)));
+    }
+
+    [Fact]
+    public void A_short_session_with_no_practice_earns_nothing_but_practice_makes_it_count()
+    {
+        Assert.Equal(0, Pass(T0, TimeSpan.FromSeconds(90)));
+        Assert.Equal(30, _engine.Ledger.Balance);
+        Assert.Empty(_engine.PendingUploads().Ledger);
+        Assert.Equal(AgentEngine.MasteryBonus, Pass(T0.AddDays(1), TimeSpan.FromSeconds(90), practice: true));
+    }
+
+    [Fact]
+    public void Earn_rate_is_clamped_to_two()
+    {
+        _studyStore.Content!.EarnRate = 50;
+        Assert.Equal(40 + AgentEngine.MasteryBonus, Pass(T0, TimeSpan.FromMinutes(20)));
+    }
+
+    [Fact]
+    public void Sessions_older_than_two_hours_are_dropped()
+    {
+        string session = Start();
+        _time.Now = T0.AddHours(2).AddMinutes(1);
+        Assert.Equal("no_session", _service.Handle(new("submit_test", SessionId: session, Answers: Enumerable.Repeat<string?>("A", 10).ToList())).Error);
+    }
+
+    [Fact]
+    public void A_cache_that_cannot_be_written_still_credits_and_returns_the_result()
+    {
+        var logged = new List<Exception>();
+        var cache = new StudyCache(new BrokenStudyStore(NewContent()));
+        var service = new StudyService(cache, _engine, _time, logged.Add);
+        string session = service.Handle(new("start_session", TopicId: "t1")).SessionId!;
+        _time.Now = T0.AddMinutes(20);
+        var r = service.Handle(new("submit_test", SessionId: session, Answers: Enumerable.Repeat<string?>("A", 10).ToList()));
+        Assert.True(r.Ok);
+        Assert.Equal(20, r.EarnedMinutes);
+        Assert.Equal(50, _engine.Ledger.Balance);
     }
 
     [Fact]
@@ -220,7 +298,7 @@ public class StudySyncTests
     }
 
     [Fact]
-    public async Task Queued_study_rows_upload_and_topic_progress_is_an_upsert()
+    public async Task Queued_study_rows_upload_and_topic_progress_is_a_server_merge_call()
     {
         var studyStore = new MemoryStudyStore { Content = StudyServiceTests.NewContent() };
         var cache = new StudyCache(studyStore);
@@ -232,9 +310,12 @@ public class StudySyncTests
 
         Assert.Equal(SyncOutcome.Done, await sync.RunCycleAsync());
         Assert.Empty(_server.To("/rest/v1/child"));
-        var progress = _server.To("/rest/v1/topic_progress").Single(c => c.Method == "POST");
-        Assert.Contains("on_conflict=enrolment_id,topic_id", progress.Path);
-        Assert.Equal("resolution=merge-duplicates", progress.Prefer);
+        Assert.DoesNotContain(_server.Calls, c => c.Method == "POST" && c.Path.StartsWith("/rest/v1/topic_progress"));
+        Assert.DoesNotContain(_server.Calls, c => c.Prefer == "resolution=merge-duplicates");
+        var progress = _server.To("/rest/v1/rpc/record_topic_progress").Single();
+        Assert.Equal("/rest/v1/rpc/record_topic_progress", progress.Path);
+        Assert.Null(progress.Prefer);
+        Assert.Equal($"{{\"p_child\":\"{ChildId}\",\"p_enrolment\":\"33333333-3333-4333-8333-333333333333\",\"p_topic\":\"t1\",\"p_minutes\":0,\"p_score\":100,\"p_mastered\":true}}", progress.Body);
         Assert.Equal("resolution=ignore-duplicates", _server.To("/rest/v1/attempt").Single().Prefer);
         Assert.Single(_server.To("/rest/v1/study_session"));
         Assert.Empty(cache.Pending());

@@ -30,10 +30,16 @@ public sealed class StudyContent
 }
 
 /// <summary>
-/// A row queued for upload. <paramref name="OnConflict"/> set: an upsert (merge-duplicates on those columns), otherwise
-/// an insert that ignores duplicates of <paramref name="Id"/>.
+/// A row queued for upload: an insert into <paramref name="Table"/> that ignores duplicates of <paramref name="Id"/>, or,
+/// when <paramref name="Table"/> starts with <see cref="RpcPrefix"/>, a call of that database function with
+/// <paramref name="Row"/> as its arguments, sent unchanged (<paramref name="Id"/> is local only).
 /// </summary>
-public sealed record StudyUpload(Guid Id, string Table, JsonElement Row, string? OnConflict = null);
+public sealed record StudyUpload(Guid Id, string Table, JsonElement Row)
+{
+    public const string RpcPrefix = "rpc/";
+    /// <summary>STUDY_APP.md 6.2: the server merges a topic-test result into topic_progress; devices never write it directly.</summary>
+    public const string RecordTopicProgress = RpcPrefix + "record_topic_progress";
+}
 
 public interface IStudyStore
 {
@@ -156,12 +162,13 @@ public sealed class StudyCache
 
         lock (_lock)
         {
-            // Progress this device recorded but has not uploaded yet stays ahead of the server's copy.
+            // Progress this device recorded but has not uploaded yet is merged into the server's copy (display only).
             foreach (var mine in _content?.Progress ?? new List<CachedProgress>())
             {
-                if (!_outbox.Any(u => u.Table == "topic_progress" && u.Row.TryGetProperty("topic_id", out var id) && id.GetString() == mine.TopicId)) continue;
+                if (!_outbox.Any(u => u.Table == StudyUpload.RecordTopicProgress && u.Row.TryGetProperty("p_topic", out var id) && id.GetString() == mine.TopicId)) continue;
+                var server = content.Progress.FirstOrDefault(p => p.TopicId == mine.TopicId);
                 content.Progress.RemoveAll(p => p.TopicId == mine.TopicId);
-                content.Progress.Add(mine);
+                content.Progress.Add(server is null ? mine : Merge(server, mine));
             }
             _content = content;
             Save(() => _store.SaveContent(content));
@@ -181,17 +188,24 @@ public sealed class StudyCache
         }
     }
 
-    /// <summary>Queues rows; a topic_progress upsert replaces an earlier queued one for the same topic (it carries the totals).</summary>
+    /// <summary>
+    /// Two copies of a topic's progress as one: the larger minutes and best score, and the earlier mastery date
+    /// (the same keep-the-best merge the server does, STUDY_APP.md 6.2).
+    /// </summary>
+    public static CachedProgress Merge(CachedProgress a, CachedProgress b)
+    {
+        int? best = a.BestScore is null ? b.BestScore : b.BestScore is null ? a.BestScore : Math.Max(a.BestScore.Value, b.BestScore.Value);
+        string? mastered = a.MasteredAt is null ? b.MasteredAt : b.MasteredAt is null ? a.MasteredAt
+            : string.CompareOrdinal(a.MasteredAt, b.MasteredAt) <= 0 ? a.MasteredAt : b.MasteredAt;
+        return new(a.TopicId, Math.Max(a.Minutes, b.Minutes), best, mastered);
+    }
+
+    /// <summary>Queues rows in order; each record_topic_progress call carries only its own result, so none replaces another.</summary>
     public void Enqueue(IEnumerable<StudyUpload> rows)
     {
         lock (_lock)
         {
-            foreach (var row in rows)
-            {
-                if (row.OnConflict is not null && row.Row.TryGetProperty("topic_id", out var topic))
-                    _outbox.RemoveAll(u => u.Table == row.Table && u.OnConflict is not null && u.Row.TryGetProperty("topic_id", out var t) && t.GetString() == topic.GetString());
-                _outbox.Add(row);
-            }
+            _outbox.AddRange(rows);
             var copy = _outbox.ToList();
             Save(() => _store.SaveOutbox(copy));
         }
