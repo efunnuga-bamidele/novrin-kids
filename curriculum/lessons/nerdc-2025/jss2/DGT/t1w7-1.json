@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 7,
+  "ord": 1,
+  "topic_title": "Cloud computing",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Meaning of the cloud",
+      "body": "# Meaning of the cloud\n\n## Before you start\n\n1. What is web hosting?\n2. On a network, what is the job of a server?\n\n## What is cloud computing?\n\n**Cloud computing** means using computing services, such as storing files, running apps and processing data, **over the internet** instead of only on your own device.\n\nThe services run on powerful servers owned by a company called a **cloud service provider**. You reach them through the internet, using a web browser or an app.\n\nWhen you save a photo to Google Drive or read your mail in Gmail, the photo or message is kept on the provider's servers. That is why you can still see it when you sign in on another phone.\n\n## Why is it called 'the cloud'?\n\nFor many years, people drew the internet as a **cloud shape** in network diagrams. The cloud meant 'a big network out there that we do not need to draw in detail'. The name stuck.\n\n**The cloud is not in the sky.** It is made of real computers (servers) kept in large buildings called **data centres**.\n\n## Data centres\n\nA **data centre** is a large building full of servers, storage devices and network equipment. A data centre has:\n\n- steady electricity, with **backup generators** in case of power failure\n- **cooling** (large air conditioners), because servers get very hot\n- **security** guards, cameras and locked doors\n- very fast internet links\n\nBig providers keep **copies of your data in more than one place**, so it is not lost if one machine breaks down.\n\n## Local or cloud?\n\n| | On your device (local) | In the cloud |\n|---|---|---|\n| Where it is kept | Phone or computer storage | Provider's servers |\n| Internet needed? | No | Yes |\n| Open on another device? | Only if you copy it | Yes, just sign in |\n| Device lost or broken | File may be lost | File is still online |\n\n## Examples of cloud services\n\n- **Storage:** Google Drive, Microsoft OneDrive, Apple iCloud, Dropbox\n- **Email:** Gmail, Outlook.com, Yahoo Mail\n- **Online apps:** Google Docs, Microsoft 365 on the web, Canva\n- **Streaming:** YouTube, Boomplay, Spotify\n\nBig providers that rent out computing power to businesses include **Amazon Web Services (AWS)**, **Microsoft Azure** and **Google Cloud**.\n\n## Three types of cloud service\n\n| Type | What you get | Example |\n|---|---|---|\n| **SaaS** (Software as a Service) | Ready-to-use apps | Gmail, Google Docs |\n| **PaaS** (Platform as a Service) | Tools to build and run your own apps | Google App Engine |\n| **IaaS** (Infrastructure as a Service) | Rented servers, storage and networks | Amazon EC2 |\n\nAs a pupil, you mostly use **SaaS**. PaaS is used by programmers (people who write instructions for computers). IaaS is used by companies that want to rent servers instead of buying them.\n\n## Public, private and hybrid cloud\n\n- **Public cloud:** the provider's servers are shared by many customers over the internet. Example: millions of people use Google Drive.\n- **Private cloud:** cloud services run on servers used by **one organisation only**, for example a bank's own cloud that serves only its staff and systems.\n- **Hybrid cloud:** an organisation uses **both** a private cloud and a public cloud.\n\n## Answers to Before you start\n\n1. Web hosting is the service of storing a website's files on a web server and making the website available on the internet. 2. A server provides services or data to other computers (clients)."
+    },
+    {
+      "ord": 2,
+      "title": "Cloud storage and online apps",
+      "body": "# Cloud storage and online apps\n\n## Before you start\n\n1. How many megabytes (MB) make 1 gigabyte (GB)?\n2. Name one email service.\n\n## Cloud storage\n\n**Cloud storage** means saving your files on a provider's servers over the internet. You open it with an **account**: an email address or username and a password.\n\nPopular cloud storage services are **Google Drive**, **OneDrive**, **iCloud** and **Dropbox**.\n\nMost services give a small amount of space **free** and charge a monthly fee for more. For example, a free Google account gets **15 GB**, shared between Gmail, Google Drive and Google Photos.\n\n## What you can do with cloud storage\n\n- **Upload:** copy a file **from your device to the cloud**.\n- **Download:** copy a file **from the cloud to your device**.\n- **Sync** (synchronise): keep the same files up to date on all your devices **automatically**. If you change a file on your laptop, the copy on your phone changes too.\n- **Share:** send a link so other people can open a file or folder. You choose what they can do, for example **view only** (read it) or **can edit** (change it).\n- **Back up:** keep a copy of your photos, contacts and files, so you can get them back if your phone is lost or damaged.\n\n## Working out free space\n\nRemember: **1 GB = 1,024 MB**.\n\n**Example:** Chidi's cloud account has 15 GB. He has used 11.5 GB. Can he upload a 500 MB video?\n\n```\nFree space = 15 − 11.5   = 3.5 GB\nIn MB      = 3.5 × 1,024 = 3,584 MB\n```\n\n3,584 MB is more than 500 MB, so **yes, the video fits**.\n\n## Online apps\n\nAn **online app** (also called a **web app**) runs on the provider's servers. You use it through a web browser or a small app, and your work is saved in the cloud. You do not need to install the full program. Online apps are **SaaS**.\n\n| Online app | Used for |\n|---|---|\n| Google Docs, Word for the web | Typing documents |\n| Google Slides, PowerPoint for the web | Making presentations |\n| Google Sheets, Excel for the web | Spreadsheets (tables of numbers; you will learn these in week 10) |\n| Canva | Designing posters and graphics |\n\n## Useful features of online apps\n\n- **Autosave:** your work is saved as you type.\n- **Real-time collaboration:** several people can edit the **same document at the same time** from different places. For example, Aisha in Kano and Emeka in Enugu can work on the same project slides together.\n- **Comments:** team members can leave notes on the work without changing it.\n- **Version history:** you can see earlier versions of a document and **restore** one if a mistake is made.\n- **Any device:** start typing on a school computer and continue on a phone at home.\n\n## Answers to Before you start\n\n1. 1,024 MB. 2. Any one of Gmail, Yahoo Mail or Outlook."
+    },
+    {
+      "ord": 3,
+      "title": "Benefits and risks of cloud computing",
+      "body": "# Benefits and risks of cloud computing\n\n## Before you start\n\n1. What is streaming?\n2. What does it mean to **sync** files?\n\n## Benefits\n\n1. **Access from anywhere:** you can open your files on any device with internet, just by signing in.\n2. **Backup:** if your phone is stolen, lost or falls into water, your files are still safe online.\n3. **Saves space on your device:** photos and videos kept in the cloud do not fill up your phone.\n4. **Teamwork:** many people can work on the same document at the same time.\n5. **Lower cost for organisations:** a school or business can rent storage and servers instead of buying and repairing expensive machines.\n6. **Easy to grow:** you can buy more space when you need it, without buying new hardware.\n7. **Automatic updates:** online apps are updated by the provider, so you always have the newest version.\n\n## Risks\n\n1. **Needs internet:** with no network or poor network, you may not be able to open your files.\n2. **Data cost:** uploading and downloading use mobile data, which costs money.\n3. **Security:** if someone gets your password, they can see all your files. A **hacker** (a person who breaks into computers or accounts without permission) may try to steal data.\n4. **Privacy:** your files are on another company's computers. A link shared as 'anyone with the link' can be opened by strangers who get it.\n5. **Service outage:** the provider's service can stop working for some hours.\n6. **Losing access:** you may forget your password, your account may be blocked, or the provider may close the service or change its prices.\n7. **Monthly fees:** you must keep paying if you need more than the free space.\n\n## Using the cloud safely\n\n- Use a **strong password**: long, mixing capital letters, small letters, numbers and symbols. Do not use the same password everywhere.\n- Turn on **two-step verification**: after your password, you also enter a code sent to your phone, so a stolen password alone is not enough.\n- **Never share** your password, even with friends.\n- **Sign out** after using a shared computer, for example in a business centre or cybercafé.\n- Check your **sharing settings**; give 'can edit' only to people who need it.\n- Keep a **second copy** of very important files, for example on a flash drive or external hard disk.\n- Use **well-known, trusted** providers, and never type your password into a page you reached from a strange link.\n\nYou will learn much more about staying safe online in **cybersecurity awareness** (week 8) and **data protection** (week 9).\n\n## Summary\n\n| Benefits | Risks |\n|---|---|\n| Open files anywhere | Needs internet |\n| Safe backup | Data cost |\n| Saves device space | Password theft, hackers |\n| Teamwork | Outages, losing access |\n\n## Answers to Before you start\n\n1. Streaming means playing audio or video over the internet while it is still arriving, without waiting for the whole file to download first. 2. To sync files means to keep the same files up to date on all your devices automatically."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a data centre?\n2. Give one risk of cloud computing.\n\nThese model answers show you how to answer typical exam questions on cloud computing.\n\n## Example 1: meaning of cloud computing\n\n**Question:** (a) What is cloud computing? (b) Why is it called 'the cloud'? (c) Give two examples of cloud services.\n\n**Model answer:**\n\n(a) Cloud computing is the use of computing services, such as storage and apps, **over the internet**, from servers owned by a cloud service provider, instead of only on your own device.\n\n(b) In network diagrams, the internet used to be drawn as a **cloud shape**. The data is really kept on servers in data centres, not in the sky.\n\n(c) **Google Drive** (cloud storage) and **Gmail** (email). Other correct examples: OneDrive, iCloud, Dropbox, Google Docs.\n\n## Example 2: will the videos fit?\n\n**Question:** Ifeoma's free cloud plan has 5 GB. She has used 3.25 GB. She wants to upload 6 videos of 300 MB each. Will they all fit? Show your working. (1 GB = 1,024 MB)\n\n**Model answer:**\n\n**Step 1:** Free space in GB: 5 − 3.25 = 1.75 GB.\n**Step 2:** Change to MB: 1.75 × 1,024 = 1,792 MB.\n**Step 3:** Space needed: 6 × 300 = 1,800 MB.\n**Step 4:** Compare: 1,800 MB is more than 1,792 MB.\n\n**No, they will not all fit.** She is short by 1,800 − 1,792 = **8 MB**. She can upload 5 videos (1,500 MB), or delete some old files first.\n\nNote: if you used 1,000 instead of 1,024, you would get 1,750 MB, which is a different number. Always use 1,024 unless the question says otherwise.\n\n## Example 3: a lost phone\n\n**Question:** Musa's phone was stolen at a bus park. His photos and contacts were backed up to his cloud account. (a) Explain how the cloud helps him. (b) State two things he should do quickly.\n\n**Model answer:**\n\n(a) His photos and contacts were stored on the provider's servers, **not only on the phone**. When he signs in to the same account on a new phone, he can get them back.\n\n(b) He should **change his cloud account password** at once, so the thief cannot open his files, and use the account settings to **sign out of the stolen phone**. He could also turn on two-step verification if it was off.\n\n## Example 4: advising a school\n\n**Question:** The principal of a school in Abeokuta wants to keep pupils' records in the cloud instead of only on the office computer. Give two benefits, two risks and your advice.\n\n**Model answer:**\n\n**Benefits:**\n1. The records are **backed up**: if the office computer is damaged or stolen, they are still safe online.\n2. Authorised teachers can open the records **from any device**, even when they are not in the office.\n\n**Risks:**\n1. Without **internet**, the staff may not be able to open the records.\n2. If a **password is stolen**, private information about pupils could be seen by the wrong people.\n\n**Advice:** Use a trusted provider, give each staff member their own account with a **strong password and two-step verification**, share records only with the staff who need them, and keep a **second copy** offline.\n\n## Answers to Before you start\n\n1. A data centre is a large building full of servers, storage devices and network equipment. 2. Any one of: it needs internet; it uses data; a stolen password exposes your files; the service can have an outage; you can lose access to your account."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "What is cloud computing?",
+      "options": [
+        "A Using only programs installed on your own computer",
+        "B Using computing services such as storage and apps over the internet",
+        "C Drawing pictures of clouds on a computer",
+        "D Using weather satellites to forecast rain"
+      ],
+      "answer": "B",
+      "explanation": "Cloud computing means using services like storage, apps and processing over the internet from a provider's servers. Programs installed only on your own computer are local, not cloud. The word 'cloud' has nothing to do with weather.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Where is data stored 'in the cloud' actually kept?",
+      "options": [
+        "A In the sky above the city",
+        "B Inside satellites in space",
+        "C Only on the user's memory card",
+        "D On servers in data centres"
+      ],
+      "answer": "D",
+      "explanation": "The cloud is made of real computers (servers) kept in large buildings called data centres. The name comes from the cloud shape used to draw the internet, not from the sky.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a cloud storage service?",
+      "options": [
+        "A Google Drive",
+        "B Microsoft Paint",
+        "C Calculator",
+        "D Notepad"
+      ],
+      "answer": "A",
+      "explanation": "Google Drive saves your files on Google's servers over the internet, so it is cloud storage. Paint, Calculator and Notepad are programs that run on your own computer.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Copying a file from your phone to your cloud storage account is called",
+      "options": [
+        "A downloading",
+        "B streaming",
+        "C uploading",
+        "D printing"
+      ],
+      "answer": "C",
+      "explanation": "Uploading is copying from your device TO the cloud. Downloading is the opposite direction: from the cloud to your device.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which feature keeps the same files up to date on your phone and laptop automatically?",
+      "options": [
+        "A Sync",
+        "B Delete",
+        "C Download",
+        "D Shut down"
+      ],
+      "answer": "A",
+      "explanation": "Sync (synchronise) means that a change made on one device is copied to all your other devices automatically. Download only copies a file once, when you ask.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde shares a document link. He wants his classmates to read it but not change it. Which sharing setting should he choose?",
+      "options": [
+        "A Can edit",
+        "B Anyone can delete",
+        "C View only",
+        "D Sync"
+      ],
+      "answer": "C",
+      "explanation": "'View only' lets people read the file but not change it. 'Can edit' would allow them to change it. Sync is not a sharing setting.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Gmail and Google Docs, used through a web browser, are examples of which type of cloud service?",
+      "options": [
+        "A IaaS",
+        "B SaaS",
+        "C PaaS",
+        "D LAN"
+      ],
+      "answer": "B",
+      "explanation": "SaaS (Software as a Service) gives you ready-to-use apps over the internet. IaaS rents out servers and storage, and PaaS gives tools to build apps. A LAN is a type of network, not a cloud service.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a RISK of cloud storage?",
+      "options": [
+        "A Files can be opened from any device",
+        "B Files are safe if your phone is lost",
+        "C Many people can work on one document",
+        "D You may not reach your files when there is no internet"
+      ],
+      "answer": "D",
+      "explanation": "Cloud files are reached through the internet, so with no network you may not be able to open them. Options A, B and C are benefits, not risks.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Why do data centres have large air conditioners and backup generators?",
+      "options": [
+        "A To make the building look modern",
+        "B To charge customers' phones",
+        "C To show weather reports",
+        "D To keep the servers cool and running all the time"
+      ],
+      "answer": "D",
+      "explanation": "Servers get very hot, so cooling stops them from overheating. Backup generators keep them running if the power fails, so people can reach their data at any time.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf has a 5 GB cloud account and has used 3.5 GB. How much free space does he have in MB? (1 GB = 1,024 MB)",
+      "options": [
+        "A 1,536 MB",
+        "B 1,500 MB",
+        "C 1.5 MB",
+        "D 3,584 MB"
+      ],
+      "answer": "A",
+      "explanation": "Free space = 5 − 3.5 = 1.5 GB. In MB: 1.5 × 1,024 = 1,536 MB. (1,500 MB comes from using 1,000 instead of 1,024; 3,584 MB is the space he has USED, 3.5 × 1,024.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A bank runs its own private cloud that only its staff use. It also uses Google Drive to share notices with customers. Which type of cloud is the bank using?",
+      "options": [
+        "A Public cloud only",
+        "B Private cloud only",
+        "C Hybrid cloud",
+        "D Local area network"
+      ],
+      "answer": "C",
+      "explanation": "Its own cloud, used by one organisation only, is a private cloud. Google Drive, shared by many customers, is a public cloud. Using both together is a hybrid cloud.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi opens her cloud storage on a computer in a business centre. What is the MOST important thing she should do before she leaves?",
+      "options": [
+        "A Turn up the screen brightness",
+        "B Sign out of her account",
+        "C Download all her files onto that computer",
+        "D Tell the attendant her password"
+      ],
+      "answer": "B",
+      "explanation": "If she stays signed in, the next person to use that computer can open all her files. Downloading files onto a shared computer or telling anyone her password would make her files less safe, not more.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Give three benefits of cloud computing for a student.",
+      "answer": "Any three of:\n1. The student can open files from any device with internet, at school or at home.\n2. Files are backed up, so they are safe if the phone is lost or damaged.\n3. Photos and videos in the cloud save space on the phone.\n4. The student can work on the same document with classmates at the same time.\n5. Online apps are updated automatically.",
+      "explanation": "Think about what changes when files are kept on the provider's servers instead of only on the phone: they can be reached anywhere, they survive if the phone is lost, they take no phone space, and they can be shared for teamwork.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "Ngozi, Musa and Kemi are making a group project with an online app. Explain three features of online apps that help them work together.",
+      "answer": "Any three of:\n1. Real-time collaboration: all three can edit the same document at the same time, even from different homes.\n2. Comments: they can leave notes and suggestions for each other without changing the work.\n3. Version history: if someone deletes a part by mistake, they can restore an earlier version.\n4. Autosave: work is saved as they type, so nothing is lost if a phone switches off.\n5. Any device: each person can use a phone or a computer, whichever they have.",
+      "explanation": "Each point names a feature and then says how it helps a group. For example, version history matters to a group because one person's mistake can be undone for everyone.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Emeka's cloud plan has 15 GB. He has used 13.75 GB. He wants to back up 3 videos of 450 MB each. (1 GB = 1,024 MB)\n\n(a) How much free space does he have in MB?\n(b) Will all three videos fit? Show your working.",
+      "answer": "(a) 1,280 MB\n(b) No. The videos need 1,350 MB, which is 70 MB more than the free space.",
+      "explanation": "(a) Free space = 15 − 13.75 = 1.25 GB. In MB: 1.25 × 1,024 = 1,280 MB.\n\n(b) Space needed = 3 × 450 = 1,350 MB. 1,350 is more than 1,280, so they do not all fit. Shortage = 1,350 − 1,280 = 70 MB. He could upload 2 videos (900 MB) or delete old files first.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which of these is a cloud service provider that rents computing power to businesses?",
+      "options": [
+        "A Microsoft Paint",
+        "B Notepad",
+        "C Microsoft Azure",
+        "D A flash drive"
+      ],
+      "answer": "C",
+      "explanation": "Microsoft Azure, like Amazon Web Services and Google Cloud, rents out servers and storage over the internet. Paint and Notepad are programs on your own computer, and a flash drive is a storage device you hold in your hand.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is an online app for designing posters in a web browser?",
+      "options": [
+        "A Canva",
+        "B Calculator",
+        "C Flash drive",
+        "D Keyboard"
+      ],
+      "answer": "A",
+      "explanation": "Canva runs on the provider's servers and is used through a browser or app to design graphics. A calculator app is not for design, and a flash drive and a keyboard are hardware, not apps.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Kemi saved her assignment in OneDrive at school. At home, she copies it from OneDrive onto her laptop so she can work without internet. What did she do?",
+      "options": [
+        "A She uploaded it",
+        "B She shared it",
+        "C She deleted it",
+        "D She downloaded it"
+      ],
+      "answer": "D",
+      "explanation": "Copying a file from the cloud to your device is downloading. Uploading goes the other way, from the device to the cloud.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Someone in Chidi's group deleted a whole page of their online document. Which feature can bring back the earlier copy?",
+      "options": [
+        "A View only",
+        "B Version history",
+        "C Upload",
+        "D Sync"
+      ],
+      "answer": "B",
+      "explanation": "Version history keeps earlier versions of a document so you can restore one. Sync would simply copy the deletion to every device, and view only does not undo changes already made.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A company rents servers, storage and networks from a cloud provider to run its own systems instead of buying machines. Which type of cloud service is this?",
+      "options": [
+        "A SaaS",
+        "B IaaS",
+        "C PaaS",
+        "D Private LAN"
+      ],
+      "answer": "B",
+      "explanation": "IaaS (Infrastructure as a Service) means renting the basic machines: servers, storage and networks. SaaS gives ready-made apps, and PaaS gives tools for building apps.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima travels to a village with no network. She did not save any offline copies. What will happen to her cloud files?",
+      "options": [
+        "A They will be deleted",
+        "B Strangers will edit them",
+        "C Her phone will run faster",
+        "D She cannot open them until she has internet again"
+      ],
+      "answer": "D",
+      "explanation": "Cloud files stay safe on the provider's servers, but she needs the internet to reach them. Losing network does not delete the files or let strangers edit them.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a BENEFIT of keeping a shop's sales records in the cloud?",
+      "options": [
+        "A The records can be restored if the shop computer is damaged by flood",
+        "B The records can never be hacked",
+        "C No internet is ever needed to open them",
+        "D The storage is always free, however much is saved"
+      ],
+      "answer": "A",
+      "explanation": "The records are kept on the provider's servers, so they survive if the shop computer is damaged. Cloud accounts can still be hacked if a password is stolen, the internet is needed, and extra space usually costs money.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ibrahim's cloud plan has 16 GB, and he has used 15.25 GB. Each song he wants to upload is 64 MB. What is the greatest number of songs he can upload? (1 GB = 1,024 MB)",
+      "options": [
+        "A 11",
+        "B 768",
+        "C 12",
+        "D 244"
+      ],
+      "answer": "C",
+      "explanation": "Free space = 16 − 15.25 = 0.75 GB. In MB: 0.75 × 1,024 = 768 MB. Number of songs = 768 ÷ 64 = 12. (768 is the free space, not the number of songs; 244 comes from dividing the USED space, 15,616 MB, by 64; 11 comes from using 1,000 instead of 1,024.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Chiamaka gets a text message: 'Your cloud storage is full. Log in here to get free space.' The page looks like her provider's, but the web address is strange. What should she do?",
+      "options": [
+        "A Not type her password there; open the real app or website herself",
+        "B Type her password quickly before the offer ends",
+        "C Forward the link to her friends",
+        "D Reply to the message with her password"
+      ],
+      "answer": "A",
+      "explanation": "A strange link to a login page may be a trick to steal her password. She should never type her password into a page reached from a strange link; she should go to the real app or website herself to check her storage.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Tola's cloud account was locked and she could not open her project for two days. Which habit would have protected her work best?",
+      "options": [
+        "A Deleting the project from the cloud",
+        "B Keeping a second copy on a flash drive",
+        "C Sharing it as 'anyone with the link can edit'",
+        "D Using the same password for every account"
+      ],
+      "answer": "B",
+      "explanation": "A second copy kept offline can be opened even when the cloud account cannot. Sharing with 'anyone can edit' and reusing one password make the work less safe, and deleting it loses the work.",
+      "difficulty": 3
+    }
+  ]
+}
