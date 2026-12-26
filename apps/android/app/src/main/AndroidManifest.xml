@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Novrin Study (org.novrin.study) binds the study service with this; only apps signed with Novrin's key get it. -->
+    <permission
+        android:name="org.novrin.kids.permission.STUDY"
+        android:protectionLevel="signature" />
+
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <!-- STATUS replies and tamper alerts, to parent numbers only (sms/ParentSms.kt). Granted by the app as Device Owner. -->
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -173,6 +178,16 @@
             <meta-data
                 android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
                 android:value="true" />
+        </service>
+        <!-- The study contract for Novrin Study (study/StudyService.kt, contract/StudyContract.kt): a Messenger binder,
+             bound only by apps holding the signature permission above. -->
+        <service
+            android:name=".study.StudyService"
+            android:exported="true"
+            android:permission="org.novrin.kids.permission.STUDY">
+            <intent-filter>
+                <action android:name="org.novrin.kids.STUDY" />
+            </intent-filter>
         </service>
     </application>
 </manifest>

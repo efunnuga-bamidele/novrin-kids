@@ -65,6 +65,11 @@ class SyncEngine(
     private val installedPackages: () -> Set<String> = { emptySet() },
     /** After a command was refused for a bad signature (a tamper event), once per command: alert the parents by SMS. */
     private val onTamper: () -> Unit = {},
+    /**
+     * Refreshes the study content cache ([org.novrin.kids.study.StudyCache.refresh]) in cycles that fetch the rules, after
+     * the uploads, so topic progress made on this phone reaches the server before it is fetched back. Null skips it.
+     */
+    private val study: ((Backend, String) -> Unit)? = null,
 ) {
     enum class Outcome { NOT_ENROLLED, OK, OFFLINE, AUTH_FAILED, RELEASED }
 
@@ -77,8 +82,10 @@ class SyncEngine(
             var releasedNow = false
             step { releasedNow = commands(deviceId) }
             if (releasedNow) return Outcome.RELEASED
-            if (rulesDue(metered(), settings.rulesFetchedAt, clock.nowMillis())) step { rules(childId) }
+            val rulesNow = rulesDue(metered(), settings.rulesFetchedAt, clock.nowMillis())
+            if (rulesNow) step { rules(childId) }
             uploads()
+            if (rulesNow) step { study(childId) }
             step { appList(deviceId) }
             Outcome.OK
         } catch (e: AuthException) {
@@ -275,6 +282,16 @@ class SyncEngine(
     }
 
     /**
+     * Skipped while a topic-progress upload is still queued: the server copy would replace this phone's newer one in
+     * the cache. Data the cache cannot use (a [RuntimeException]) skips only this step; the old cache is kept.
+     */
+    private fun study(childId: String) {
+        val refresh = study ?: return
+        if (UploadQueue(settings).hasPath(TOPIC_PROGRESS_PATH)) return
+        try { refresh(backend, childId) } catch (e: RuntimeException) { /* keep the last good cache; retried next cycle */ }
+    }
+
+    /**
      * Oldest first. Stops at the first item that fails and keeps it; an [AuthException] ends the cycle.
      * An item is dropped only when the endpoint itself rejects it (400, 409, 422) [MAX_UPLOAD_ATTEMPTS] times.
      */
@@ -299,6 +316,7 @@ class SyncEngine(
 
     companion object {
         const val MAX_UPLOAD_ATTEMPTS = 3
+        private const val TOPIC_PROGRESS_PATH = "/rest/v1/topic_progress"
         const val METERED_RULES_INTERVAL_MS = 6 * 60 * 60 * 1000L
         private val REJECTED = setOf(400, 409, 422)
         const val APPS_INTERVAL_MS = 24 * 60 * 60 * 1000L
@@ -341,6 +359,9 @@ class UploadQueue(private val settings: Settings) {
     val size: Int get() = items().size
 
     fun peek(): JsonObject? = items().firstOrNull()
+
+    /** Whether an item for a path starting with [prefix] is queued. */
+    fun hasPath(prefix: String): Boolean = items().any { (it["path"] as? JsonPrimitive)?.content?.startsWith(prefix) == true }
 
     fun removeFirst() { settings.uploadQueueJson = JsonArray(items().drop(1)).toString() }
 

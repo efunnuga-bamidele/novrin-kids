@@ -49,12 +49,13 @@ class StudyCache(private val file: TextFile) {
     }
 
     /**
-     * Fetches everything for [childId] and replaces the cache. Throws (keeping the old cache) on any failure. A child
+     * Fetches everything for [childId] and replaces the cache. Throws (keeping the old cache) on any failure: an
+     * [IOException] only for the network or an HTTP status, a [RuntimeException] for data it cannot use. A child
      * with no active enrolment gets an empty cache, so a removed class is never served from an old one.
      */
     fun refresh(backend: Backend, childId: String) {
         val child = rows(backend.rest("GET", "/rest/v1/child?id=eq.$childId&select=id,name,current_class_level")).firstOrNull()
-            ?: throw IOException("child not readable")
+            ?: throw IllegalStateException("child not readable")
         val enrolment = rows(backend.rest("GET", "/rest/v1/enrolment?child_id=eq.$childId&status=eq.active" +
             "&select=id,class_level,session&order=created_at.desc&limit=1")).firstOrNull()
         val classLevel = enrolment?.text("class_level") ?: child.text("current_class_level") ?: ""
@@ -63,7 +64,7 @@ class StudyCache(private val file: TextFile) {
             write(firstName, classLevel, null, null, emptyList(), emptyList(), emptyList(), emptyList(), emptyList())
             return
         }
-        val enrolmentId = enrolment.text("id") ?: throw IOException("enrolment without id")
+        val enrolmentId = enrolment.text("id") ?: throw IllegalStateException("enrolment without id")
         val chosen = rows(backend.rest("GET", "/rest/v1/child_subject?enrolment_id=eq.$enrolmentId&hidden=eq.false&select=subject_id"))
             .mapNotNull { it.text("subject_id") }.toSet()
         val subjects = rows(backend.rest("GET", "/rest/v1/subject?class_level=eq.$classLevel&select=id,code,name&order=code"))
@@ -82,10 +83,10 @@ class StudyCache(private val file: TextFile) {
             paged(backend, "/rest/v1/lesson?topic_id=in.(${ids.joinToString(",")})&status=eq.approved" +
                 "&select=id,topic_id,ord,title,body&order=topic_id,ord")
         }
-        // The question table has no ord column: practice first, then the test, each in id order (stable across syncs).
+        // Practice first, then the test, each in the author's order (ord), id breaking ties so it is stable across syncs.
         val questions = chunked(topicIds) { ids ->
             paged(backend, "/rest/v1/question?topic_id=in.(${ids.joinToString(",")})&status=eq.approved" +
-                "&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test&order=is_topic_test,id")
+                "&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test,ord&order=is_topic_test,ord,id")
         }
         val progress = rows(backend.rest("GET", "/rest/v1/topic_progress?enrolment_id=eq.$enrolmentId" +
             "&select=topic_id,minutes,best_score,mastered_at"))

@@ -31,6 +31,7 @@ import org.novrin.kids.sms.TamperAlerts
 import org.novrin.kids.sms.TamperKind
 import org.novrin.kids.store.KeystoreStore
 import org.novrin.kids.store.Settings
+import org.novrin.kids.study.StudyService
 import org.novrin.kids.update.UpdateWorker
 import org.novrin.kids.update.Updater
 import org.novrin.kids.update.deviceInstallRestriction
@@ -132,7 +133,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             val alerts = TamperAlerts(settings, ParentSms(settings, AndroidSmsSender(applicationContext)), phoneLabel = Build.MODEL)
             val outcome = SyncEngine(backend, settings, policy, Clock(System::currentTimeMillis), ::battery, { policy.isUninstallBlocked() },
                 ::isMetered, setupModeChanged, released, AndroidAppSource(applicationContext), AndroidLocator(applicationContext, gateway, policy::turnOnLocation),
-                installApproved = installApproved, installedPackages = gateway::installedPackages, onTamper = { alerts.raise(TamperKind.BAD_COMMAND_SIGNATURE) }).cycle()
+                installApproved = installApproved, installedPackages = gateway::installedPackages, onTamper = { alerts.raise(TamperKind.BAD_COMMAND_SIGNATURE) },
+                study = { b, child -> StudyService.cache(applicationContext).refresh(b, child) }).cycle()
             // Tamper alerts still queued (refused for no service, or put back when the radio reported a failed send) go
             // now; never after a release. Outside SyncLock: TamperAlerts has its own lock.
             if (outcome != SyncEngine.Outcome.RELEASED) try { alerts.flush() } catch (e: RuntimeException) { Log.w(TAG, "tamper alerts not sent", e) }

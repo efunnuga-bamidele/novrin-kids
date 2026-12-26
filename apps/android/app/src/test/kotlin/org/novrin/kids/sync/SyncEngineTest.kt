@@ -285,6 +285,26 @@ class SyncEngineTest {
     }
 
     @Test
+    fun `the study refresh runs after the uploads, only in cycles that fetch the rules, never while progress is queued`() {
+        val refreshes = mutableListOf<List<String>>()
+        var onMobile = false
+        val studying = SyncEngine(Backend(FakeHttp.BASE, "pk", http, { now }, settings), settings, actions, { now }, metered = { onMobile },
+            study = { _, child -> refreshes += http.paths("POST").filter { it.startsWith("/rest/v1/topic_progress") } + child })
+        http.on("POST", "/rest/v1/topic_progress", 201, "")
+        UploadQueue(settings).enqueue("/rest/v1/topic_progress?on_conflict=enrolment_id,topic_id", buildJsonObject { put("topic_id", "t") }, upsert = true)
+        assertEquals(SyncEngine.Outcome.OK, studying.cycle())
+        assertEquals(listOf(listOf("/rest/v1/topic_progress?on_conflict=enrolment_id,topic_id", settings.childId)), refreshes)
+        onMobile = true // rules fetched just now: not due
+        studying.cycle()
+        assertEquals(1, refreshes.size)
+        onMobile = false
+        http.on("POST", "/rest/v1/topic_progress", 403, "")
+        UploadQueue(settings).enqueue("/rest/v1/topic_progress?on_conflict=enrolment_id,topic_id", buildJsonObject { put("topic_id", "t") }, upsert = true)
+        assertEquals(SyncEngine.Outcome.OK, studying.cycle())
+        assertEquals(1, refreshes.size)
+    }
+
+    @Test
     fun `rules are due on every cycle when unmetered, on mobile data only when forced or 6 hours old`() {
         val h = 60 * 60 * 1000L
         assertTrue(SyncEngine.rulesDue(metered = false, lastFetchedAt = now, now = now))
