@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 9,
+  "ord": 1,
+  "topic_title": "Data protection",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Personal data and why it matters",
+      "body": "# Personal data and why it matters\n\n## Before you start\n\n1. What is phishing?\n2. Name one cloud storage service.\n\n## What is data?\n\n**Data** means raw facts and figures, such as names, numbers, dates, sounds and pictures. When data is about a person, it must be handled with care.\n\n## What is personal data?\n\n**Personal data** is any information about a living person that can be used to identify them, either on its own or together with other information.\n\nThe person the data is about is called the **data subject**. When your school keeps your records, you are the data subject.\n\n| Kind of data | Examples |\n|---|---|\n| Who you are | full name, date of birth, photo, voice |\n| How to reach you | home address, phone number, email address |\n| Official numbers | NIN, BVN, passport number, admission number |\n| Online details | username, password, location from your phone |\n\n- **NIN** is the National Identification Number. The National Identity Management Commission (NIMC) issues it to people in Nigeria.\n- **BVN** is the Bank Verification Number. Banks use it to identify their customers.\n\n## Small pieces add up\n\nSome details do not identify you on their own, but they do when they are put together. 'A JSS2 pupil' could be thousands of children. 'A JSS2 pupil called Ifeoma, at a named school in Owerri, who lives on a named street' points to one person. So small details matter too.\n\n## Sensitive personal data\n\nSome personal data can cause serious harm if it is leaked or used unfairly. This is called **sensitive personal data**, and it needs extra care. Examples:\n\n- health records, such as a hospital card showing an illness\n- **biometric data**: features of your body used to identify you, such as fingerprints and face scans (used for NIN registration and to unlock phones)\n- religious beliefs\n- ethnic origin\n- political opinions\n\n## Why personal data matters\n\n1. **It has value.** Companies use it to advertise and sell to people. Criminals want it too.\n2. **Identity theft.** This is when someone uses your personal data to pretend to be you, for example to open accounts, borrow money or take money from a bank account.\n3. **Scams.** A scammer who knows your name and school can send a message that looks real, so you are more likely to believe it.\n4. **Safety.** A stranger who knows your home address or your daily route to school could find you.\n5. **Hurt and bullying.** Private photos or details shared without permission can embarrass and upset people.\n6. **It is hard to take back.** Once something is online, others can copy and save it. The trail of information you leave online is called your **digital footprint**.\n\n## Example\n\nEmeka is happy with his new school ID card, so he posts a photo of it on social media. The card shows his full name, photo, school name and admission number. Now strangers know his face, his name and where to find him every weekday. A better choice: never post ID cards, and ask a parent before posting anything with personal details.\n\n## Answers to Before you start\n\n1. Phishing is a trick in which criminals send fake emails, messages or websites to get people to give away passwords, PINs or other personal details. 2. Any one of Google Drive, OneDrive, Dropbox or iCloud."
+    },
+    {
+      "ord": 2,
+      "title": "Nigeria Data Protection Act basics",
+      "body": "# Nigeria Data Protection Act basics\n\n## Before you start\n\n1. Give two features of a strong password.\n2. What is malware?\n\n## Why we need a law\n\nBanks, schools, hospitals, mobile networks, online shops and apps all collect personal data. Without rules, some could use it carelessly or unfairly. A data protection law tells them what they must and must not do.\n\n## The Act and the Commission\n\nThe **Nigeria Data Protection Act (NDPA)** became law in **2023**. It protects the personal data of people in Nigeria.\n\nThe Act set up the **Nigeria Data Protection Commission (NDPC)**. The NDPC:\n\n- makes sure organisations obey the Act\n- receives complaints from the public\n- can punish organisations that break the law, for example with fines\n\n## Key words\n\n| Word | Meaning | Example |\n|---|---|---|\n| Data subject | the person the data is about | a pupil |\n| Data controller | decides why and how the data is used | the school |\n| Data processor | handles the data for the controller | an SMS company working for the school |\n| Processing | anything done with data | collecting, storing, sharing, deleting |\n\n**Consent** means a clear 'yes', given freely, after you have been told how your data will be used. Consent is one lawful reason for using personal data. There are others, such as carrying out a contract or obeying another law.\n\n## Rules organisations must follow\n\nThe Act gives these main rules, called **principles**:\n\n1. **Fair, lawful and open:** tell people what data is collected and why.\n2. **Purpose limitation:** use the data only for the purpose you gave.\n3. **Data minimisation:** collect only what is needed. A form to join the school football team does not need your religion.\n4. **Accuracy:** keep the data correct and up to date.\n5. **Storage limitation:** do not keep data longer than needed.\n6. **Security:** keep data safe from loss, theft and people who should not see it.\n7. **Accountability:** the controller is responsible and must be able to show that it obeyed the rules.\n\n## Your rights as a data subject\n\n- **Right to be informed:** to be told what data is collected, why, and who it is shared with.\n- **Right of access:** to ask for a copy of your personal data.\n- **Right to correction:** to have wrong data fixed. (This is also called rectification.)\n- **Right to erasure:** to ask for your data to be deleted, for example when it is no longer needed.\n- **Right to withdraw consent:** to change your mind after saying yes.\n- **Right to object:** for example, to say no to advertising messages.\n- **Right to complain:** to report an organisation to the NDPC.\n\n## Children's data\n\nWhen an organisation relies on consent to use a child's personal data, the Act says it must get that consent from the child's **parent or guardian**. That is one reason you should always ask a parent before you sign up for an app or an online competition.\n\n## Answers to Before you start\n\n1. Any two: it is long; it mixes capital letters, small letters, numbers and symbols; it is not easy to guess (not a name or a birthday). 2. Malware is harmful software made to damage a device, steal data or spy on users, for example a virus."
+    },
+    {
+      "ord": 3,
+      "title": "Protecting your data at home and school",
+      "body": "# Protecting your data at home and school\n\n## Before you start\n\n1. What is mobile money?\n2. Who should you tell first if you receive a scam message?\n\n## At home\n\n- **Lock your devices** with a PIN, pattern, password or fingerprint.\n- **Keep secret numbers secret.** Never give your PIN, password, BVN, NIN or an **OTP** to anyone who calls or messages you. An OTP (one-time password) is a short code sent to a phone that works only once. Your bank will never call or message you to ask for your PIN, password or OTP.\n- **Check app permissions.** A torch app does not need your contacts or your location. Tap 'Deny' when an app asks for more than it needs.\n- **Use privacy settings.** Choose who can see your profile photo, status and posts. Most social media apps say users must be at least 13 years old.\n- **Think before you post.** Do not share your home address, full date of birth, travel plans, or photos that show your school name or street.\n- **Turn on two-step verification.** This adds a second check, such as a code sent to your phone, after your password.\n- **Keep software updated** and use antivirus to block malware.\n- **Back up** important files, for example to cloud storage or a flash drive.\n- **Tear up papers** that show personal data, such as old bank statements or result slips, before throwing them away.\n- **Ask a parent** before you fill in any online form, survey or competition.\n\n## At school: what pupils should do\n\n- Log out of your account and close the browser when you finish on a school computer.\n- Do not let a shared computer save your password.\n- Keep your password secret, even from your best friend.\n- Look after your ID card, exam number and result slip.\n- Ask permission before you take or share a photo of a classmate.\n- Never open or read other people's files.\n\n## At school: what the school should do\n\nThe school is a **data controller**, so it must protect pupils' data. It should:\n\n- collect only what is needed on admission forms\n- keep records in locked cabinets or on password-protected computers\n- let only the staff who need the records see them\n- ask parents before posting pupils' photos online\n- share results only with pupils and their parents\n- destroy old records safely when they are no longer needed\n\n## If something goes wrong\n\n1. Tell a parent or teacher at once.\n2. Change your passwords and log out of other devices.\n3. If money or a bank account is involved, your parent should contact the bank quickly.\n4. If an organisation misuses your data, your parent can complain to the organisation, and then to the NDPC (or, outside Nigeria, the data protection body in your country).\n\n## Example\n\nMusa checks his email on a computer in the school lab. The bell rings and he rushes out without logging out. The next pupil can now read his messages and even send messages in his name. Before leaving, Musa should log out and close the browser.\n\n## Answers to Before you start\n\n1. Mobile money is a service that lets you store, send and receive money using a mobile phone. 2. A trusted adult, such as a parent or teacher."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a network protocol?\n2. Give one risk of storing your files in the cloud.\n\n## Example 1: answering a definition question\n\n**Question:** (a) What is personal data? (b) Give four examples. (c) State two reasons why personal data should be protected. *(7 marks)*\n\n**How to answer:** Give a full definition, then list exactly what is asked. Each correct point earns a mark.\n\n**Model answer:**\n\n(a) Personal data is any information about a living person that can be used to identify them, on its own or together with other information.\n\n(b) Full name, home address, phone number, NIN.\n\n(c) 1. Criminals can use it for identity theft and fraud. 2. A stranger could use it to find a person and harm them.\n\n**Tip:** In (b), 'first name' and 'surname' count as one point. Give four clearly different examples.\n\n## Example 2: a case study on an app\n\n**Case:** Tunde, aged 12, finds a quiz app called 'Which Nollywood star are you?'. Before the quiz starts, it asks for his full name, date of birth, home address, his mother's phone number and a photo of his face.\n\n**Question:** (a) Which of this data does a fun quiz need? (b) Which NDPA principle is the app ignoring? (c) What should Tunde do?\n\n**Model answer:**\n\n(a) None of it. A fun quiz needs no personal data. The home address, the phone number and the face photo are the most risky to share.\n\n(b) **Data minimisation**: an organisation should collect only the data it needs.\n\n(c) Tunde should not enter the details. He should close the app and show it to a parent, because an app that wants a child's data needs consent from a parent or guardian.\n\n## Example 3: a case study on a school\n\n**Case:** The office of a school in Ilorin pins a list of all pupils' names, home addresses and parents' phone numbers on a notice board facing the road.\n\n**Question:** (a) Name one NDPA principle the school has broken. (b) Give two risks to the pupils. (c) Suggest two things the school should do.\n\n**Model answer:**\n\n(a) **Security**: the school did not keep personal data safe from people who should not see it. (Purpose limitation is also correct: the data was collected to run the school, not to show the public.)\n\n(b) 1. Strangers can find out where pupils live. 2. Scammers can call parents and pretend to be the school.\n\n(c) 1. Remove the list at once. 2. Keep such lists in a locked cabinet or on a password-protected computer that only authorised staff can open.\n\n**Tip:** For 'name the principle' questions, write the principle's name and one short line on what it means.\n\n## Answers to Before you start\n\n1. A protocol is a set of rules that devices follow to communicate on a network. 2. Any one: someone may get into your account if your password is weak; you cannot reach your files without internet; the service may stop working for a while."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which of these is personal data?",
+      "options": [
+        "A The capital city of Nigeria",
+        "B Ifeoma's home address",
+        "C The number of states in Nigeria",
+        "D The colours of the national flag"
+      ],
+      "answer": "B",
+      "explanation": "Personal data is information about a living person that can identify them. Ifeoma's home address tells where one particular person lives. The other options are general facts about the country, not about a person.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In data protection, the person that the personal data is about is called the",
+      "options": [
+        "A data subject",
+        "B data controller",
+        "C data processor",
+        "D data commission"
+      ],
+      "answer": "A",
+      "explanation": "The data subject is the person the data is about, such as a pupil whose records a school keeps. The controller decides how the data is used, and the processor handles it for the controller.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which body makes sure that organisations in Nigeria obey the Nigeria Data Protection Act?",
+      "options": [
+        "A National Identity Management Commission",
+        "B Nigerian Communications Commission",
+        "C West African Examinations Council",
+        "D Nigeria Data Protection Commission"
+      ],
+      "answer": "D",
+      "explanation": "The Act set up the Nigeria Data Protection Commission (NDPC) to make sure organisations obey it, to receive complaints and to punish those who break it. NIMC issues NINs; it does not enforce the Act.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In which year did the Nigeria Data Protection Act become law?",
+      "options": [
+        "A 2015",
+        "B 2019",
+        "C 2023",
+        "D 2025"
+      ],
+      "answer": "C",
+      "explanation": "The Nigeria Data Protection Act became law in 2023. The same Act set up the NDPC.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is sensitive personal data?",
+      "options": [
+        "A Chidi's fingerprint",
+        "B Chidi's class in school",
+        "C Chidi's shoe size",
+        "D Chidi's favourite food"
+      ],
+      "answer": "A",
+      "explanation": "A fingerprint is biometric data, which is a type of sensitive personal data. It identifies a person for life and, unlike a password, it cannot be changed if it is stolen. The other details are about Chidi but are not sensitive.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi's school asks for her religion on the form for a library card. Which NDPA principle does this go against?",
+      "options": [
+        "A Accuracy",
+        "B Storage limitation",
+        "C Data minimisation",
+        "D Accountability"
+      ],
+      "answer": "C",
+      "explanation": "Data minimisation means collecting only the data that is needed. A library card needs a name and class, not a person's religion. Religion is also sensitive personal data, so asking for it without need is worse.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A calculator app on Yusuf's phone asks to use his camera and read his contacts. What should he do?",
+      "options": [
+        "A Allow both so the app works faster",
+        "B Deny both; a calculator needs neither",
+        "C Allow the camera but not the contacts",
+        "D Allow both, then delete the app later"
+      ],
+      "answer": "B",
+      "explanation": "A calculator only needs numbers you type. It has no need for the camera or contacts, so Yusuf should tap 'Deny' for both. Allowing them, even for a short time, lets the app collect data it should not have.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What does identity theft mean?",
+      "options": [
+        "A Losing your school ID card on a bus",
+        "B Forgetting the password to your account",
+        "C Changing your name on your social media",
+        "D Pretending to be you using your details"
+      ],
+      "answer": "D",
+      "explanation": "Identity theft is when someone uses your personal data to pretend to be you, for example to borrow money or take money from your account. Losing a card or forgetting a password is not theft by someone else.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde asks a website to send him a copy of all the personal data it keeps about him. Which right is he using?",
+      "options": [
+        "A Right to erasure",
+        "B Right to object",
+        "C Right of access",
+        "D Right to correction"
+      ],
+      "answer": "C",
+      "explanation": "The right of access lets a data subject ask for a copy of their personal data. Erasure is deleting data, correction is fixing wrong data, and objecting is saying no to a use such as advertising.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi's record at a clinic has the wrong date of birth. She does not want the record deleted, only fixed. Which right should she use?",
+      "options": [
+        "A Right to correction",
+        "B Right to erasure",
+        "C Right of access",
+        "D Right to object"
+      ],
+      "answer": "A",
+      "explanation": "The right to correction (rectification) lets a person have wrong data fixed. Erasure would delete the record, which Ngozi does not want. Access only gives her a copy; it does not fix the mistake.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A school pays a company to run its online result-checking website. The school decides what the website does. In data protection terms, the company is the",
+      "options": [
+        "A data subject",
+        "B data controller",
+        "C pupil's guardian",
+        "D data processor"
+      ],
+      "answer": "D",
+      "explanation": "The school decides why and how the results are used, so the school is the data controller. The company handles the data for the school, so it is the data processor. The pupils are the data subjects.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka checks his email on a computer in a cybercafe. What is the best thing to do when he finishes?",
+      "options": [
+        "A Close the email tab and walk away",
+        "B Log out of his email and close the browser",
+        "C Leave it open for the next user to use",
+        "D Let the browser remember his password"
+      ],
+      "answer": "B",
+      "explanation": "On a shared computer, closing a tab may leave him still signed in, so the next user could open his email. Logging out and closing the browser ends his session. Saving the password lets anyone sign in as him.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "List four rights that a data subject has under the Nigeria Data Protection Act.",
+      "answer": "Any four of: right to be informed; right of access; right to correction (rectification); right to erasure; right to withdraw consent; right to object; right to complain to the NDPC.",
+      "explanation": "Each right protects the person the data is about:\n\n- Informed: to be told what data is collected and why.\n- Access: to get a copy of your data.\n- Correction: to have wrong data fixed.\n- Erasure: to ask for data to be deleted.\n- Withdraw consent: to change your mind after saying yes.\n- Object: to say no to uses such as advertising.\n- Complain: to report an organisation to the NDPC.\n\nOne mark for each correct right, up to four.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Give three things a school should do to protect its pupils' personal data.",
+      "answer": "Any three of: collect only the data it needs; keep records in locked cabinets or on password-protected computers; let only the staff who need records see them; ask parents before posting pupils' photos online; share results only with pupils and parents; destroy old records safely.",
+      "explanation": "A school is a data controller, so it must follow the NDPA principles. Collecting only what it needs follows data minimisation. Locking records and limiting who sees them follows security. Destroying old records follows storage limitation. Asking parents follows the rule that a child's consent comes from a parent or guardian.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Fatima gets this message on her mother's phone: 'Congratulations! You have won ₦500,000. Send your BVN, your NIN and the OTP we just sent to claim it.'\n\n(a) Name two pieces of personal data the message asks for.\n(b) Give one reason why Fatima should not reply.\n(c) What should she do?",
+      "answer": "(a) Any two of: BVN, NIN, OTP.\n(b) It is a scam: criminals could use the details to take money from the bank account or to pretend to be her mother.\n(c) Do not reply or send anything; show the message to her mother (a trusted adult) at once, then delete or report it.",
+      "explanation": "(a) BVN and NIN are official numbers that identify a person, and an OTP is a secret code that unlocks an account.\n\n(b) No real prize asks for an OTP. Banks never ask for a PIN or OTP, so a message that does is trying to steal.\n\n(c) The safe step is to tell a trusted adult and never share secret numbers.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "A bank keeps many kinds of records. Which one below is a customer's personal data?",
+      "options": [
+        "A The bank's opening hours",
+        "B The colour of the bank's logo",
+        "C The customer's BVN",
+        "D The address of the bank's head office"
+      ],
+      "answer": "C",
+      "explanation": "A BVN (Bank Verification Number) identifies one particular customer, so it is personal data. Opening hours, the logo and the head office address are facts about the bank, not about a person.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the main job of the Nigeria Data Protection Commission (NDPC)?",
+      "options": [
+        "A To make sure organisations protect personal data",
+        "B To give every person a National Identification Number",
+        "C To decide the prices of mobile phone data",
+        "D To connect all schools in Nigeria to the internet"
+      ],
+      "answer": "A",
+      "explanation": "The NDPC was set up by the Nigeria Data Protection Act to make sure organisations obey it. Giving out NINs is the job of NIMC, not the NDPC.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Zainab, aged 11, wants to join a reading app that asks for her name, email address and age. Whose consent should the app get before collecting her data?",
+      "options": [
+        "A Her best friend's consent",
+        "B Her class captain's consent",
+        "C No one's, because the app is free",
+        "D Her parent's or guardian's consent"
+      ],
+      "answer": "D",
+      "explanation": "Zainab is a child. When an organisation relies on consent to use a child's data, the NDPA says the consent must come from a parent or guardian. Being free does not remove this rule.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A supermarket in Enugu collects customers' phone numbers to send them receipts. Later it sells the numbers to other companies without telling the customers. Which principle has it broken?",
+      "options": [
+        "A Accuracy",
+        "B Purpose limitation",
+        "C Data minimisation",
+        "D Storage limitation"
+      ],
+      "answer": "B",
+      "explanation": "Purpose limitation means data must be used only for the purpose given. The numbers were collected for receipts but were used for selling, a different purpose. Data minimisation is not the problem, because a phone number is needed to send receipts.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A hospital in Kano never updates patients' phone numbers, so messages about appointments often go to the wrong people. Which principle is the hospital failing to follow?",
+      "options": [
+        "A Accuracy",
+        "B Storage limitation",
+        "C Data minimisation",
+        "D Purpose limitation"
+      ],
+      "answer": "A",
+      "explanation": "The accuracy principle says data must be kept correct and up to date. Old phone numbers are out of date, which causes messages to reach the wrong people.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A machine at Ayo's school gate lets him in after scanning the pattern in his eye. The eye scan is an example of",
+      "options": [
+        "A cloud storage",
+        "B a public record",
+        "C biometric data",
+        "D a one-time password"
+      ],
+      "answer": "C",
+      "explanation": "Biometric data comes from features of a person's body, such as the eyes, face or fingerprints. It is a type of sensitive personal data. An OTP is a code, not a body feature.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha stopped using a shop's online club two years ago, but the shop still keeps her name and address for no reason. Which right lets her ask the shop to delete them?",
+      "options": [
+        "A Right of access",
+        "B Right to correction",
+        "C Right to be informed",
+        "D Right to erasure"
+      ],
+      "answer": "D",
+      "explanation": "The right to erasure lets a person ask for their data to be deleted when it is no longer needed. Access gives a copy, correction fixes wrong data, and being informed means being told how data is used.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is the safest post for a JSS2 pupil to share online?",
+      "options": [
+        "A A photo of her exam slip with her number",
+        "B A photo of her painting with no names shown",
+        "C Her full date of birth and home address",
+        "D A photo of her school gate and street sign"
+      ],
+      "answer": "B",
+      "explanation": "A painting with no names or places shows no personal data. An exam slip, a date of birth with an address, and a school gate with a street sign all help a stranger identify or find her.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chika gets a phone call from someone who says he works for her mother's bank. He asks for the OTP that was just sent to the phone. What should she do?",
+      "options": [
+        "A Read the OTP out so the call ends fast",
+        "B Refuse, end the call and tell her mother",
+        "C Send the OTP by text message instead",
+        "D Ask the caller to prove it, then give it"
+      ],
+      "answer": "B",
+      "explanation": "A bank never calls to ask for an OTP, so the caller is a scammer. Giving the code in any way, even after 'proof', could let him take money from the account. Chika should refuse, end the call and tell a trusted adult.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "An online game company chooses which details to collect from its players and what to do with them. This makes the company the",
+      "options": [
+        "A data controller",
+        "B data subject",
+        "C data processor",
+        "D NDPC"
+      ],
+      "answer": "A",
+      "explanation": "The data controller is the one that decides why and how personal data is used. The players are the data subjects. A processor only handles data for a controller, and the NDPC is the commission that enforces the law.",
+      "difficulty": 3
+    }
+  ]
+}
