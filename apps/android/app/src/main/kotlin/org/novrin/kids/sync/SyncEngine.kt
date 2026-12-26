@@ -80,6 +80,7 @@ class SyncEngine(
             if (rulesDue(metered(), settings.rulesFetchedAt, clock.nowMillis())) step { rules(childId) }
             uploads()
             step { appList(deviceId) }
+            try { settings.syncedAt = clock.nowMillis() } catch (e: RuntimeException) { /* only the "Last checked" line */ }
             Outcome.OK
         } catch (e: AuthException) {
             Outcome.AUTH_FAILED

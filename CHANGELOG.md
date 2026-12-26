@@ -28,6 +28,8 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   say when they happened.
 - Mobile-data warning at 80% and when used up, saying when data comes back.
 - Ask to install: the child asks for an app; a parent's approval lets the child install one new app within the hour.
+- Pull down the status screen to check for the parent's commands now; it shows "Last checked HH:mm" and "Up to date"
+  or "No internet — try again". No push: see `docs/ADR/0002-no-push-manual-check.md`.
 
 ### Windows
 - Bedtime and parent-lock screen in the child's session; while locked, every program except always-allowed ones is

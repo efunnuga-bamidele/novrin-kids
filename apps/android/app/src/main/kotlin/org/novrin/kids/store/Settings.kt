@@ -343,6 +343,11 @@ class Settings(private val store: KeyValueStore) {
         get() = store.get(RULES_FETCHED_AT)?.toLong() ?: 0L
         set(value) = store.put(RULES_FETCHED_AT, value.toString())
 
+    /** Epoch millis at which the last sync cycle with the server ended OK (the status screen's "Last checked"); 0 when never. */
+    var syncedAt: Long
+        get() = store.get(SYNCED_AT)?.toLong() ?: 0L
+        set(value) = store.put(SYNCED_AT, value.toString())
+
     /** Store-and-forward upload queue as a JSON array, oldest first. */
     var uploadQueueJson: String?
         get() = store.get(UPLOAD_QUEUE)
@@ -431,7 +436,7 @@ class Settings(private val store: KeyValueStore) {
         for (k in listOf(
             HOTP_SECRET, TOTP_SECRET, HOTP_LAST_USED, COMMAND_KEY, DEVICE_ID, CHILD_ID, DEVICE_EMAIL, DEVICE_PASSWORD,
             ACCESS_TOKEN, REFRESH_TOKEN, ACCESS_EXPIRES, PENDING_ENROL_CODE, PARENT_NUMBERS, PARENT_NUMBERS_MISSING,
-            SETUP_MODE_UNTIL, LOCKED, BEDTIME, BEDTIME_UNTIL, FUN_BONUS, FUN_USED, SUSPENDED, DATA_OFF, DATA_BONUS, PENDING, UPLOAD_QUEUE, RULES_FETCHED_AT, INSTALL_LIFTED_AT,
+            SETUP_MODE_UNTIL, LOCKED, BEDTIME, BEDTIME_UNTIL, FUN_BONUS, FUN_USED, SUSPENDED, DATA_OFF, DATA_BONUS, PENDING, UPLOAD_QUEUE, RULES_FETCHED_AT, SYNCED_AT, INSTALL_LIFTED_AT,
             INSTALL_APPROVED_UNTIL, INSTALL_APPROVED_APP, INSTALL_APPROVED_MINUTES, INSTALL_APPROVED_SNAPSHOT, INSTALL_ASK_TIMES,
             APPS_UPLOADED_AT, APPS_UPLOADED_DIGEST, DATA_WARNINGS_GIVEN,
         ) + listOf("rule_set", "data_rule", "approved_contact").map { RULES_PREFIX + it }) {
@@ -539,6 +544,7 @@ class Settings(private val store: KeyValueStore) {
         const val TAMPER_EVENTS = "tamper_events"
         const val RULES_PREFIX = "rules."
         const val RULES_FETCHED_AT = "rules_fetched_at"
+        const val SYNCED_AT = "synced_at"
         const val UPLOAD_QUEUE = "upload_queue"
         const val INSTALL_LIFTED_AT = "install_restriction_lifted_at"
         const val CONTROLS_SUSPENDED = "controls_suspended"
