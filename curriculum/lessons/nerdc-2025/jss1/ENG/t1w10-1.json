@@ -217,13 +217,13 @@
       "kind": "objective",
       "body": "Which word begins with the voiced sound /v/?",
       "options": [
-        "A voice",
+        "A valley",
         "B fence",
         "C film",
         "D fold"
       ],
       "answer": "A",
-      "explanation": "'Voice' begins with the letter v, and your voice box buzzes when you say it: that is the voiced sound /v/. 'Fence', 'film' and 'fold' begin with the voiceless sound /f/.",
+      "explanation": "'Valley' begins with the letter v, and your voice box buzzes when you say it: that is the voiced sound /v/. 'Fence', 'film' and 'fold' begin with the voiceless sound /f/.",
       "difficulty": 1
     },
     {
