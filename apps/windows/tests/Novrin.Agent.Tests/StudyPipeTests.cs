@@ -73,6 +73,15 @@ public class StudyPipeTests
     }
 
     [Fact]
+    public void TheInstalledStudyAppIsBlockedWhenTheParentBlocksIt()
+    {
+        var rules = AgentRules.Parse("""{ "apps": { "blocked": ["Novrin.Study.exe"] }, "child_accounts": ["tobi"] }""");
+        var study = new ProcessInfo(100, "Novrin.Study", 1, Installed, "tobi", false);
+        Assert.Equal(AppCategory.Blocked, ProcessPolicy.Classify(study, rules, 999, Paths, new FakeExeInfo()));
+        Assert.Equal(ProcessAction.KillBlocked, ProcessPolicy.Decide(study, rules, true, 999, Paths, new FakeExeInfo()));
+    }
+
+    [Fact]
     public void ALockStillClosesTheStudyApp()
     {
         var e = new AgentEngine(Kids, new FunLedger { Day = "2027-03-10", Balance = 0 }, [], Secret, new MemoryStore(), new FakeExeInfo());

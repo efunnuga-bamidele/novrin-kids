@@ -51,13 +51,21 @@ public static class StudyText
             ? $"You scored {score}% — topic learnt! +{earnedMinutes} minute{(earnedMinutes == 1 ? "" : "s")} of fun time"
             : $"You scored {score}% — topic learnt!";
 
+    /// <summary>What the message screen says for a refused call: the agent's reason when the child can act on it, otherwise "updating".</summary>
+    public static string Refusal(string? error) => error switch
+    {
+        "try_tomorrow" => "You have tried this test 3 times today. Practise again and try tomorrow.",
+        "blocked" => "Study is switched off by your parent.",
+        _ => "Please wait, Novrin is updating",
+    };
+
     public static string Letter(int index) => ((char)('A' + index)).ToString();
 }
 
-/// <summary>Shown when the agent is missing, refuses or is older than API version 1.</summary>
-public sealed class UpdatingViewModel(AppViewModel app)
+/// <summary>Shown when the agent is missing, refuses or is older than API version 1; <see cref="StudyText.Refusal"/> words it.</summary>
+public sealed class UpdatingViewModel(AppViewModel app, string? error = null)
 {
-    public string Message => "Please wait, Novrin is updating";
+    public string Message => StudyText.Refusal(error);
     public ICommand Retry { get; } = new RelayCommand(app.StartAsync);
 }
 
@@ -78,20 +86,20 @@ public sealed class AppViewModel(IStudyClient client) : ObservableObject
         try
         {
             var version = await client.SendAsync(new StudyRequest("api_version"));
-            if (version is not { Ok: true, ApiVersion: >= 1 }) { ShowUpdating(); return; }
+            if (version is not { Ok: true, ApiVersion: >= 1 }) { ShowUpdating(version?.Error); return; }
             await LoadHomeAsync();
         }
         finally { IsBusy = false; }
     }
 
-    public void ShowUpdating() => Current = new UpdatingViewModel(this);
+    public void ShowUpdating(string? error = null) => Current = new UpdatingViewModel(this, error);
 
     /// <summary>The response when it is ok; otherwise the updating screen is shown and null returned.</summary>
     internal async Task<StudyResponse?> CallAsync(StudyRequest request)
     {
         var response = await client.SendAsync(request);
         if (response is { Ok: true }) return response;
-        ShowUpdating();
+        ShowUpdating(response?.Error);
         return null;
     }
 

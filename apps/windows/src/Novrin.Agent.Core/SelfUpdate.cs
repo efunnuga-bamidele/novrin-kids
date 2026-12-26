@@ -246,6 +246,14 @@ public static partial class SelfUpdate
         return string.Equals(p, d, StringComparison.OrdinalIgnoreCase) || p.StartsWith(d + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// A Novrin Study still running from a version folder under <paramref name="installRoot"/> other than the current one
+    /// (<paramref name="currentDir"/>), as after an update: the agent no longer answers it and it holds the old folder, so
+    /// it is closed (as the installer does). Unknown images are left alone.
+    /// </summary>
+    public static bool IsStaleStudy(string? studyImage, string installRoot, string currentDir)
+        => studyImage is not null && IsInside(studyImage, installRoot) && !IsInside(studyImage, currentDir);
+
     /// <summary>True when a running program is in <paramref name="dir"/>, or when one could not be read (null): kept.</summary>
     public static bool InUse(string dir, IEnumerable<string?> runningPrograms) => runningPrograms.Any(exe => exe is null || IsInside(exe, dir));
 

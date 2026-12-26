@@ -111,6 +111,34 @@ public class ViewModelTests
     }
 
     [Fact]
+    public async Task A_fourth_test_submit_in_a_day_shows_try_tomorrow()
+    {
+        var (app, topic, _) = await OpenTopic(r => r.Op == "submit_test" ? new StudyResponse(false, "try_tomorrow") : null);
+        topic.NextLessonCommand.Execute(null);
+        topic.NextLessonCommand.Execute(null);
+        await topic.ChooseAsync(1);
+        topic.NextQuestion();
+        topic.ShowAnswer();
+        topic.NextQuestion();
+        for (int i = 0; i < 10; i++)
+        {
+            await topic.PressOption(0);
+            topic.TestNextCommand.Execute(null);
+        }
+        await topic.SubmitAsync();
+        var shown = Assert.IsType<UpdatingViewModel>(app.Current);
+        Assert.Equal("You have tried this test 3 times today. Practise again and try tomorrow.", shown.Message);
+    }
+
+    [Fact]
+    public async Task Study_blocked_by_the_parent_says_so()
+    {
+        var app = new AppViewModel(Agent(r => new StudyResponse(false, "blocked")));
+        await app.StartAsync();
+        Assert.Equal("Study is switched off by your parent.", Assert.IsType<UpdatingViewModel>(app.Current).Message);
+    }
+
+    [Fact]
     public async Task Refused_call_mid_topic_shows_updating()
     {
         var (app, topic, _) = await OpenTopic(r => r.Op == "record_attempt" ? new StudyResponse(false, "no_session") : null);
