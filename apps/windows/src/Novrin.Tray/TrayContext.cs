@@ -45,6 +45,10 @@ internal sealed class TrayContext : ApplicationContext
     {
         var menu = new ContextMenuStrip();
         menu.Items.Add("Open Novrin", null, (_, _) => ShowForm());
+        // Study: only when Novrin Study is installed next to the tray (checked each time the menu opens).
+        var study = menu.Items.Add("Study", null, (_, _) => StudyLauncher.Open());
+        study.Available = StudyLauncher.IsInstalled;
+        menu.Opening += (_, _) => study.Available = StudyLauncher.IsInstalled;
         var appIcon = _appIcon = LoadAppIcon();
         _form.Icon = appIcon;
         _icon = new NotifyIcon { Icon = appIcon, Text = "Novrin Kids", ContextMenuStrip = menu, Visible = true };

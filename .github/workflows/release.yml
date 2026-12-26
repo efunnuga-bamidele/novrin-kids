@@ -38,16 +38,18 @@ jobs:
           else { $v = '0.0.0'; Write-Host "::warning::Tag $env:TAG is not vMAJOR.MINOR.PATCH; the assemblies stay 0.0.0 and never self-update" }
           "version=$v" >> $env:GITHUB_OUTPUT
           Write-Host "Assembly version: $v"
-      - name: Publish agent and tray (win-x64, self-contained)
+      - name: Publish agent, tray and study (win-x64, self-contained)
         run: |
           dotnet publish apps/windows/src/Novrin.Agent/Novrin.Agent.csproj -c Release -r win-x64 --self-contained true -o publish/agent /p:Version=${{ steps.version.outputs.version }}
           dotnet publish apps/windows/src/Novrin.Tray/Novrin.Tray.csproj -c Release -r win-x64 --self-contained true -o publish/tray /p:Version=${{ steps.version.outputs.version }}
+          dotnet publish apps/windows/src/Novrin.Study/Novrin.Study.csproj -c Release -r win-x64 --self-contained true -o publish/study /p:Version=${{ steps.version.outputs.version }}
           Copy-Item apps/windows/install/*.ps1 publish/
       - name: Write SHA256SUMS.txt into publish/ and zip it
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           ./scripts/New-Sha256Sums.ps1 -Root publish
+          if (-not (Select-String -LiteralPath publish/SHA256SUMS.txt -SimpleMatch '  study/Novrin.Study.exe' -Quiet)) { throw 'SHA256SUMS.txt does not list study/Novrin.Study.exe' }
           New-Item -ItemType Directory -Path dist | Out-Null
           Compress-Archive -Path publish/* -DestinationPath "dist/NovrinKids-Windows-$($env:TAG).zip"
           Copy-Item publish/install.ps1 dist/install.ps1

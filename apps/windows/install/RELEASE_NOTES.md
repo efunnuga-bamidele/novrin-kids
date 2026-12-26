@@ -18,5 +18,8 @@ Full guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WIND
 
 This build is not code-signed yet, so Windows may show a warning; see the guide.
 
+New in this version: Novrin Study for Windows. The child opens it from the Novrin tray icon (right-click, **Study**);
+lessons appear once the parent approves them in Novrin Parent.
+
 Laptops on this version or later update themselves from verified releases (see "Automatic updates" in the guide).
 A laptop installed with an older version needs this installer run once more to get automatic updates.

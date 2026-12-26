@@ -1,11 +1,12 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Installs Novrin Kids for Windows: the NovrinAgent service and the Novrin tray for the child.
+    Installs Novrin Kids for Windows: the NovrinAgent service, the Novrin tray and Novrin Study for the child.
 
 .DESCRIPTION
     Run as Administrator from the folder of the release zip, which holds this script, an "agent" folder
-    (published Novrin.Agent) and a "tray" folder (published Novrin.Tray). Every step can be run again safely:
+    (published Novrin.Agent), a "tray" folder (published Novrin.Tray) and a "study" folder (published Novrin.Study).
+    Every step can be run again safely:
     running the script a second time repairs or upgrades the installation and keeps rules.json.
 
     What it changes is listed in docs/WINDOWS_INSTALL.md ("Technical details"). uninstall.ps1 reverses it.
@@ -364,9 +365,10 @@ if (-not [Environment]::Is64BitProcess) {
 
 $agentSource = Join-Path $PSScriptRoot 'agent'
 $traySource = Join-Path $PSScriptRoot 'tray'
-foreach ($required in @((Join-Path $agentSource 'Novrin.Agent.exe'), (Join-Path $traySource 'Novrin.Tray.exe'))) {
+$studySource = Join-Path $PSScriptRoot 'study'
+foreach ($required in @((Join-Path $agentSource 'Novrin.Agent.exe'), (Join-Path $traySource 'Novrin.Tray.exe'), (Join-Path $studySource 'Novrin.Study.exe'))) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
-        throw "Cannot find $required. Run this script from the unzipped release folder (it holds install.ps1, agent and tray)."
+        throw "Cannot find $required. Run this script from the unzipped release folder (it holds install.ps1, agent, tray and study)."
     }
 }
 
@@ -448,7 +450,7 @@ if (Get-Service -Name $ServiceName -ErrorAction SilentlyContinue) {
     Stop-Service -Name $ServiceName -Force
     Get-Process -Name 'Novrin.Agent' -ErrorAction SilentlyContinue | Wait-Process -Timeout 30 -ErrorAction SilentlyContinue
 }
-Get-Process -Name 'Novrin.Tray' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Get-Process -Name 'Novrin.Tray', 'Novrin.Study' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
 if ($null -ne $code -and $null -eq $keptDeviceId -and $null -eq $secretsText) {
     Write-Step 'Enrolling this laptop with the setup code'
@@ -487,11 +489,11 @@ else {
 Set-ProtectedAcl -Path $secretsPath
 
 # ---------------------------------------------------------------------------------------------------------------
-# 4. Programs: InstallDir\Agent and InstallDir\Tray. Administrators + SYSTEM full control, Users read & execute.
+# 4. Programs: InstallDir\Agent, InstallDir\Tray and InstallDir\Study. Administrators + SYSTEM full control, Users read & execute.
 # ---------------------------------------------------------------------------------------------------------------
 Write-Step "Copying the programs to $InstallDir"
 Set-ProtectedAcl -Path $InstallDir -UsersReadExecute
-foreach ($pair in @(@($agentSource, 'Agent'), @($traySource, 'Tray'))) {
+foreach ($pair in @(@($agentSource, 'Agent'), @($traySource, 'Tray'), @($studySource, 'Study'))) {
     $target = Join-Path $InstallDir $pair[1]
     Assert-NotLink $target
     if (-not (Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target | Out-Null }

@@ -70,17 +70,18 @@ jobs:
         run: dotnet build apps/windows/Novrin.Windows.sln -c Release
       - name: Test solution
         run: dotnet test apps/windows/Novrin.Windows.sln -c Release --no-build
-      - name: Publish agent and tray (win-x64, self-contained)
+      - name: Publish agent, tray and study (win-x64, self-contained)
         run: |
           dotnet publish apps/windows/src/Novrin.Agent/Novrin.Agent.csproj -c Release -r win-x64 --self-contained true -o publish/agent
           dotnet publish apps/windows/src/Novrin.Tray/Novrin.Tray.csproj -c Release -r win-x64 --self-contained true -o publish/tray
+          dotnet publish apps/windows/src/Novrin.Study/Novrin.Study.csproj -c Release -r win-x64 --self-contained true -o publish/study
           Copy-Item apps/windows/install/*.ps1 publish/
       - name: Size report of the publish folder (largest files, per folder totals)
         shell: pwsh
         run: |
           $files = Get-ChildItem publish -Recurse -File
           Write-Host ("Total: {0:N1} MB in {1} files" -f (($files | Measure-Object Length -Sum).Sum / 1MB), $files.Count)
-          foreach ($d in 'agent', 'tray') { $f = @($files | Where-Object { $_.FullName -like "*\publish\$d\*" }); Write-Host ("{0}: {1:N1} MB in {2} files" -f $d, (($f | Measure-Object Length -Sum).Sum / 1MB), $f.Count) }
+          foreach ($d in 'agent', 'tray', 'study') { $f = @($files | Where-Object { $_.FullName -like "*\publish\$d\*" }); Write-Host ("{0}: {1:N1} MB in {2} files" -f $d, (($f | Measure-Object Length -Sum).Sum / 1MB), $f.Count) }
           $files | Sort-Object Length -Descending | Select-Object -First 30 | ForEach-Object { Write-Host ("{0,8:N2} MB  {1}" -f ($_.Length / 1MB), $_.FullName.Substring((Resolve-Path publish).Path.Length + 1)) }
           Compress-Archive -Path publish/* -DestinationPath "$env:RUNNER_TEMP/size-check.zip"
           Write-Host ("Zipped: {0:N1} MB" -f ((Get-Item "$env:RUNNER_TEMP/size-check.zip").Length / 1MB))
@@ -169,6 +170,7 @@ jobs:
           Check (-not ($granted | Where-Object { $_ -in 'WP', 'RP', 'DT', 'DC', 'SD', 'WD', 'WO' })) "standard users cannot stop, start, pause, reconfigure or delete the service (granted: $($granted -join ' '))"
           foreach ($mode in 'Minimal', 'Network') { Check ((Get-Item "$safeBoot\$mode\NovrinAgent").GetValue('') -eq 'Service') "Safe Mode ($mode) registration" }
           Check ((Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run').NovrinTray -eq ('"' + $installDir + '\Tray\Novrin.Tray.exe"')) 'tray Run entry'
+          Check (Test-Path -LiteralPath (Join-Path $installDir 'Study\Novrin.Study.exe') -PathType Leaf) 'Study\Novrin.Study.exe installed'
           $secretsAcl = Get-Acl (Join-Path $dataDir 'secrets.json')
           $who = @($secretsAcl.Access | ForEach-Object { $_.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value } | Sort-Object -Unique)
           Check ($secretsAcl.AreAccessRulesProtected -and (($who -join ',') -eq 'S-1-5-18,S-1-5-32-544')) "secrets.json readable by SYSTEM and Administrators only ($($who -join ','))"
@@ -339,12 +341,14 @@ jobs:
           dotnet publish apps/windows/src/Novrin.Agent/Novrin.Agent.csproj -c Release -r win-x64 --self-contained true -o "$base/agent" /p:NovrinE2E=true
           if ($LASTEXITCODE -ne 0) { throw 'publish base agent (e2e) failed' }
           Copy-Item -Recurse publish/tray "$base/tray"
+          Copy-Item -Recurse publish/study "$base/study"
           Copy-Item apps/windows/install/*.ps1 $base
           $good = Join-Path $rel 'v9.9.9'
           dotnet publish apps/windows/src/Novrin.Agent/Novrin.Agent.csproj -c Release -r win-x64 --self-contained true -o "$good/agent" /p:Version=9.9.9 /p:NovrinE2E=true
           if ($LASTEXITCODE -ne 0) { throw 'publish agent 9.9.9 failed' }
           dotnet publish apps/windows/src/Novrin.Tray/Novrin.Tray.csproj -c Release -r win-x64 --self-contained true -o "$good/tray" /p:Version=9.9.9
           if ($LASTEXITCODE -ne 0) { throw 'publish tray 9.9.9 failed' }
+          Copy-Item -Recurse publish/study "$good/study"
           Copy-Item apps/windows/install/*.ps1 $good
           ./scripts/New-Sha256Sums.ps1 -Root $good
           Compress-Archive -Path "$good/*" -DestinationPath "$rel/NovrinKids-Windows-v9.9.9.zip"
@@ -445,6 +449,7 @@ jobs:
           Check ($now.Exe -eq "$installDir\v9.9.9\agent\Novrin.Agent.exe") "after v9.9.9: service process runs $($now.Exe)"
           Check ((Get-ItemProperty $runKey).NovrinTray -eq "`"$installDir\v9.9.9\tray\Novrin.Tray.exe`"") "after v9.9.9: Run entry $((Get-ItemProperty $runKey).NovrinTray)"
           Check ((Get-Health).Version -eq '9.9.9') "after v9.9.9: health.json version $((Get-Health).Version)"
+          Check (Test-Path -LiteralPath "$installDir\v9.9.9\study\Novrin.Study.exe" -PathType Leaf) 'after v9.9.9: study\Novrin.Study.exe unpacked with the update'
           $result = Get-Content "$updateDir\result.json" -Raw | ConvertFrom-Json
           Check ($result.Tag -eq 'v9.9.9' -and $result.Applied) "after v9.9.9: result.json applied ($($result.Detail))"
           Check ((Get-Tree "$installDir\Agent") -eq $agentTree -and (Get-Tree "$installDir\Tray") -eq $trayTree) 'after v9.9.9: previous folders (Agent, Tray) untouched'
@@ -561,6 +566,7 @@ jobs:
           if ($parseErrors.Count -gt 0) { $parseErrors | ForEach-Object { Write-Host "::error::$($_.Message)" }; throw 'Install-NovrinKids.ps1 does not parse' }
           Write-Host 'ok: Install-NovrinKids.ps1 parses with no errors'
           ./scripts/New-Sha256Sums.ps1 -Root publish
+          if (-not (Select-String -LiteralPath publish/SHA256SUMS.txt -SimpleMatch '  study/Novrin.Study.exe' -Quiet)) { throw 'FAILED: SHA256SUMS.txt does not list study/Novrin.Study.exe' }
           $good = Join-Path $env:RUNNER_TEMP 'verify-good'
           $bad = Join-Path $env:RUNNER_TEMP 'verify-bad'
           Copy-Item -Recurse publish $good
