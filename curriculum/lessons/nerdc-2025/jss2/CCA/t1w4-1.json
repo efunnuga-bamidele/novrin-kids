@@ -301,15 +301,15 @@
     },
     {
       "kind": "objective",
-      "body": "Which two colours make blue-violet?",
+      "body": "Which pair of colours, mixed together, makes a tertiary colour?",
       "options": [
-        "A blue and green",
-        "B red and violet",
-        "C blue and violet",
-        "D yellow and violet"
+        "A Red and blue",
+        "B Red and yellow",
+        "C Yellow and green",
+        "D Blue and yellow"
       ],
       "answer": "C",
-      "explanation": "Blue-violet is a tertiary colour: blue (the primary named first) mixed with violet (a secondary that contains blue). Blue and green give blue-green, red and violet give red-violet, and yellow and violet give a dull brown.",
+      "explanation": "A tertiary colour is a primary colour mixed with a secondary colour that contains it. Yellow (primary) and green (secondary, which contains yellow) make yellow-green. Red and blue, red and yellow, and blue and yellow are pairs of primaries, so they make secondary colours.",
       "difficulty": 2
     },
     {
