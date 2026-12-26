@@ -234,6 +234,7 @@ public class VectorCoverageTests
         ["data.json"] = ["rules", "cases"],
         ["commands.json"] = ["sign", "verify"],
         ["schedule.json"] = ["decide", "bedtime_until"],
+        ["study.json"] = ["grade_topic_test"],
     };
 
     [Fact]
