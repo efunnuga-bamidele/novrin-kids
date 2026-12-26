@@ -121,4 +121,22 @@ class UpdateLogicTest {
         }
         return """{"tag_name": "$tag", "name": "Novrin $tag", $extra "assets": [$assets], "body": "notes"}"""
     }
+
+    @Test
+    fun `a manual check skips the daily limit, the launch check keeps it`() {
+        val day = 24L * 60 * 60 * 1000
+        assertTrue(checkDue(manual = true, lastCheckMillis = 1_000, nowMillis = 2_000, intervalMs = day))
+        assertFalse(checkDue(manual = false, lastCheckMillis = 1_000, nowMillis = 2_000, intervalMs = day))
+        assertTrue(checkDue(manual = false, lastCheckMillis = 1_000, nowMillis = 1_000 + day, intervalMs = day))
+    }
+
+    @Test
+    fun `a manual check also takes a metered Wi-Fi, never mobile data`() {
+        assertTrue(networkAllowed(manual = true, internet = true, wifi = true, cellular = false, unmetered = false))
+        assertFalse(networkAllowed(manual = false, internet = true, wifi = true, cellular = false, unmetered = false))
+        assertTrue(networkAllowed(manual = false, internet = true, wifi = true, cellular = false, unmetered = true))
+        assertFalse(networkAllowed(manual = true, internet = true, wifi = false, cellular = true, unmetered = true))
+        assertFalse(networkAllowed(manual = true, internet = true, wifi = false, cellular = true, unmetered = false))
+        assertFalse(networkAllowed(manual = true, internet = false, wifi = true, cellular = false, unmetered = true))
+    }
 }

@@ -27,7 +27,7 @@ import java.util.concurrent.Executors
 
 /**
  * In-app update from this repository's GitHub releases. On launch, at most once a day and only on an unmetered
- * network, asks GitHub for the latest release; if it is newer and has the Novrin Parent APK, offers it. On yes,
+ * network (or now, from "Check for updates", on any Wi-Fi), asks GitHub for the latest release; if it is newer and has the Novrin Parent APK, offers it. On yes,
  * downloads the APK, checks it against SHA256SUMS-android.txt and hands it to Android's package installer, which
  * asks the user to confirm and only accepts an APK signed with this app's key.
  */
@@ -47,22 +47,31 @@ class Updater(private val activity: Activity) {
     private var waitingForPermission: AvailableUpdate? = null
     private var downloading = false
 
-    fun checkOnLaunch() {
-        if (!BuildConfig.SELF_UPDATE) return
+    fun checkOnLaunch() = check(manual = false)
+
+    /**
+     * One update check; offers a newer release. [manual]: "Check for updates" on the More page, which skips the daily
+     * limit and also runs on a Wi-Fi flagged metered ([networkAllowed]). [onResult] runs on the UI thread.
+     */
+    fun check(manual: Boolean, onResult: (CheckResult) -> Unit = {}) {
+        if (!BuildConfig.SELF_UPDATE) return onResult(CheckResult.DISABLED)
         val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
-        val since = now - prefs.getLong(KEY_LAST_CHECK, 0)
-        if (since in 0 until CHECK_INTERVAL_MS) return
-        if (!onUnmeteredNetwork()) return
+        if (!checkDue(manual, prefs.getLong(KEY_LAST_CHECK, 0), now, CHECK_INTERVAL_MS)) return onResult(CheckResult.NOT_DUE)
+        if (!networkOk(manual)) return onResult(CheckResult.NO_WIFI)
         prefs.edit().putLong(KEY_LAST_CHECK, now).apply()
         executor.execute {
-            val update = try {
+            val (update, result) = try {
                 findUpdate(fetchText(LATEST_RELEASE_URL), BuildConfig.VERSION_NAME)
+                    .let { it to if (it != null) CheckResult.FOUND else CheckResult.LATEST }
             } catch (e: Exception) {
                 Log.i(TAG, "Update check failed", e)
-                null
+                null to CheckResult.UNREACHABLE
             }
-            if (update != null) onUi { offer(update) }
+            onUi {
+                if (update != null) offer(update)
+                onResult(result)
+            }
         }
     }
 
@@ -159,11 +168,16 @@ class Updater(private val activity: Activity) {
         }
     }
 
-    private fun onUnmeteredNetwork(): Boolean {
+    private fun networkOk(manual: Boolean): Boolean {
         val cm = activity.getSystemService(ConnectivityManager::class.java) ?: return false
         val caps = cm.getNetworkCapabilities(cm.activeNetwork ?: return false) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        return networkAllowed(
+            manual = manual,
+            internet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
+            wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI),
+            cellular = caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
+            unmetered = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED),
+        )
     }
 
     private fun fetchText(url: String): String = open(url).use { input ->

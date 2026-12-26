@@ -106,3 +106,27 @@ fun verifyChecksum(file: File, fileName: String, sums: String): Boolean {
     val expected = checksumFor(sums, fileName) ?: return false
     return sha256Hex(file) == expected
 }
+
+/** What one update check found, for "Check for updates" on the More page. */
+enum class CheckResult { LATEST, FOUND, NO_WIFI, UNREACHABLE, NOT_DUE, DISABLED }
+
+/** The words "Check for updates" shows for [result]. */
+fun checkMessage(result: CheckResult): String = when (result) {
+    CheckResult.LATEST -> "You have the latest version"
+    CheckResult.FOUND -> "Update found — tap Update"
+    CheckResult.NO_WIFI -> "Connect to Wi-Fi to check"
+    CheckResult.UNREACHABLE -> "Couldn't reach GitHub, try again later"
+    CheckResult.NOT_DUE -> "Checked recently, try again later"
+    CheckResult.DISABLED -> "This copy of Novrin Parent updates through the app store"
+}
+
+/** Whether to ask GitHub now: a manual check always; the launch check at most once per [intervalMs]. */
+fun checkDue(manual: Boolean, lastCheckMillis: Long, nowMillis: Long, intervalMs: Long): Boolean =
+    manual || (nowMillis - lastCheckMillis) !in 0 until intervalMs
+
+/**
+ * Whether a check may use the active network. The launch check: unmetered only. A manual check: any Wi-Fi, metered
+ * or not (MiFi routers often are), or another unmetered network. Never mobile data.
+ */
+fun networkAllowed(manual: Boolean, internet: Boolean, wifi: Boolean, cellular: Boolean, unmetered: Boolean): Boolean =
+    internet && if (manual) !cellular && (wifi || unmetered) else unmetered

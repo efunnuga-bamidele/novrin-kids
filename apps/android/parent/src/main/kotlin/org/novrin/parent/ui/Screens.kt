@@ -48,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -63,6 +64,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.novrin.parent.BuildConfig
+import org.novrin.parent.MainActivity
 import org.novrin.parent.Links
 import org.novrin.parent.R
 import org.novrin.parent.Tab
@@ -70,6 +72,7 @@ import org.novrin.parent.data.ChildRow
 import org.novrin.parent.data.DeviceRow
 import org.novrin.parent.data.HomeData
 import org.novrin.parent.domain.Devices
+import org.novrin.parent.update.checkMessage
 
 @Composable
 fun NovrinApp(vm: AppViewModel) {
@@ -424,6 +427,28 @@ private fun MoreScreen(vm: AppViewModel) {
             }
         }
         OutlinedButton({ vm.signOut() }, Modifier.fillMaxWidth().height(52.dp)) { Text("Sign out") }
-        Text("Novrin Parent ${BuildConfig.VERSION_NAME}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Version ${BuildConfig.VERSION_NAME}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        UpdateCheckButton()
     }
+}
+
+/** "Check for updates": asks GitHub now (any Wi-Fi, never mobile data) and says what it found. */
+@Composable
+private fun UpdateCheckButton() {
+    val activity = LocalContext.current as? MainActivity ?: return
+    var checking by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    OutlinedButton(
+        {
+            checking = true
+            message = null
+            activity.checkForUpdates { result ->
+                checking = false
+                message = checkMessage(result)
+            }
+        },
+        Modifier.fillMaxWidth().height(52.dp),
+        enabled = !checking,
+    ) { Text(if (checking) "Checking…" else "Check for updates") }
+    message?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
