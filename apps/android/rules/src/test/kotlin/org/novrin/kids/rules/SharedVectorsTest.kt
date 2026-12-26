@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.int
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.DynamicTest.dynamicTest
 import org.junit.jupiter.api.TestFactory
 import java.io.File
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
 
 /**
  * Runs every case in the shared/test-vectors JSON files, the cross-platform contract for SHARED_RULES.md.
@@ -136,6 +138,29 @@ class SharedVectorsTest {
                 v.getValue("expect").jsonPrimitive.int,
                 Rewards.rolloverExpired(v.getValue("balance").jsonPrimitive.int, v.getValue("rollover_cap").jsonPrimitive.int),
             )
+        }
+    }
+
+    // ---------- study.json ----------
+
+    private val study by lazy { load("study.json") }
+
+    @TestFactory
+    fun gradeTopicTest(): List<DynamicTest> = study.cases("grade_topic_test").map { v ->
+        dynamicTest("study: ${v.str("name")}") {
+            val g = StudyGrading.gradeTopicTest(
+                correct = v.getValue("correct").jsonArray.map { it.jsonPrimitive.content },
+                answers = v.getValue("answers").jsonArray.map { it.jsonPrimitive.contentOrNull },
+                startedAt = OffsetDateTime.parse(v.str("started_at")!!).toInstant(),
+                submittedAt = OffsetDateTime.parse(v.str("submitted_at")!!).toInstant(),
+                earnRate = v.getValue("earn_rate").jsonPrimitive.double,
+            )
+            val expect = v.getValue("expect").jsonObject
+            assertEquals(expect.str("result"), g.status.wire)
+            assertEquals(expect["score"]?.jsonPrimitive?.intOrNull, g.score)
+            assertEquals(expect["mastered"]?.jsonPrimitive?.booleanOrNull, g.mastered)
+            assertEquals(expect["active_minutes"]?.jsonPrimitive?.intOrNull, g.activeMinutes)
+            assertEquals(expect["earned_minutes"]?.jsonPrimitive?.intOrNull, g.earnedMinutes)
         }
     }
 

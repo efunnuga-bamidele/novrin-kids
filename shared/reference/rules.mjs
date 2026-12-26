@@ -77,6 +77,27 @@ export function earnedMinutes(activeMinutes, quizScore, earnRate = 0.5) {
   return Math.floor(activeMinutes * earnRate + 1e-9);
 }
 
+/** Section 2.1: at most this many active minutes count from one topic test. */
+export const MAX_ACTIVE_MINUTES = 60;
+const ANSWER_LETTERS = new Set(['A', 'B', 'C', 'D']);
+
+/**
+ * Section 2.1: grade a topic test. correct: the answer key (letters); answers: the child's letters, null if unanswered;
+ * startedAt, submittedAt: ISO 8601 instants.
+ * returns { result: 'ok', score, mastered, active_minutes, earned_minutes } or { result: 'bad_answers' }
+ */
+export function gradeTopicTest(correct, answers, startedAt, submittedAt, earnRate = 0.5) {
+  if (correct.length === 0 || answers.length !== correct.length) return { result: 'bad_answers' };
+  const norm = (a) => (typeof a === 'string' ? a.trim().toUpperCase() : null);
+  const total = correct.length;
+  const right = correct.filter((c, i) => ANSWER_LETTERS.has(norm(answers[i])) && norm(answers[i]) === norm(c)).length;
+  // round(100 * right / total), halves up, in integers so every platform agrees.
+  const score = Math.floor((200 * right + total) / (2 * total));
+  const seconds = Math.floor((Date.parse(submittedAt) - Date.parse(startedAt)) / 1000);
+  const active = Math.min(MAX_ACTIVE_MINUTES, Math.max(0, Math.floor(seconds / 60)));
+  return { result: 'ok', score, mastered: score >= PASS_MARK, active_minutes: active, earned_minutes: earnedMinutes(active, score, earnRate) };
+}
+
 export function spendAllowed(usedToday, dailyCap, requested, balance, bedtime) {
   if (bedtime) return 0;
   return Math.max(0, Math.min(requested, dailyCap - usedToday, balance));
