@@ -301,15 +301,15 @@
     },
     {
       "kind": "objective",
-      "body": "The price of a textbook fell from ₦4,000 to ₦3,400. What is the percentage decrease?",
+      "body": "The price of a textbook fell from ₦5,000 to ₦4,100. What is the percentage decrease?",
       "options": [
-        "A 6%",
-        "B 85%",
-        "C 60%",
-        "D 15%"
+        "A 9%",
+        "B 82%",
+        "C 90%",
+        "D 18%"
       ],
       "answer": "D",
-      "explanation": "Decrease = 4,000 − 3,400 = ₦600. Percentage decrease = 600/4,000 × 100 = 15%. (85% is the new price as a percentage of the old price, not the decrease.)",
+      "explanation": "Decrease = 5,000 − 4,100 = ₦900. Percentage decrease = 900/5,000 × 100 = 18%. (82% is the new price as a percentage of the old price, not the decrease.)",
       "difficulty": 3
     },
     {
