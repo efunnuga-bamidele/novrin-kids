@@ -42,7 +42,8 @@ class Updater(
     private val installedVersionName: String,
     private val cacheDir: File,
     private val isDeviceOwner: () -> Boolean,
-    private val isUnmetered: () -> Boolean,
+    /** Whether this run may use the network now (UpdateCheck.kt networkAllowed): never mobile data. */
+    private val networkAllowed: () -> Boolean,
     private val restriction: InstallRestriction,
     /** Installs Novrin Study's APK (its own package name on the session). */
     private val studyInstaller: ApkInstaller,
@@ -74,7 +75,7 @@ class Updater(
         apk.delete()
         File(cacheDir, STUDY_APK_FILE).delete()
         // Never on mobile data: WorkManager's UNMETERED constraint can be met when the job starts and lost later.
-        if (!isUnmetered()) return Outcome.METERED
+        if (!networkAllowed()) return Outcome.METERED
         val response = try {
             http.send(HttpRequest("GET", LATEST_URL, HEADERS))
         } catch (e: IOException) {
@@ -142,7 +143,7 @@ class Updater(
         }
         val expected = sums.takeIf { it.code == 200 }?.let { sha256For(it.body, apkName) } ?: return Outcome.NO_CHECKSUM
 
-        if (!isUnmetered()) return Outcome.METERED
+        if (!networkAllowed()) return Outcome.METERED
         cacheDir.mkdirs()
         try {
             try {

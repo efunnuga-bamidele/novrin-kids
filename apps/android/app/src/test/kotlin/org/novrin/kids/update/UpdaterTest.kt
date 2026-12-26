@@ -66,7 +66,7 @@ class UpdaterTest {
         installedVersionName = version,
         cacheDir = File(dir, "cache"),
         isDeviceOwner = { deviceOwner },
-        isUnmetered = { unmetered },
+        networkAllowed = { unmetered },
         restriction = restriction,
         studyInstaller = { apk -> studyInstallerAction(); studyInstalled += apk.readBytes() },
         installedStudyVersionCode = { studyVersionCode },

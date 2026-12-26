@@ -46,6 +46,7 @@ import org.novrin.kids.sync.Enroller
 import org.novrin.kids.sync.AskResult
 import org.novrin.kids.sync.InstallAsk
 import org.novrin.kids.sync.SyncWorker
+import org.novrin.kids.update.UpdateWorker
 
 data class Status(
     val deviceOwner: Boolean,
@@ -104,7 +105,7 @@ class MainActivity : ComponentActivity() {
                 if (showSetup) {
                     SetupScreen(setupActions(), resumes)
                 } else {
-                    status?.let { StatusScreen(it, ::enrol, ::uninstall, ::askInstall) { showSetup = true } }
+                    status?.let { StatusScreen(it, ::enrol, ::uninstall, ::askInstall, ::checkUpdate) { showSetup = true } }
                 }
             }
         }
@@ -122,6 +123,16 @@ class MainActivity : ComponentActivity() {
         }
         if (result.ok) SyncWorker.syncNow(this)
         return result
+    }
+
+    /** "Check for updates": one update check now, off the main thread, on any Wi-Fi (never mobile data). */
+    private suspend fun checkUpdate(): SetupResult = try {
+        updateResult(withContext(Dispatchers.IO) { UpdateWorker.check(this@MainActivity, null, manual = true) })
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "update check failed", e)
+        SetupResult("Could not check for updates. Try again later.", ok = false)
     }
 
     /** "Enter setup code": redeems the code off the main thread, then refreshes the screen and syncs. */

@@ -163,3 +163,11 @@ fun decideStudy(
     }
     return StudyDecision.Install(offered, apkName, apkUrl, sumsUrl)
 }
+
+/**
+ * Whether an update may download over a network with these capabilities. Automatic checks: unmetered only (a Wi-Fi
+ * router flagged metered waits). A manual check ("Check for updates" on the status screen): any Wi-Fi, metered or
+ * not, or another unmetered network. Never on mobile data, even unmetered.
+ */
+fun networkAllowed(manual: Boolean, wifi: Boolean, cellular: Boolean, unmetered: Boolean): Boolean =
+    if (manual) !cellular && (wifi || unmetered) else unmetered

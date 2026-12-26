@@ -67,6 +67,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             }
             // Released: the jobs were cancelled and must stay so.
             val released = try { settings.released } catch (e: RuntimeException) { false }
+            // Not schedule(): its one-off check would ask GitHub on every Wi-Fi sync, once a minute.
+            if (!released) try { UpdateWorker.ensureDaily(applicationContext) } catch (e: RuntimeException) { Log.w(TAG, "update job not scheduled", e) }
             if (!released && (inputData.getBoolean(KEY_FAST, false) || isUnmetered())) scheduleFast(applicationContext, renew = inputData.getBoolean(KEY_FAST, false))
         }
     }

@@ -5,6 +5,7 @@ import org.novrin.kids.policy.ScheduleStatus
 import org.novrin.kids.rules.ScheduleMode
 import org.novrin.kids.store.EnrolmentState
 import org.novrin.kids.sync.Enroller
+import org.novrin.kids.update.Updater
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -131,5 +132,13 @@ class StatusScreenLogicTest {
         assertTrue(ENROL_WAITING_MESSAGE.contains("Get a new code"))
         assertNull(enrolWaitingLine(waiting.copy(enrolCodeWaiting = false)))
         assertNull(enrolWaitingLine(waiting.copy(enrolment = EnrolmentState.ENROLLED)))
+    }
+
+    @Test
+    fun `every update check outcome has its own plain words`() {
+        assertTrue(updateResult(Updater.Outcome.UP_TO_DATE).ok)
+        assertTrue(updateResult(Updater.Outcome.INSTALL_COMMITTED).ok)
+        assertEquals("Connect to Wi-Fi and try again. Updates never use mobile data.", updateResult(Updater.Outcome.METERED).message)
+        assertTrue(Updater.Outcome.entries.filter { it != Updater.Outcome.UP_TO_DATE && it != Updater.Outcome.INSTALL_COMMITTED }.none { updateResult(it).ok })
     }
 }

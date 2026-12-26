@@ -1,6 +1,7 @@
 package org.novrin.kids.update
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -99,5 +100,21 @@ class UpdateCheckTest {
         assertNull(sha256For("$hashA  a.apk\n$hashB  a.apk", "a.apk"))
         assertEquals(hashA, sha256For("$hashA  a.apk\n$hashA  a.apk", "a.apk"))
         assertNull(sha256For("", "a.apk"))
+    }
+
+    @Test
+    fun `automatic checks need an unmetered network`() {
+        assertTrue(networkAllowed(manual = false, wifi = true, cellular = false, unmetered = true))
+        assertFalse(networkAllowed(manual = false, wifi = true, cellular = false, unmetered = false))
+        assertFalse(networkAllowed(manual = false, wifi = false, cellular = true, unmetered = false))
+    }
+
+    @Test
+    fun `a manual check also takes a metered Wi-Fi but never mobile data`() {
+        assertTrue(networkAllowed(manual = true, wifi = true, cellular = false, unmetered = false))
+        assertTrue(networkAllowed(manual = true, wifi = true, cellular = false, unmetered = true))
+        assertFalse(networkAllowed(manual = true, wifi = false, cellular = true, unmetered = false))
+        assertFalse(networkAllowed(manual = true, wifi = false, cellular = true, unmetered = true))
+        assertFalse(networkAllowed(manual = true, wifi = false, cellular = false, unmetered = false))
     }
 }

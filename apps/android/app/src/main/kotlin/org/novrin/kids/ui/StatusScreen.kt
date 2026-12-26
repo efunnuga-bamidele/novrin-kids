@@ -61,12 +61,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import org.novrin.kids.BuildConfig
 import org.novrin.kids.R
 import org.novrin.kids.rules.ScheduleMode
 import org.novrin.kids.store.EnrolmentState
 import org.novrin.kids.sync.AskResult
 import org.novrin.kids.sync.Enroller
 import org.novrin.kids.sync.InstallAsk
+import org.novrin.kids.update.Updater
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -169,6 +171,31 @@ fun cleanSetupCode(raw: String): String = raw.filter { it in '0'..'9' }.take(SET
 
 private const val SETUP_CODE_LENGTH = 8
 
+/** What "Check for updates" reports for a manual update check ([Updater.run]). */
+fun updateResult(outcome: Updater.Outcome): SetupResult = when (outcome) {
+    Updater.Outcome.UP_TO_DATE -> SetupResult("Novrin Kids is up to date.", ok = true)
+    Updater.Outcome.INSTALL_COMMITTED -> SetupResult(
+        "A new version was found. It is downloading and installing now; Novrin Kids restarts by itself in a minute.",
+        ok = true,
+    )
+    Updater.Outcome.METERED -> SetupResult("Connect to Wi-Fi and try again. Updates never use mobile data.", ok = false)
+    Updater.Outcome.OFFLINE, Updater.Outcome.NO_RELEASE -> SetupResult(
+        "Could not reach the update server. Check the Wi-Fi works, then try again later.",
+        ok = false,
+    )
+    Updater.Outcome.SKIPPED -> SetupResult("There is no update to install right now. Try again later.", ok = false)
+    Updater.Outcome.NO_CHECKSUM, Updater.Outcome.CHECKSUM_MISMATCH -> SetupResult(
+        "The update could not be checked as safe, so it was not installed. Try again later.",
+        ok = false,
+    )
+    Updater.Outcome.INSTALL_FAILED -> SetupResult("The update could not be installed. Try again later.", ok = false)
+    Updater.Outcome.BUSY -> SetupResult("An update is already running. Wait a few minutes, then check again.", ok = false)
+    Updater.Outcome.NOT_DEVICE_OWNER -> SetupResult(
+        "Updates install only once Novrin is the phone manager. Finish setting up this phone first.",
+        ok = false,
+    )
+}
+
 /** What the status screen says once a `release` command removed Novrin's control. */
 const val RELEASED_MESSAGE = "Novrin has been removed from this phone. You can uninstall it now."
 
@@ -178,6 +205,7 @@ fun StatusScreen(
     enrol: suspend (String) -> SetupResult,
     uninstall: () -> Unit,
     askInstall: suspend (String, String) -> AskResult,
+    checkUpdate: suspend () -> SetupResult,
     openSetup: () -> Unit = {},
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -204,6 +232,7 @@ fun StatusScreen(
                 AskInstallCard(s.enrolment == EnrolmentState.ENROLLED, askInstall)
                 ProtectedCard(s)
                 GrownUpsCard(s)
+                UpdateCard(checkUpdate)
             }
         }
     }
@@ -587,6 +616,40 @@ private fun GrownUpsCard(s: Status) {
         ) { Text("Licences") }
     }
     if (showLicences) LicencesDialog { showLicences = false }
+}
+
+/** The installed version and "Check for updates": runs the update check now, on any Wi-Fi, never mobile data. */
+@Composable
+private fun UpdateCard(checkUpdate: suspend () -> SetupResult) {
+    var result by remember { mutableStateOf<SetupResult?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    SectionCard {
+        Text("App updates", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        FactRow("Version", BuildConfig.VERSION_NAME, null)
+        result?.let { r -> Text(r.message, color = if (r.ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error) }
+        Button(
+            onClick = {
+                busy = true
+                result = null
+                scope.launch {
+                    result = checkUpdate()
+                    busy = false
+                }
+            },
+            enabled = !busy,
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        ) {
+            if (busy) {
+                CircularProgressIndicator(Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 3.dp)
+                Spacer(Modifier.width(12.dp))
+                Text("Checking...")
+            } else {
+                Text("Check for updates")
+            }
+        }
+    }
 }
 
 @Composable
