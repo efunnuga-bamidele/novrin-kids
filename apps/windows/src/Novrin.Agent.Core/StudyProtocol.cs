@@ -69,4 +69,12 @@ public static class StudyProtocol
     /// </summary>
     public static bool IsInstalledStudy(string? clientImagePath, string installedStudyPath)
         => clientImagePath is { Length: > 0 } && string.Equals(SystemPaths.Normalise(clientImagePath), SystemPaths.Normalise(installedStudyPath), StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether the agent answers a pipe client at all: it is the installed study app (<see cref="IsInstalledStudy"/>) and
+    /// the account signed in to its session is positively a child (<see cref="AgentRules.IsChildAccount"/>, as for the
+    /// tray's lock). Anything else is closed without a reply.
+    /// </summary>
+    public static bool IsAllowedCaller(string? clientImagePath, string installedStudyPath, AgentRules rules, string? sessionUser, bool? sessionUserIsAdmin)
+        => IsInstalledStudy(clientImagePath, installedStudyPath) && rules.IsChildAccount(sessionUser, sessionUserIsAdmin);
 }

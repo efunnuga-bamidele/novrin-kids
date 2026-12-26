@@ -24,6 +24,7 @@ builder.Logging.AddFilter<EventLogLoggerProvider>(typeof(UpdateWorker).FullName,
 builder.Services.AddSingleton<AgentHost>();
 builder.Services.AddHostedService<ProcessWatcher>();
 builder.Services.AddHostedService<PipeServer>();
+builder.Services.AddHostedService<StudyWorker>();
 builder.Services.AddHostedService<TrayGuardianWorker>();
 builder.Services.AddHostedService<HostsEnforcer>();
 builder.Services.AddHostedService<SyncWorker>();
