@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 10,
+  "ord": 1,
+  "topic_title": "Spreadsheets: introduction",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Parts of a spreadsheet: cells, rows and columns",
+      "body": "# Parts of a spreadsheet: cells, rows and columns\n\n## Before you start\n\n1. In MS Word, which feature lets you arrange text in rows and columns?\n2. What is personal data?\n\n## What is a spreadsheet?\n\nA **spreadsheet** is a computer program that keeps data in a grid of **rows** and **columns**. It helps you organise data neatly. Later, it can also do calculations and draw charts for you.\n\nPopular spreadsheet programs are:\n\n- **Microsoft Excel**\n- **Google Sheets**\n- **LibreOffice Calc**\n\nExcel and Google Sheets also have apps for phones and tablets.\n\n**Uses of spreadsheets:** keeping pupils' test scores, a shop's daily sales, a family budget, a class attendance register and a list of prices at the market.\n\n## Workbook and worksheet\n\n- A **workbook** is a spreadsheet file. When you save your work in Excel, you save a workbook.\n- A **worksheet** (or sheet) is one page inside a workbook. A workbook can hold many worksheets.\n\nThe **sheet tabs** at the bottom of the screen show the names of the worksheets, such as Sheet1 and Sheet2. Click a tab to open that sheet. In Excel, double-click a tab to rename it.\n\n## Rows, columns and cells\n\n| Part | What it is | Labelled with |\n|---|---|---|\n| Row | A line of cells going **across** | Numbers: 1, 2, 3 … |\n| Column | A line of cells going **down** | Letters: A, B, C … |\n| Cell | The box where a row and a column meet | Its cell address |\n\nRow numbers are down the left side of the sheet. Column letters are across the top. After column Z come AA, AB, AC and so on.\n\nEach cell holds **one** item of data, such as a name or a number.\n\n## Cell address\n\nEvery cell has an address (also called a **cell reference**). Write the **column letter first**, then the **row number**.\n\n**Example:** the cell in column C and row 4 is **C4**.\n\n**Memory tip:** C comes before R in the alphabet, so **C**olumn comes before **R**ow.\n\n## The active cell\n\nThe **active cell** is the cell you have selected. It has a thick border around it. Whatever you type goes into the active cell.\n\n## Other parts of the Excel window\n\n- **Title bar:** shows the name of the workbook at the top.\n- **Ribbon:** the tabs (Home, Insert, Page Layout …) with buttons for commands.\n- **Name Box:** shows the address of the active cell. It is on the left, just above column A.\n- **Formula bar:** shows what is inside the active cell. It is next to the Name Box.\n- **Column headings and row headings:** the letters and numbers around the grid.\n- **Sheet tabs:** at the bottom, for moving between worksheets.\n- **Status bar:** the strip at the very bottom of the window.\n- **Scroll bars:** for moving up, down, left and right across the sheet.\n\n**Did you know?** One Excel worksheet has 1,048,576 rows and 16,384 columns. The last column is XFD.\n\n## Using online spreadsheets safely\n\nGoogle Sheets keeps your work online, and people can share sheets with each other. Stay safe:\n\n- Use online apps only with your parent's permission.\n- Never type personal details, such as your home address, phone number or passwords, into a sheet that other people can see.\n- If someone you do not know asks to share a sheet with you, or sends you anything upsetting, do not reply. Tell a parent at once.\n- Never agree to meet someone you know only online.\n\n## Answers to Before you start\n\n1. A table. 2. Personal data is any information that can identify a living person, such as a full name, home address or phone number."
+    },
+    {
+      "ord": 2,
+      "title": "Entering and editing data",
+      "body": "# Entering and editing data\n\n## Before you start\n\n1. Which part of the Excel window shows the address of the active cell?\n2. Name one network topology.\n\n## Moving around the sheet\n\n- **Click** a cell to make it the active cell. On a phone, tap it.\n- Use the **arrow keys** to move one cell up, down, left or right.\n- Press **Ctrl + Home** to jump back to cell A1.\n\n## Typing data into a cell\n\n1. Select the cell.\n2. Type the data. It appears in the cell and in the formula bar.\n3. Press **Enter** to finish. The active cell moves **down** one cell. Or press **Tab** to finish. The active cell moves **right** one cell.\n\n**Example:** the active cell is C4. You type a word and press Enter. The active cell is now C5. If you press Tab instead, it becomes D4.\n\nMade a mistake while typing? Press **Esc** before Enter to cancel.\n\n## Kinds of data\n\n| Kind | Examples | Lines up on the |\n|---|---|---|\n| Text (labels) | Name, Yam, JSS2A | Left |\n| Numbers (values) | 25, 1500, 3.5 | Right |\n| Dates | 15/09/2026 | Right |\n\nThis automatic lining up is a quick check. If a number lines up on the left, Excel may be treating it as text.\n\n## Example: Ngozi's market list\n\nNgozi types her shopping list like this:\n\n| | A | B |\n|---|---|---|\n| 1 | Item | Price (₦) |\n| 2 | Tomatoes | 1500 |\n| 3 | Garri | 2200 |\n| 4 | Palm oil | 4800 |\n\nRow 1 holds the **headings**. She types the prices as plain numbers, without ₦ or commas. She can format them later.\n\n## Editing data\n\n- **To replace** what is in a cell: select it and type the new data. The old data disappears.\n- **To change part** of it: double-click the cell, or press **F2**, or click in the formula bar. Then edit and press Enter.\n- **To clear** a cell: select it and press **Delete**.\n- **To undo** a mistake: press **Ctrl + Z**.\n\n## Long text and narrow columns\n\n- Long text **spills over** into the next cell if that cell is empty. If the next cell has data, the text looks cut off, but it is all still stored.\n- A number or date that is too wide for its column may show as **#####**. The data is not lost. The column is just too narrow.\n\n**To widen a column:** point at the line between two column letters at the top and drag it to the right. Or **double-click** that line to make the column fit its longest entry. This is called **AutoFit**. Rows can be made taller in the same way.\n\n## Numbers that start with 0\n\nExcel removes zeros at the start of a number. If you type 0083, the cell shows 83. To keep the zero, type an apostrophe first: **'0083**. The apostrophe tells Excel to keep the entry as text. It does not show in the cell.\n\n## Saving your work\n\n- Press **Ctrl + S**, choose a folder and give the workbook a clear name, such as *Market list*.\n- An Excel workbook is saved with the extension **.xlsx**.\n- Google Sheets saves your work automatically as you type.\n\n## Answers to Before you start\n\n1. The Name Box. 2. Any one of: bus, star, ring, mesh or hybrid."
+    },
+    {
+      "ord": 3,
+      "title": "Formatting data",
+      "body": "# Formatting data\n\n## Before you start\n\n1. After typing in a cell, which key moves the active cell one cell to the right?\n2. In MS Word, what does the Bold button do?\n\n## What is formatting?\n\n**Formatting** means changing how data **looks**, not what it is. Good formatting makes a sheet neat and easy to read.\n\nAlways **select** the cells first:\n\n- Click one cell, or **drag** across several cells.\n- Click a **column letter** to select the whole column.\n- Click a **row number** to select the whole row.\n\nMost formatting buttons are on the **Home** tab of the ribbon.\n\n## Font formatting\n\n| Button | What it does | Shortcut |\n|---|---|---|\n| Bold | Makes text thick and dark | Ctrl + B |\n| Italic | Makes text slope | Ctrl + I |\n| Underline | Puts a line under text | Ctrl + U |\n| Font, Font Size | Changes the style and size of letters | — |\n| Font Color | Changes the colour of the letters | — |\n| Fill Color | Colours the background of the cell | — |\n\nHeadings are usually bold, sometimes with a bigger size or a fill colour.\n\n## Alignment\n\n- **Left, Center, Right:** line data up on the left, middle or right of the cell.\n- **Wrap Text:** shows long text on several lines **inside the same cell**. The row becomes taller.\n- **Merge & Center:** joins several selected cells into one big cell and puts the text in the middle. It is good for a title across the top of a table.\n\n**Careful:** when you merge cells, only the data in the **top-left** cell is kept. Merge only cells where the other cells are empty.\n\n## Borders\n\nThe faint grey lines on the sheet are called **gridlines**. They usually do **not** print. To show clear lines on paper, add **borders**:\n\n1. Select the cells.\n2. Click the arrow next to the **Borders** button.\n3. Choose **All Borders** for lines around every cell, or **Thick Box Border** for a thick line around the outside.\n\n## Number formats\n\nNumber formats change how numbers appear. They are in the **Number** group of the Home tab.\n\n| Format | What it shows |\n|---|---|\n| General | The number as you typed it |\n| Number | A set number of decimal places |\n| Currency | A money sign and two decimal places |\n| Date | The number as a date |\n| Percentage | A percent sign (%) |\n\n- **Comma Style** adds commas between thousands and two decimal places.\n- **Increase Decimal** and **Decrease Decimal** show more or fewer decimal places.\n\n**Example:** Ngozi selects cell B4, which holds 4800, and clicks Comma Style. The cell now shows **4,800.00**. When she clicks the cell, the formula bar still shows 4800. Formatting changed the **look**, not the **value**.\n\n## Format Painter\n\n**Format Painter** (the paintbrush button on the Home tab) copies formatting from one cell to others. Click the cell whose formatting you like, click Format Painter, then click or drag over the cells you want to change.\n\n## Tips for good formatting\n\n- Make headings stand out, but keep the rest plain.\n- Use one or two colours only. Too many colours are hard to read.\n- Make sure text is dark enough to read on its fill colour.\n\n## Answers to Before you start\n\n1. Tab. 2. It makes the selected text thicker and darker so that it stands out."
+    },
+    {
+      "ord": 4,
+      "title": "Simple tables",
+      "body": "# Simple tables\n\n## Before you start\n\n1. Which button joins several cells into one and puts the text in the middle?\n2. Give one warning sign of a phishing message.\n\n## What is a table?\n\nA **table** is a block of data arranged in rows and columns with clear headings. A good table has:\n\n- a **title** that says what the table is about;\n- a **header row**: the row of column headings;\n- **records**: each row below the headings holds the details of one person or thing;\n- **fields**: each column holds one kind of information, such as names or ages.\n\n## Ranges\n\nA **range** is a group of cells next to each other. We write it as the **first cell**, a colon (:), then the **last cell**.\n\n- **A1:C6** means all the cells from A1 to C6.\n- It covers columns A, B and C (3 columns) and rows 1 to 6 (6 rows).\n- Number of cells = 3 × 6 = **18 cells**.\n\n**To select a range:** drag from the first cell to the last cell. Or click the first cell, hold **Shift** and click the last cell.\n\n## Plan before you type\n\n1. Decide the **headings** you need.\n2. Put **one kind of data** in each column.\n3. Put **one record** in each row.\n4. Do **not** leave empty rows or columns inside the table.\n\n## Example: Bisi's reading club\n\nBisi keeps a record of how many books each club member read this term. She follows these steps:\n\n1. In **A1**, she types the title: *Reading Club Record*.\n2. In row 3, she types the headings: **A3** Name, **B3** Class, **C3** Books read.\n3. In rows 4 to 7, she types one member on each row.\n4. She selects **A1:C1** and clicks **Merge & Center**. She makes the title bold and size 14.\n5. She selects the header row **A3:C3**, makes it bold, adds a light fill colour and centres it.\n6. She selects **A3:C7** and adds **All Borders**.\n7. She double-clicks the lines between the column letters so each column fits its data (AutoFit).\n8. She presses **Ctrl + S** to save.\n\nHer finished table looks like this:\n\n| Name | Class | Books read |\n|---|---|---|\n| Chidi | JSS2A | 4 |\n| Aisha | JSS2B | 6 |\n| Emeka | JSS2A | 3 |\n| Fatima | JSS2C | 5 |\n\nRow 2 is left empty on purpose. It is a gap between the title and the table, not a gap inside the table.\n\n## Format as Table\n\nExcel can style a table for you:\n\n1. Select the table, including the header row.\n2. On the Home tab, click **Format as Table** and pick a style.\n3. Make sure **My table has headers** is ticked, then click OK.\n\nExcel colours the header row and shades every other row. These are called **banded rows**. They make each record easy to follow across the page.\n\n## Spreadsheet table or Word table?\n\nYou learnt to make tables in MS Word in JSS1. A Word table is good inside a letter or report. A spreadsheet table is better when there are many rows, and when you want the computer to work out totals or draw charts. You will learn how to do that next week.\n\n## Checklist for a good table\n\n- A clear title and clear headings\n- One record per row, one kind of data per column\n- No empty rows or columns inside the table\n- A bold header row and borders\n- Columns wide enough, with no #####\n\n## Answers to Before you start\n\n1. Merge & Center. 2. Any one of: it asks for your password or PIN; it says something bad will happen unless you act fast; it has a strange link; it offers a prize you never entered for; it comes from a sender you do not know."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a range?\n2. What does ##### in a cell usually mean?\n\n## Example 1: a definition question\n\n**Question:** (a) What is a spreadsheet? (b) State one difference between a row and a column. (c) Give the address of the cell in the third column and the fifth row. *(5 marks)*\n\n**How to answer:** Define clearly, compare the two things in one sentence, then work out the address step by step.\n\n**Model answer:**\n\n(a) A spreadsheet is a computer program that keeps data in a grid of rows and columns so that it can be organised and calculated. Examples are Microsoft Excel and Google Sheets.\n\n(b) A row goes across the sheet and is labelled with a number, while a column goes down the sheet and is labelled with a letter.\n\n(c) The third column is column C (A, B, C). The fifth row is row 5. Column first, then row: **C5**.\n\n**Tip:** In (b), say what each one is like. Writing only 'a row is different from a column' earns no mark.\n\n## Example 2: spot the mistakes\n\n**Case:** Yusuf made a table of his savings for four weeks. Here is what he did:\n\n- He left an empty row between every week.\n- In the Amount column he typed entries like 'five hundred' and '1,500 naira'.\n- Column B is so narrow that one amount shows as #####.\n- He gave every cell in the table a different fill colour to make it look bright.\n\n**Question:** Point out three mistakes and say how to fix each. *(6 marks)*\n\n**Model answer:**\n\n| Mistake | Fix |\n|---|---|\n| Empty rows inside the table | Delete them so the records sit together |\n| Amounts typed with words | Type plain numbers, such as 500 and 1500 |\n| ##### in column B | Widen column B, or double-click its edge (AutoFit) |\n| A different colour in every cell | Use one or two colours only, such as one fill colour for the header row |\n\nAny three of these, each with its fix, earn full marks.\n\n**Tip:** Typing amounts as words is a serious mistake. Next week you will learn formulas, and a spreadsheet cannot calculate with words.\n\n## Example 3: format and value\n\n**Question:** Chinedu types 1250 in cell D2 and applies Currency format. The cell now shows a money sign and 1,250.00.\n\n(a) What value is stored in D2?\n(b) How can Chinedu check this?\n(c) Before formatting, the number lined up on the right of the cell. Why? *(3 marks)*\n\n**Model answer:**\n\n(a) 1250. Formatting changes only how the number looks.\n\n(b) Click D2 and look at the formula bar. It shows 1250.\n\n(c) Excel lines numbers up on the right by default. Text lines up on the left.\n\n## Answers to Before you start\n\n1. A range is a group of cells next to each other, written as first cell, colon, last cell, such as A1:C6. 2. The column is too narrow to show the number or date."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "What is a cell in a spreadsheet?",
+      "options": [
+        "A A whole line of boxes going across the sheet",
+        "B The box where a row and a column meet",
+        "C A whole line of boxes going down the sheet",
+        "D One page inside a workbook file"
+      ],
+      "answer": "B",
+      "explanation": "A cell is the box where a row and a column meet. A line of boxes going across is a row, a line going down is a column, and a page inside a workbook is a worksheet.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How are the columns of a spreadsheet labelled?",
+      "options": [
+        "A With numbers, such as 1, 2, 3",
+        "B With colours, such as red, blue",
+        "C With names, such as Sheet1, Sheet2",
+        "D With letters, such as A, B, C"
+      ],
+      "answer": "D",
+      "explanation": "Columns are labelled with letters across the top of the sheet. Rows are the ones labelled with numbers, and Sheet1, Sheet2 are names of worksheets.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a spreadsheet program?",
+      "options": [
+        "A Microsoft Excel",
+        "B Microsoft Word",
+        "C Microsoft PowerPoint",
+        "D Paint 3D"
+      ],
+      "answer": "A",
+      "explanation": "Microsoft Excel is a spreadsheet program. Word is for typing documents, PowerPoint is for presentations and Paint 3D is for 3D drawing.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In Microsoft Excel, a spreadsheet file is called a",
+      "options": [
+        "A worksheet",
+        "B cell",
+        "C workbook",
+        "D ribbon"
+      ],
+      "answer": "C",
+      "explanation": "The file you save is a workbook. A worksheet is only one page inside the workbook, a cell is one box, and the ribbon holds the buttons.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the address of the cell in column E and row 9?",
+      "options": [
+        "A 9E",
+        "B E9",
+        "C I5",
+        "D 5E"
+      ],
+      "answer": "B",
+      "explanation": "Write the column letter first, then the row number: E then 9, so E9. 9E puts them the wrong way round. 5E comes from turning E into its place in the alphabet (5th) by mistake, and I5 from swapping both (9 becomes I, the 9th letter).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The active cell is B6. Musa types a number and presses Enter. Which cell becomes the active cell?",
+      "options": [
+        "A B7",
+        "B C6",
+        "C B5",
+        "D A6"
+      ],
+      "answer": "A",
+      "explanation": "Enter moves the active cell down one cell. The column stays B and the row goes from 6 to 7, so B7. C6 is what Tab would give, because Tab moves right.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of the Excel window shows the address of the active cell?",
+      "options": [
+        "A Formula bar",
+        "B Status bar",
+        "C Title bar",
+        "D Name Box"
+      ],
+      "answer": "D",
+      "explanation": "The Name Box, on the left above column A, shows the address of the active cell. The formula bar shows what is inside the cell, and the title bar shows the workbook's name.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma types 2500 into an empty cell and presses Enter. Unless she changes it, where does the number line up in the cell?",
+      "options": [
+        "A On the left",
+        "B In the middle",
+        "C On the right",
+        "D At the top"
+      ],
+      "answer": "C",
+      "explanation": "By default, numbers line up on the right of a cell. Text is what lines up on the left.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A cell that should show a date shows ##### instead. What is the most likely reason?",
+      "options": [
+        "A The column is too narrow",
+        "B The date has been deleted",
+        "C The workbook is not saved",
+        "D The cell is in the wrong row"
+      ],
+      "answer": "A",
+      "explanation": "##### means the number or date is too wide for its column. The date is still stored; widening the column (or AutoFit) shows it again.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde wants his title to sit in one big cell across A1 to E1, in the middle. Which button should he use?",
+      "options": [
+        "A Wrap Text",
+        "B Fill Color",
+        "C Borders",
+        "D Merge & Center"
+      ],
+      "answer": "D",
+      "explanation": "Merge & Center joins the selected cells into one cell and centres the text. Wrap Text puts long text on several lines in one cell, Fill Color colours the background, and Borders adds lines.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which column comes straight after column AZ?",
+      "options": [
+        "A ZA",
+        "B BA",
+        "C AAA",
+        "D BZ"
+      ],
+      "answer": "B",
+      "explanation": "Columns go AA, AB, AC … AZ. When the second letter reaches Z, the first letter moves on from A to B and the second letter starts again at A. So the next column is BA.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "How many cells are in the range B2:D5?",
+      "options": [
+        "A 7",
+        "B 8",
+        "C 12",
+        "D 10"
+      ],
+      "answer": "C",
+      "explanation": "Columns B, C and D make 3 columns. Rows 2, 3, 4 and 5 make 4 rows. Number of cells = 3 × 4 = 12. (7 is what you get if you add 3 + 4 instead of multiplying.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a row in a spreadsheet?\n(b) What is a column?\n(c) What is a cell address? Give one example.",
+      "answer": "(a) A row is a line of cells going across the sheet. It is labelled with a number.\n(b) A column is a line of cells going down the sheet. It is labelled with a letter.\n(c) A cell address is the column letter followed by the row number that names one cell, for example B3.",
+      "explanation": "Rows go across and use numbers; columns go down and use letters. A cell address always has the column letter first, then the row number. Any correct address, such as A1 or F12, earns the mark.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "Name three formatting features in a spreadsheet and say what each one does.",
+      "answer": "Any three, for example:\n1. Bold: makes text thick and dark so it stands out.\n2. Fill Color: colours the background of a cell.\n3. Borders: adds lines around cells so that they show when printed.\n(Also accept Italic, Underline, Font Size, Font Color, Wrap Text, Merge & Center, Comma Style or another number format, each with a correct use.)",
+      "explanation": "Formatting changes how data looks, not the data itself. Each feature you name must come with what it does to earn the mark.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Emeka wants to make a table of five friends' names, classes and favourite foods. Describe four steps he should follow to enter and format the table neatly.",
+      "answer": "1. Type a title in A1 and use Merge & Center to spread it across the table's columns.\n2. Type the headings Name, Class and Favourite food in one row, one heading in each column.\n3. Type one friend's details on each row below the headings, with no empty rows in between.\n4. Make the header row bold, add All Borders to the table and widen the columns (AutoFit) so nothing is cut off. Then save with Ctrl + S.",
+      "explanation": "A good table has a title, a header row, one record per row and one kind of data per column. Formatting the headings, adding borders and fixing column widths make it easy to read. Any four sensible steps in a sensible order earn the marks.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which key cancels what you are typing in a cell, before you press Enter?",
+      "options": [
+        "A Delete",
+        "B Tab",
+        "C Esc",
+        "D Ctrl + S"
+      ],
+      "answer": "C",
+      "explanation": "Pressing Esc before Enter cancels the typing and leaves the cell as it was. Delete clears a cell, Tab finishes the entry and moves right, and Ctrl + S saves the workbook.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The pages inside a workbook are called",
+      "options": [
+        "A worksheets",
+        "B ranges",
+        "C cells",
+        "D columns"
+      ],
+      "answer": "A",
+      "explanation": "A workbook is the file, and each page inside it is a worksheet. Ranges, cells and columns are all parts of one worksheet.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which keyboard shortcut makes the selected text bold?",
+      "options": [
+        "A Ctrl + S",
+        "B Ctrl + Z",
+        "C Ctrl + I",
+        "D Ctrl + B"
+      ],
+      "answer": "D",
+      "explanation": "Ctrl + B makes text bold. Ctrl + S saves, Ctrl + Z undoes a mistake and Ctrl + I makes text italic.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha selects cell G2, types her name and presses Tab. Which cell becomes the active cell?",
+      "options": [
+        "A G3",
+        "B H2",
+        "C F2",
+        "D G1"
+      ],
+      "answer": "B",
+      "explanation": "Tab moves the active cell one cell to the right. The row stays 2 and the column moves from G to H, so H2. G3 is what Enter would give, because Enter moves down.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which cell is directly below cell D7?",
+      "options": [
+        "A D6",
+        "B E7",
+        "C C7",
+        "D D8"
+      ],
+      "answer": "D",
+      "explanation": "Going down keeps the same column (D) and adds one to the row number: 7 + 1 = 8, so D8. D6 is above, E7 is to the right and C7 is to the left.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi types his library number 0457, but the cell shows 457. What should he type so that the cell shows 0457?",
+      "options": [
+        "A '0457",
+        "B #0457",
+        "C .0457",
+        "D *0457"
+      ],
+      "answer": "A",
+      "explanation": "Typing an apostrophe first tells Excel to keep the entry as text, so the zero stays and the apostrophe does not show. #0457 and *0457 would show the extra symbol, and .0457 would become the decimal 0.0457.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi types 3750 in a cell and clicks Increase Decimal twice. The cell now shows 3750.00. What value is stored in the cell?",
+      "options": [
+        "A 375000",
+        "B 3.750",
+        "C 3750",
+        "D 37.50"
+      ],
+      "answer": "C",
+      "explanation": "Formatting changes how a number looks, not its value. The .00 is only for display, so the cell still holds 3750, which the formula bar shows.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which button shows long text on several lines inside the same cell?",
+      "options": [
+        "A Merge & Center",
+        "B Wrap Text",
+        "C Format Painter",
+        "D Fill Color"
+      ],
+      "answer": "B",
+      "explanation": "Wrap Text breaks long text into several lines inside one cell and makes the row taller. Merge & Center joins cells, Format Painter copies formatting and Fill Color colours the background.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a good habit when making a simple table in a spreadsheet?",
+      "options": [
+        "A Give every column a clear heading",
+        "B Put two records in the same row",
+        "C Mix names and ages in one column",
+        "D Use a different colour for each cell"
+      ],
+      "answer": "A",
+      "explanation": "Every column should have a clear heading so readers know what it holds. A good table has one record per row and one kind of data per column, and too many colours make it hard to read.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "How many cells are in the range E5:G6?",
+      "options": [
+        "A 5",
+        "B 6",
+        "C 8",
+        "D 4"
+      ],
+      "answer": "B",
+      "explanation": "Columns E, F and G make 3 columns. Rows 5 and 6 make 2 rows. Number of cells = 3 × 2 = 6. (5 is what you get if you add 3 + 2 instead of multiplying.)",
+      "difficulty": 3
+    }
+  ]
+}
