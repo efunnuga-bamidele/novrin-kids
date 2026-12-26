@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS2",
+  "subject_code": "MTH",
+  "term": 2,
+  "week": 3,
+  "ord": 1,
+  "topic_title": "Simple equations II",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Equations with brackets",
+      "body": "# Equations with brackets\n\n## Before you start\n\n1. Expand 3(x − 4).\n2. Solve x + 7 = 15.\n\n## Reminder: what is an equation?\n\nAn **equation** says that two things are equal, for example 2x + 1 = 9. To **solve** an equation means to find the value of the letter that makes it true.\n\n## The balance rule\n\nAn equation is like a balanced scale. Whatever you do to one side, you must do the same to the other side. You can:\n\n- add the same number to both sides\n- subtract the same number from both sides\n- multiply both sides by the same number\n- divide both sides by the same number (but never by 0)\n\n## Steps for equations with brackets\n\n1. Expand the brackets.\n2. Collect like terms on each side.\n3. Get the letter terms on one side and the numbers on the other side.\n4. Divide to find the letter.\n5. **Check** by putting your answer back into the question.\n\n## Example 1\n\nSolve 3(x + 2) = 21.\n\n```\n3(x + 2) = 21\n  3x + 6 = 21\n      3x = 15    (subtract 6 from both sides)\n       x = 5     (divide both sides by 3)\n```\n\n**Check:** 3 × (5 + 2) = 3 × 7 = 21. Correct.\n\n**Another way:** divide both sides by 3 first. Then x + 2 = 7, so x = 5.\n\n## Example 2: letters on both sides\n\nSolve 5(y − 1) = 2(y + 8).\n\n```\n5(y − 1) = 2(y + 8)\n  5y − 5 = 2y + 16\n  3y − 5 = 16    (subtract 2y from both sides)\n      3y = 21    (add 5 to both sides)\n       y = 7\n```\n\n**Check:** left side 5 × (7 − 1) = 5 × 6 = 30. Right side 2 × (7 + 8) = 2 × 15 = 30. Both sides are equal.\n\n## Example 3: two brackets on one side\n\nSolve 4(2a − 3) − 2(a + 1) = 10.\n\n```\n4(2a − 3) − 2(a + 1) = 10\n    8a − 12 − 2a − 2 = 10\n             6a − 14 = 10\n                  6a = 24\n                   a = 4\n```\n\nThe −2 multiplies both terms in its bracket: (−2) × a = −2a and (−2) × 1 = −2.\n\n**Check:** 4 × (8 − 3) − 2 × (4 + 1) = 20 − 10 = 10. Correct.\n\n## Answers to Before you start\n\n1. 3x − 12. 2. x = 8."
+    },
+    {
+      "ord": 2,
+      "title": "Equations with fractions",
+      "body": "# Equations with fractions\n\n## Before you start\n\n1. Find the LCM of 3 and 4.\n2. Solve 2(x + 1) = 10.\n\n## Clear the fractions first\n\nMultiply **every term on both sides** by the LCM of the bottoms. The fractions disappear, and you can solve as usual.\n\n## Example 1: one fraction\n\nSolve x/4 = 3.\n\nMultiply both sides by 4: x = 3 × 4 = **12**.\n\n**Check:** 12/4 = 3. Correct.\n\n## Example 2: two fractions\n\nSolve x/3 + x/6 = 5. The LCM of 3 and 6 is 6.\n\n```\nx/3 + x/6 = 5\n   2x + x = 30   (multiply every term by 6)\n       3x = 30\n        x = 10\n```\n\n6 × x/3 = 2x, 6 × x/6 = x and 6 × 5 = 30.\n\n**Check:** 10/3 + 10/6 = 20/6 + 10/6 = 30/6 = 5. Correct.\n\n## Example 3: do not forget the whole numbers\n\nSolve x/2 + 3 = 7. Multiply **every** term by 2:\n\n```\nx/2 + 3 = 7\n  x + 6 = 14\n      x = 8\n```\n\n**Common mistake:** writing x + 3 = 14. The 3 must be multiplied by 2 as well.\n\n**Check:** 8/2 + 3 = 4 + 3 = 7. Correct.\n\n## Example 4: a top with two terms\n\nSolve (x + 2)/3 = 5. Multiply both sides by 3:\n\nx + 2 = 15, so x = **13**.\n\n**Check:** (13 + 2)/3 = 15/3 = 5. Correct.\n\n## Example 5: fractions on both sides\n\nSolve (2y − 1)/5 = (y + 1)/3. The LCM of 5 and 3 is 15.\n\n15 ÷ 5 = 3, so the left top is multiplied by 3. 15 ÷ 3 = 5, so the right top is multiplied by 5.\n\n```\n(2y − 1)/5 = (y + 1)/3\n 3(2y − 1) = 5(y + 1)\n   6y − 3 = 5y + 5\n    y − 3 = 5     (subtract 5y from both sides)\n        y = 8     (add 3 to both sides)\n```\n\n**Check:** (16 − 1)/5 = 15/5 = 3 and (8 + 1)/3 = 9/3 = 3. Both sides are equal.\n\n## Answers to Before you start\n\n1. 12. 2. x = 4."
+    },
+    {
+      "ord": 3,
+      "title": "Forming and solving equations from word problems",
+      "body": "# Forming and solving equations from word problems\n\n## Before you start\n\n1. Write \"a number n increased by 6\" as an expression.\n2. Solve x/3 = 7.\n\n## Steps\n\n1. Read the question carefully. Choose a letter for the unknown and say what it stands for.\n2. Write the other amounts using that letter.\n3. Use the facts to form an equation.\n4. Solve the equation.\n5. Check your answer with the words of the question. Give the answer in a sentence, with units.\n\n## Example 1: think of a number\n\n\"I think of a number, multiply it by 4 and subtract 7. The answer is 25.\"\n\nLet the number be n. Then 4n − 7 = 25.\n\n4n = 32, so n = **8**.\n\n**Check:** 8 × 4 = 32 and 32 − 7 = 25. Correct.\n\n**Tip:** if the words say \"add 3, then multiply the result by 5\", use a bracket: 5(n + 3).\n\n## Example 2: ages\n\nFatima is 3 times as old as her sister. The sum of their ages is 24 years. How old is each girl?\n\nLet the sister's age be s years. Then Fatima's age is 3s years.\n\ns + 3s = 24, so 4s = 24 and s = 6.\n\nThe sister is **6 years** old and Fatima is 3 × 6 = **18 years** old.\n\n**Check:** 6 + 18 = 24. Correct.\n\n## Example 3: shopping\n\nYusuf bought 3 exercise books of the same price and a pen for ₦250. He paid ₦1,150 altogether. Find the price of one exercise book.\n\nLet one book cost ₦b. Then 3b + 250 = 1,150.\n\n3b = 900, so b = 300. One exercise book costs **₦300**.\n\n**Check:** 3 × 300 + 250 = 900 + 250 = 1,150. Correct.\n\n## Example 4: consecutive numbers\n\n**Consecutive** whole numbers come one after the other, like 7, 8, 9. If the first one is n, the next is n + 1, and the one after that is n + 2.\n\nThe sum of two consecutive whole numbers is 41. Find them.\n\nn + n + 1 = 41, so 2n + 1 = 41, 2n = 40 and n = 20.\n\nThe numbers are **20 and 21**. Check: 20 + 21 = 41.\n\n## Example 5: with a fraction\n\nHalf of a number added to 5 gives 12. Find the number.\n\nn/2 + 5 = 12. Multiply every term by 2: n + 10 = 24, so n = **14**.\n\n**Check:** half of 14 is 7, and 7 + 5 = 12. Correct.\n\n**Watch out:** if someone spends one-third of ₦x, what is left is x − x/3.\n\n## Answers to Before you start\n\n1. n + 6. 2. x = 21."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Solve 4(x − 1) = 12.\n2. If n is a whole number, what is the next whole number after it?\n\n## Example 1: brackets\n\nSolve 3(2x − 1) − 4(x − 2) = 15.\n\n**Step 1:** Expand: 3(2x − 1) = 6x − 3 and −4(x − 2) = −4x + 8.\n**Step 2:** 6x − 3 − 4x + 8 = 15, so 2x + 5 = 15.\n**Step 3:** Subtract 5 from both sides: 2x = 10.\n**Step 4:** Divide both sides by 2: **x = 5**.\n\n**Check:** 3 × (10 − 1) − 4 × (5 − 2) = 3 × 9 − 4 × 3 = 27 − 12 = 15. Correct.\n\n## Example 2: fractions\n\nSolve (x + 3)/4 + (x − 1)/2 = 7.\n\n**Step 1:** The LCM of 4 and 2 is 4. Multiply every term by 4.\n**Step 2:** 4 × (x + 3)/4 = x + 3. 4 × (x − 1)/2 = 2(x − 1). 4 × 7 = 28.\n\n```\nx + 3 + 2(x − 1) = 28\n  x + 3 + 2x − 2 = 28\n          3x + 1 = 28\n              3x = 27\n               x = 9\n```\n\n**Check:** (9 + 3)/4 = 12/4 = 3 and (9 − 1)/2 = 8/2 = 4. 3 + 4 = 7. Correct.\n\n## Example 3: perimeter of a rectangle\n\nThe length of a rectangle is 4 cm more than its width. Its perimeter is 36 cm. Find the length and the width.\n\n**Step 1:** Let the width be w cm. Then the length is w + 4 cm.\n**Step 2:** Perimeter = w + w + 4 + w + w + 4 = 4w + 8.\n**Step 3:** 4w + 8 = 36, so 4w = 28 and w = 7.\n**Answer:** the width is **7 cm** and the length is 7 + 4 = **11 cm**.\n\n**Check:** 7 + 11 + 7 + 11 = 36 cm. Correct.\n\n## Example 4: sharing money\n\nChidi and Emeka share ₦5,000 so that Chidi gets ₦800 more than Emeka. How much does each boy get?\n\n**Step 1:** Let Emeka get ₦e. Then Chidi gets ₦(e + 800).\n**Step 2:** e + e + 800 = 5,000, so 2e + 800 = 5,000.\n**Step 3:** 2e = 4,200, so e = 2,100.\n**Answer:** Emeka gets **₦2,100** and Chidi gets 2,100 + 800 = **₦2,900**.\n\n**Check:** 2,100 + 2,900 = 5,000 and 2,900 − 2,100 = 800. Correct.\n\n## Answers to Before you start\n\n1. x = 4. 2. n + 1."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Solve 2(x + 3) = 14.",
+      "options": [
+        "A 4",
+        "B 5.5",
+        "C 8",
+        "D 11"
+      ],
+      "answer": "A",
+      "explanation": "Expand: 2x + 6 = 14. Subtract 6 from both sides: 2x = 8. Divide by 2: x = 4. Check: 2 × (4 + 3) = 2 × 7 = 14.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Solve y/5 = 6.",
+      "options": [
+        "A 11",
+        "B 30",
+        "C 1.2",
+        "D 1"
+      ],
+      "answer": "B",
+      "explanation": "Multiply both sides by 5: y = 6 × 5 = 30. Check: 30/5 = 6.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Solve 4(m − 2) = 20.",
+      "options": [
+        "A 3",
+        "B 5.5",
+        "C 7",
+        "D 22"
+      ],
+      "answer": "C",
+      "explanation": "Expand: 4m − 8 = 20. Add 8 to both sides: 4m = 28. Divide by 4: m = 7. Check: 4 × (7 − 2) = 4 × 5 = 20.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Solve 3(p + 1) = 2(p + 4).",
+      "options": [
+        "A 3",
+        "B 11",
+        "C 7",
+        "D 5"
+      ],
+      "answer": "D",
+      "explanation": "Expand both sides: 3p + 3 = 2p + 8. Subtract 2p from both sides: p + 3 = 8. Subtract 3: p = 5. Check: 3 × 6 = 18 and 2 × 9 = 18.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Solve (k + 4)/3 = 5.",
+      "options": [
+        "A 11",
+        "B 19",
+        "C 1",
+        "D 15"
+      ],
+      "answer": "A",
+      "explanation": "Multiply both sides by 3: k + 4 = 15. Subtract 4: k = 11. Check: (11 + 4)/3 = 15/3 = 5.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Solve x/2 + x/3 = 10.",
+      "options": [
+        "A 2",
+        "B 12",
+        "C 6",
+        "D 60"
+      ],
+      "answer": "B",
+      "explanation": "The LCM of 2 and 3 is 6. Multiply every term by 6: 3x + 2x = 60, so 5x = 60 and x = 12. Check: 12/2 + 12/3 = 6 + 4 = 10.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Solve (2a + 1)/3 = (a + 3)/2.",
+      "options": [
+        "A 7",
+        "B 11",
+        "C 2",
+        "D 5"
+      ],
+      "answer": "A",
+      "explanation": "The LCM of 3 and 2 is 6. Multiply both sides by 6: 2(2a + 1) = 3(a + 3). Expand: 4a + 2 = 3a + 9. Subtract 3a: a + 2 = 9, so a = 7. Check: 15/3 = 5 and 10/2 = 5.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Solve n/4 − 2 = 3.",
+      "options": [
+        "A 14",
+        "B 5",
+        "C 20",
+        "D 4"
+      ],
+      "answer": "C",
+      "explanation": "Multiply every term by 4: n − 8 = 12. Add 8: n = 20. Check: 20/4 − 2 = 5 − 2 = 3. The answer 14 comes from forgetting to multiply the 2 by 4.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "\"A number multiplied by 6 gives 42.\" Which equation shows this?",
+      "options": [
+        "A n + 6 = 42",
+        "B 6n = 42",
+        "C n/6 = 42",
+        "D 6 − n = 42"
+      ],
+      "answer": "B",
+      "explanation": "Let the number be n. \"Multiplied by 6\" gives 6 × n = 6n. \"Gives 42\" means = 42. So 6n = 42.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma thinks of a number. She adds 9 to it and doubles the result. The answer is 34. What is the number?",
+      "options": [
+        "A 12.5",
+        "B 17",
+        "C 25",
+        "D 8"
+      ],
+      "answer": "D",
+      "explanation": "Let the number be n. \"Add 9, then double the result\" is 2(n + 9) = 34. Divide both sides by 2: n + 9 = 17. Subtract 9: n = 8. Check: 8 + 9 = 17 and 17 × 2 = 34.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The sum of three consecutive whole numbers is 57. What is the largest of the three numbers?",
+      "options": [
+        "A 18",
+        "B 19",
+        "C 20",
+        "D 21"
+      ],
+      "answer": "C",
+      "explanation": "Let the numbers be n, n + 1 and n + 2. Then n + n + 1 + n + 2 = 57, so 3n + 3 = 57, 3n = 54 and n = 18. The numbers are 18, 19 and 20, so the largest is 20. Check: 18 + 19 + 20 = 57.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Musa is 5 years older than Tunde. The sum of their ages is 29 years. How old is Musa?",
+      "options": [
+        "A 12",
+        "B 24",
+        "C 14.5",
+        "D 17"
+      ],
+      "answer": "D",
+      "explanation": "Let Tunde's age be t. Musa's age is t + 5. Then t + t + 5 = 29, so 2t = 24 and t = 12. Musa is 12 + 5 = 17 years old. Check: 12 + 17 = 29. (12 is Tunde's age, not Musa's.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Solve 5(x − 2) − 3(x − 4) = 16. Check your answer.",
+      "answer": "x = 7",
+      "explanation": "Expand: 5(x − 2) = 5x − 10 and −3(x − 4) = −3x + 12.\nSo 5x − 10 − 3x + 12 = 16.\nCollect like terms: 2x + 2 = 16.\nSubtract 2: 2x = 14.\nDivide by 2: x = 7.\n\nCheck: 5 × (7 − 2) − 3 × (7 − 4) = 5 × 5 − 3 × 3 = 25 − 9 = 16. Correct.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Solve (y − 2)/3 + (y + 1)/4 = 6.",
+      "answer": "y = 11",
+      "explanation": "The LCM of 3 and 4 is 12. Multiply every term by 12:\n4(y − 2) + 3(y + 1) = 72.\nExpand: 4y − 8 + 3y + 3 = 72.\nCollect like terms: 7y − 5 = 72.\nAdd 5: 7y = 77.\nDivide by 7: y = 11.\n\nCheck: (11 − 2)/3 = 9/3 = 3 and (11 + 1)/4 = 12/4 = 3. 3 + 3 = 6. Correct.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Ngozi has ₦x. Chidi has ₦600 more than Ngozi, and Emeka has twice as much as Ngozi. Together they have ₦4,600. Form an equation and find how much each person has.",
+      "answer": "x + x + 600 + 2x = 4,600, so x = 1,000. Ngozi has ₦1,000, Chidi has ₦1,600 and Emeka has ₦2,000.",
+      "explanation": "Ngozi: x. Chidi: x + 600. Emeka: 2x.\nEquation: x + x + 600 + 2x = 4,600.\nCollect like terms: 4x + 600 = 4,600.\nSubtract 600: 4x = 4,000.\nDivide by 4: x = 1,000.\n\nNgozi has ₦1,000, Chidi has 1,000 + 600 = ₦1,600 and Emeka has 2 × 1,000 = ₦2,000.\nCheck: 1,000 + 1,600 + 2,000 = 4,600. Correct.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Solve 5(x − 1) = 30.",
+      "options": [
+        "A 5",
+        "B 7",
+        "C 6.2",
+        "D 31"
+      ],
+      "answer": "B",
+      "explanation": "Expand: 5x − 5 = 30. Add 5 to both sides: 5x = 35. Divide by 5: x = 7. Check: 5 × (7 − 1) = 5 × 6 = 30.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Solve a/7 = 3.",
+      "options": [
+        "A 21",
+        "B 10",
+        "C 4",
+        "D 3/7"
+      ],
+      "answer": "A",
+      "explanation": "Multiply both sides by 7: a = 3 × 7 = 21. Check: 21/7 = 3.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Solve 6(k + 2) = 4(k + 5).",
+      "options": [
+        "A 16",
+        "B 8",
+        "C 4",
+        "D 2"
+      ],
+      "answer": "C",
+      "explanation": "Expand: 6k + 12 = 4k + 20. Subtract 4k: 2k + 12 = 20. Subtract 12: 2k = 8. Divide by 2: k = 4. Check: 6 × 6 = 36 and 4 × 9 = 36.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Solve (w − 3)/4 = 2.",
+      "options": [
+        "A 5",
+        "B 8",
+        "C 1",
+        "D 11"
+      ],
+      "answer": "D",
+      "explanation": "Multiply both sides by 4: w − 3 = 8. Add 3: w = 11. Check: (11 − 3)/4 = 8/4 = 2.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Solve x/4 + x/2 = 6.",
+      "options": [
+        "A 24",
+        "B 2",
+        "C 4",
+        "D 8"
+      ],
+      "answer": "D",
+      "explanation": "The LCM of 4 and 2 is 4. Multiply every term by 4: x + 2x = 24, so 3x = 24 and x = 8. Check: 8/4 + 8/2 = 2 + 4 = 6.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Solve m/3 + 4 = 9.",
+      "options": [
+        "A 15",
+        "B 23",
+        "C 39",
+        "D 5"
+      ],
+      "answer": "A",
+      "explanation": "Multiply every term by 3: m + 12 = 27. Subtract 12: m = 15. Check: 15/3 + 4 = 5 + 4 = 9. The answer 23 comes from forgetting to multiply the 4 by 3.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Solve 2(3y − 1) − 3(y + 2) = 7.",
+      "options": [
+        "A 3",
+        "B 1",
+        "C 5",
+        "D 15"
+      ],
+      "answer": "C",
+      "explanation": "Expand: 6y − 2 − 3y − 6 = 7. Collect like terms: 3y − 8 = 7. Add 8: 3y = 15. Divide by 3: y = 5. Check: 2 × 14 − 3 × 7 = 28 − 21 = 7.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Which equation means \"when 8 is subtracted from 3 times a number, the result is 19\"?",
+      "options": [
+        "A 8 − 3n = 19",
+        "B 3n − 8 = 19",
+        "C 3(n − 8) = 19",
+        "D 3n + 8 = 19"
+      ],
+      "answer": "B",
+      "explanation": "Let the number be n. 3 times the number is 3n. Subtracting 8 from it gives 3n − 8. The result is 19, so 3n − 8 = 19.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima spent one-third of her money on a book and had ₦1,200 left. How much money did she have at first?",
+      "options": [
+        "A ₦1,800",
+        "B ₦3,600",
+        "C ₦400",
+        "D ₦1,600"
+      ],
+      "answer": "A",
+      "explanation": "Let her money be ₦x. She spent x/3, so x − x/3 = 1,200. Multiply every term by 3: 3x − x = 3,600, so 2x = 3,600 and x = 1,800. Check: one-third of 1,800 is 600, and 1,800 − 600 = 1,200.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A keke driver charges ₦200 to start plus ₦50 for every kilometre. Kemi's fare was ₦650. How many kilometres did she travel?",
+      "options": [
+        "A 13",
+        "B 17",
+        "C 9",
+        "D 450"
+      ],
+      "answer": "C",
+      "explanation": "Let the distance be k km. Then 200 + 50k = 650. Subtract 200: 50k = 450. Divide by 50: k = 9. Check: 200 + 50 × 9 = 200 + 450 = 650.",
+      "difficulty": 2
+    }
+  ]
+}
