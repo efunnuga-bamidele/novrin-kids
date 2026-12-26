@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // The Novrin Study contract (study/contract/StudyContract.kt) is @Serializable.
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
