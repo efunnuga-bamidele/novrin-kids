@@ -2,6 +2,7 @@ package org.novrin.kids.store
 
 import org.novrin.kids.policy.Protection
 import org.novrin.kids.setup.StoreSetupNotes
+import org.novrin.kids.update.StudyInstallFailures
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -395,6 +396,18 @@ class Settings(private val store: KeyValueStore) {
         set(value) = store.put(INSTALL_LIFTED_AT, value.takeIf { it != 0L }?.toString())
 
     /**
+     * The Novrin Study install tried by the self-update and not yet seen installed (update.StudyInstallFailures), as
+     * `versionCode|count`; null when none.
+     */
+    var studyInstallFailures: StudyInstallFailures?
+        get() = store.get(STUDY_INSTALL_FAILURES)?.split('|')?.takeIf { it.size == 2 }?.let { (code, count) ->
+            val c = code.toLongOrNull()
+            val n = count.toIntOrNull()
+            if (c != null && n != null) StudyInstallFailures(c, n) else null
+        }
+        set(value) = store.put(STUDY_INSTALL_FAILURES, value?.let { "${it.versionCode}|${it.count}" })
+
+    /**
      * A `release` command removed Novrin's control from this phone: protections are never re-applied
      * ([org.novrin.kids.policy.PolicyManager.applyProtections] finishes the release instead) and the status screen
      * offers to uninstall. Kept by [forgetEnrolment].
@@ -586,6 +599,7 @@ class Settings(private val store: KeyValueStore) {
         const val RULES_FETCHED_AT = "rules_fetched_at"
         const val UPLOAD_QUEUE = "upload_queue"
         const val INSTALL_LIFTED_AT = "install_restriction_lifted_at"
+        const val STUDY_INSTALL_FAILURES = "study_install_failures"
         const val CONTROLS_SUSPENDED = "controls_suspended"
         const val CONTROLS_HIDDEN = "controls_hidden"
         const val CONTROLS_UNINSTALL_BLOCKED = "controls_uninstall_blocked"

@@ -41,6 +41,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             // GitHub's redirect to its download host included, goes over it: losing Wi-Fi fails the run instead of
             // moving it onto mobile data.
             val net = network ?: cm.activeNetwork
+            val settings = Settings(KeystoreStore(app))
             val open: (URL) -> URLConnection = { url -> net?.openConnection(url) ?: throw IOException("no network") }
             val outcome = Updater(
                 http = UrlConnectionHttp(open = open),
@@ -50,9 +51,11 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                 cacheDir = File(app.noBackupFilesDir, "cache"),
                 isDeviceOwner = { AndroidDevicePolicyGateway(app).isDeviceOwner },
                 isUnmetered = { net != null && isUnmetered(cm, net) },
-                restriction = deviceInstallRestriction(app, Settings(KeystoreStore(app))),
+                restriction = deviceInstallRestriction(app, settings),
                 studyInstaller = PackageInstallerApkInstaller(app, NovrinStudyTrust.PACKAGE),
                 installedStudyVersionCode = { installedStudyVersionCode(app) },
+                studySignedByNovrin = { NovrinStudyTrust.trusted(AndroidDevicePolicyGateway(app)) },
+                settings = settings,
             ).run { Log.i(TAG, it) }
             Log.i(TAG, "update check: $outcome")
         } catch (e: RuntimeException) {

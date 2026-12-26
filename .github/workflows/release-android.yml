@@ -89,7 +89,7 @@ jobs:
           VERSION_CODE: ${{ steps.version.outputs.versionCode }}
         run: |
           ./gradlew --console=plain -Pnovrin.versionName="$VERSION_NAME" -Pnovrin.versionCode="$VERSION_CODE" \
-            :rules:test :app:testDebugUnitTest :study:testDebugUnitTest :app:assembleRelease :parent:assembleRelease \
+            :rules:test :app:testDebugUnitTest :study:testDebugUnitTest :parent:testDebugUnitTest :app:assembleRelease :parent:assembleRelease \
             :study:assembleRelease
 
       # Every APK must carry the tag's version, or phones would not take the release as an update.

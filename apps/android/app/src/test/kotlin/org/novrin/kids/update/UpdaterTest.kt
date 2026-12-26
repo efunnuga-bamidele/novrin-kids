@@ -47,6 +47,9 @@ class UpdaterTest {
     private val studyInstalled = mutableListOf<ByteArray>()
     /** Novrin Study's installed versionCode; null: not installed. v0.1.2 is versionCode 102. */
     private var studyVersionCode: Long? = 102L
+    /** The installed Novrin Study is signed with Novrin Kids' own certificates. */
+    private var studyNovrin = true
+    private var studyInstallerAction: () -> Unit = {}
 
     private val installApps = Protection.INSTALL_APPS.restriction
     private val gateway = FakeGateway(isDeviceOwner = true)
@@ -65,8 +68,10 @@ class UpdaterTest {
         isDeviceOwner = { deviceOwner },
         isUnmetered = { unmetered },
         restriction = restriction,
-        studyInstaller = { apk -> studyInstalled += apk.readBytes() },
+        studyInstaller = { apk -> studyInstallerAction(); studyInstalled += apk.readBytes() },
         installedStudyVersionCode = { studyVersionCode },
+        studySignedByNovrin = { studyNovrin },
+        settings = settings,
     )
 
     private fun latest(tagName: String = tag, assets: List<Pair<String, String>> = listOf(apkName to apkUrl, "SHA256SUMS-android.txt" to sumsUrl)) {
@@ -428,6 +433,84 @@ class UpdaterTest {
         assertTrue(http.requests.isEmpty())
         assertTrue(downloads.isEmpty())
         assertTrue(studyInstalled.isEmpty())
+    }
+
+    @Test
+    fun `a Novrin Study not signed by Novrin is never downloaded nor the restriction lifted for it`() {
+        latestWithStudy()
+        studyVersionCode = 101L
+        studyNovrin = false
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run { log += it })
+        assertTrue(downloads.isEmpty())
+        assertTrue(studyInstalled.isEmpty())
+        assertTrue(installApps in gateway.restrictions)
+        assertEquals(0L, settings.installRestrictionLiftedAt)
+        assertEquals(listOf(Updater.LATEST_URL), http.requests.map { it.url })
+        assertTrue("Novrin Study: installed Novrin Study is not signed by Novrin - not replacing it" in log)
+        assertTrue("Novrin Study: SKIPPED" in log)
+    }
+
+    @Test
+    fun `a Novrin Study versionCode that failed to install twice is skipped until the release changes`() {
+        latestWithStudy()
+        studyVersionCode = 101L
+        // A session the installer refuses at once.
+        studyInstallerAction = { throw IOException("session refused") }
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run { log += it })
+        assertTrue("Novrin Study: INSTALL_FAILED" in log)
+        assertEquals(StudyInstallFailures(102L, 1), settings.studyInstallFailures)
+
+        // Committed, but refused in the status broadcast (INSTALL_FAILED_UPDATE_INCOMPATIBLE): still 101 next run.
+        studyInstallerAction = {}
+        settings.installRestrictionLiftedAt = 0L
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
+        assertEquals(1, studyInstalled.size)
+        assertEquals(StudyInstallFailures(102L, 2), settings.studyInstallFailures)
+
+        // Third run: no download, no lift. The status broadcast put the restriction back.
+        restriction.restore()
+        downloads.clear()
+        log.clear()
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run { log += it })
+        assertTrue(downloads.isEmpty())
+        assertEquals(1, studyInstalled.size)
+        assertTrue(installApps in gateway.restrictions)
+        assertEquals(0L, settings.installRestrictionLiftedAt)
+        assertTrue("Novrin Study: versionCode 102 failed to install 2 times; waiting for a new release" in log)
+
+        // A release with a new Study versionCode is installed again.
+        val study3 = "NovrinStudy-Android-v0.1.3.apk"
+        latest(tagName = "v0.1.3", assets = listOf(study3 to "https://example.invalid/$study3", "SHA256SUMS-android.txt" to sumsUrl))
+        sums("$apkHash  $study3\n")
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.3").run())
+        assertEquals(listOf("https://example.invalid/$study3"), downloads)
+        assertEquals(2, studyInstalled.size)
+        assertEquals(StudyInstallFailures(103L, 1), settings.studyInstallFailures)
+
+        // Seen installed: the record is cleared.
+        settings.installRestrictionLiftedAt = 0L
+        studyVersionCode = 103L
+        assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.3").run())
+        assertEquals(null, settings.studyInstallFailures)
+        assertEquals(2, studyInstalled.size)
+    }
+
+    @Test
+    fun `decideStudy for Novrin Study skips a foreign signer and a versionCode that failed twice`() {
+        val release = Release(tag, mapOf(studyName to studyUrl, SUMS_ASSET to sumsUrl))
+        assertEquals(StudyDecision.NotNovrin(102L), decideStudy(101L, release, signedByNovrin = false))
+        assertEquals(StudyDecision.NotNovrin(102L), decideStudy(102L, release, signedByNovrin = false))
+        // Not installed: there are no signers to compare.
+        assertTrue(decideStudy(null, release, signedByNovrin = false) is StudyDecision.Install)
+        assertTrue(decideStudy(101L, release, failures = StudyInstallFailures(102L, 1)) is StudyDecision.Install)
+        assertTrue(decideStudy(101L, release, failures = StudyInstallFailures(102L, 2)) is StudyDecision.Skip)
+        assertTrue(decideStudy(null, release, failures = StudyInstallFailures(102L, 2)) is StudyDecision.Skip)
+        // A record of another versionCode does not hold the release's back.
+        assertTrue(decideStudy(101L, release, failures = StudyInstallFailures(101L, 2)) is StudyDecision.Install)
+        assertEquals(StudyDecision.UpToDate, decideStudy(102L, release, failures = StudyInstallFailures(102L, 2)))
+        assertEquals(StudyInstallFailures(102L, 1), StudyInstallFailures.next(null, 102L))
+        assertEquals(StudyInstallFailures(102L, 2), StudyInstallFailures.next(StudyInstallFailures(102L, 1), 102L))
+        assertEquals(StudyInstallFailures(103L, 1), StudyInstallFailures.next(StudyInstallFailures(102L, 2), 103L))
     }
 
     @Test

@@ -107,6 +107,24 @@ sealed interface StudyDecision {
     data class Skip(val reason: String) : StudyDecision
 
     data class Install(val versionCode: Long, val apkName: String, val apkUrl: String, val sumsUrl: String) : StudyDecision
+
+    /**
+     * The installed Novrin Study is not signed by Novrin (policy.NovrinStudyTrust): Android would refuse to replace it,
+     * so it is never downloaded nor the install restriction lifted for it. [versionCode]: the release's.
+     */
+    data class NotNovrin(val versionCode: Long) : StudyDecision
+}
+
+/** The Novrin Study [versionCode] whose install was tried [count] times without it being installed since. */
+data class StudyInstallFailures(val versionCode: Long, val count: Int) {
+    companion object {
+        /** Installs of one versionCode tried before it is skipped until the release's versionCode changes. */
+        const val MAX = 2
+
+        /** The record after one more install of [versionCode] was tried (the restriction lifted) on top of [previous]. */
+        fun next(previous: StudyInstallFailures?, versionCode: Long): StudyInstallFailures =
+            if (previous?.versionCode == versionCode) previous.copy(count = previous.count + 1) else StudyInstallFailures(versionCode, 1)
+    }
 }
 
 /**
@@ -122,14 +140,26 @@ fun versionCode(v: Version): Long? {
 /**
  * Whether to install Novrin Study from [release], with [installedVersionCode] null when it is not installed. Called only
  * once Novrin Kids itself needs no update from [release] ([decide] gave [Decision.UpToDate]), so Kids goes first.
+ * [signedByNovrin]: the installed Study's signers are Novrin Kids' own (ignored when it is not installed). [failures]:
+ * the install tried and not yet seen installed; after [StudyInstallFailures.MAX] of the release's versionCode it is
+ * skipped until the release's versionCode changes.
  */
-fun decideStudy(installedVersionCode: Long?, release: Release): StudyDecision {
+fun decideStudy(
+    installedVersionCode: Long?,
+    release: Release,
+    signedByNovrin: Boolean = true,
+    failures: StudyInstallFailures? = null,
+): StudyDecision {
     val apkName = studyApkAssetName(release.tag)
     val apkUrl = release.assets[apkName] ?: return StudyDecision.Skip("release ${release.tag} has no $apkName")
     val sumsUrl = release.assets[SUMS_ASSET] ?: return StudyDecision.Skip("release ${release.tag} has no $SUMS_ASSET")
     if ('-' in release.tag) return StudyDecision.Skip("release tag '${release.tag}' is a prerelease")
     val offered = Version.parseTag(release.tag)?.let(::versionCode)
         ?: return StudyDecision.Skip("release tag '${release.tag}' has no versionCode")
+    if (installedVersionCode != null && !signedByNovrin) return StudyDecision.NotNovrin(offered)
     if (installedVersionCode != null && installedVersionCode >= offered) return StudyDecision.UpToDate
+    if (failures != null && failures.versionCode == offered && failures.count >= StudyInstallFailures.MAX) {
+        return StudyDecision.Skip("versionCode $offered failed to install ${failures.count} times; waiting for a new release")
+    }
     return StudyDecision.Install(offered, apkName, apkUrl, sumsUrl)
 }
