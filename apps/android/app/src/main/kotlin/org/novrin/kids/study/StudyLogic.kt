@@ -3,6 +3,7 @@ package org.novrin.kids.study
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -10,8 +11,10 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
+import org.novrin.kids.rules.AppCategory
 import org.novrin.kids.rules.GradeStatus
 import org.novrin.kids.rules.Rewards
+import org.novrin.kids.rules.Schedules
 import org.novrin.kids.rules.StudyGrading
 import org.novrin.kids.study.contract.ApiVersionResponse
 import org.novrin.kids.study.contract.Kind
@@ -27,6 +30,7 @@ import org.novrin.kids.study.contract.ReportProblemResponse
 import org.novrin.kids.study.contract.StartSessionRequest
 import org.novrin.kids.study.contract.StartSessionResponse
 import org.novrin.kids.study.contract.StudyContract
+import org.novrin.kids.study.contract.StudyError
 import org.novrin.kids.study.contract.SubjectRef
 import org.novrin.kids.study.contract.SubmitTestRequest
 import org.novrin.kids.study.contract.SubmitTestResponse
@@ -37,6 +41,7 @@ import org.novrin.kids.study.contract.TopicSummary
 import org.novrin.kids.study.contract.TopicsRequest
 import org.novrin.kids.study.contract.TopicsResponse
 import org.novrin.kids.data.DataDecisions
+import org.novrin.kids.policy.NovrinStudyTrust
 import org.novrin.kids.store.Settings
 import org.novrin.kids.sync.Clock
 import java.io.IOException
@@ -56,8 +61,8 @@ data class StudyReply(val json: String?, val error: String?)
  * shows results.
  *
  * Sessions live in memory: a session whose process died is simply gone, and its test can no longer be submitted. A
- * session older than [SESSION_MAX_MS] is dropped. Earning follows STUDY_APP.md 6.1; the per-day passes and the paid
- * mastery bonuses are kept in [settings].
+ * session older than [SESSION_MAX_MS] is dropped, and starting one closes any other. Earning follows STUDY_APP.md 6.1;
+ * the per-day passes and submits, the paid mastery bonuses and `last_credit_end` are kept in [settings].
  */
 class StudyLogic(
     private val cache: StudyCache,
@@ -71,6 +76,8 @@ class StudyLogic(
     private val credit: (minutes: Int) -> Unit,
     private val childId: () -> String?,
     private val deviceId: () -> String?,
+    /** Whether the parent set Novrin Study to BLOCKED: then every call is refused with [StudyError.BLOCKED]. */
+    private val blocked: () -> Boolean,
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) {
     private class Session(val topicId: String, val startedAt: Instant) {
@@ -83,6 +90,7 @@ class StudyLogic(
     /** Answers one request. Never throws: a refusal or bad input becomes [StudyReply.error]. */
     @Synchronized
     fun handle(op: String?, json: String?): StudyReply = try {
+        if (blocked()) throw StudyRefused(StudyError.BLOCKED)
         StudyReply(dispatch(op, json ?: "{}"), null)
     } catch (e: StudyRefused) {
         StudyReply(null, e.message)
@@ -148,7 +156,8 @@ class StudyLogic(
 
     private fun startSession(req: StartSessionRequest): StartSessionResponse {
         findTopic(content(), req.topicId)
-        pruneSessions()
+        // One open session per child (STUDY_APP.md 6.1): the others close and earn nothing.
+        sessions.clear()
         val id = newId()
         sessions[id] = Session(req.topicId, now())
         return StartSessionResponse(id)
@@ -181,20 +190,25 @@ class StudyLogic(
         val s = session(req.sessionId)
         if (s.submitted) throw StudyRefused("test already submitted")
         val c = content()
+        val submittedAt = now()
+        val today = submittedAt.atZone(DataDecisions.LAGOS).toLocalDate()
+        // STUDY_APP.md 6.1: at most MAX_SUBMITS_PER_DAY per topic, so the score cannot find the answer key by trial.
+        if (settings.studySubmits(today, s.topicId) >= MAX_SUBMITS_PER_DAY) throw StudyRefused(StudyError.TRY_TOMORROW)
         val test = questions(c, s.topicId, test = true)
         val chosen = req.answers.associate { it.questionId to it.chosen }
         val ids = test.map { it.text("id") }
         if (chosen.keys.any { it !in ids }) throw StudyRefused("bad answers")
-        val submittedAt = now()
+        // No time is credited twice: active time runs from the later of the start and last_credit_end. A last_credit_end
+        // after now (the clock went back) counts as now, so that time is not credited again.
+        val creditFrom = maxOf(s.startedAt, Instant.ofEpochMilli(minOf(settings.studyLastCreditEnd, submittedAt.toEpochMilli())))
         val rate = earnRate().let { if (it.isNaN()) 0.0 else it.coerceIn(0.0, MAX_EARN_RATE) }
-        val grade = StudyGrading.gradeTopicTest(test.map { it.text("answer") ?: "" }, ids.map { chosen[it] }, s.startedAt, submittedAt, rate)
+        val grade = StudyGrading.gradeTopicTest(test.map { it.text("answer") ?: "" }, ids.map { chosen[it] }, creditFrom, submittedAt, rate)
         if (grade.status != GradeStatus.OK) throw StudyRefused("bad answers")
         val score = grade.score!!
         val mastered = grade.mastered!!
         val active = grade.activeMinutes!!
         // STUDY_APP.md 6.1: only the first pass of a topic in a day earns, only from a session with a practice answer or
         // two minutes of notes, and the mastery bonus is paid once ever (not when the server already had it mastered).
-        val today = submittedAt.atZone(DataDecisions.LAGOS).toLocalDate()
         val firstPassToday = mastered && s.topicId !in settings.studyPassedTopics(today)
         val engaged = s.practiced || submittedAt.toEpochMilli() - s.startedAt.toEpochMilli() >= MIN_NOTES_MS
         val masteredBefore = c.progress.any { it.text("topic_id") == s.topicId && it.text("mastered_at") != null } ||
@@ -205,6 +219,8 @@ class StudyLogic(
         // submitted straight after, so no retry can earn them twice.
         if (earned > 0) credit(earned)
         s.submitted = true
+        settings.addStudySubmit(today, s.topicId)
+        settings.studyLastCreditEnd = submittedAt.toEpochMilli()
         if (mastered) settings.addStudyPassedTopic(today, s.topicId)
         if (bonus > 0) settings.studyMasteryPaid = settings.studyMasteryPaid + s.topicId
         test.forEach { q -> enqueue(ATTEMPT, attemptRow(c, q.text("id")!!, (chosen[q.text("id")]?.trim()?.uppercase()) == q.text("answer")?.trim()?.uppercase())) }
@@ -263,6 +279,15 @@ class StudyLogic(
         /** The "topic mastered" bonus (SHARED_RULES §2), paid once per topic. */
         const val MASTERY_BONUS = 10
         const val MAX_EARN_RATE = 2.0
+        /** Topic-test submits allowed per topic per Africa/Lagos day (STUDY_APP.md 6.1). */
+        const val MAX_SUBMITS_PER_DAY = 3
+
+        /** Whether the cached `rule_set` (an array with the child's row, or that row alone) sets Novrin Study to BLOCKED. */
+        fun studyBlocked(ruleSetJson: String?): Boolean {
+            val json = ruleSetJson ?: return false
+            val row = runCatching { (Json.parseToJsonElement(json) as? JsonArray)?.firstOrNull()?.toString() }.getOrNull() ?: json
+            return Schedules.parse(row).appCategories[NovrinStudyTrust.PACKAGE] == AppCategory.BLOCKED
+        }
 
         /** `earn_rate` of the cached `rule_set` rows (SHARED_RULES §2); the default 0.5 when absent or unreadable. */
         fun earnRate(ruleSetJson: String?): Double = try {
