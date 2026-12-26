@@ -26,7 +26,8 @@ public sealed record StudyQuestion(string Id, string Kind, string Body, IReadOnl
 
 public sealed record StudyTopic(string Id, string Title, IReadOnlyList<StudyLesson> Lessons, IReadOnlyList<StudyQuestion> Practice, IReadOnlyList<StudyQuestion> Test);
 
-/// <param name="Error">bad_request, not_enrolled, not_found, no_session, bad_answers, too_large.</param>
+/// <param name="Error">bad_request, not_enrolled, not_found, no_session, bad_answers, too_large, try_tomorrow (a 4th topic-test
+/// submit of a topic on one day), blocked (the parent blocked Novrin Study).</param>
 public sealed record StudyResponse(bool Ok, string? Error = null, int? ApiVersion = null, StudyProfile? Profile = null,
     IReadOnlyList<StudyTopicSummary>? Topics = null, StudyTopic? Topic = null, string? SessionId = null, bool? Correct = null,
     string? Explanation = null, int? Score = null, bool? Mastered = null, int? EarnedMinutes = null);
@@ -40,6 +41,8 @@ public static class StudyProtocol
     public const string PipeName = "NovrinStudy";
     public const int ApiVersion = 1;
     public const int MaxMessageBytes = 1024 * 1024;
+    /// <summary>Pipe clients served at the same time; a further client waits until one is done.</summary>
+    public const int MaxConcurrentClients = 8;
     /// <summary>The installed study app, in the same version folder as the agent: &lt;version folder&gt;\Study\Novrin.Study.exe.</summary>
     public const string StudyFileName = "Novrin.Study.exe";
 

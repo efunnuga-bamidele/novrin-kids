@@ -238,6 +238,129 @@ public class StudyServiceTests
         var empty = new StudyService(new StudyCache(new MemoryStudyStore()), _engine, _time);
         Assert.Equal("not_enrolled", empty.Handle(new("profile")).Error);
     }
+
+    // STUDY_APP.md 6.1 rules below. A second topic, both already mastered so no bonus muddles the sums (rate 0.5: 60 min earns 30).
+    private void AddSecondTopicAndMasterBoth()
+    {
+        var c = _studyStore.Content!;
+        c.Topics = [.. c.Topics, new("t2", "s1", 1, 1, 2, "Fractions")];
+        c.Questions = [.. c.Questions, .. Enumerable.Range(0, 10).Select(i => new CachedQuestion($"r{i}", "t2", "mcq", $"Test {i}", ["a", "b", "c", "d"], "A", null, true, i))];
+        c.Progress = [new("t1", 0, 80, "2027-03-01T10:00:00Z"), new("t2", 0, 80, "2027-03-01T10:00:00Z")];
+    }
+
+    private static readonly List<string?> AllRight = Enumerable.Repeat<string?>("A", 10).ToList();
+
+    private StudyResponse Submit(StudyService service, string? session) => service.Handle(new("submit_test", SessionId: session, Answers: AllRight));
+
+    [Fact]
+    public void Two_sessions_open_at_once_credit_one_sessions_time()
+    {
+        AddSecondTopicAndMasterBoth();
+        string first = _service.Handle(new("start_session", TopicId: "t1")).SessionId!;
+        string second = _service.Handle(new("start_session", TopicId: "t2")).SessionId!;
+        _time.Now = T0.AddMinutes(60);
+        int credited = new[] { Submit(_service, first), Submit(_service, second) }.Sum(r => r.EarnedMinutes ?? 0);
+        Assert.Equal(30, credited);
+        Assert.Equal(30 + 30, _engine.Ledger.Balance);
+    }
+
+    [Fact]
+    public void Starting_a_session_closes_the_open_one_which_earns_nothing()
+    {
+        string first = Start();
+        _time.Now = T0.AddMinutes(30);
+        Start();
+        Assert.Equal("no_session", Submit(_service, first).Error);
+        Assert.Equal(30, _engine.Ledger.Balance);
+    }
+
+    [Fact]
+    public void Time_already_credited_is_not_credited_again_even_after_the_clock_goes_back()
+    {
+        AddSecondTopicAndMasterBoth();
+        // Two services on one engine, so the one-open-session rule does not hide the overlap.
+        var other = new StudyService(_cache, _engine, _time);
+        string a = _service.Handle(new("start_session", TopicId: "t1")).SessionId!;
+        string b = other.Handle(new("start_session", TopicId: "t2")).SessionId!;
+        _time.Now = T0.AddMinutes(60);
+        Assert.Equal(30, Submit(_service, a).EarnedMinutes);
+        Assert.Equal(0, Submit(other, b).EarnedMinutes);
+
+        // The clock is put back an hour: 10:00-11:00 was already credited.
+        var c = _studyStore.Content!;
+        c.Topics = [.. c.Topics, new("t3", "s1", 1, 1, 3, "Decimals")];
+        c.Questions = [.. c.Questions, .. Enumerable.Range(0, 10).Select(i => new CachedQuestion($"u{i}", "t3", "mcq", $"Test {i}", ["a", "b", "c", "d"], "A", null, true, i))];
+        c.Progress = [new("t3", 0, 80, "2027-03-01T10:00:00Z")];
+        _time.Now = T0;
+        string again = _service.Handle(new("start_session", TopicId: "t3")).SessionId!;
+        _time.Now = T0.AddMinutes(60);
+        Assert.Equal(0, Submit(_service, again).EarnedMinutes);
+        Assert.Equal(T0.AddMinutes(60), _engine.StudyActiveFrom(T0, T0.AddMinutes(90)));
+        // A remembered end in the future (clock put back) counts as now.
+        Assert.Equal(T0.AddMinutes(30), _engine.StudyActiveFrom(T0, T0.AddMinutes(30)));
+    }
+
+    [Fact]
+    public void A_fourth_test_submit_of_a_topic_in_a_Lagos_day_is_try_tomorrow()
+    {
+        for (int i = 0; i < 3; i++) Assert.True(Submit(_service, Start()).Ok);
+        string fourth = Start();
+        var r = Submit(_service, fourth);
+        Assert.Equal("try_tomorrow", r.Error);
+        Assert.Null(r.Score);
+        Assert.Equal(3, _cache.Pending().Count(u => u.Table == "study_session"));
+        // 23:10 UTC is 00:10 the next day in Lagos.
+        _time.Now = new(2027, 3, 10, 23, 10, 0, TimeSpan.Zero);
+        Assert.True(Submit(_service, Start()).Ok);
+    }
+
+    [Fact]
+    public void Submit_counts_and_last_credit_end_survive_a_restart()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "novrin-earn-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            AgentEngine NewEngine() => new(AgentRules.Parse("{}"), new FunLedger { Day = "2027-03-10" }, Array.Empty<TimeRequest>(), null, new JsonAgentStore(dir), new FakeExeInfo());
+            var service = new StudyService(_cache, NewEngine(), _time);
+            for (int i = 0; i < 3; i++)
+            {
+                string s = service.Handle(new("start_session", TopicId: "t1")).SessionId!;
+                _time.Now = _time.Now.AddMinutes(10);
+                Assert.True(Submit(service, s).Ok);
+            }
+            var restarted = NewEngine();
+            Assert.Equal(T0.AddMinutes(30), restarted.StudyActiveFrom(T0, T0.AddMinutes(45)));
+            var again = new StudyService(_cache, restarted, _time);
+            Assert.Equal("try_tomorrow", Submit(again, again.Handle(new("start_session", TopicId: "t1")).SessionId).Error);
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
+    public void A_parent_blocked_Novrin_Study_gets_blocked_for_every_op_and_earns_nothing()
+    {
+        string session = Start();
+        _time.Now = T0.AddMinutes(20);
+        _engine.Rules = AgentRules.Parse("""{ "apps": { "blocked": ["Novrin.Study.exe"] } }""");
+        foreach (var op in new[] { "api_version", "profile", "topics", "topic", "start_session", "record_attempt", "report_problem" })
+            Assert.Equal("blocked", _service.Handle(new(op, SubjectCode: "MTH", TopicId: "t1", SessionId: session, QuestionId: "p1", Chosen: "B")).Error);
+        Assert.Equal("blocked", Submit(_service, session).Error);
+        Assert.Equal(30, _engine.Ledger.Balance);
+        Assert.Empty(_cache.Pending());
+    }
+
+    [Fact]
+    public void A_cached_question_without_an_answer_is_not_found_not_an_exception()
+    {
+        var c = _studyStore.Content!;
+        c.Questions = c.Questions.Select(q => q.Id is "p1" or "q3" ? q with { Answer = null! } : q).ToList();
+        string session = Start();
+        Assert.Equal("not_found", _service.Handle(new("record_attempt", SessionId: session, QuestionId: "p1", Chosen: "B")).Error);
+        _time.Now = T0.AddMinutes(20);
+        Assert.Equal("not_found", Submit(_service, session).Error);
+        Assert.Equal(30, _engine.Ledger.Balance);
+    }
 }
 
 public class StudySyncTests

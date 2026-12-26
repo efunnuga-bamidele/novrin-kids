@@ -50,6 +50,10 @@ public sealed class StudyEarnState
     public List<string> PassedToday { get; set; } = [];
     /// <summary>Topics whose "topic mastered" bonus was paid; it is never paid twice.</summary>
     public List<string> MasteryPaid { get; set; } = [];
+    /// <summary>Topic-test submits per topic on <see cref="Day"/>; at most <see cref="AgentEngine.MaxTopicTestSubmitsPerDay"/>.</summary>
+    public Dictionary<string, int> SubmitsToday { get; set; } = [];
+    /// <summary>End (submit time) of the last credited session: no study time before it is credited again.</summary>
+    public DateTimeOffset? LastCreditEnd { get; set; }
 }
 
 /// <summary>Optional part of a store that keeps <see cref="StudyEarnState"/> across restarts (JsonAgentStore does).</summary>
@@ -247,13 +251,9 @@ public sealed class AgentEngine
         lock (_lock)
         {
             RollDayCore(now);
-            string today = Local(now).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-            if (_studyEarn.Day != today)
-            {
-                _studyEarn.Day = today;
-                _studyEarn.PassedToday.Clear();
-                _studyEarnDirty = true;
-            }
+            RollStudyDay(now);
+            _studyEarn.LastCreditEnd = now;
+            _studyEarnDirty = true;
             bool firstPassToday = passed && !_studyEarn.PassedToday.Contains(topicId);
             bool bonus = passed && engaged && !masteredBefore && !_studyEarn.MasteryPaid.Contains(topicId);
             int earned = (firstPassToday && engaged ? Math.Max(gradeEarned, 0) : 0) + (bonus ? MasteryBonus : 0);
@@ -268,6 +268,52 @@ public sealed class AgentEngine
             Flush();
             return earned;
         }
+    }
+
+    /// <summary>STUDY_APP.md 6.1: topic-test submits allowed per topic per local day; the next one is refused.</summary>
+    public const int MaxTopicTestSubmitsPerDay = 3;
+
+    /// <summary>
+    /// STUDY_APP.md 6.1: counts one topic-test submit of <paramref name="topicId"/> on the local day (rules' time zone).
+    /// False, and nothing counted, when <see cref="MaxTopicTestSubmitsPerDay"/> were already made that day.
+    /// </summary>
+    public bool TryCountTopicTestSubmit(string topicId, DateTimeOffset now)
+    {
+        lock (_lock)
+        {
+            RollStudyDay(now);
+            int made = _studyEarn.SubmitsToday.GetValueOrDefault(topicId);
+            if (made >= MaxTopicTestSubmitsPerDay) return false;
+            _studyEarn.SubmitsToday[topicId] = made + 1;
+            _studyEarnDirty = true;
+            Flush();
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// STUDY_APP.md 6.1 "no time is credited twice": a session's active time starts at the later of its start and the end
+    /// of the last credited session. A remembered end later than <paramref name="now"/> (the clock went back) counts as now.
+    /// </summary>
+    public DateTimeOffset StudyActiveFrom(DateTimeOffset sessionStart, DateTimeOffset now)
+    {
+        lock (_lock)
+        {
+            if (_studyEarn.LastCreditEnd is not { } end) return sessionStart;
+            if (end > now) end = now;
+            return end > sessionStart ? end : sessionStart;
+        }
+    }
+
+    /// <summary>Starts a new local day of <see cref="StudyEarnState"/>. Caller holds the lock.</summary>
+    private void RollStudyDay(DateTimeOffset now)
+    {
+        string today = Local(now).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        if (_studyEarn.Day == today) return;
+        _studyEarn.Day = today;
+        _studyEarn.PassedToday.Clear();
+        _studyEarn.SubmitsToday.Clear();
+        _studyEarnDirty = true;
     }
 
     /// <summary>Ledger entries and "ask for more time" requests not yet uploaded, oldest first.</summary>
