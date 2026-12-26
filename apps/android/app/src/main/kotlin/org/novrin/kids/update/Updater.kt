@@ -33,10 +33,9 @@ class Updater(
     private val installedVersionName: String,
     private val cacheDir: File,
     private val isDeviceOwner: () -> Boolean,
-    private val isUnmetered: () -> Boolean,
     private val restriction: InstallRestriction,
 ) {
-    enum class Outcome { NOT_DEVICE_OWNER, METERED, BUSY, OFFLINE, NO_RELEASE, UP_TO_DATE, SKIPPED, NO_CHECKSUM, CHECKSUM_MISMATCH, INSTALL_FAILED, INSTALL_COMMITTED }
+    enum class Outcome { NOT_DEVICE_OWNER, BUSY, OFFLINE, NO_RELEASE, UP_TO_DATE, SKIPPED, NO_CHECKSUM, CHECKSUM_MISMATCH, INSTALL_FAILED, INSTALL_COMMITTED }
 
     fun run(log: (String) -> Unit = {}): Outcome {
         if (!isDeviceOwner()) return Outcome.NOT_DEVICE_OWNER
@@ -55,8 +54,6 @@ class Updater(
         // A run killed mid-download leaves its file behind.
         val apk = File(cacheDir, APK_FILE)
         apk.delete()
-        // Never on mobile data: WorkManager's UNMETERED constraint can be met when the job starts and lost later.
-        if (!isUnmetered()) return Outcome.METERED
         val response = try {
             http.send(HttpRequest("GET", LATEST_URL, HEADERS))
         } catch (e: IOException) {
@@ -81,7 +78,6 @@ class Updater(
         }
         val expected = sums.takeIf { it.code == 200 }?.let { sha256For(it.body, update.apkName) } ?: return Outcome.NO_CHECKSUM
 
-        if (!isUnmetered()) return Outcome.METERED
         cacheDir.mkdirs()
         try {
             try {
@@ -117,7 +113,7 @@ class Updater(
         const val APK_FILE = "update.apk"
         private val HEADERS = mapOf("User-Agent" to USER_AGENT, "Accept" to "application/vnd.github+json")
 
-        /** One update at a time per process: the daily job and the after-boot job can start together. Guards the two below. */
+        /** One update at a time per process: the hourly job and the one-off check can start together. Guards the two below. */
         private val lock = Any()
         private var running = false
 

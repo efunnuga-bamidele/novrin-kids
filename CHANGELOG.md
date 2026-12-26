@@ -2,6 +2,14 @@
 
 All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 
+## v0.4.1 (unreleased)
+
+### Child's phone (Novrin Kids)
+- Updates on any network, Wi-Fi or mobile data: the phone checks for a new release every hour (was once a day, on
+  Wi-Fi only), after each restart or enrolment, and on every pull down of the status screen. Phones that already had
+  the daily Wi-Fi check move to the hourly one by themselves. The SHA-256 check and the Device Owner silent install
+  are unchanged.
+
 ## v0.4.0 (unreleased)
 
 ### Parents

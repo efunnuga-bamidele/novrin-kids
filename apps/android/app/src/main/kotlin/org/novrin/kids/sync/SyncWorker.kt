@@ -52,7 +52,7 @@ import java.util.concurrent.TimeUnit
  * - every run takes [SyncLock] (inside SyncEngine and Enroller), so overlapping jobs run one after another;
  * - "now" runs after enrolment, boot and setup are plain one-off jobs, not expedited: expedited work on
  *   Android 10 and 11 needs a foreground-service notification.
- * - pulling down the status screen runs one sync now ([checkNow]); there is no push.
+ * - pulling down the status screen runs one sync now and starts an app-update check ([checkNow]); there is no push.
  */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
@@ -200,7 +200,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 NOW, ExistingWorkPolicy.REPLACE,
                 OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(connected(NetworkType.CONNECTED)).build(),
             )
-            // Boot, provisioning and enrolment all come through here: also check for an app update (Wi-Fi only).
+            // Boot, provisioning and enrolment all come through here: also check for an app update (any network).
             UpdateWorker.schedule(context)
             DataFirewallWorker.schedule(context)
         }
@@ -208,13 +208,15 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         /**
          * Pull-down "check now" on the status screen: one sync as soon as there is a network; returns when it has ended.
          * KEEP, never REPLACE: a check already waiting or running is joined, not cancelled, and the other sync jobs are
-         * left alone ([SyncLock] runs it after one in progress). A released phone starts nothing.
+         * left alone ([SyncLock] runs it after one in progress). Also starts an app-update check, which is not waited
+         * for. A released phone starts nothing.
          */
         suspend fun checkNow(context: Context) {
             val released = withContext(Dispatchers.IO) {
                 try { Settings(KeystoreStore(context)).released } catch (e: RuntimeException) { false }
             }
             if (released) return
+            UpdateWorker.checkNow(context)
             val wm = WorkManager.getInstance(context)
             wm.enqueueUniqueWork(
                 CHECK, ExistingWorkPolicy.KEEP,

@@ -34,7 +34,6 @@ class UpdaterTest {
     private var served = apkBytes
     private val installed = mutableListOf<ByteArray>()
     private var deviceOwner = true
-    private var unmetered = true
     private var installerAction: () -> Unit = {}
     private var downloaderAction: () -> Unit = {}
     private val log = mutableListOf<String>()
@@ -54,7 +53,6 @@ class UpdaterTest {
         installedVersionName = version,
         cacheDir = File(dir, "cache"),
         isDeviceOwner = { deviceOwner },
-        isUnmetered = { unmetered },
         restriction = restriction,
     )
 
@@ -133,14 +131,6 @@ class UpdaterTest {
     }
 
     @Test
-    fun `never downloads on a metered network`() {
-        unmetered = false
-        assertEquals(Updater.Outcome.METERED, updater().run())
-        assertTrue(http.requests.isEmpty())
-        assertTrue(downloads.isEmpty())
-    }
-
-    @Test
     fun `network failures and missing releases install nothing`() {
         http.offline = true
         assertEquals(Updater.Outcome.OFFLINE, updater().run())
@@ -183,15 +173,6 @@ class UpdaterTest {
         leftover.writeBytes(apkBytes)
         assertEquals(Updater.Outcome.UP_TO_DATE, updater("0.1.2").run())
         assertFalse(leftover.exists())
-    }
-
-    @Test
-    fun `losing Wi-Fi after the checksum fetch stops before the download`() {
-        val dropsWifi = HttpClient { request -> http.send(request).also { if (request.url == sumsUrl) unmetered = false } }
-        assertEquals(Updater.Outcome.METERED, updater(client = dropsWifi).run())
-        assertEquals(listOf(Updater.LATEST_URL, sumsUrl), http.requests.map { it.url })
-        assertTrue(downloads.isEmpty())
-        assertTrue(installed.isEmpty())
     }
 
     @Test
