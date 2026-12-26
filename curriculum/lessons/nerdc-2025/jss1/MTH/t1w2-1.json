@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 2,
+  "ord": 1,
+  "topic_title": "Whole numbers: problem solving",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Word problems with large numbers",
+      "body": "# Word problems with large numbers\n\n## Before you start\n\n1. Write 3,040,500 in words.\n2. What is the value of the digit 7 in 7,250,000?\n\n## Steps for any word problem\n\n1. **Read** the question slowly, two times.\n2. **Find the key words.** They tell you which operation to use.\n3. **Write the sum** you need to work out.\n4. **Work it out.** Line up units under units, tens under tens, and so on.\n5. **Check** your answer. Does it make sense?\n\n## Key words\n\n| Key words | Operation |\n|---|---|\n| total, altogether, sum, in all, increase | Add (+) |\n| difference, how many more, how many less, left, remain, change | Subtract (−) |\n| each, every, times, per (for many items) | Multiply (×) |\n| share equally, divide, each gets, how many groups | Divide (÷) |\n\n## Example: adding and subtracting\n\nA football stadium in Abuja had 38,450 fans on Saturday and 27,986 fans on Sunday.\n\n**(a) How many fans came altogether?** \"Altogether\" means add.\n\n```\n   38,450\n + 27,986\n --------\n   66,436\n```\n\n**(b) How many more fans came on Saturday?** \"How many more\" means subtract.\n\n```\n   38,450\n − 27,986\n --------\n   10,464\n```\n\n**Check (b):** 27,986 + 10,464 = 38,450. Adding back gives the bigger number, so the answer is right.\n\n## Example: multiplying\n\nA bag of rice costs ₦78,500. A school buys 12 bags. What is the total cost?\n\n\"Each bag\" and \"12 bags\" means multiply: 78,500 × 12.\n\n- 78,500 × 10 = 785,000\n- 78,500 × 2 = 157,000\n- 785,000 + 157,000 = **₦942,000**\n\n## Example: dividing\n\n₦1,350,000 is shared equally among 6 farmers in a cooperative. How much does each farmer get?\n\n\"Shared equally\" means divide: 1,350,000 ÷ 6 = **₦225,000**.\n\n**Check:** 225,000 × 6 = 1,350,000. Correct.\n\n## Does it make sense?\n\nAlways ask yourself if the answer is sensible. If 6 farmers share ₦1,350,000, each must get **less** than ₦1,350,000. If you got a bigger number, you multiplied by mistake.\n\n## Answers to Before you start\n\n1. three million, forty thousand, five hundred. 2. 7,000,000 (seven million)."
+    },
+    {
+      "ord": 2,
+      "title": "Quantitative aptitude reasoning with large numbers",
+      "body": "# Quantitative aptitude reasoning with large numbers\n\n## Before you start\n\n1. Which key word tells you to subtract: \"altogether\" or \"how many more\"?\n2. 450,000 + 550,000 = ?\n\n## What is quantitative reasoning?\n\nQuantitative reasoning means **finding the rule** that connects numbers. You see questions like these in Common Entrance and other exams. The trick is to look carefully at how the numbers change.\n\n## Number patterns\n\nLook at how each number changes to become the next one. Ask: is it adding, subtracting, multiplying or dividing by the same amount?\n\n**Adding the same amount:**\n250,000; 500,000; 750,000; ___\nEach number is 250,000 more than the one before. Next: 750,000 + 250,000 = **1,000,000**.\n\n**Subtracting the same amount:**\n5,000,000; 4,500,000; 4,000,000; ___\nEach number is 500,000 less. Next: **3,500,000**.\n\n**Multiplying by the same number:**\n3,000; 30,000; 300,000; ___\nEach number is 10 times the one before. Next: **3,000,000**.\n\n**Doubling (multiplying by 2):**\n1,000,000; 2,000,000; 4,000,000; 8,000,000; ___\nNext: **16,000,000**.\n\n## Missing numbers\n\nUse the opposite operation to find a missing number.\n\n- 4,500,000 − ___ = 2,000,000. Think: 4,500,000 − 2,000,000 = **2,500,000**.\n- ___ + 1,250,000 = 3,000,000. Think: 3,000,000 − 1,250,000 = **1,750,000**.\n- ___ ÷ 5 = 200,000. Think: 200,000 × 5 = **1,000,000**.\n\n## Relationships\n\n**Example:** 2 is to 2,000 as 9 is to ___\n\nThe rule from 2 to 2,000 is \"multiply by 1,000\". So 9 × 1,000 = **9,000**.\n\n**Example:** 6,000,000 is to 6 as 45,000,000 is to ___\n\nThe rule is \"divide by 1,000,000\". So 45,000,000 ÷ 1,000,000 = **45**.\n\n## Tips\n\n- Always test your rule on **every** pair of numbers, not just the first two.\n- Write the change between numbers under the pattern, for example \"+250,000, +250,000, +250,000\".\n\n## Answers to Before you start\n\n1. \"How many more\". 2. 1,000,000."
+    },
+    {
+      "ord": 3,
+      "title": "Naira and kobo problems using large sums",
+      "body": "# Naira and kobo problems using large sums\n\n## Before you start\n\n1. What is the next number: 5,000; 10,000; 15,000; ___?\n2. 25 × 4 = ?\n\n## Naira and kobo\n\nOur money is the **naira** (₦). One naira is divided into 100 **kobo** (k).\n\n**₦1 = 100 kobo**\n\nWe write naira and kobo with a point between them:\n\n- ₦3.50 means 3 naira and 50 kobo.\n- ₦12,045.25 means twelve thousand and forty-five naira, twenty-five kobo.\n- ₦800.05 means 800 naira and 5 kobo. (Kobo always has two digits after the point.)\n\n## Changing naira to kobo\n\nMultiply by 100.\n\n- ₦7 = 7 × 100 = 700k\n- ₦3.50 = 350k\n\n## Changing kobo to naira\n\nDivide by 100.\n\n- 75,000k = 75,000 ÷ 100 = ₦750\n- 2,050k = ₦20.50\n\n## Adding and subtracting money\n\nLine up the points, then add or subtract as usual. Kobo that make 100 or more turn into naira.\n\n**Example:** ₦1,250.50 + ₦3,749.75\n\n```\n   1,250.50\n + 3,749.75\n ----------\n   5,000.25\n```\n\n50k + 75k = 125k = ₦1.25, so we write 25 kobo and carry ₦1.\n\n**Example:** Mama Ngozi paid ₦20,000 for groceries costing ₦13,675.50. What was her change?\n\n```\n   20,000.00\n − 13,675.50\n -----------\n    6,324.50\n```\n\n**Change = ₦6,324.50.** Check: 13,675.50 + 6,324.50 = 20,000.00.\n\n**Tip:** Write ₦20,000 as ₦20,000.00 before you subtract kobo from it.\n\n## Large sums of money\n\nSchools, companies and governments work with very large sums. Read and write them using what you learnt in week 1:\n\n₦2,500,000 → two million, five hundred thousand naira.\n\n## Answers to Before you start\n\n1. 20,000. 2. 100."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. How many kobo make ₦1?\n2. Change ₦5 to kobo.\n\n## Example 1: large numbers\n\nA cement company produced 1,250,000 bags in January and 985,500 bags in February.\n\n**(a) How many bags did it produce in the two months?**\n\n\"In the two months\" means add: 1,250,000 + 985,500 = **2,235,500 bags**.\n\n**(b) How many more bags were produced in January?**\n\n\"How many more\" means subtract: 1,250,000 − 985,500 = **264,500 bags**.\n\n**Check:** 985,500 + 264,500 = 1,250,000. Correct.\n\n## Example 2: okada fares\n\nTunde pays ₦350 each way when he goes to school by okada. He goes to school and comes back 5 days a week. How much does he spend in 12 weeks?\n\n**Step 1:** One day = 2 trips: 350 × 2 = ₦700.\n**Step 2:** One week = 5 days: 700 × 5 = ₦3,500.\n**Step 3:** 12 weeks: 3,500 × 12 = **₦42,000**.\n\n## Example 3: naira and kobo\n\nAisha buys 3 tins of milk at ₦450.50 each and a loaf of bread for ₦1,200. She pays with ₦5,000. What is her change?\n\n**Step 1:** Milk: 450.50 × 3 = ₦1,351.50 (450 × 3 = 1,350 and 50k × 3 = 150k = ₦1.50).\n**Step 2:** Total: 1,351.50 + 1,200.00 = ₦2,551.50.\n**Step 3:** Change: 5,000.00 − 2,551.50 = **₦2,448.50**.\n\n**Check:** 2,551.50 + 2,448.50 = 5,000.00. Correct.\n\n## Example 4: find the pattern\n\nFind the missing number: 1,600,000; 800,000; 400,000; ___; 100,000.\n\n**Step 1:** Look at the change: 1,600,000 → 800,000 is \"divide by 2\" (halve). 800,000 → 400,000 is also \"divide by 2\".\n**Step 2:** 400,000 ÷ 2 = **200,000**.\n**Check:** 200,000 ÷ 2 = 100,000, which is the next number. The rule works.\n\n## Answers to Before you start\n\n1. 100 kobo. 2. 500 kobo."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "How many kobo are in ₦1?",
+      "options": [
+        "A 10",
+        "B 100",
+        "C 1,000",
+        "D 50"
+      ],
+      "answer": "B",
+      "explanation": "₦1 = 100 kobo.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Change ₦45 to kobo.",
+      "options": [
+        "A 450k",
+        "B 45,000k",
+        "C 4,500k",
+        "D 4.5k"
+      ],
+      "answer": "C",
+      "explanation": "To change naira to kobo, multiply by 100: 45 × 100 = 4,500k.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A school has 1,248 boys and 1,375 girls. How many pupils are in the school altogether?",
+      "options": [
+        "A 2,623",
+        "B 2,513",
+        "C 127",
+        "D 2,723"
+      ],
+      "answer": "A",
+      "explanation": "'Altogether' means add: 1,248 + 1,375 = 2,623. (127 is the difference, not the total.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the next number in the pattern: 200,000; 400,000; 600,000; ___?",
+      "options": [
+        "A 1,000,000",
+        "B 700,000",
+        "C 6,000,000",
+        "D 800,000"
+      ],
+      "answer": "D",
+      "explanation": "Each number is 200,000 more than the one before. 600,000 + 200,000 = 800,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A farmer harvested 125,600 oranges and sold 98,750 of them. How many oranges were left?",
+      "options": [
+        "A 224,350",
+        "B 26,850",
+        "C 27,950",
+        "D 36,850"
+      ],
+      "answer": "B",
+      "explanation": "'Left' means subtract: 125,600 − 98,750 = 26,850. Check: 98,750 + 26,850 = 125,600. (224,350 is what you get if you add by mistake.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 356,000 kobo to naira.",
+      "options": [
+        "A ₦35,600",
+        "B ₦356",
+        "C ₦3,560",
+        "D ₦35.60"
+      ],
+      "answer": "C",
+      "explanation": "To change kobo to naira, divide by 100: 356,000 ÷ 100 = ₦3,560.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A bag of rice costs ₦72,500. What is the cost of 8 bags?",
+      "options": [
+        "A ₦580,000",
+        "B ₦560,000",
+        "C ₦5,800,000",
+        "D ₦80,500"
+      ],
+      "answer": "A",
+      "explanation": "Multiply: 72,500 × 8. 70,000 × 8 = 560,000 and 2,500 × 8 = 20,000. 560,000 + 20,000 = ₦580,000. (₦80,500 is 72,500 + 8,000, which is adding instead of multiplying.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "₦2,400,000 is shared equally among 8 women in a cooperative in Ibadan. How much does each woman get?",
+      "options": [
+        "A ₦3,000,000",
+        "B ₦30,000",
+        "C ₦240,000",
+        "D ₦300,000"
+      ],
+      "answer": "D",
+      "explanation": "'Shared equally' means divide: 2,400,000 ÷ 8 = 300,000. Check: 300,000 × 8 = 2,400,000. Each woman must get less than the whole amount, so ₦3,000,000 cannot be right.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find the missing number: 5,000,000 − ___ = 3,250,000",
+      "options": [
+        "A 2,750,000",
+        "B 1,750,000",
+        "C 8,250,000",
+        "D 1,250,000"
+      ],
+      "answer": "B",
+      "explanation": "Use the opposite operation: 5,000,000 − 3,250,000 = 1,750,000. Check: 5,000,000 − 1,750,000 = 3,250,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi had ₦10,000. She bought jollof rice for ₦2,750.50 and a drink for ₦600. How much did she have left?",
+      "options": [
+        "A ₦7,249.50",
+        "B ₦6,750.50",
+        "C ₦6,649.50",
+        "D ₦6,650.50"
+      ],
+      "answer": "C",
+      "explanation": "Step 1: total spent = 2,750.50 + 600.00 = ₦3,350.50. Step 2: 10,000.00 − 3,350.50 = ₦6,649.50. Check: 3,350.50 + 6,649.50 = 10,000.00. (₦7,249.50 is what you get if you forget the drink.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In the pattern 3; 30; 300; 3,000; …, what is the 7th number?",
+      "options": [
+        "A 3,000,000",
+        "B 300,000",
+        "C 30,000,000",
+        "D 30,000"
+      ],
+      "answer": "A",
+      "explanation": "Each number is 10 times the one before. 1st: 3, 2nd: 30, 3rd: 300, 4th: 3,000, 5th: 30,000, 6th: 300,000, 7th: 3,000,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka pays ₦400 for each okada trip. He makes 2 trips every school day, 5 days a week. How much does he spend on okada in 4 weeks?",
+      "options": [
+        "A ₦8,000",
+        "B ₦4,000",
+        "C ₦1,600",
+        "D ₦16,000"
+      ],
+      "answer": "D",
+      "explanation": "One day: 400 × 2 = ₦800. One week: 800 × 5 = ₦4,000. Four weeks: 4,000 × 4 = ₦16,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "A company made a profit of ₦4,750,000 in 2025 and ₦3,895,500 in 2024.\n\n(a) What was the total profit for the two years?\n(b) How much more profit did it make in 2025 than in 2024?",
+      "answer": "(a) ₦8,645,500\n(b) ₦854,500",
+      "explanation": "(a) 'Total' means add: 4,750,000 + 3,895,500 = 8,645,500.\n\n(b) 'How much more' means subtract: 4,750,000 − 3,895,500 = 854,500.\n\nCheck (b): 3,895,500 + 854,500 = 4,750,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Fatima buys 4 exercise books at ₦350.50 each and a pen for ₦150. She pays with a ₦2,000 note. How much change does she get?",
+      "answer": "₦448.00",
+      "explanation": "Step 1: books: 350.50 × 4 = ₦1,402.00 (350 × 4 = 1,400 and 50k × 4 = 200k = ₦2).\n\nStep 2: total: 1,402.00 + 150.00 = ₦1,552.00.\n\nStep 3: change: 2,000.00 − 1,552.00 = ₦448.00.\n\nCheck: 1,552 + 448 = 2,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Find the missing number and the next number in this pattern:\n\n1,500,000; 3,000,000; 6,000,000; ___; 24,000,000; ___",
+      "answer": "Missing number: 12,000,000. Next number: 48,000,000.",
+      "explanation": "Look at the change: 1,500,000 × 2 = 3,000,000 and 3,000,000 × 2 = 6,000,000. The rule is 'multiply by 2'.\n\nMissing number: 6,000,000 × 2 = 12,000,000. Check: 12,000,000 × 2 = 24,000,000, which matches the next number.\n\nNext number: 24,000,000 × 2 = 48,000,000.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "₦7 is the same as",
+      "options": [
+        "A 70 kobo",
+        "B 700 kobo",
+        "C 7,000 kobo",
+        "D 7 kobo"
+      ],
+      "answer": "B",
+      "explanation": "Multiply naira by 100 to get kobo: 7 × 100 = 700 kobo.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "2,050 kobo is the same as",
+      "options": [
+        "A ₦205",
+        "B ₦2.05",
+        "C ₦20.50",
+        "D ₦2,050"
+      ],
+      "answer": "C",
+      "explanation": "Divide kobo by 100 to get naira: 2,050 ÷ 100 = 20.50, so ₦20.50.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A stadium has 45,000 seats. 38,675 fans came to a match. How many seats were empty?",
+      "options": [
+        "A 6,325",
+        "B 7,325",
+        "C 6,435",
+        "D 83,675"
+      ],
+      "answer": "A",
+      "explanation": "Subtract: 45,000 − 38,675 = 6,325. Check: 38,675 + 6,325 = 45,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the next number: 1,000,000; 900,000; 800,000; ___?",
+      "options": [
+        "A 600,000",
+        "B 790,000",
+        "C 750,000",
+        "D 700,000"
+      ],
+      "answer": "D",
+      "explanation": "Each number is 100,000 less than the one before. 800,000 − 100,000 = 700,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A trader sells 25 crates of eggs for ₦4,800 each. How much does she receive in all?",
+      "options": [
+        "A ₦12,000",
+        "B ₦120,000",
+        "C ₦100,000",
+        "D ₦1,200,000"
+      ],
+      "answer": "B",
+      "explanation": "Multiply: 4,800 × 25. 4,800 × 100 = 480,000, and 25 is a quarter of 100, so 480,000 ÷ 4 = ₦120,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi had ₦5,000 and spent ₦3,275.50. How much did he have left?",
+      "options": [
+        "A ₦2,724.50",
+        "B ₦1,725.50",
+        "C ₦1,775.50",
+        "D ₦1,724.50"
+      ],
+      "answer": "D",
+      "explanation": "5,000.00 − 3,275.50 = 1,724.50. Check: 3,275.50 + 1,724.50 = 5,000.00.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "₦9,000,000 is shared equally among 4 schools. How much does each school get?",
+      "options": [
+        "A ₦2,250,000",
+        "B ₦2,500,000",
+        "C ₦3,000,000",
+        "D ₦225,000"
+      ],
+      "answer": "A",
+      "explanation": "Divide: 9,000,000 ÷ 4 = 2,250,000. Check: 2,250,000 × 4 = 9,000,000. (₦3,000,000 would be sharing among 3 schools.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find the missing number: 2,400,000 + ___ = 5,000,000",
+      "options": [
+        "A 3,600,000",
+        "B 2,600,000",
+        "C 7,400,000",
+        "D 2,400,000"
+      ],
+      "answer": "B",
+      "explanation": "Use the opposite operation: 5,000,000 − 2,400,000 = 2,600,000. Check: 2,400,000 + 2,600,000 = 5,000,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "What is the next number: 5,000; 10,000; 20,000; 40,000; ___?",
+      "options": [
+        "A 60,000",
+        "B 50,000",
+        "C 80,000",
+        "D 400,000"
+      ],
+      "answer": "C",
+      "explanation": "Each number is 2 times the one before (the gaps are 5,000, 10,000, 20,000, so it is not adding the same amount). 40,000 × 2 = 80,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde saves ₦250 every day and his sister saves ₦300 every day. How much do they save together in 30 days?",
+      "options": [
+        "A ₦7,500",
+        "B ₦9,000",
+        "C ₦1,650",
+        "D ₦16,500"
+      ],
+      "answer": "D",
+      "explanation": "Together they save 250 + 300 = ₦550 each day. In 30 days: 550 × 30 = ₦16,500. (₦7,500 is only Tunde's savings and ₦9,000 is only his sister's.)",
+      "difficulty": 3
+    }
+  ]
+}
