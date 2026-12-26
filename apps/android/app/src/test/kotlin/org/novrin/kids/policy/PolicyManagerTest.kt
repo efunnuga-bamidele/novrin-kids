@@ -405,6 +405,20 @@ class PolicyManagerTest {
     }
 
     @Test
+    fun `Novrin Kids installing Novrin Study does not end an approval`() {
+        val dpm = FakeGateway(isDeviceOwner = true)
+        val policy = PolicyManager(dpm, settings, { now })
+        settings.openInstallApproval("Duolingo", 60, now, dpm.installed)
+
+        dpm.installed += "org.novrin.study"
+        assertFalse(policy.endInstallApprovalIfNewApp())
+        assertTrue(settings.isInstallApproved(now))
+
+        dpm.installed += "com.duolingo"
+        assertTrue(policy.endInstallApprovalIfNewApp())
+    }
+
+    @Test
     fun `an approval with no snapshot ends at the first check`() {
         val dpm = FakeGateway(isDeviceOwner = true)
         settings.installApprovedUntil = now + 60 * 60_000L

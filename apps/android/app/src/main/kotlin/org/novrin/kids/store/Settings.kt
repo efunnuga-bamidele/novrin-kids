@@ -188,7 +188,7 @@ class Settings(private val store: KeyValueStore) {
     fun endInstallApprovalIfNewApp(installed: Set<String>, now: Long): Boolean {
         if (!isInstallApproved(now)) return false
         val snapshot = installApprovedSnapshot
-        if (snapshot != null && (installed - snapshot - SELF_PACKAGE).isEmpty()) return false
+        if (snapshot != null && (installed - snapshot - SELF_PACKAGE - STUDY_PACKAGE).isEmpty()) return false
         endInstallApproval()
         return true
     }
@@ -527,6 +527,8 @@ class Settings(private val store: KeyValueStore) {
         /** Minutes of clock drift an open window tolerates beyond its approved minutes. */
         const val INSTALL_APPROVAL_MARGIN_MINUTES = 5
         private const val SELF_PACKAGE = "org.novrin.kids"
+        // Installed by Novrin Kids itself (update/), never by the child: it must not end a parent's install approval.
+        private const val STUDY_PACKAGE = "org.novrin.study"
         const val LOCKED = "locked"
         const val BEDTIME = "bedtime"
         const val BEDTIME_UNTIL = "bedtime_until"
