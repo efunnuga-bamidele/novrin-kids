@@ -67,8 +67,12 @@ begin
   if uid is null then raise exception 'not signed in'; end if;
   -- Serialise per user, so parallel calls cannot all pass the attempt count below.
   perform pg_advisory_xact_lock(hashtextextended('join_family:' || uid::text, 0));
-  -- A child device's own sign-in must never become a parent.
-  if exists (select 1 from public.device where auth_user_id = uid) then raise exception 'device accounts cannot join a family'; end if;
+  -- A child device's own sign-in must never become a parent, including one whose device row has since been removed
+  -- (enrol-device signs devices in as device-<id>@devices.<brand>.invalid).
+  if exists (select 1 from public.device where auth_user_id = uid)
+     or exists (select 1 from auth.users where id = uid and email like 'device-%@devices.%.invalid') then
+    raise exception 'device accounts cannot join a family';
+  end if;
   if exists (select 1 from public.parent where auth_user_id = uid) then return 'already_parent'; end if;
   if char_length(nm) < 1 or char_length(nm) > 60 then return 'bad_name'; end if;
   if (select count(*) from public.join_attempt where auth_user_id = uid and at > now() - interval '15 minutes') >= 5 then

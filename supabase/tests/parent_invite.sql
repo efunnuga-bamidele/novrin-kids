@@ -8,7 +8,7 @@ do $$ begin create role anon nologin; exception when duplicate_object then null;
 do $$ begin create role authenticated nologin; exception when duplicate_object then null; end $$;
 create schema auth; create schema extensions;
 create extension pgcrypto schema extensions;
-create table auth.users (id uuid primary key);
+create table auth.users (id uuid primary key, email text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
 grant usage on schema auth, extensions to authenticated, anon;
 grant execute on all functions in schema auth to authenticated, anon;
@@ -114,6 +114,13 @@ set role authenticated;
 set test.uid = '00000000-0000-0000-0000-0000000000ee';
 do $$ begin perform public.join_family('12345678', 'Phone'); raise exception 'FAIL device joined'; exception when raise_exception then
   if sqlerrm like 'FAIL%' then raise; end if; raise notice 'ok device sign-in refused'; end $$;
+reset role;
+-- ...and so is a device sign-in whose device row was removed
+insert into auth.users values ('00000000-0000-0000-0000-0000000000ef', 'device-0001@devices.novrin.invalid');
+set role authenticated;
+set test.uid = '00000000-0000-0000-0000-0000000000ef';
+do $$ begin perform public.join_family('12345678', 'Old phone'); raise exception 'FAIL old device joined'; exception when raise_exception then
+  if sqlerrm like 'FAIL%' then raise; end if; raise notice 'ok removed device sign-in refused'; end $$;
 reset role;
 set role anon;
 do $$ begin perform public.join_family('1','x'); raise exception 'FAIL anon'; exception when insufficient_privilege then raise notice 'ok anon refused'; end $$;
