@@ -19,7 +19,7 @@ object Markdown {
     private val heading = Regex("""^(#{1,6})\s+(.*?)\s*#*\s*$""")
     private val bullet = Regex("""^\s*[-*+]\s+(.*)$""")
     private val numbered = Regex("""^\s*(\d+)[.)]\s+(.*)$""")
-    private val tableSeparator = Regex("""^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$""")
+    private val tableSeparator = Regex("""^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$""")
 
     fun parse(source: String): List<Block> {
         val lines = source.replace("\r\n", "\n").split('\n')
