@@ -309,7 +309,7 @@
         "D 1,009,999"
       ],
       "answer": "D",
-      "explanation": "All four numbers have 1 million. Compare the next places: 1,099,999 and 1,100,000 have about 100 thousand more; 1,010,000 has 10 thousand; 1,009,999 has 9 thousand 999, which is less than 10 thousand. So 1,009,999 is the smallest.",
+      "explanation": "All four numbers have 1 million. Compare the next places: 1,099,999 and 1,100,000 have 99 thousand and 100 thousand after the million, compared with 10 thousand and 9 thousand. So 1,009,999 is the smallest.",
       "difficulty": 2
     },
     {

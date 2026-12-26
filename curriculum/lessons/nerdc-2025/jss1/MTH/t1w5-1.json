@@ -15,7 +15,7 @@
     {
       "ord": 2,
       "title": "Lowest terms and checking equivalent fractions",
-      "body": "# Lowest terms and checking equivalent fractions\n\n## Before you start\n\n1. Fill in the missing number: 1/3 = ?/6\n2. What are the common factors of 8 and 12?\n\n## Lowest terms (simplest form)\n\nA fraction is in its **lowest terms** when no number except 1 divides both the numerator and the denominator.\n\nTo reduce a fraction to lowest terms, **divide the top and bottom by their HCF**.\n\n**Example:** reduce 18/24. HCF of 18 and 24 is 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4. So **18/24 = 3/4**.\n\nIf you cannot find the HCF straight away, divide in small steps:\n18/24 → (÷ 2) → 9/12 → (÷ 3) → **3/4**. You get the same answer.\n\n## Are two fractions equivalent?\n\n**Method 1: reduce both to lowest terms.** If you get the same fraction, they are equivalent.\n4/10 = 2/5 and 6/15 = 2/5. So 4/10 and 6/15 are equivalent.\n\n**Method 2: cross-multiply.** For a/b and c/d, work out a × d and b × c. If the answers are equal, the fractions are equivalent.\n4/10 and 6/15: 4 × 15 = 60 and 10 × 6 = 60. Equal, so they are equivalent.\n3/4 and 9/16: 3 × 16 = 48 and 4 × 9 = 36. Not equal, so they are **not** equivalent.\n\n## Answers to Before you start\n\n1. 2. 2. 1, 2 and 4."
+      "body": "# Lowest terms and checking equivalent fractions\n\n## Before you start\n\n1. Fill in the missing number: 1/3 = ?/6\n2. What are the common factors of 8 and 12?\n\n## Lowest terms (simplest form)\n\nA fraction is in its **lowest terms** when no number except 1 divides both the numerator and the denominator.\n\nTo reduce a fraction to lowest terms, **divide the top and bottom by their HCF**.\n\n**Example:** reduce 18/24. HCF of 18 and 24 is 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4. So **18/24 = 3/4**.\n\nIf you cannot find the HCF straight away, divide in small steps:\n18/24 → (÷ 2) → 9/12 → (÷ 3) → **3/4**. You get the same answer.\n\n## Are two fractions equivalent?\n\n**Method 1: reduce both to lowest terms.** If you get the same fraction, they are equivalent.\n4/10 = 2/5 and 6/15 = 2/5. So 4/10 and 6/15 are equivalent.\n\n**Method 2: cross-multiply.** Work out top of the first × bottom of the second, and bottom of the first × top of the second. If the answers are equal, the fractions are equivalent.\n4/10 and 6/15: 4 × 15 = 60 and 10 × 6 = 60. Equal, so they are equivalent.\n3/4 and 9/16: 3 × 16 = 48 and 4 × 9 = 36. Not equal, so they are **not** equivalent.\n\n## Answers to Before you start\n\n1. 2. 2. 1, 2 and 4."
     },
     {
       "ord": 3,
@@ -182,7 +182,7 @@
         "D They ate the same amount"
       ],
       "answer": "D",
-      "explanation": "3/12 = 1/4 (divide by 3) and 2/8 = 1/4 (divide by 2). So they ate the same amount. Together they ate 1/4 + 1/4 = 1/2, not 5/20; you must not add the tops and the bottoms.",
+      "explanation": "3/12 = 1/4 (divide by 3) and 2/8 = 1/4 (divide by 2). So they ate the same amount. Together, two quarters make a half, so they ate 1/2, not 5/20; you must not add the tops and the bottoms.",
       "difficulty": 3
     },
     {
@@ -327,15 +327,15 @@
     },
     {
       "kind": "objective",
-      "body": "Tunde buys 1/3 of a dozen oranges and Aisha buys 4/12 of a dozen oranges. Which statement is true?",
+      "body": "Tunde buys 1/6 of a crate of 30 eggs and Aisha buys 5/30 of a crate of 30 eggs. Which statement is true?",
       "options": [
-        "A They bought the same number of oranges",
-        "B Tunde bought more oranges",
-        "C Aisha bought more oranges",
-        "D Together they bought 5/15 of a dozen"
+        "A Each of them bought 5 eggs",
+        "B Tunde bought 6 eggs and Aisha bought 5 eggs",
+        "C Each of them bought 6 eggs",
+        "D Tunde bought 5 eggs and Aisha bought 25 eggs"
       ],
       "answer": "A",
-      "explanation": "A dozen is 12. Tunde: 12 ÷ 3 = 4 oranges. Aisha: 4/12 of 12 = 4 oranges. 1/3 = 4/12, so they bought the same number. Together they bought 8 oranges, which is 8/12 = 2/3 of a dozen, not 5/15.",
+      "explanation": "A crate has 30 eggs. Tunde: 30 ÷ 6 = 5 eggs. Aisha: 5/30 of 30 = 5 eggs. 1/6 = 5/30, so each of them bought 5 eggs.",
       "difficulty": 3
     }
   ]

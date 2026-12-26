@@ -203,7 +203,7 @@
       "kind": "theory",
       "body": "Tunde had ₦4,800. He spent 3/8 of it on a football.\n\n(a) How much did the football cost?\n(b) What fraction of his money is left?\n(c) How much money is left?",
       "answer": "(a) ₦1,800\n(b) 5/8\n(c) ₦3,000",
-      "explanation": "(a) 4,800 ÷ 8 = 600 (this is 1/8). 600 × 3 = ₦1,800.\n\n(b) The whole is 8/8. 8/8 − 3/8 = 5/8 is left.\n\n(c) 600 × 5 = ₦3,000. Check: 1,800 + 3,000 = 4,800.",
+      "explanation": "(a) 4,800 ÷ 8 = 600 (this is 1/8). 600 × 3 = ₦1,800.\n\n(b) He spent 3 of the 8 equal parts, so 8 − 3 = 5 parts are left: 5/8.\n\n(c) 600 × 5 = ₦3,000. Check: 1,800 + 3,000 = 4,800.",
       "difficulty": 3
     }
   ],

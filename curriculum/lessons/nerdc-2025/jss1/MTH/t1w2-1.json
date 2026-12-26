@@ -10,7 +10,7 @@
     {
       "ord": 1,
       "title": "Word problems with large numbers",
-      "body": "# Word problems with large numbers\n\n## Before you start\n\n1. Write 3,040,500 in words.\n2. What is the value of the digit 7 in 7,250,000?\n\n## Steps for any word problem\n\n1. **Read** the question slowly, two times.\n2. **Find the key words.** They tell you which operation to use.\n3. **Write the sum** you need to work out.\n4. **Work it out.** Line up units under units, tens under tens, and so on.\n5. **Check** your answer. Does it make sense?\n\n## Key words\n\n| Key words | Operation |\n|---|---|\n| total, altogether, sum, in all, increase | Add (+) |\n| difference, how many more, how many less, left, remain, change | Subtract (−) |\n| each, every, times, per (for many items) | Multiply (×) |\n| share equally, divide, each gets, how many groups | Divide (÷) |\n\n## Example: adding and subtracting\n\nA football stadium in Abuja had 38,450 fans on Saturday and 27,986 fans on Sunday.\n\n**(a) How many fans came altogether?** \"Altogether\" means add.\n\n```\n   38,450\n + 27,986\n --------\n   66,436\n```\n\n**(b) How many more fans came on Saturday?** \"How many more\" means subtract.\n\n```\n   38,450\n − 27,986\n --------\n   10,464\n```\n\n**Check (b):** 27,986 + 10,464 = 38,450. Adding back gives the bigger number, so the answer is right.\n\n## Example: multiplying\n\nA bag of rice costs ₦78,500. A school buys 12 bags. What is the total cost?\n\n\"Each bag\" and \"12 bags\" means multiply: 78,500 × 12.\n\n- 78,500 × 10 = 785,000\n- 78,500 × 2 = 157,000\n- 785,000 + 157,000 = **₦942,000**\n\n## Example: dividing\n\n₦1,350,000 is shared equally among 6 farmers in a cooperative. How much does each farmer get?\n\n\"Shared equally\" means divide: 1,350,000 ÷ 6 = **₦225,000**.\n\n**Check:** 225,000 × 6 = 1,350,000. Correct.\n\n## Does it make sense?\n\nAlways ask yourself if the answer is sensible. If 6 farmers share ₦1,350,000, each must get **less** than ₦1,350,000. If you got a bigger number, you multiplied by mistake.\n\n## Answers to Before you start\n\n1. three million, forty thousand, five hundred. 2. 7,000,000 (seven million)."
+      "body": "# Word problems with large numbers\n\n## Before you start\n\n1. Write 3,040,500 in words.\n2. What is the value of the digit 7 in 7,250,000?\n\n## Steps for any word problem\n\n1. **Read** the question slowly, two times.\n2. **Find the key words.** They tell you which operation to use.\n3. **Write the calculation** you need to work out.\n4. **Work it out.** Line up units under units, tens under tens, and so on.\n5. **Check** your answer. Does it make sense?\n\n## Key words\n\n| Key words | Operation |\n|---|---|\n| total, altogether, sum, in all, increase | Add (+) |\n| difference, how many more, how many less, left, remain, change | Subtract (−) |\n| each, every, times, per (for many items) | Multiply (×) |\n| share equally, divide, each gets, how many groups | Divide (÷) |\n\n## Example: adding and subtracting\n\nA football stadium in Abuja had 38,450 fans on Saturday and 27,986 fans on Sunday.\n\n**(a) How many fans came altogether?** \"Altogether\" means add.\n\n```\n   38,450\n + 27,986\n --------\n   66,436\n```\n\n**(b) How many more fans came on Saturday?** \"How many more\" means subtract.\n\n```\n   38,450\n − 27,986\n --------\n   10,464\n```\n\n**Check (b):** 27,986 + 10,464 = 38,450. Adding back gives the bigger number, so the answer is right.\n\n## Example: multiplying\n\nA bag of rice costs ₦78,500. A school buys 12 bags. What is the total cost?\n\n\"Each bag\" and \"12 bags\" means multiply: 78,500 × 12.\n\n- 78,500 × 10 = 785,000\n- 78,500 × 2 = 157,000\n- 785,000 + 157,000 = **₦942,000**\n\n## Example: dividing\n\n₦1,350,000 is shared equally among 6 farmers in a cooperative. How much does each farmer get?\n\n\"Shared equally\" means divide: 1,350,000 ÷ 6 = **₦225,000**.\n\n1,350 thousand ÷ 6 = 225 thousand\n\n**Check:** 225,000 × 6 = 1,350,000. Correct.\n\n## Does it make sense?\n\nAlways ask yourself if the answer is sensible. If 6 farmers share ₦1,350,000, each must get **less** than ₦1,350,000. If you got a bigger number, you multiplied by mistake.\n\n## Answers to Before you start\n\n1. three million, forty thousand, five hundred. 2. 7,000,000 (seven million)."
     },
     {
       "ord": 2,
@@ -25,7 +25,7 @@
     {
       "ord": 4,
       "title": "Worked examples",
-      "body": "# Worked examples\n\n## Before you start\n\n1. How many kobo make ₦1?\n2. Change ₦5 to kobo.\n\n## Example 1: large numbers\n\nA cement company produced 1,250,000 bags in January and 985,500 bags in February.\n\n**(a) How many bags did it produce in the two months?**\n\n\"In the two months\" means add: 1,250,000 + 985,500 = **2,235,500 bags**.\n\n**(b) How many more bags were produced in January?**\n\n\"How many more\" means subtract: 1,250,000 − 985,500 = **264,500 bags**.\n\n**Check:** 985,500 + 264,500 = 1,250,000. Correct.\n\n## Example 2: okada fares\n\nTunde pays ₦350 each way when he goes to school by okada. He goes to school and comes back 5 days a week. How much does he spend in 12 weeks?\n\n**Step 1:** One day = 2 trips: 350 × 2 = ₦700.\n**Step 2:** One week = 5 days: 700 × 5 = ₦3,500.\n**Step 3:** 12 weeks: 3,500 × 12 = **₦42,000**.\n\n## Example 3: naira and kobo\n\nAisha buys 3 tins of milk at ₦450.50 each and a loaf of bread for ₦1,200. She pays with ₦5,000. What is her change?\n\n**Step 1:** Milk: 450.50 × 3 = ₦1,351.50 (450 × 3 = 1,350 and 50k × 3 = 150k = ₦1.50).\n**Step 2:** Total: 1,351.50 + 1,200.00 = ₦2,551.50.\n**Step 3:** Change: 5,000.00 − 2,551.50 = **₦2,448.50**.\n\n**Check:** 2,551.50 + 2,448.50 = 5,000.00. Correct.\n\n## Example 4: find the pattern\n\nFind the missing number: 1,600,000; 800,000; 400,000; ___; 100,000.\n\n**Step 1:** Look at the change: 1,600,000 → 800,000 is \"divide by 2\" (halve). 800,000 → 400,000 is also \"divide by 2\".\n**Step 2:** 400,000 ÷ 2 = **200,000**.\n**Check:** 200,000 ÷ 2 = 100,000, which is the next number. The rule works.\n\n## Answers to Before you start\n\n1. 100 kobo. 2. 500 kobo."
+      "body": "# Worked examples\n\n## Before you start\n\n1. How many kobo make ₦1?\n2. Change ₦5 to kobo.\n\n## Example 1: large numbers\n\nA cement company produced 1,250,000 bags in January and 985,500 bags in February.\n\n**(a) How many bags did it produce in the two months?**\n\n\"In the two months\" means add: 1,250,000 + 985,500 = **2,235,500 bags**.\n\n**(b) How many more bags were produced in January?**\n\n\"How many more\" means subtract: 1,250,000 − 985,500 = **264,500 bags**.\n\n**Check:** 985,500 + 264,500 = 1,250,000. Correct.\n\n## Example 2: keke fares\n\nTunde pays ₦350 each way when he goes to school by keke. He goes to school and comes back 5 days a week. How much does he spend in 12 weeks?\n\n**Step 1:** One day = 2 trips: 350 × 2 = ₦700.\n**Step 2:** One week = 5 days: 700 × 5 = ₦3,500.\n**Step 3:** 12 weeks: 3,500 × 12 = **₦42,000**.\n\n## Example 3: naira and kobo\n\nAisha buys 3 tins of milk at ₦450.50 each and a loaf of bread for ₦1,200. She pays with ₦5,000. What is her change?\n\n**Step 1:** Milk: 450.50 × 3 = ₦1,351.50 (450 × 3 = 1,350 and 50k × 3 = 150k = ₦1.50).\n**Step 2:** Total: 1,351.50 + 1,200.00 = ₦2,551.50.\n**Step 3:** Change: 5,000.00 − 2,551.50 = **₦2,448.50**.\n\n**Check:** 2,551.50 + 2,448.50 = 5,000.00. Correct.\n\n## Example 4: find the pattern\n\nFind the missing number: 1,600,000; 800,000; 400,000; ___; 100,000.\n\n**Step 1:** Look at the change: 1,600,000 → 800,000 is \"divide by 2\" (halve). 800,000 → 400,000 is also \"divide by 2\".\n**Step 2:** 400,000 ÷ 2 = **200,000**.\n**Check:** 200,000 ÷ 2 = 100,000, which is the next number. The rule works.\n\n## Answers to Before you start\n\n1. 100 kobo. 2. 500 kobo."
     }
   ],
   "practice": [
@@ -130,7 +130,7 @@
         "D ₦300,000"
       ],
       "answer": "D",
-      "explanation": "'Shared equally' means divide: 2,400,000 ÷ 8 = 300,000. Check: 300,000 × 8 = 2,400,000. Each woman must get less than the whole amount, so ₦3,000,000 cannot be right.",
+      "explanation": "'Shared equally' means divide: 2,400,000 ÷ 8 = 300,000. 2,400 thousand ÷ 8 = 300 thousand. Check: 300,000 × 8 = 2,400,000. Each woman must get less than the whole amount, so ₦3,000,000 cannot be right.",
       "difficulty": 2
     },
     {
@@ -174,7 +174,7 @@
     },
     {
       "kind": "objective",
-      "body": "Emeka pays ₦400 for each okada trip. He makes 2 trips every school day, 5 days a week. How much does he spend on okada in 4 weeks?",
+      "body": "Emeka pays ₦400 for each keke trip. He makes 2 trips every school day, 5 days a week. How much does he spend on keke in 4 weeks?",
       "options": [
         "A ₦8,000",
         "B ₦4,000",
@@ -210,28 +210,28 @@
   "topic_test": [
     {
       "kind": "objective",
-      "body": "₦7 is the same as",
+      "body": "₦9 is the same as",
       "options": [
-        "A 70 kobo",
-        "B 700 kobo",
-        "C 7,000 kobo",
-        "D 7 kobo"
+        "A 90 kobo",
+        "B 900 kobo",
+        "C 9,000 kobo",
+        "D 9 kobo"
       ],
       "answer": "B",
-      "explanation": "Multiply naira by 100 to get kobo: 7 × 100 = 700 kobo.",
+      "explanation": "Multiply naira by 100 to get kobo: 9 × 100 = 900 kobo.",
       "difficulty": 1
     },
     {
       "kind": "objective",
-      "body": "2,050 kobo is the same as",
+      "body": "3,040 kobo is the same as",
       "options": [
-        "A ₦205",
-        "B ₦2.05",
-        "C ₦20.50",
-        "D ₦2,050"
+        "A ₦304",
+        "B ₦3.04",
+        "C ₦30.40",
+        "D ₦3,040"
       ],
       "answer": "C",
-      "explanation": "Divide kobo by 100 to get naira: 2,050 ÷ 100 = 20.50, so ₦20.50.",
+      "explanation": "Divide kobo by 100 to get naira: 3,040 ÷ 100 = 30.40, so ₦30.40.",
       "difficulty": 1
     },
     {
