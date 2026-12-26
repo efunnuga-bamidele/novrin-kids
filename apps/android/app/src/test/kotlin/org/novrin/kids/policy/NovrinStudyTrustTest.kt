@@ -36,6 +36,8 @@ class NovrinStudyTrustTest {
         assertEquals(setOf("com.x"), NovrinStudyTrust.protectedApps(setOf("com.x"), false))
         assertEquals(AppCategory.STUDY, NovrinStudyTrust.categories(mapOf(study to AppCategory.FUN), true)[study])
         assertEquals(AppCategory.FUN, NovrinStudyTrust.categories(mapOf(study to AppCategory.FUN), false)[study])
+        assertEquals(AppCategory.BLOCKED, NovrinStudyTrust.categories(mapOf(study to AppCategory.BLOCKED), true)[study])
+        assertEquals(AppCategory.STUDY, NovrinStudyTrust.categories(emptyMap(), true)[study])
     }
 
     @Test fun `signed like Novrin Kids it is blocked from uninstall and allowed in a school slot`() {

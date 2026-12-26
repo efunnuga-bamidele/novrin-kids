@@ -70,4 +70,33 @@ class StudyCacheTest {
         assertTrue(cache.refreshIfDue(backend, "c", true, t0))
         assertTrue(cache.refreshIfDue(backend, "c", true, t0 - hour))
     }
+
+    @Test fun `a cache with no topics is fetched again at most every 15 minutes`() {
+        http.on("GET", "/rest/v1/topic?", 200, "[]")
+        assertTrue(cache.refreshIfDue(backend, "c", true, t0))
+        assertFalse(cache.refreshIfDue(backend, "c", true, t0 + 15 * 60_000L - 1))
+        assertTrue(cache.refreshIfDue(backend, "c", true, t0 + 15 * 60_000L))
+    }
+
+    @Test fun `local progress merges like the server - minutes added, best kept, first mastery kept`() {
+        cache.refresh(backend, "c", t0)
+        cache.putProgress("t1", 20, 80, "2027-03-10T12:20:00Z")
+        cache.putProgress("t1", 15, 40, null)
+        cache.putProgress("t1", 5, 90, "2027-03-11T09:00:00Z")
+        val row = cache.load()!!.progress.single()
+        assertEquals(40, row.int("minutes"))
+        assertEquals(90, row.int("best_score"))
+        assertEquals("2027-03-10T12:20:00Z", row.text("mastered_at"))
+        val fresh = StudyCache.mergeProgress(null, "t2", 3, 30, null)
+        assertEquals(listOf(3, 30), listOf(fresh.int("minutes"), fresh.int("best_score")))
+        assertEquals(null, fresh.text("mastered_at"))
+    }
+
+    @Test fun `a private file write leaves no temporary file and replaces the text`(@org.junit.jupiter.api.io.TempDir dir: java.io.File) {
+        val f = PrivateFile(java.io.File(dir, "study/content.json"))
+        f.write("one")
+        f.write("two")
+        assertEquals("two", f.read())
+        assertEquals(listOf("content.json"), java.io.File(dir, "study").list()!!.toList())
+    }
 }

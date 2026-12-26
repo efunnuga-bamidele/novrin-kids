@@ -36,9 +36,10 @@ class StudyService : Service() {
         val settings = Settings(KeystoreStore(app))
         val logic = StudyLogic(
             cache = cache(app),
+            settings = settings,
             clock = Clock(System::currentTimeMillis),
             // SyncLock: a sync cycle reads and rewrites the queue; an item added meanwhile would be lost.
-            enqueue = { path, row, upsert -> synchronized(SyncLock) { UploadQueue(settings).enqueue(path, row, upsert) } },
+            enqueue = { path, body -> synchronized(SyncLock) { UploadQueue(settings).enqueue(path, body) } },
             earnRate = { StudyLogic.earnRate(settings.cachedRules("rule_set")) },
             credit = { minutes -> PhoneSchedule.policy(app, settings).addBonus(minutes) },
             childId = { settings.childId },
@@ -62,8 +63,9 @@ class StudyService : Service() {
             val data = msg.data
             val reply = try {
                 logic.handle(data.getString(StudyContract.KEY_OP), data.getString(StudyContract.KEY_JSON))
-            } catch (e: RuntimeException) {
-                // StudyLogic answers its own refusals; this is the store or the schedule failing.
+            } catch (e: Exception) {
+                // StudyLogic answers its own refusals; this is the store, the file or the schedule failing. Never let it
+                // escape: an uncaught exception here would kill Novrin Kids itself.
                 Log.w(TAG, "study request failed", e)
                 StudyReply(null, "please wait")
             }

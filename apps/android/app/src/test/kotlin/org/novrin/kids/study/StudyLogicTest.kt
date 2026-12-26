@@ -34,12 +34,21 @@ class StudyLogicTest {
         "progress":[]}"""
     private val start = Instant.parse("2027-03-10T12:00:00Z").toEpochMilli()
     private var now = start
-    private val queued = mutableListOf<Triple<String, JsonObject, Boolean>>()
+    private val queued = mutableListOf<Pair<String, JsonObject>>()
     private val credited = mutableListOf<Int>()
     private var ids = 0
     private val file = MemoryFile(content)
-    private val logic = StudyLogic(StudyCache(file), { now }, { p, r, u -> queued += Triple(p, r, u) }, { 0.5 }, { credited += it },
+    private val settings = Settings(MemoryStore())
+    private val logic = logic(file)
+
+    private fun logic(f: TextFile) = StudyLogic(StudyCache(f), settings, { now }, { p, r -> queued += p to r }, { 0.5 }, { credited += it },
         { "child-1" }, { "device-1" }, { "id-${++ids}" })
+
+    private fun session(l: StudyLogic = logic): String =
+        StudyContract.json.parseToJsonElement(l.handle(Op.START_SESSION, """{"topicId":"t1"}""").json!!).jsonObject.getValue("sessionId").jsonPrimitive.content
+
+    private fun submit(sid: String, right: Int, l: StudyLogic = logic): SubmitTestResponse =
+        StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), l.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(right)}}""").json!!)
 
     private fun ok(op: String, json: String = "{}"): String {
         val r = logic.handle(op, json)
@@ -63,9 +72,8 @@ class StudyLogicTest {
         val sid = StudyContract.json.parseToJsonElement(ok(Op.START_SESSION, """{"topicId":"t1"}""")).jsonObject.getValue("sessionId").jsonPrimitive.content
         val r = ok(Op.RECORD_ATTEMPT, """{"sessionId":"$sid","questionId":"p1","chosen":"b"}""")
         assertTrue(r.contains("\"correct\":true"), r)
-        val (path, row, upsert) = queued.single()
+        val (path, row) = queued.single()
         assertEquals(StudyLogic.ATTEMPT, path)
-        assertFalse(upsert)
         assertEquals("p1", row.text("question_id"))
         assertEquals("e1", row.text("enrolment_id"))
         assertEquals("child-1", row.text("child_id"))
@@ -77,23 +85,23 @@ class StudyLogicTest {
         val sid = StudyContract.json.parseToJsonElement(ok(Op.START_SESSION, """{"topicId":"t1"}""")).jsonObject.getValue("sessionId").jsonPrimitive.content
         now = start + 20 * 60_000L
         val r = StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), ok(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(6)}}"""))
-        assertEquals(SubmitTestResponse(60, true, 10), r)
-        assertEquals(listOf(10), credited)
+        assertEquals(SubmitTestResponse(60, true, 20), r) // 10 earned + the first-mastery bonus of 10
+        assertEquals(listOf(20), credited)
         assertEquals(10, queued.count { it.first == StudyLogic.ATTEMPT })
         val session = queued.single { it.first == StudyLogic.STUDY_SESSION }.second
         assertEquals(20, session.int("active_minutes"))
         assertEquals(60, session.int("quiz_score"))
-        assertEquals(10, session.int("earned_minutes"))
+        assertEquals(20, session.int("earned_minutes"))
         assertEquals("s1", session.text("subject_id"))
         assertEquals("2027-03-10T12:00:00Z", session.text("started_at"))
-        val progress = queued.single { it.first == StudyLogic.TOPIC_PROGRESS }
-        assertTrue(progress.third)
-        assertEquals(60, progress.second.int("best_score"))
-        assertEquals(20, progress.second.int("minutes"))
-        assertEquals("2027-03-10T12:20:00Z", progress.second.text("mastered_at"))
+        val progress = queued.single { it.first == StudyLogic.RECORD_TOPIC_PROGRESS }.second
+        assertEquals(listOf("child-1", "e1", "t1"), listOf(progress.text("p_child"), progress.text("p_enrolment"), progress.text("p_topic")))
+        assertEquals(listOf(20, 60), listOf(progress.int("p_minutes"), progress.int("p_score")))
+        assertEquals(true, progress.bool("p_mastered"))
+        assertEquals("2027-03-10T12:20:00Z", file.text!!.let { StudyContent(StudyContract.json.parseToJsonElement(it).jsonObject) }.progress.single().text("mastered_at"))
         assertTrue(ok(Op.TOPICS, """{"subjectCode":"MTH"}""").contains("\"mastered\":true"))
         assertNotNull(logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(10)}}""").error)
-        assertEquals(listOf(10), credited)
+        assertEquals(listOf(20), credited)
     }
 
     @Test fun `below the pass mark nothing is earned or mastered`() {
@@ -102,12 +110,12 @@ class StudyLogicTest {
         val r = StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), ok(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(5)}}"""))
         assertEquals(SubmitTestResponse(50, false, 0), r)
         assertTrue(credited.isEmpty())
-        assertEquals(null, queued.single { it.first == StudyLogic.TOPIC_PROGRESS }.second.text("mastered_at"))
+        assertEquals(false, queued.single { it.first == StudyLogic.RECORD_TOPIC_PROGRESS }.second.bool("p_mastered"))
     }
 
     @Test fun `a problem report queues a pending content_report request`() {
         ok(Op.REPORT_PROBLEM, """{"topicId":"t1","questionId":"p1","note":"typo"}""")
-        val (path, row, _) = queued.single()
+        val (path, row) = queued.single()
         assertEquals(StudyLogic.REQUEST, path)
         assertEquals("content_report", row.text("kind"))
         assertEquals("pending", row.text("status"))
@@ -152,5 +160,62 @@ class StudyLogicTest {
         assertEquals(listOf("MTH"), c.subjects.map { it.text("code") })
         assertEquals(listOf("t9"), c.topics.map { it.text("id") })
         assertTrue(http.paths("GET").any { it.startsWith("/rest/v1/question?topic_id=in.(t9)&status=eq.approved") && it.endsWith("&limit=1000&offset=0") })
+    }
+
+    @Test fun `a topic-test question cannot be answered as practice and its answer is never returned`() {
+        val r = logic.handle(Op.RECORD_ATTEMPT, """{"sessionId":"${session()}","questionId":"q1","chosen":"C"}""")
+        assertEquals("unknown question", r.error)
+        assertNull(r.json)
+        assertTrue(queued.isEmpty())
+    }
+
+    @Test fun `only the first pass of a topic in a day earns, the next day earns again, the bonus is paid once`() {
+        var sid = session(); now += 20 * 60_000L
+        assertEquals(20, submit(sid, 6).earnedMinutes)
+        sid = session(); now += 20 * 60_000L
+        assertEquals(SubmitTestResponse(100, true, 0), submit(sid, 10))
+        now = Instant.parse("2027-03-11T12:00:00Z").toEpochMilli()
+        sid = session(); now += 20 * 60_000L
+        assertEquals(10, submit(sid, 6).earnedMinutes)
+        assertEquals(listOf(20, 10), credited)
+        assertEquals(setOf("t1"), settings.studyMasteryPaid)
+    }
+
+    @Test fun `no bonus when the server already has the topic mastered`() {
+        file.text = content.replace("\"progress\":[]", "\"progress\":[{\"topic_id\":\"t1\",\"minutes\":5,\"best_score\":70,\"mastered_at\":\"2027-01-01T00:00:00Z\"}]")
+        val sid = session(); now += 20 * 60_000L
+        assertEquals(10, submit(sid, 6).earnedMinutes)
+    }
+
+    @Test fun `a session with no practice answer and under 2 minutes earns nothing, a practised one does`() {
+        var sid = session(); now += 2 * 60_000L - 1
+        assertEquals(SubmitTestResponse(60, true, 0), submit(sid, 6))
+        assertTrue(credited.isEmpty())
+        now = Instant.parse("2027-03-11T12:00:00Z").toEpochMilli()
+        sid = session()
+        ok(Op.RECORD_ATTEMPT, """{"sessionId":"$sid","questionId":"p1","chosen":"A"}""")
+        now += 60_000L
+        assertEquals(0, submit(sid, 6).earnedMinutes) // 1 active minute at 0.5 earns 0; no bonus: already mastered
+        now = Instant.parse("2027-03-12T12:00:00Z").toEpochMilli()
+        sid = session(); now += 2 * 60_000L
+        assertEquals(1, submit(sid, 6).earnedMinutes)
+    }
+
+    @Test fun `sessions older than 2 hours are dropped`() {
+        val sid = session()
+        now += 2 * 60 * 60_000L + 1
+        assertEquals("unknown session", logic.handle(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(6)}}""").error)
+    }
+
+    @Test fun `a failing cache write still credits and answers`() {
+        val broken = object : TextFile {
+            override fun read() = content
+            override fun write(text: String) { throw java.io.IOException("disk full") }
+        }
+        val l = logic(broken)
+        val sid = session(l); now += 20 * 60_000L
+        assertEquals(SubmitTestResponse(60, true, 20), submit(sid, 6, l))
+        assertEquals(listOf(20), credited)
+        assertTrue(queued.any { it.first == StudyLogic.RECORD_TOPIC_PROGRESS })
     }
 }

@@ -24,15 +24,23 @@ interface TextFile {
     fun write(text: String)
 }
 
-/** [TextFile] in app-private storage. Written to a temporary file and renamed, so a crash never leaves half a file. */
+/**
+ * [TextFile] in app-private storage. Written to a temporary file of its own (a unique name, so a sync refresh and a
+ * study write never share one) and renamed, so a crash never leaves half a file. Throws [IOException] on failure.
+ */
 class PrivateFile(private val file: File) : TextFile {
     override fun read(): String? = try { if (file.exists()) file.readText() else null } catch (e: IOException) { null }
 
     override fun write(text: String) {
-        file.parentFile?.mkdirs()
-        val tmp = File(file.path + ".tmp")
-        tmp.outputStream().use { out -> out.write(text.toByteArray(Charsets.UTF_8)); out.fd.sync() }
-        if (!tmp.renameTo(file)) throw IOException("could not replace ${file.name}")
+        val dir = file.absoluteFile.parentFile ?: throw IOException("no directory for ${file.name}")
+        dir.mkdirs()
+        val tmp = File.createTempFile(file.name, ".tmp", dir)
+        try {
+            tmp.outputStream().use { out -> out.write(text.toByteArray(Charsets.UTF_8)); out.fd.sync() }
+            if (!tmp.renameTo(file)) throw IOException("could not replace ${file.name}")
+        } finally {
+            if (tmp.exists()) tmp.delete()
+        }
     }
 }
 
@@ -122,10 +130,15 @@ class StudyCache(private val file: TextFile) {
         write(meta, firstName, classLevel, enrolmentId, term1Start, subjects, topics, lessons, questions, progress)
     }
 
-    /** Replaces one topic's progress row in the cache (after a topic test), so `topics` shows it before the next sync. */
-    fun putProgress(row: JsonObject) {
-        val content = load() ?: return
-        val topicId = row.text("topic_id")
+    /**
+     * Merges one topic test's result into the cached progress, for display only (`topics` shows it before the next
+     * sync; the server merges its own copy, §6.2): minutes added, the best score kept, the first mastery date kept.
+     * Throws [IOException] when the file cannot be written.
+     */
+    fun putProgress(topicId: String, minutes: Int, score: Int, masteredAt: String?) = synchronized(WRITE_LOCK) {
+        val content = load() ?: return@synchronized
+        val old = content.progress.firstOrNull { it.text("topic_id") == topicId }
+        val row = mergeProgress(old, topicId, minutes, score, masteredAt)
         val progress = content.progress.filter { it.text("topic_id") != topicId } + row
         file.write(JsonObject(content.root + ("progress" to JsonArray(progress))).toString())
     }
@@ -150,7 +163,7 @@ class StudyCache(private val file: TextFile) {
             put("questions", JsonArray(questions))
             put("progress", JsonArray(progress))
         }
-        file.write(root.toString())
+        synchronized(WRITE_LOCK) { file.write(root.toString()) }
     }
 
     /** PostgREST pages of [PAGE] rows until a short page. */
@@ -174,16 +187,30 @@ class StudyCache(private val file: TextFile) {
         const val IDS_PER_REQUEST = 50
         /** The longest a cache is kept before a refresh (on an unmetered network). */
         const val REFRESH_MS = 6 * 60 * 60 * 1000L
+        /** How often a cache with no topics (none approved yet) is fetched again. */
+        const val EMPTY_REFRESH_MS = 15 * 60 * 1000L
+
+        /** One lock for every cache write in the process (sync refresh and study service), so neither overwrites the other's. */
+        private val WRITE_LOCK = Any()
+
+        /** [old] (may be null) with one result merged in: never a lower best score, never a lost mastery date. */
+        fun mergeProgress(old: JsonObject?, topicId: String, minutes: Int, score: Int, masteredAt: String?): JsonObject = buildJsonObject {
+            put("topic_id", topicId)
+            put("minutes", (old?.int("minutes") ?: 0) + minutes)
+            put("best_score", maxOf(old?.int("best_score") ?: score, score))
+            put("mastered_at", old?.text("mastered_at") ?: masteredAt)
+        }
 
         /**
-         * Whether [old] should be fetched again: missing or without topics, for another child, enrolment or class, older
-         * than [REFRESH_MS], or stamped in the future (the clock was set back).
+         * Whether [old] should be fetched again: missing, for another child, enrolment or class, older than [REFRESH_MS]
+         * ([EMPTY_REFRESH_MS] when it has no topics), or stamped in the future (the clock was set back).
          */
         fun isDue(old: StudyContent?, childId: String, enrolmentId: String?, classLevel: String, nowMillis: Long): Boolean {
-            if (old == null || old.topics.isEmpty()) return true
+            if (old == null) return true
             if (old.childId != childId || old.enrolmentId != enrolmentId || old.classLevel != classLevel) return true
             val at = old.refreshedAt ?: return true
-            return nowMillis - at >= REFRESH_MS || nowMillis < at
+            val every = if (old.topics.isEmpty()) EMPTY_REFRESH_MS else REFRESH_MS
+            return nowMillis - at >= every || nowMillis < at
         }
     }
 }

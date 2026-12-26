@@ -289,19 +289,32 @@ class SyncEngineTest {
         val refreshes = mutableListOf<List<String>>()
         var onMobile = false
         val studying = SyncEngine(Backend(FakeHttp.BASE, "pk", http, { now }, settings), settings, actions, { now }, metered = { onMobile },
-            study = { _, child -> refreshes += http.paths("POST").filter { it.startsWith("/rest/v1/topic_progress") } + child })
-        http.on("POST", "/rest/v1/topic_progress", 201, "")
-        UploadQueue(settings).enqueue("/rest/v1/topic_progress?on_conflict=enrolment_id,topic_id", buildJsonObject { put("topic_id", "t") }, upsert = true)
+            study = { _, child -> refreshes += http.paths("POST").filter { it.startsWith("/rest/v1/rpc/record_topic_progress") } + child })
+        http.on("POST", "/rest/v1/rpc/record_topic_progress", 201, "")
+        UploadQueue(settings).enqueue("/rest/v1/rpc/record_topic_progress", buildJsonObject { put("p_topic", "t") })
         assertEquals(SyncEngine.Outcome.OK, studying.cycle())
-        assertEquals(listOf(listOf("/rest/v1/topic_progress?on_conflict=enrolment_id,topic_id", settings.childId)), refreshes)
+        assertEquals(listOf(listOf("/rest/v1/rpc/record_topic_progress", settings.childId)), refreshes)
         onMobile = true // rules fetched just now: not due
         studying.cycle()
         assertEquals(1, refreshes.size)
         onMobile = false
-        http.on("POST", "/rest/v1/topic_progress", 403, "")
-        UploadQueue(settings).enqueue("/rest/v1/topic_progress?on_conflict=enrolment_id,topic_id", buildJsonObject { put("topic_id", "t") }, upsert = true)
+        http.on("POST", "/rest/v1/rpc/record_topic_progress", 403, "")
+        UploadQueue(settings).enqueue("/rest/v1/rpc/record_topic_progress", buildJsonObject { put("p_topic", "t") })
         assertEquals(SyncEngine.Outcome.OK, studying.cycle())
         assertEquals(1, refreshes.size)
+    }
+
+    @Test
+    fun `a queued function call is sent as its arguments with no id or Prefer, and a failed study refresh never ends the cycle offline`() {
+        val failing = SyncEngine(Backend(FakeHttp.BASE, "pk", http, { now }, settings), settings, actions, { now },
+            study = { _, _ -> throw java.io.IOException("network gone") })
+        http.on("POST", "/rest/v1/rpc/record_topic_progress", 204, "")
+        UploadQueue(settings).enqueue("/rest/v1/rpc/record_topic_progress", buildJsonObject { put("p_topic", "t") })
+        assertEquals(SyncEngine.Outcome.OK, failing.cycle())
+        val call = http.requests.single { it.url.endsWith("/rest/v1/rpc/record_topic_progress") }
+        assertEquals("""{"p_topic":"t"}""", call.body)
+        assertEquals(null, call.headers["Prefer"])
+        assertEquals(0, UploadQueue(settings).size)
     }
 
     @Test
