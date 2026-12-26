@@ -13,6 +13,7 @@ import org.novrin.kids.policy.PhoneSchedule
 import org.novrin.kids.policy.SetupModeWorker
 import org.novrin.kids.store.KeystoreStore
 import org.novrin.kids.store.Settings
+import org.novrin.kids.sync.PushSetup
 import kotlin.concurrent.thread
 
 /**
@@ -37,6 +38,12 @@ class NovrinApp : Application() {
             PhoneSchedule.start(this)
         } catch (e: RuntimeException) {
             Log.w("NovrinSchedule", "schedule timers not started", e)
+        }
+        // Push wake-ups (DEVICE_SYNC.md); off unless this build carries the Firebase values. Never fatal either.
+        try {
+            PushSetup.start(this)
+        } catch (e: RuntimeException) {
+            Log.w("NovrinPush", "push not started", e)
         }
     }
 

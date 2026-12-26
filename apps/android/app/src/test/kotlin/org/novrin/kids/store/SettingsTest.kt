@@ -25,6 +25,18 @@ class SettingsTest {
     }
 
     @Test
+    fun `the push token round-trips and outlives a forgotten enrolment`() {
+        val store = MemoryStore()
+        Settings(store).pushToken = "fcm-token-1"
+        val settings = Settings(store)
+        assertEquals("fcm-token-1", settings.pushToken)
+        settings.forgetEnrolment()
+        assertEquals("fcm-token-1", settings.pushToken)
+        settings.pushToken = null
+        assertNull(settings.pushToken)
+    }
+
+    @Test
     fun `parent numbers must be plus and 8 to 15 digits`() {
         val n = ParentNumber::normaliseOrNull
         assertEquals("+2348031234567", n("0803 123 4567"))

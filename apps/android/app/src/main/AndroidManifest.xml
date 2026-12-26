@@ -159,6 +159,20 @@
             android:name=".setup.PairingCodeReceiver"
             android:exported="false" />
 
+        <!-- Push wake-ups (DEVICE_SYNC.md): FCM data messages that start a sync. Firebase's own exported receiver, which
+             only Play services (c2dm SEND permission) can reach, hands them to this service in-process. -->
+        <service
+            android:name=".sync.NovrinMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- FirebaseApp is set up in code (sync/PushSetup.kt) only when the build has the values; nothing starts before. -->
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+
         <!-- TODO(slice: WhatsApp inbox): NotificationListenerService for the receive-only inbox (PLAN.md 7.7). -->
         <!-- Data firewall (PLAN.md 7.9): a local always-on VpnService that drops the blocked apps' mobile traffic. Only the
              system (BIND_VPN_SERVICE) can bind it. No foregroundServiceType: it never calls startForeground; the system

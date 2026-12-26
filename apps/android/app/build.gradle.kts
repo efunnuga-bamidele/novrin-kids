@@ -25,6 +25,17 @@ android {
         val supabaseKey = providers.gradleProperty("novrin.supabaseKey").getOrElse("")
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_KEY", "\"$supabaseKey\"")
+
+        // Firebase Cloud Messaging wakes the sync (DEVICE_SYNC.md). Public values, set with -Pnovrin.firebase*; any one
+        // empty leaves push off and the app polls only. No google-services plugin: FirebaseApp is set up in NovrinApp.
+        for ((field, property) in listOf(
+            "FIREBASE_PROJECT_ID" to "novrin.firebaseProjectId",
+            "FIREBASE_APP_ID" to "novrin.firebaseAppId",
+            "FIREBASE_API_KEY" to "novrin.firebaseApiKey",
+            "FIREBASE_SENDER_ID" to "novrin.firebaseSenderId",
+        )) {
+            buildConfigField("String", field, "\"${providers.gradleProperty(property).getOrElse("")}\"")
+        }
     }
 
     // Release signing reads only environment variables (docs/ANDROID_PROVISIONING.md, "Release signing").
@@ -90,6 +101,8 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.spake2.android)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
