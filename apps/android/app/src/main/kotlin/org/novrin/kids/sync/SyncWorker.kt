@@ -54,7 +54,8 @@ import java.util.concurrent.TimeUnit
  * - every run takes [SyncLock] (inside SyncEngine and Enroller), so overlapping jobs run one after another;
  * - "now" runs after enrolment, boot and setup are plain one-off jobs, not expedited: expedited work on
  *   Android 10 and 11 needs a foreground-service notification.
- * - pulling down the status screen runs one sync now and starts an app-update check ([checkNow]); there is no push.
+ * - pulling down the status screen runs one sync now and starts an app-update check, at most one per 2 minutes
+ *   ([checkNow]); there is no push.
  */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {

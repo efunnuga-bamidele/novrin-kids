@@ -148,7 +148,8 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Pull-down "check now": one sync through WorkManager (joined if one is already running), then the screen is refreshed.
-     * An app-update check starts too, unless one started in the last 2 minutes ([SyncWorker.checkNow]); the spinner does not wait for it.
+     * An app-update check starts too, unless one started in the last 2 minutes ([SyncWorker.checkNow]); the spinner
+     * does not wait for it.
      */
     private suspend fun checkNow(): CheckResult {
         val startedAt = System.currentTimeMillis()
