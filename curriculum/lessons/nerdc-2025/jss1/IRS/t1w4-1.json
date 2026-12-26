@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "IRS",
+  "term": 1,
+  "week": 4,
+  "ord": 1,
+  "topic_title": "Hadith and Sunnah",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Difference between Hadith and Sunnah",
+      "body": "# Difference between Hadith and Sunnah\n\n## Before you start\n\n1. How many pillars of Islam are there?\n2. Which surah is chapter 1 of the Qur'an?\n\n## Two sources of Islamic teaching\n\nMuslims learn their religion first from the **Qur'an**, the word of Allah. The second source is the **Sunnah** of Prophet Muhammad (SAW). We know the Sunnah through the **Hadith**.\n\n**SAW** is short for *Sallallahu 'alayhi wa sallam*. It means \"May Allah's peace and blessings be upon him\". Muslims say it after the name of Prophet Muhammad.\n\nAllah says: \"And whatever the Messenger has given you - take; and what he has forbidden you - refrain from.\" (Q. 59:7)\n\n## What is Hadith?\n\n- The Arabic word **hadith** means \"speech\", \"report\" or \"news\". The plural is **ahadith**.\n- In Islam, a hadith is a **report** of what the Prophet (SAW) **said**, **did** or **approved**.\n\n## What is Sunnah?\n\n- The Arabic word **sunnah** means \"way\", \"path\" or \"custom\".\n- In Islam, the Sunnah is the **way of life and practice** of the Prophet (SAW): how he prayed, ate, dressed and treated people.\n\nAllah says: \"There has certainly been for you in the Messenger of Allah an excellent pattern for anyone whose hope is in Allah and the Last Day and [who] remembers Allah often.\" (Q. 33:21)\n\n## Three kinds of Sunnah\n\n| Kind | Arabic name | Example |\n|---|---|---|\n| His sayings | Sunnah Qawliyyah | \"None of you truly believes until he loves for his brother what he loves for himself.\" (Bukhari and Muslim) |\n| His actions | Sunnah Fi'liyyah | The way he performed Salah, which his companions watched and copied |\n| His approvals | Sunnah Taqririyyah | Khalid ibn al-Walid ate a roasted *dabb* (a large desert lizard found in Arabia, not a house lizard) in his presence. The Prophet did not eat it himself, but he did not stop Khalid (Bukhari and Muslim). |\n\nAn **approval** means the Prophet (SAW) saw or heard something a companion did and kept quiet or agreed, so it is allowed.\n\n## The difference\n\nMany people use the two words for the same thing, but there is a difference.\n\n| Hadith | Sunnah |\n|---|---|\n| A **report** or record | The **practice** itself |\n| Passed on in words from person to person | Lived by the Prophet (SAW) and followed by Muslims |\n| Some reports are weak and are not accepted | It is the correct example Muslims follow |\n\nThink of the Sunnah as the **road** the Prophet (SAW) walked. The Hadith is the **report** that shows us that road.\n\n## Why the Sunnah is important\n\n- It **explains the Qur'an**. The Qur'an commands Salah; the Sunnah shows how to pray and at what times.\n- The Prophet (SAW) was guided by Allah: \"Nor does he speak from [his own] inclination. It is not but a revelation revealed.\" (Q. 53:3-4)\n- It shows us good character in daily life.\n\n## Answers to Before you start\n\n1. Five. 2. Suratul-Fatihah."
+    },
+    {
+      "ord": 2,
+      "title": "Components of Hadith: Isnad, Matn and Rawi",
+      "body": "# Components of Hadith: Isnad, Matn and Rawi\n\n## Before you start\n\n1. What does the Arabic word \"sunnah\" mean?\n2. What is the Arabic name for the Sunnah made up of the Prophet's actions?\n\n## How hadith reached us\n\nThe **companions** of the Prophet (SAW) heard his words and saw his actions. (A companion, *Sahabi*, is a person who met the Prophet, believed in him and died as a Muslim. The plural is *Sahabah*.)\n\nThe companions told their students. The students told their own students, and so on. Later, great scholars wrote the ahadith in books. **Imam Bukhari** and **Imam Muslim** are two famous scholars who collected ahadith; you will learn more about them later.\n\nEvery complete hadith has **three parts**.\n\n## 1. Rawi (narrator)\n\nA **rawi** is a person who **narrates** (passes on) a hadith. The plural is **ruwat**. The first rawi is always a companion who heard or saw the Prophet (SAW).\n\n**Abu Hurairah** (RA) is the companion who narrated the largest number of ahadith. (RA) means *Radiyallahu anhu*, \"May Allah be pleased with him\".\n\n## 2. Isnad (chain of narrators)\n\nThe **isnad** (also called **sanad**) is the **chain of narrators**: the list of people who passed the hadith from one to another, back to the Prophet (SAW).\n\n## 3. Matn (text)\n\nThe **matn** is the **text** of the hadith: the actual words or message from the Prophet (SAW).\n\n## Example\n\nImam Malik reported from Nafi', from Abdullah ibn Umar (RA), that the Messenger of Allah (SAW) said: \"Prayer in congregation is twenty-seven times better than prayer offered alone.\" (Bukhari and Muslim)\n\nThe chain, from the Prophet down:\n\n1. Prophet Muhammad (SAW) said it.\n2. **Abdullah ibn Umar** (the companion) heard it.\n3. **Nafi'** (his student) heard it from him.\n4. **Malik** heard it from Nafi'.\n\n| Part | Meaning | In the example |\n|---|---|---|\n| Rawi | One narrator | Abdullah ibn Umar, Nafi' or Malik |\n| Isnad | The whole chain | Malik → Nafi' → Abdullah ibn Umar |\n| Matn | The text | \"Prayer in congregation is twenty-seven times better than prayer offered alone.\" |\n\n## Short form\n\nIn many books a hadith is written in short form with only the companion's name: \"Abu Hurairah reported that the Prophet (SAW) said: …\". The full isnad is in the collector's book.\n\n## Why the isnad matters\n\nThe isnad lets scholars **check** that a report truly came from the Prophet (SAW). They study every narrator in the chain. The scholar Abdullah ibn al-Mubarak said: \"The isnad is part of the religion. Without the isnad, anyone would say whatever he wished.\"\n\n## Answers to Before you start\n\n1. Way, path or custom. 2. Sunnah Fi'liyyah."
+    },
+    {
+      "ord": 3,
+      "title": "Categories of Hadith: Sahih, Hasan and Da'if",
+      "body": "# Categories of Hadith: Sahih, Hasan and Da'if\n\n## Before you start\n\n1. What is the matn of a hadith?\n2. What do we call the chain of narrators of a hadith?\n\n## Why hadith are graded\n\nNot every report is equally strong. Scholars of hadith (*muhaddithun*) studied the life, honesty and memory of each narrator. Then they placed each hadith in a **category** (grade). The three main categories are **Sahih**, **Hasan** and **Da'if**.\n\n## 1. Sahih (sound)\n\n**Sahih** means \"sound\" or \"authentic\". A hadith is sahih when it meets **all five** conditions:\n\n1. **Unbroken chain:** every narrator heard it directly from the one before him.\n2. **Honest narrators:** every narrator is upright and truthful (*'adl*).\n3. **Strong memory:** every narrator remembered or recorded it accurately (*dabt*).\n4. **Not odd (*shadh*):** it does not go against a more reliable report.\n5. **No hidden defect (*'illah*):** careful study finds no hidden fault in it.\n\nA sahih hadith is **accepted** and acted upon. Most Muslim scholars regard the books of Bukhari and Muslim as the most authentic books after the Qur'an.\n\n## 2. Hasan (good)\n\n**Hasan** means \"good\" or \"fair\". It meets the conditions of sahih, **except** that one or more narrators have a memory that is **a little less strong**. A hasan hadith is also **accepted** and acted upon.\n\n## 3. Da'if (weak)\n\n**Da'if** means \"weak\". It **fails** one or more of the conditions of hasan. For example:\n\n- The chain is **broken** (a narrator is missing).\n- A narrator was known to **lie** or had a **very poor memory**.\n- A narrator is **unknown**: nobody knows who he was or whether he was honest.\n\nScholars do **not** use a da'if hadith to prove a rule of the religion. Some scholars allow a slightly weak one only to encourage good deeds.\n\n## Summary\n\n| Category | Meaning | Chain and narrators | Accepted? |\n|---|---|---|---|\n| Sahih | Sound | Unbroken; honest; strong memory | Yes |\n| Hasan | Good | Unbroken; honest; memory a little weaker | Yes |\n| Da'if | Weak | Broken chain, or a weak or unknown narrator | Not for rulings |\n\n## A lesson for us\n\nThe Prophet (SAW) said: \"Whoever tells a lie about me deliberately, let him take his seat in the Fire.\" (Bukhari and Muslim)\n\nSo a Muslim should **not** pass on a saying as \"hadith\" unless he knows it is authentic. Ask a learned teacher or check a trusted book first.\n\n## Answers to Before you start\n\n1. The text: the actual words or message of the hadith. 2. Isnad (or sanad)."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What does \"hasan\" mean?\n2. Is a hadith with a broken chain sahih or da'if?\n\n## How to answer IRS theory questions\n\n- Read the question twice. Note **how many** points it asks for.\n- Write each point as a short heading, then explain it in one sentence.\n- Give a **Qur'an reference** (surah:ayah) or the **hadith book** when you can.\n\n## Model answer 1\n\n**Question:** (a) Define Hadith and Sunnah. (b) State two differences between them.\n\n**Answer:**\n\n(a) **Hadith** is a report of what the Prophet (SAW) said, did or approved. **Sunnah** is the way of life and practice of the Prophet (SAW).\n\n(b)\n\n1. **Report and practice:** Hadith is the report; Sunnah is the practice it reports.\n2. **Acceptance:** some ahadith are weak and are not accepted, but the Sunnah is the correct example Muslims follow.\n\n**Why this earns full marks:** both terms are defined clearly, and exactly two differences are given, each in one sentence.\n\n## Model answer 2: a hadith explained\n\n**Read this:** Abu Hurairah (RA) reported that the Messenger of Allah (SAW) said: \"Whoever believes in Allah and the Last Day, let him speak good or remain silent.\" (Bukhari and Muslim)\n\n**Question:** (a) Who is the rawi? (b) What is the matn? (c) What kind of Sunnah is this? (d) What does it teach?\n\n**Answer:**\n\n(a) The rawi is **Abu Hurairah** (RA), the companion.\n\n(b) The matn is: \"Whoever believes in Allah and the Last Day, let him speak good or remain silent.\"\n\n(c) It is **Sunnah Qawliyyah**, because these are the Prophet's own words.\n\n(d) A believer should say only **good** things. If he has nothing good to say, he should keep quiet.\n\n## Model answer 3: a case study\n\n**Case:** Yusuf finds a saying in an old pamphlet. It says \"Prophet Muhammad (SAW) said …\", but one man in its chain is unknown: no scholar knows who he was.\n\n**Question:** What category is this report, and what should Yusuf do?\n\n**Answer:**\n\n1. **Category:** it is **da'if** (weak), because a narrator is unknown, so we cannot know if he was honest or had a good memory.\n2. **Action:** Yusuf should **not** teach it as a rule of Islam. He should show it to a learned teacher before he shares it, because lying about the Prophet (SAW) is a serious sin.\n\n## Model answer 4: short list\n\n**Question:** List three conditions a hadith must meet to be sahih.\n\n**Answer:** (1) The chain is unbroken. (2) Every narrator is honest. (3) Every narrator has a strong, accurate memory.\n\n## Answers to Before you start\n\n1. Good or fair. 2. Da'if."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "The Arabic word \"hadith\" means",
+      "options": [
+        "A way or path",
+        "B speech or report",
+        "C prayer",
+        "D purity"
+      ],
+      "answer": "B",
+      "explanation": "Hadith means \"speech\", \"report\" or \"news\". \"Way or path\" is the meaning of sunnah, not hadith.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The Arabic word \"sunnah\" means",
+      "options": [
+        "A way or path",
+        "B chain",
+        "C text",
+        "D weak"
+      ],
+      "answer": "A",
+      "explanation": "Sunnah means \"way\", \"path\" or \"custom\". It is the way of life of the Prophet (SAW). \"Chain\" is isnad, \"text\" is matn and \"weak\" is da'if.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The part of a hadith that contains the actual words or message of the Prophet (SAW) is the",
+      "options": [
+        "A isnad",
+        "B rawi",
+        "C matn",
+        "D sanad"
+      ],
+      "answer": "C",
+      "explanation": "The matn is the text of the hadith. The isnad (also called sanad) is the chain of narrators, and a rawi is one narrator.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A person who passes on (narrates) a hadith is called a",
+      "options": [
+        "A matn",
+        "B isnad",
+        "C hasan",
+        "D rawi"
+      ],
+      "answer": "D",
+      "explanation": "A rawi is a narrator. The matn is the text, the isnad is the whole chain, and hasan is a category of hadith.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which category of hadith means \"weak\"?",
+      "options": [
+        "A Sahih",
+        "B Da'if",
+        "C Hasan",
+        "D Matn"
+      ],
+      "answer": "B",
+      "explanation": "Da'if means weak. Sahih means sound and hasan means good. Matn is not a category; it is the text of a hadith.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "When a companion did something in front of the Prophet (SAW) and he kept quiet without stopping it, this is called",
+      "options": [
+        "A Sunnah Qawliyyah",
+        "B Sunnah Fi'liyyah",
+        "C isnad",
+        "D Sunnah Taqririyyah"
+      ],
+      "answer": "D",
+      "explanation": "Keeping quiet or agreeing shows approval, and the Sunnah of approval is Sunnah Taqririyyah. Qawliyyah is his sayings and Fi'liyyah is his actions.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "After the Qur'an, the second source of Islamic teaching is the",
+      "options": [
+        "A Sunnah of the Prophet (SAW)",
+        "B rawi",
+        "C isnad",
+        "D matn"
+      ],
+      "answer": "A",
+      "explanation": "Muslims learn their religion first from the Qur'an and second from the Sunnah of the Prophet (SAW). Rawi, isnad and matn are only parts of a hadith.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Abu Hurairah (RA) reported that the Prophet (SAW) said: \"The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger.\" (Bukhari)\n\nIn this hadith, the companion who is the rawi is",
+      "options": [
+        "A the strong man",
+        "B the angry man",
+        "C Abu Hurairah",
+        "D the people"
+      ],
+      "answer": "C",
+      "explanation": "The rawi is the person who passes on the hadith. Here Abu Hurairah (RA) reported it. The strong man, the angry man and the people are only mentioned inside the matn (text).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A hadith has an unbroken chain, its narrators are all honest with strong memory, it has no hidden defect, and it does not go against a more reliable report. It is",
+      "options": [
+        "A da'if",
+        "B sahih",
+        "C hasan",
+        "D shadh"
+      ],
+      "answer": "B",
+      "explanation": "These are the conditions of a sahih (sound) hadith. Hasan would need a narrator whose memory is a little weaker, and shadh means it goes against a more reliable report.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A hadith meets the conditions of sahih, except that one narrator's memory is a little less strong. It is",
+      "options": [
+        "A sahih",
+        "B da'if",
+        "C matn",
+        "D hasan"
+      ],
+      "answer": "D",
+      "explanation": "A hasan (good) hadith is like a sahih one, but one or more narrators have a memory that is a little less strong. It is still accepted. It is not da'if, because nothing is broken and no narrator is a liar.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which statement best shows the difference between Hadith and Sunnah?",
+      "options": [
+        "A Hadith comes from Allah, while Sunnah comes from the companions",
+        "B Hadith and Sunnah are both chapters of the Qur'an",
+        "C Hadith is the report, while Sunnah is the practice it reports",
+        "D Sunnah is always weak, while Hadith is always strong"
+      ],
+      "answer": "C",
+      "explanation": "A hadith is a report of what the Prophet (SAW) said, did or approved; the Sunnah is the practice itself. Neither is a chapter of the Qur'an, and some ahadith are weak, so D is wrong.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "One narrator is missing from the middle of a report's chain. The report is",
+      "options": [
+        "A da'if, because the chain is broken",
+        "B sahih, because the message sounds good",
+        "C hasan, because most narrators are present",
+        "D sahih, if many people repeat it"
+      ],
+      "answer": "A",
+      "explanation": "An unbroken chain is a condition for both sahih and hasan. A missing narrator breaks the chain, so the report is da'if. A good-sounding message or a popular saying does not make a chain complete.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is Hadith?\n(b) What is Sunnah?\n(c) State one difference between them.",
+      "answer": "(a) Hadith is a report of what the Prophet (SAW) said, did or approved.\n(b) Sunnah is the way of life and practice of the Prophet (SAW).\n(c) Hadith is the report, while Sunnah is the practice it reports.",
+      "explanation": "The word hadith means report or speech, so a hadith is the record. The word sunnah means way or path, so the Sunnah is the Prophet's way of life. Another correct difference: some ahadith are weak and not accepted, but the Sunnah is the correct example Muslims follow.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "Name the three components (parts) of a hadith and explain each one in one sentence.",
+      "answer": "1. Rawi: a narrator who passes on the hadith.\n2. Isnad (sanad): the chain of narrators back to the Prophet (SAW).\n3. Matn: the text, that is the actual words or message of the hadith.",
+      "explanation": "Every complete hadith has people who passed it on (each one is a rawi), the list of those people (the isnad), and the message itself (the matn). Scholars study the isnad to check that the matn truly came from the Prophet (SAW).",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "State three conditions a hadith must meet to be graded sahih.",
+      "answer": "Any three of:\n1. The chain is unbroken.\n2. Every narrator is honest and upright.\n3. Every narrator has a strong, accurate memory.\n4. It does not go against a more reliable report (it is not shadh).\n5. It has no hidden defect.",
+      "explanation": "A sahih hadith must meet all five conditions. If a narrator's memory is only a little weaker, the hadith is hasan; if the chain is broken or a narrator is a liar or unknown, it is da'if.",
+      "difficulty": 2
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "In a class exercise, Hauwa writes: \"Zainab told me, Zainab heard it from Musa, and Musa heard it from Sadiq, that the school bus will come at 7 o'clock.\" The list of people who passed the message along is like which part of a hadith?",
+      "options": [
+        "A Matn",
+        "B Isnad",
+        "C Sahih",
+        "D Sunnah"
+      ],
+      "answer": "B",
+      "explanation": "The isnad is the chain of people who passed a report from one to another. Zainab, Musa and Sadiq form a chain, just like an isnad. The message itself would be the matn.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "In a reading exercise, Kabiru hears: \"Rukayya told me, from her mother, that the market opens on Thursday.\" The words \"the market opens on Thursday\" are like which part of a hadith?",
+      "options": [
+        "A Rawi",
+        "B Isnad",
+        "C Hasan",
+        "D Matn"
+      ],
+      "answer": "D",
+      "explanation": "The matn is the text or message being passed on. Rukayya and her mother are the narrators (each is like a rawi), and together they are like the isnad.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Mariam's teacher explains that one man in the chain of a certain report was known to tell lies. That report is",
+      "options": [
+        "A da'if",
+        "B sahih",
+        "C hasan",
+        "D a matn"
+      ],
+      "answer": "A",
+      "explanation": "Every narrator of a sahih or hasan hadith must be honest. A narrator known to lie makes the report da'if (weak).",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Sadiq's teacher reads out words that the Prophet (SAW) himself spoke. This kind of Sunnah is called",
+      "options": [
+        "A Sunnah Taqririyyah",
+        "B Sunnah Fi'liyyah",
+        "C Sunnah Qawliyyah",
+        "D Sunnah Da'ifah"
+      ],
+      "answer": "C",
+      "explanation": "Sunnah Qawliyyah is the Sunnah of the Prophet's sayings. Fi'liyyah is his actions and Taqririyyah is his approvals. There is no kind called \"Sunnah Da'ifah\"; da'if is a grade of hadith.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a condition for a hadith to be sahih?",
+      "options": [
+        "A Its chain is unbroken",
+        "B It must be very long",
+        "C Its narrators are honest",
+        "D Its narrators have strong memory"
+      ],
+      "answer": "B",
+      "explanation": "The length of a hadith does not decide its grade; many sahih ahadith are only one sentence. An unbroken chain, honest narrators and strong memory are all conditions of sahih.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A report has an unbroken chain of honest narrators, but it goes against another report that is more reliable. Why is it NOT graded sahih?",
+      "options": [
+        "A Because its narrators are unknown",
+        "B Because its chain is broken",
+        "C Because it is odd (shadh)",
+        "D Because it is too short"
+      ],
+      "answer": "C",
+      "explanation": "A report that goes against a more reliable report is called shadh (odd). Being free of shadh is one of the five conditions of sahih. The case says the chain is unbroken and the narrators are honest, so A and B are wrong.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Most Muslim scholars regard which two books as the most authentic after the Qur'an?",
+      "options": [
+        "A Sahih al-Bukhari and Sahih Muslim",
+        "B Any two pamphlets of sayings",
+        "C Books of da'if reports",
+        "D Books that give no isnad"
+      ],
+      "answer": "A",
+      "explanation": "Bukhari and Muslim checked every chain carefully, so most scholars regard their books as the most authentic after the Qur'an.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Kabiru receives a WhatsApp message that begins \"The Prophet (SAW) said …\". It names no narrators and no book. What is the best thing for him to do?",
+      "options": [
+        "A Forward it quickly to all his friends",
+        "B Add his own words to make it longer",
+        "C Grade it sahih because it sounds good",
+        "D Check with a learned teacher or a trusted book before sharing it"
+      ],
+      "answer": "D",
+      "explanation": "Without a chain we cannot tell if the saying truly came from the Prophet (SAW). Lying about the Prophet is a serious sin, so a Muslim should check before sharing. A report is not sahih just because it sounds good.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Zainab knows that the Qur'an commands Muslims to pray, but she wants to know how many rak'ahs (units) to pray at Subh, the dawn prayer. Where will she find this?",
+      "options": [
+        "A In the isnad alone",
+        "B In the Sunnah, as reported in the Hadith",
+        "C In a da'if report",
+        "D Nowhere, because it is not known"
+      ],
+      "answer": "B",
+      "explanation": "The Sunnah explains the Qur'an. The Qur'an commands Salah, and the Sunnah, reported in the Hadith, shows how to pray, including the number of rak'ahs. The isnad is only the chain of narrators, and a da'if report is not used to set a rule.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima learns that the Prophet (SAW) liked to start with the right side when putting on his shoes. This is an example of",
+      "options": [
+        "A Sunnah Fi'liyyah",
+        "B Sunnah Qawliyyah",
+        "C Sunnah Taqririyyah",
+        "D an isnad"
+      ],
+      "answer": "A",
+      "explanation": "Putting on shoes is something the Prophet (SAW) did, so it is an action: Sunnah Fi'liyyah. Qawliyyah is his sayings and Taqririyyah is his approval of what others did.",
+      "difficulty": 1
+    }
+  ]
+}
