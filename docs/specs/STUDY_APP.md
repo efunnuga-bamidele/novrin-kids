@@ -120,6 +120,26 @@ Novrin Kids caches approved content in its own Room database so everything works
 on each sync. Active minutes are measured by the service between `startSession` and `submitTest` (capped
 at 60 per session), never taken from the client, so neither score nor time can be made up by the study app.
 
+### 6.1 Earning rules for study (both platforms)
+
+These stop a child from farming fun time by retaking a test until the answers are known, or by leaving a
+session open:
+
+- A passed topic test (≥ 60%) earns minutes (SHARED_RULES §2.1) **only for the first pass of that topic on a
+  calendar day**. Later passes the same day are recorded as attempts and progress but earn 0.
+- The **first time ever** a topic is mastered, the "topic mastered +10" bonus (SHARED_RULES §2) is added once.
+- A session must include at least one practice answer or 2 minutes of notes before its test earns anything;
+  otherwise earned = 0 (the score still counts for mastery).
+- A parent's BLOCKED category for Novrin Study is respected; bedtime and parent lock always apply.
+
+### 6.2 Topic progress is merged on the server
+
+Phones and laptops can study the same topic, and a device's cache may be hours old, so a device never
+writes `topic_progress` directly. It queues a call to `record_topic_progress(p_child, p_enrolment, p_topic,
+p_minutes, p_score, p_mastered)` (in the content_review migration). The server adds the minutes, keeps the
+best score, and keeps the first mastery date. A retried call may count the same minutes twice; minutes are
+for reports only and do not affect earned time.
+
 ## 6a. Windows version
 
 Same design, same contract, on the parts the laptop already has:
