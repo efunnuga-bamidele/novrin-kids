@@ -21,6 +21,9 @@
 .PARAMETER EnrolCode
     The 8-digit setup code from Novrin Parent. Passed to install.ps1 only when given.
 
+.PARAMETER SecretsFile
+    For CI and testing only: passed to install.ps1 (a prepared secrets.json used instead of a setup code).
+
 .PARAMETER WhatIfVerifyOnly
     Only verify the files against SHA256SUMS.txt, then stop. Installs nothing and does not need Administrator.
 #>
@@ -33,6 +36,8 @@ param(
     [System.Security.SecureString] $ChildPassword,
 
     [string] $EnrolCode,
+
+    [string] $SecretsFile,
 
     [switch] $WhatIfVerifyOnly
 )
@@ -97,4 +102,5 @@ if ($WhatIfVerifyOnly) { return }
 $installArgs = @{ ChildUser = $ChildUser }
 if ($PSBoundParameters.ContainsKey('ChildPassword')) { $installArgs['ChildPassword'] = $ChildPassword }
 if ($PSBoundParameters.ContainsKey('EnrolCode')) { $installArgs['EnrolCode'] = $EnrolCode }
+if ($PSBoundParameters.ContainsKey('SecretsFile')) { $installArgs['SecretsFile'] = $SecretsFile }
 & (Join-Path $root 'install.ps1') @installArgs

@@ -53,7 +53,27 @@ jobs:
           New-Item -ItemType Directory -Path dist | Out-Null
           Compress-Archive -Path publish/* -DestinationPath "dist/NovrinKids-Windows-$($env:TAG).zip"
           Copy-Item publish/install.ps1 dist/install.ps1
-          ./scripts/New-Sha256Sums.ps1 -Root dist -Files "NovrinKids-Windows-$($env:TAG).zip", 'install.ps1'
+      - name: Inno Setup compiler (preinstalled on the runner if 6.3 or later, else the pinned Chocolatey package)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          function Test-Iscc { if (-not (Test-Path $iscc)) { return $false }; $v = (Get-Item $iscc).VersionInfo; $v.FileMajorPart -gt 6 -or ($v.FileMajorPart -eq 6 -and $v.FileMinorPart -ge 3) }
+          if (-not (Test-Iscc)) {
+            Write-Host 'Inno Setup 6.3+ is not preinstalled; installing the pinned version 6.4.3'
+            choco install innosetup --version=6.4.3 -y --no-progress
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Iscc)) { throw 'Could not install Inno Setup 6.4.3' }
+          }
+          Write-Host "Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion) at $iscc"
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+      - name: Build NovrinSetup-Windows-<tag>.exe from the same files as the zip, then write the release SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & $env:ISCC /Qp "/DPayloadDir=$((Resolve-Path publish).Path)" "/DTag=$($env:TAG)" '/DAppVersion=${{ steps.version.outputs.version }}' "/O$(Join-Path $PWD 'dist')" apps/windows/setup/NovrinSetup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          if (-not (Test-Path "dist/NovrinSetup-Windows-$($env:TAG).exe")) { throw 'The setup exe was not built' }
+          ./scripts/New-Sha256Sums.ps1 -Root dist -Files "NovrinKids-Windows-$($env:TAG).zip", 'install.ps1', "NovrinSetup-Windows-$($env:TAG).exe"
           Get-Content dist/SHA256SUMS.txt
       - name: Verify the zip with the bootstrap (extract, verify only)
         shell: powershell
@@ -69,7 +89,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $notes = (Get-Content apps/windows/install/RELEASE_NOTES.md -Raw).Replace('__TAG__', $env:TAG)
           Set-Content -Path release-notes.md -Value $notes -Encoding ascii
-          $assets = @("dist/NovrinKids-Windows-$($env:TAG).zip", 'dist/install.ps1', 'dist/SHA256SUMS.txt')
+          $assets = @("dist/NovrinSetup-Windows-$($env:TAG).exe", "dist/NovrinKids-Windows-$($env:TAG).zip", 'dist/install.ps1', 'dist/SHA256SUMS.txt')
           & gh release view $env:TAG *> $null
           $exists = ($LASTEXITCODE -eq 0)
           if ($exists) {

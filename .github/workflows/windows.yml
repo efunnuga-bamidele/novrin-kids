@@ -40,14 +40,14 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $scripts = Get-ChildItem apps/windows/install/*.ps1
+          $scripts = Get-ChildItem apps/windows/install/*.ps1, apps/windows/setup/*.ps1
           if (-not $scripts) { throw 'No scripts found in apps/windows/install' }
           $failed = $false
           foreach ($script in $scripts) {
             $tokens = $null; $parseErrors = $null
             [System.Management.Automation.Language.Parser]::ParseFile($script.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
             foreach ($e in $parseErrors) {
-              Write-Host "::error file=apps/windows/install/$($script.Name),line=$($e.Extent.StartLineNumber)::Syntax error: $($e.Message)"
+              Write-Host "::error file=apps/windows/$($script.Directory.Name)/$($script.Name),line=$($e.Extent.StartLineNumber)::Syntax error: $($e.Message)"
               $failed = $true
             }
           }
@@ -60,7 +60,7 @@ jobs:
           foreach ($script in $scripts) {
             $findings = @(Invoke-ScriptAnalyzer -Path $script.FullName -Severity Error)
             foreach ($f in $findings) {
-              Write-Host "::error file=apps/windows/install/$($script.Name),line=$($f.Line)::$($f.RuleName): $($f.Message)"
+              Write-Host "::error file=apps/windows/$($script.Directory.Name)/$($script.Name),line=$($f.Line)::$($f.RuleName): $($f.Message)"
               $failed = $true
             }
             Write-Host "$($script.Name): $($findings.Count) analyzer error(s)"
@@ -594,7 +594,117 @@ jobs:
           Write-Host 'ok: unlisted extra file refused'
           Remove-Item -Recurse -Force $good, $bad
           exit 0   # the last native call failed on purpose; do not let its exit code become the step's
+      - name: Inno Setup compiler (preinstalled on the runner if 6.3 or later, else the pinned Chocolatey package)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          function Test-Iscc { if (-not (Test-Path $iscc)) { return $false }; $v = (Get-Item $iscc).VersionInfo; $v.FileMajorPart -gt 6 -or ($v.FileMajorPart -eq 6 -and $v.FileMinorPart -ge 3) }
+          if (-not (Test-Iscc)) {
+            Write-Host 'Inno Setup 6.3+ is not preinstalled; installing the pinned version 6.4.3'
+            choco install innosetup --version=6.4.3 -y --no-progress
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Iscc)) { throw 'Could not install Inno Setup 6.4.3' }
+          }
+          Write-Host "Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion) at $iscc"
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+      - name: Build NovrinSetup-Windows-dev.exe (Inno Setup; same files as the zip, with SHA256SUMS.txt)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path publish/SHA256SUMS.txt)) { throw 'publish/SHA256SUMS.txt is missing' }
+          & $env:ISCC /Qp "/DPayloadDir=$((Resolve-Path publish).Path)" '/DTag=dev' '/DAppVersion=0.0.0' "/O$(Join-Path $PWD 'dist-setup')" apps/windows/setup/NovrinSetup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          Get-ChildItem dist-setup | ForEach-Object { Write-Host ("{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB)) }
+      - name: Install with the setup exe silently, then uninstall (smoke test, Windows PowerShell 5.1)
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Check([bool] $ok, [string] $what) { if (-not $ok) { throw "FAILED: $what" }; Write-Host "ok: $what" }
+          function New-Hex([int] $n) { -join (1..$n | ForEach-Object { '{0:x}' -f (Get-Random -Maximum 16) }) }
+          # Prepared secrets files (test-only -SecretsFile / /SECRETSFILE), so no real setup code is ever used.
+          function New-SecretsFile([string] $path) {
+            $id = [guid]::NewGuid().ToString()
+            @{ device_id = $id; child_id = [guid]::NewGuid().ToString(); email = "device-$id@devices.novrin.invalid"
+               password = New-Hex 43; hotp_secret_hex = New-Hex 40; totp_secret_hex = New-Hex 40; command_key_hex = New-Hex 64
+               parent_numbers = @('+2348031234567'); time_zone = 'Africa/Lagos' } | ConvertTo-Json | Set-Content -Path $path -Encoding ASCII
+            return $id
+          }
+          function Invoke-Setup([string[]] $setupArgs) {
+            $log = Join-Path $env:RUNNER_TEMP ("novrinsetup-{0}.log" -f [guid]::NewGuid().ToString('N'))
+            $p = Start-Process -FilePath $exe -ArgumentList (@('/VERYSILENT', '/SUPPRESSMSGBOXES', "/LOG=`"$log`"") + $setupArgs) -Wait -PassThru
+            $text = ''; if (Test-Path $log) { $text = Get-Content -LiteralPath $log -Raw }
+            Write-Host "--- setup log (exit code $($p.ExitCode)) ---"; Write-Host $text
+            return @{ code = $p.ExitCode; log = $text }
+          }
+          $exe = (Get-Item dist-setup/NovrinSetup-Windows-dev.exe).FullName
+          $installDir = 'C:\Program Files\Novrin'
+          $dataDir = Join-Path $env:ProgramData 'Novrin'
+          $user = 'novrin exe'   # an account name with a space: no quoting for the parent to get wrong
+          $password = ConvertTo-SecureString ('Aa1!' + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+          New-LocalUser -Name $user -Password $password | Out-Null
+          $secretsFile = Join-Path $env:RUNNER_TEMP 'novrin-exe-secrets.json'
+          $deviceId = New-SecretsFile $secretsFile
+
+          # Refusals: a 7-digit code (Setup refuses before extracting anything) and an account that does not exist
+          # (install.ps1's own message reaches Setup's log). Nothing is installed either time.
+          $r = Invoke-Setup @("/CHILD=`"$user`"", '/CODE=1234567')
+          Check ($r.code -ne 0 -and -not (Get-Service NovrinAgent -ErrorAction SilentlyContinue)) 'silent setup with a 7-digit code refused, nothing installed'
+          $r = Invoke-Setup @('/CHILD=nosuchchild', "/SECRETSFILE=`"$secretsFile`"")
+          Check ($r.code -eq 1) "silent setup for a missing account exits 1 (got $($r.code))"
+          Check ($r.log -like "*There is no Windows account called 'nosuchchild'*") "the installer's plain-English message is in Setup's log"
+          Check (-not (Get-Service NovrinAgent -ErrorAction SilentlyContinue) -and -not (Test-Path $installDir)) 'nothing installed for a missing account'
+
+          # The real install, existing account, silent.
+          $r = Invoke-Setup @("/CHILD=`"$user`"", "/SECRETSFILE=`"$secretsFile`"")
+          Check ($r.code -eq 0) "silent setup exit code 0 (got $($r.code))"
+          Check ($r.log -like '*Novrin is installed for novrin exe*') 'Setup logged success'
+          Check ((Get-Service NovrinAgent).Status -eq 'Running') 'service running after the setup exe'
+          Check (Test-Path -LiteralPath (Join-Path $installDir 'Study\Novrin.Study.exe') -PathType Leaf) 'Study\Novrin.Study.exe installed by the setup exe'
+          Check ((Get-Content (Join-Path $dataDir 'secrets.json') -Raw | ConvertFrom-Json).device_id -eq $deviceId) 'secrets.json from the setup exe'
+          Check (@((Get-Content (Join-Path $dataDir 'rules.json') -Raw | ConvertFrom-Json).child_accounts) -contains $user) 'child with a space in the name listed in rules.json'
+          & ./publish/uninstall.ps1
+          Check (-not (Get-Service NovrinAgent -ErrorAction SilentlyContinue) -and -not (Test-Path $installDir) -and -not (Test-Path $dataDir)) 'uninstall.ps1 removes what the setup exe installed'
+
+          # The new-account path of the setup exe, through the script it runs (Run-NovrinSetup.ps1): the password comes
+          # from a file (UTF-8 with BOM and CRLF, as Setup writes it), the file is deleted, the account gets that password.
+          $wrapper = (Resolve-Path apps/windows/setup/Run-NovrinSetup.ps1).Path
+          $payload = (Resolve-Path publish).Path
+          $work = Join-Path $env:RUNNER_TEMP 'setup-wrapper'
+          New-Item -ItemType Directory -Path $work -Force | Out-Null
+          $resultFile = Join-Path $work 'result.txt'; $logFile = Join-Path $work 'install.log'
+          $ErrorActionPreference = 'Continue'
+          & powershell -NoProfile -ExecutionPolicy Bypass -File $wrapper -PayloadDir $payload -ChildUser $user -EnrolCode 1234567 -LogFile $logFile -ResultFile $resultFile
+          $code = $LASTEXITCODE
+          $ErrorActionPreference = 'Stop'
+          Check ($code -eq 1 -and (Get-Content $resultFile -Raw -Encoding UTF8) -like '*has 8 numbers*') "wrapper writes the installer's message to the result file (exit $code)"
+          $newUser = 'novrinnew'
+          $plain = 'Bb2!' + [guid]::NewGuid().ToString('N') + [char]0x00E9
+          $passwordFile = Join-Path $work 'p.txt'
+          [System.IO.File]::WriteAllText($passwordFile, "$plain`r`n", (New-Object System.Text.UTF8Encoding $true))
+          $secretsFile2 = Join-Path $env:RUNNER_TEMP 'novrin-exe-secrets2.json'
+          $null = New-SecretsFile $secretsFile2
+          & powershell -NoProfile -ExecutionPolicy Bypass -File $wrapper -PayloadDir $payload -ChildUser $newUser -ChildPasswordFile $passwordFile -SecretsFile $secretsFile2 -LogFile $logFile -ResultFile $resultFile
+          $code = $LASTEXITCODE
+          Get-Content $logFile | Write-Host
+          Check ($code -eq 0 -and (Get-Content $resultFile -Raw -Encoding UTF8).Trim() -eq 'OK') "wrapper install with a password file succeeded (exit $code)"
+          Check (-not (Test-Path $passwordFile)) 'password file deleted'
+          Check ([bool](Get-LocalUser -Name $newUser -ErrorAction SilentlyContinue)) 'new standard account created'
+          Add-Type -AssemblyName System.DirectoryServices.AccountManagement
+          $ctx = New-Object System.DirectoryServices.AccountManagement.PrincipalContext([System.DirectoryServices.AccountManagement.ContextType]::Machine)
+          Check ($ctx.ValidateCredentials($newUser, $plain)) 'new account has exactly the password from the file'
+          Check ((Get-Service NovrinAgent).Status -eq 'Running') 'service running after the new-account install'
+          & ./publish/uninstall.ps1
+          Check (-not (Get-Service NovrinAgent -ErrorAction SilentlyContinue)) 'service removed'
+          Remove-LocalUser -Name $user
+          Remove-LocalUser -Name $newUser
+          Remove-Item -LiteralPath $secretsFile, $secretsFile2 -Force
+          Remove-Item -LiteralPath $work -Recurse -Force
       - uses: actions/upload-artifact@v7
         with:
           name: novrin-windows-win-x64
           path: publish/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: novrin-setup-win-x64
+          path: dist-setup/
