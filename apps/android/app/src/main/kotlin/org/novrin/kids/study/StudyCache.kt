@@ -52,13 +52,19 @@ class PrivateFile(private val file: File) : TextFile {
  * per refresh; STUDY_APP.md "Bundled lessons"), joined by [StudyBundle.join].
  *
  * [refresh] runs during sync, off the main thread. The cache is replaced only when every fetch succeeded, so a failure keeps the last good
- * copy. Topic-test answers live only here, in app-private storage; Novrin Study never receives them.
+ * copy. Topic-test answers are in this cache (app-private storage) and in the bundle, an asset inside the APK that
+ * anyone holding the APK can read; Novrin Study never receives them.
  */
 class StudyCache(
     private val file: TextFile,
     /** Opens `study-lessons.json`; closed by the caller. */
     private val openBundle: () -> InputStream,
     private val log: (String) -> Unit = {},
+    /**
+     * Identifies the bundle in [openBundle]: the app's versionCode (BuildConfig.VERSION_CODE), since the asset changes
+     * only with an app update. A cache built from another bundle is refreshed at once.
+     */
+    private val bundleVersion: Int = 0,
 ) {
     /** The cached content, or null before the first successful refresh. */
     fun load(): StudyContent? = file.read()?.let {
@@ -66,15 +72,15 @@ class StudyCache(
     }
 
     /**
-     * Refreshes when due, at most every [REFRESH_MS], so Wi-Fi's minute-by-minute rules fetch does not re-download every
-     * topic: only on an unmetered network ([unmetered] false: no request at all; progress still uploads through the
-     * queue), and then at once when the cache is empty (no topics), belongs to another child, or the child's enrolment or
-     * class changed (two small requests tell). Returns whether it refreshed. Throws as [refresh].
+     * Refreshes when due, at most every [REFRESH_MS], so Wi-Fi's minute-by-minute rules fetch does not fetch every topic
+     * row again, and at once when the cache is empty (no topics), belongs to another child, was built from another
+     * bundle, or the child's enrolment or class changed (two small requests tell). Any network will do, mobile data
+     * included: the lessons ship in the app, so a refresh is a few small JSON requests. Returns whether it refreshed.
+     * Throws as [refresh].
      */
-    fun refreshIfDue(backend: Backend, childId: String, unmetered: Boolean, nowMillis: Long): Boolean {
-        if (!unmetered) return false
+    fun refreshIfDue(backend: Backend, childId: String, nowMillis: Long): Boolean {
         val head = head(backend, childId)
-        if (!isDue(load(), childId, head.enrolment?.text("id"), head.classLevel, nowMillis)) return false
+        if (!isDue(load(), childId, head.enrolment?.text("id"), head.classLevel, bundleVersion, nowMillis)) return false
         refresh(backend, childId, head, nowMillis)
         return true
     }
@@ -104,7 +110,7 @@ class StudyCache(
         val firstName = head.firstName
         val classLevel = head.classLevel
         val enrolment = head.enrolment
-        val meta = Meta(childId, nowMillis)
+        val meta = Meta(childId, nowMillis, bundleVersion)
         if (enrolment == null) {
             write(meta, firstName, classLevel, null, null, emptyList(), emptyList(), emptyList(), emptyList(), emptyList())
             return
@@ -144,8 +150,8 @@ class StudyCache(
         file.write(JsonObject(content.root + ("progress" to JsonArray(progress))).toString())
     }
 
-    /** Who the cache is for and when it was fetched, for [isDue]. */
-    private class Meta(val childId: String, val refreshedAt: Long)
+    /** Who the cache is for, when it was fetched and from which bundle, for [isDue]. */
+    private class Meta(val childId: String, val refreshedAt: Long, val bundleVersion: Int)
 
     private fun write(
         meta: Meta, firstName: String, classLevel: String, enrolmentId: String?, term1Start: String?, subjects: List<JsonObject>,
@@ -154,6 +160,7 @@ class StudyCache(
         val root = buildJsonObject {
             put("child_id", meta.childId)
             put("refreshed_at", meta.refreshedAt)
+            put("bundle_version", meta.bundleVersion)
             put("first_name", firstName)
             put("class_level", classLevel)
             put("enrolment_id", enrolmentId)
@@ -186,7 +193,7 @@ class StudyCache(
     companion object {
         const val PAGE = 1000
         const val IDS_PER_REQUEST = 50
-        /** The longest a cache is kept before a refresh (on an unmetered network). */
+        /** The longest a cache is kept before a refresh. */
         const val REFRESH_MS = 6 * 60 * 60 * 1000L
         /** How often a cache with no topics (no server topic matches the bundle yet) is fetched again. */
         const val EMPTY_REFRESH_MS = 15 * 60 * 1000L
@@ -203,12 +210,14 @@ class StudyCache(
         }
 
         /**
-         * Whether [old] should be fetched again: missing, for another child, enrolment or class, older than [REFRESH_MS]
-         * ([EMPTY_REFRESH_MS] when it has no topics), or stamped in the future (the clock was set back).
+         * Whether [old] should be fetched again: missing, for another child, enrolment, class or bundle (none recorded
+         * counts as another), older than [REFRESH_MS] ([EMPTY_REFRESH_MS] when it has no topics), or stamped in the
+         * future (the clock was set back).
          */
-        fun isDue(old: StudyContent?, childId: String, enrolmentId: String?, classLevel: String, nowMillis: Long): Boolean {
+        fun isDue(old: StudyContent?, childId: String, enrolmentId: String?, classLevel: String, bundleVersion: Int, nowMillis: Long): Boolean {
             if (old == null) return true
             if (old.childId != childId || old.enrolmentId != enrolmentId || old.classLevel != classLevel) return true
+            if (old.bundleVersion != bundleVersion) return true
             val at = old.refreshedAt ?: return true
             val every = if (old.topics.isEmpty()) EMPTY_REFRESH_MS else REFRESH_MS
             return nowMillis - at >= every || nowMillis < at
@@ -220,6 +229,8 @@ class StudyCache(
 class StudyContent(val root: JsonObject) {
     val childId: String? get() = root.text("child_id")
     val refreshedAt: Long? get() = (root["refreshed_at"] as? JsonPrimitive)?.takeIf { !it.isString }?.longOrNull
+    /** The versionCode of the app whose bundle built this cache; null in a cache written before it was recorded. */
+    val bundleVersion: Int? get() = (root["bundle_version"] as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull
     val firstName: String get() = root.text("first_name") ?: ""
     val classLevel: String get() = root.text("class_level") ?: ""
     val enrolmentId: String? get() = root.text("enrolment_id")

@@ -22,7 +22,7 @@ internal fun bundledTopic(cls: String, code: String, term: Int, week: Int, ord: 
         """{"id":"$id-t02","kind":"objective","body":"T2?","options":["A","B","C","D"],"answer":"D","explanation":"y","difficulty":2,"is_topic_test":true,"ord":102}]}"""
 }
 
-/** The study cache downloads lessons at most every 6 hours, at once when empty or the class changed, never on mobile data. */
+/** The study cache refreshes at most every 6 hours on any network, at once when empty, the class changed or the bundle is new. */
 class StudyCacheTest {
     private class MemoryFile(var text: String? = null) : TextFile {
         override fun read() = text
@@ -51,44 +51,54 @@ class StudyCacheTest {
     private fun topicFetches() = http.paths("GET").count { it.startsWith("/rest/v1/topic?") }
 
     @Test fun `an empty cache is refreshed at once`() {
-        assertTrue(cache.refreshIfDue(backend, "c", unmetered = true, nowMillis = t0))
+        assertTrue(cache.refreshIfDue(backend, "c", nowMillis = t0))
         assertEquals(1, topicFetches())
         assertEquals(listOf("t1"), cache.load()!!.topics.map { it.text("id") })
         assertEquals(t0, cache.load()!!.refreshedAt)
     }
 
     @Test fun `not refreshed twice within 6 hours, then refreshed`() {
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0))
-        assertFalse(cache.refreshIfDue(backend, "c", true, t0 + 6 * hour - 1))
+        assertTrue(cache.refreshIfDue(backend, "c", t0))
+        assertFalse(cache.refreshIfDue(backend, "c", t0 + 6 * hour - 1))
         assertEquals(1, topicFetches())
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0 + 6 * hour))
+        assertTrue(cache.refreshIfDue(backend, "c", t0 + 6 * hour))
         assertEquals(2, topicFetches())
     }
 
     @Test fun `a changed enrolment or class is refreshed within 6 hours`() {
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0))
+        assertTrue(cache.refreshIfDue(backend, "c", t0))
         http.on("GET", "/rest/v1/enrolment", 200, """[{"id":"e2","class_level":"JSS2","session":"2027/2028"}]""")
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0 + hour))
+        assertTrue(cache.refreshIfDue(backend, "c", t0 + hour))
         assertEquals("e2", cache.load()!!.enrolmentId)
         assertEquals(2, topicFetches())
     }
 
-    @Test fun `nothing is fetched on a metered network, even with an empty cache`() {
-        assertFalse(cache.refreshIfDue(backend, "c", unmetered = false, nowMillis = t0))
-        assertTrue(http.requests.isEmpty())
-        assertEquals(null, file.text)
+    @Test fun `a new bundle is refreshed within 6 hours`() {
+        val v1 = StudyCache(file, { bundle.byteInputStream() }, bundleVersion = 41)
+        assertTrue(v1.refreshIfDue(backend, "c", t0))
+        assertEquals(41, v1.load()!!.bundleVersion)
+        assertFalse(v1.refreshIfDue(backend, "c", t0 + hour))
+        // The app was updated: same cache file, a newer bundle.
+        bundle = bundle(bundledTopic("JSS1", "MTH", 1, 1, 1, "Rewritten"))
+        val v2 = StudyCache(file, { bundle.byteInputStream() }, bundleVersion = 42)
+        assertTrue(v2.refreshIfDue(backend, "c", t0 + 2 * hour))
+        assertEquals(42, v2.load()!!.bundleVersion)
+        assertEquals(2, topicFetches())
+        // A cache written before the bundle was recorded counts as another bundle.
+        file.text = file.text!!.replace("\"bundle_version\":42,", "")
+        assertTrue(v2.refreshIfDue(backend, "c", t0 + 3 * hour))
     }
 
     @Test fun `a clock set back refreshes`() {
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0))
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0 - hour))
+        assertTrue(cache.refreshIfDue(backend, "c", t0))
+        assertTrue(cache.refreshIfDue(backend, "c", t0 - hour))
     }
 
     @Test fun `a cache with no topics is fetched again at most every 15 minutes`() {
         http.on("GET", "/rest/v1/topic?", 200, "[]")
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0))
-        assertFalse(cache.refreshIfDue(backend, "c", true, t0 + 15 * 60_000L - 1))
-        assertTrue(cache.refreshIfDue(backend, "c", true, t0 + 15 * 60_000L))
+        assertTrue(cache.refreshIfDue(backend, "c", t0))
+        assertFalse(cache.refreshIfDue(backend, "c", t0 + 15 * 60_000L - 1))
+        assertTrue(cache.refreshIfDue(backend, "c", t0 + 15 * 60_000L))
     }
 
     @Test fun `local progress merges like the server - minutes added, best kept, first mastery kept`() {
@@ -131,6 +141,31 @@ class StudyCacheTest {
         assertTrue(paths.none { it.startsWith("/rest/v1/lesson") || it.startsWith("/rest/v1/question") }, paths.toString())
         assertTrue(paths.filter { it.startsWith("/rest/v1/topic?") }.none { it.contains("status=") }, paths.toString())
         assertTrue(logged.isEmpty(), logged.toString()) // ENG is not one of the child's subjects
+    }
+
+    @Test fun `a class level the server stores in another case still finds the bundled topics`() {
+        http.on("GET", "/rest/v1/enrolment", 200, """[{"id":"e1","class_level":"jss1","session":"2026/2027"}]""")
+        cache.refresh(backend, "c", t0)
+        assertEquals(listOf("t1"), cache.load()!!.topics.map { it.text("id") })
+        assertEquals(listOf("# JSS1-MTH-1-1-1"), cache.load()!!.lessons.map { it.text("body") })
+    }
+
+    @Test fun `of bundled topics with the same key the first is kept`() {
+        bundle = bundle(bundledTopic("JSS1", "MTH", 1, 1, 1, "First"), bundledTopic("JSS1", "MTH", 1, 1, 1, "Second").replace("Notes ", "Later "))
+        http.on("GET", "/rest/v1/topic?", 200, """[{"id":"t1","subject_id":"s1","term":1,"week":1,"ord":1,"title":""}]""")
+        cache.refresh(backend, "c", t0)
+        val c = cache.load()!!
+        assertEquals(listOf("First"), c.topics.map { it.text("title") })
+        assertEquals(listOf("Notes JSS1-MTH-1-1-1"), c.lessons.map { it.text("title") })
+        assertEquals(3, c.questions.size)
+    }
+
+    @Test fun `a topic line of another class is skipped unparsed, a line in another key order is still read`() {
+        val text = bundle("{\"class_level\":\"JSS2\",not json", bundledTopic("JSS1", "MTH", 1, 1, 1),
+            """{"subject_code":"ENG","class_level":"jss1","term":1,"week":1,"ord":1,"title":"Other order","lessons":[],"questions":[]}""",
+            """{"subject_code":"ENG","class_level":"JSS2","term":1,"week":1,"ord":1,"title":"Other class","lessons":[],"questions":[]}""")
+        val topics = StudyBundle.topics(text.byteInputStream(), "Jss1")
+        assertEquals(listOf("MTH", "ENG"), topics.map { it.text("subject_code") })
     }
 
     @Test fun `a server topic without bundled content and a bundled topic without a server row are left out`() {
