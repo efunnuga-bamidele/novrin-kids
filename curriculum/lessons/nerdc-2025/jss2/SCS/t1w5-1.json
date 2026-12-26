@@ -34,11 +34,11 @@
       "body": "How many states are there in Nigeria?",
       "options": [
         "A 30",
-        "B 36",
+        "B 774",
         "C 37",
-        "D 774"
+        "D 36"
       ],
-      "answer": "B",
+      "answer": "D",
       "explanation": "Nigeria has 36 states plus the Federal Capital Territory (FCT). 37 is what you get if you wrongly count the FCT as a state, and 774 is the number of local government areas.",
       "difficulty": 1
     },
@@ -73,11 +73,11 @@
       "body": "Where is the seat of the federal government of Nigeria?",
       "options": [
         "A Lagos",
-        "B Kaduna",
+        "B Abuja",
         "C Ibadan",
-        "D Abuja"
+        "D Kaduna"
       ],
-      "answer": "D",
+      "answer": "B",
       "explanation": "The federal government sits in Abuja, the Federal Capital Territory. Lagos is a common wrong answer because it used to be the capital.",
       "difficulty": 1
     },
@@ -98,12 +98,12 @@
       "kind": "objective",
       "body": "Defence of the country is on the",
       "options": [
-        "A Exclusive Legislative List",
+        "A list of local government duties",
         "B Concurrent Legislative List",
         "C list of residual matters",
-        "D list of local government duties"
+        "D Exclusive Legislative List"
       ],
-      "answer": "A",
+      "answer": "D",
       "explanation": "Defence affects the whole country, so only the federal government can make laws on it. It is on the Exclusive Legislative List.",
       "difficulty": 2
     },
@@ -111,12 +111,12 @@
       "kind": "objective",
       "body": "Both the federal government and Ogun State Government own and run secondary schools. This is because post-primary education is on the",
       "options": [
-        "A Exclusive Legislative List",
+        "A Concurrent Legislative List",
         "B list of residual matters",
-        "C Concurrent Legislative List",
+        "C Exclusive Legislative List",
         "D list of local government duties"
       ],
-      "answer": "C",
+      "answer": "A",
       "explanation": "Matters on the Concurrent List can be handled by both the federal and state governments. Post-primary education is one of them. If it were on the Exclusive List, only the federal government could handle it.",
       "difficulty": 2
     },
@@ -126,10 +126,10 @@
       "options": [
         "A Printing the naira",
         "B Defending the country",
-        "C Dealing with other countries",
-        "D Registering births, deaths and marriages"
+        "C Registering births, deaths and marriages",
+        "D Dealing with other countries"
       ],
-      "answer": "D",
+      "answer": "C",
       "explanation": "Registering births, deaths and marriages is one of the local government duties in the constitution. Printing money, defence and foreign affairs are on the Exclusive List, so they belong to the federal government.",
       "difficulty": 2
     },
@@ -137,13 +137,13 @@
       "kind": "objective",
       "body": "Which of these is a main reason why Nigeria is a federation?",
       "options": [
-        "A Nigeria has many ethnic groups with different languages and cultures",
+        "A Nigeria is a very small country",
         "B Nigeria has only one language",
-        "C Nigeria is a very small country",
+        "C Nigeria has many ethnic groups with different languages and cultures",
         "D Nigeria does not need local governments"
       ],
-      "answer": "A",
-      "explanation": "Nigeria has more than 250 ethnic groups. Federalism lets different areas manage some of their own affairs while staying one country (unity in diversity). Options B and C are false, and D goes against the idea of bringing government closer to the people.",
+      "answer": "C",
+      "explanation": "Nigeria has more than 250 ethnic groups. Federalism lets different areas manage some of their own affairs while staying one country (unity in diversity). Options A and B are false, and D goes against the idea of bringing government closer to the people.",
       "difficulty": 2
     },
     {
@@ -163,12 +163,12 @@
       "kind": "objective",
       "body": "In which year did Nigeria become a federation?",
       "options": [
-        "A 1914",
+        "A 1954",
         "B 1960",
         "C 1963",
-        "D 1954"
+        "D 1914"
       ],
-      "answer": "D",
+      "answer": "A",
       "explanation": "The Lyttelton Constitution of 1954 made Nigeria a federation. 1914 is a common wrong answer: that was the amalgamation, when the North and South were joined into one country, not when power was shared out.",
       "difficulty": 3
     },
@@ -178,10 +178,10 @@
       "options": [
         "A The federal law wins over a state law",
         "B Residual matters belong to the states",
-        "C Equal representation of states",
-        "D Local government is closest to the people"
+        "C Local government is closest to the people",
+        "D Equal representation of states"
       ],
-      "answer": "C",
+      "answer": "D",
       "explanation": "Every state has 3 senators, whether it is big or small, so the states are treated as equal partners in the Senate. The other options are true facts but they do not explain why the numbers of senators are the same.",
       "difficulty": 3
     },
@@ -212,12 +212,12 @@
       "kind": "objective",
       "body": "Mr Okon wants to meet the person who heads the executive of his local government area in Uyo. Whom should he ask to see?",
       "options": [
-        "A The Local Government Chairman",
-        "B The Governor",
+        "A The Governor",
+        "B The Local Government Chairman",
         "C The Speaker",
         "D The Chief Judge"
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "The Local Government Chairman heads the executive of a local government area. The Governor heads the whole state, the Speaker leads a legislature, and the Chief Judge heads a state judiciary.",
       "difficulty": 1
     },
@@ -226,11 +226,11 @@
       "body": "How many local government areas does Nigeria have, counting the area councils of the FCT?",
       "options": [
         "A 36",
-        "B 774",
+        "B 109",
         "C 360",
-        "D 109"
+        "D 774"
       ],
-      "answer": "B",
+      "answer": "D",
       "explanation": "Nigeria has 774 local government areas, including the 6 area councils of the FCT. 36 is the number of states, 360 is the number of members of the House of Representatives, and 109 is the number of senators.",
       "difficulty": 1
     },
@@ -238,13 +238,13 @@
       "kind": "objective",
       "body": "Matters that are on neither the Exclusive List nor the Concurrent List are called residual matters. Which government makes laws on them?",
       "options": [
-        "A The federal government only",
+        "A The state governments",
         "B The Supreme Court",
-        "C The state governments",
+        "C The federal government only",
         "D Both the federal and state governments"
       ],
-      "answer": "C",
-      "explanation": "Residual matters are left to the states. Option D describes the Concurrent List and option A describes the Exclusive List.",
+      "answer": "A",
+      "explanation": "Residual matters are left to the states. Option D describes the Concurrent List and option C describes the Exclusive List.",
       "difficulty": 2
     },
     {
@@ -253,10 +253,10 @@
       "options": [
         "A The local government",
         "B The state government",
-        "C The local government and the state government together",
-        "D The federal government"
+        "C The federal government",
+        "D The local government and the state government together"
       ],
-      "answer": "D",
+      "answer": "C",
       "explanation": "Immigration and passports are on the Exclusive Legislative List, so only the federal government handles them.",
       "difficulty": 2
     },
@@ -264,12 +264,12 @@
       "kind": "objective",
       "body": "Traders at a market in Nsukka complain that the stalls are broken and the motor park beside the market is full of potholes. Which tier of government should they go to first?",
       "options": [
-        "A The local government",
+        "A The Supreme Court",
         "B The federal government",
-        "C The Supreme Court",
+        "C The local government",
         "D The National Assembly"
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "Building and keeping up markets and motor parks is a duty of the local government. The National Assembly and the Supreme Court are federal bodies and do not run local markets.",
       "difficulty": 2
     },
@@ -277,12 +277,12 @@
       "kind": "objective",
       "body": "Only the federal government can make laws on which of these matters?",
       "options": [
-        "A Chieftaincy matters",
-        "B Currency",
+        "A Currency",
+        "B Chieftaincy matters",
         "C Numbering of houses",
         "D Collection of refuse"
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "Currency is on the Exclusive Legislative List. Chieftaincy is a residual matter for the states, and numbering houses and collecting refuse are local government duties.",
       "difficulty": 2
     },
@@ -292,10 +292,10 @@
       "options": [
         "A Exclusive Legislative List",
         "B list of residual matters",
-        "C Concurrent Legislative List",
-        "D list of local government bye-laws"
+        "C list of local government bye-laws",
+        "D Concurrent Legislative List"
       ],
-      "answer": "C",
+      "answer": "D",
       "explanation": "Both the federal and state governments can act on agricultural development, so it is on the Concurrent List. If it were exclusive, only the federal government could act on it.",
       "difficulty": 2
     },
@@ -304,11 +304,11 @@
       "body": "Bisi lives in a small town far from her state capital. When people complained that the town's primary health centre had no beds, her local government quickly provided some. Which benefit of federalism does this show?",
       "options": [
         "A The states are stronger together in defence",
-        "B The constitution is supreme",
+        "B Government is brought closer to the people",
         "C The Supreme Court settles disputes",
-        "D Government is brought closer to the people"
+        "D The constitution is supreme"
       ],
-      "answer": "D",
+      "answer": "B",
       "explanation": "The local government is near the people, so it heard the complaint and acted fast. This shows federalism bringing government closer to the people. The other options are true but do not explain this case.",
       "difficulty": 2
     },
@@ -330,11 +330,11 @@
       "body": "Ifeoma says, \"In Nigeria, the federal government can take over all the powers of a state whenever it likes.\" Why is she wrong?",
       "options": [
         "A Because the states control the Armed Forces",
-        "B Because the constitution shares power, and no tier can take away another tier's powers on its own",
-        "C Because the federal government has no powers at all",
+        "B Because the federal government has no powers at all",
+        "C Because the constitution shares power, and no tier can take away another tier's powers on its own",
         "D Because the local governments make all the laws for the states"
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "In a federation, the constitution says what each tier can do, and one tier cannot take away the powers of another on its own. The other options are false: the Armed Forces are federal, the federal government has many powers (the Exclusive List), and local governments only make bye-laws for their own areas.",
       "difficulty": 3
     }

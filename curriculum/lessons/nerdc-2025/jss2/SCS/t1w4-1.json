@@ -25,7 +25,7 @@
     {
       "ord": 4,
       "title": "Worked examples",
-      "body": "# Worked examples\n\n## Before you start\n\n1. Which French writer is linked with the idea of separation of powers?\n2. What do we call it when each arm of government limits the others?\n\n## Example 1: answering an exam question\n\n**Question:** State three functions of the judiciary.\n\n**How to answer:** The question says *state three*, so give three clear points. Write each as a short sentence starting with an action word. Do not mix in functions of the other arms.\n\n**Model answer:**\n\n1. The judiciary interprets laws when there is disagreement about what a law means.\n2. It settles disputes between people and between people and government.\n3. It protects the rights of citizens and can declare a law unconstitutional.\n\n**Common mistake:** Writing \"the judiciary makes laws\". That is the legislature.\n\n## Example 2: sort the actions\n\n**Question:** Say which arm of government does each action.\n\n(a) The Minister of Works starts building a new road.\n(b) Senators debate a bill on child safety.\n(c) A judge decides who owns a piece of land.\n\n**Working:** Ask: is the action *making* a law, *carrying out* a decision, or *judging*?\n\n(a) Building a road is putting government plans into action → **executive**.\n(b) Debating a bill is part of law-making → **legislature**.\n(c) Deciding a dispute is judging → **judiciary**.\n\n## Example 3: a short case study\n\n**Case:** Imagine a make-believe country called Zola. Its ruler makes all the laws, collects all the money and also judges every case in court. One day the ruler makes a law that nobody may complain about him. A trader who complains is judged by the ruler himself and sent to prison.\n\n**Question:** Using what you know about separation of powers, explain what is wrong in Zola.\n\n**Model answer:**\n\n1. All three powers (making laws, carrying them out and judging) are held by **one person**. There is no separation of powers.\n2. The trader cannot get a **fair hearing**, because the person he complained about is also his judge.\n3. There are **no checks and balances**, so nobody can stop the ruler from abusing his power.\n4. In a country with separation of powers, an independent court could declare such a law unconstitutional.\n\n## Answers to Before you start\n\n1. Baron de Montesquieu. 2. Checks and balances."
+      "body": "# Worked examples\n\n## Before you start\n\n1. Which French writer is linked with the idea of separation of powers?\n2. What do we call it when each arm of government limits the others?\n\n## Example 1: answering an exam question\n\n**Question:** State three functions of the judiciary.\n\n**How to answer:** The question says *state three*, so give three clear points. Write each as a short sentence starting with an action word. Do not mix in functions of the other arms.\n\n**Model answer:**\n\n1. The judiciary interprets laws when there is disagreement about what a law means.\n2. It settles disputes between people and between people and government.\n3. It protects the rights of citizens and can declare a law unconstitutional.\n\n**Common mistake:** Writing \"the judiciary makes laws\". That is the legislature.\n\n## Example 2: sort the actions\n\n**Question:** Say which arm of government does each action.\n\n(a) The Minister of Works starts building a new road.\n(b) Senators debate a bill on child safety.\n(c) A judge decides who owns a piece of land.\n\n**Working:** Ask: is the action *making* a law, *carrying out* a decision, or *judging*?\n\n(a) Building a road is putting government plans into action → **executive**.\n(b) Debating a bill is part of law-making → **legislature**.\n(c) Deciding a dispute is judging → **judiciary**.\n\n## Example 3: a short case study\n\n**Case:** Imagine a make-believe country called Zola. Its ruler makes all the laws, collects all the money and also judges every case in court. One day the ruler makes a law that nobody may complain about him. A trader who complains is judged by the ruler himself and sent to prison.\n\n**Question:** Using what you know about separation of powers, explain what is wrong in Zola.\n\n**Model answer:**\n\n1. All three powers (making laws, carrying them out and judging) are held by **one person**. There is no separation of powers.\n2. The trader cannot get a **fair hearing**, because the person he complained about is also his judge.\n3. There are **no checks and balances**, so nobody can stop the ruler from abusing his power.\n4. In a country with separation of powers, an independent court, not the ruler, would judge the trader, and it could stop an unfair law.\n\n## Answers to Before you start\n\n1. Baron de Montesquieu. 2. Checks and balances."
     }
   ],
   "practice": [
@@ -212,12 +212,12 @@
       "kind": "objective",
       "body": "The Chief Justice of Nigeria is the head of the",
       "options": [
-        "A judiciary",
+        "A executive",
         "B legislature",
-        "C executive",
+        "C judiciary",
         "D Senate"
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "The Chief Justice of Nigeria heads the judiciary, the arm made up of the courts and judges. The Senate is part of the legislature.",
       "difficulty": 1
     },
@@ -240,10 +240,10 @@
       "options": [
         "A The judiciary",
         "B The legislature",
-        "C The executive",
-        "D The Senate"
+        "C The Senate",
+        "D The executive"
       ],
-      "answer": "C",
+      "answer": "D",
       "explanation": "Ministers help the President run the government and carry out plans, so they are part of the executive.",
       "difficulty": 1
     },
@@ -251,12 +251,12 @@
       "kind": "objective",
       "body": "Musa visits the National Assembly in Abuja and watches a house with 360 members debating. Which house is he watching?",
       "options": [
-        "A The Senate",
+        "A The House of Representatives",
         "B A State House of Assembly",
         "C The Supreme Court",
-        "D The House of Representatives"
+        "D The Senate"
       ],
-      "answer": "D",
+      "answer": "A",
       "explanation": "The House of Representatives has 360 members. The Senate has 109 senators. A State House of Assembly belongs to a state, not to the National Assembly, and the Supreme Court is a court, not a house of the legislature.",
       "difficulty": 1
     },
@@ -291,11 +291,11 @@
       "body": "A government order stops traders in a town from selling on Saturdays. A trader goes to court, and the judge rules that the order goes against the constitution. Which arm has checked which?",
       "options": [
         "A The legislature has checked the judiciary",
-        "B The executive has checked the judiciary",
+        "B The judiciary has checked the executive",
         "C The legislature has checked the executive",
-        "D The judiciary has checked the executive"
+        "D The executive has checked the judiciary"
       ],
-      "answer": "D",
+      "answer": "B",
       "explanation": "A government order is an action of the executive. The judge (judiciary) declared it unconstitutional, so the judiciary limited the executive.",
       "difficulty": 2
     },
@@ -303,12 +303,12 @@
       "kind": "objective",
       "body": "In a certain country, the ruler can sack any judge whose decision he does not like. Which benefit of separation of powers is missing in that country?",
       "options": [
-        "A An independent judiciary that can decide cases without fear",
+        "A Ministers who make policies",
         "B A legislature that approves the budget",
         "C A President who can sign bills into law",
-        "D Ministers who make policies"
+        "D An independent judiciary that can decide cases without fear"
       ],
-      "answer": "A",
+      "answer": "D",
       "explanation": "Judges who can be sacked for their decisions are under pressure and cannot judge fairly. Separation of powers keeps the judiciary independent, so judges can decide cases without fear. The other options are about the legislature and the executive, not about judges.",
       "difficulty": 2
     },
@@ -329,12 +329,12 @@
       "kind": "objective",
       "body": "Which statement best describes separation of powers in Nigeria?",
       "options": [
-        "A The three arms are completely cut off and never affect each other",
-        "B Each arm has its own functions, but the arms also check one another",
+        "A Each arm has its own functions, but the arms also check one another",
+        "B The three arms are completely cut off and never affect each other",
         "C The judiciary makes the laws and the legislature judges cases",
         "D The President is also a member of the Senate"
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "In Nigeria each arm has its own work and its own people, but they are linked through checks and balances, for example the Senate confirms ministers and courts can declare laws unconstitutional. So the arms are separate but not cut off. The President is in the executive and is not a senator.",
       "difficulty": 3
     }
