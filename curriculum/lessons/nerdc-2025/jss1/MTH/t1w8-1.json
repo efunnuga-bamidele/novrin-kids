@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 8,
+  "ord": 1,
+  "topic_title": "Addition and subtraction of fractions",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Fractions with the same denominator",
+      "body": "# Fractions with the same denominator\n\n## Before you start\n\n1. Fill in the missing number: 3/4 = ?/12\n2. Change 11/3 to a mixed fraction.\n\n## The rule\n\nThe denominator tells you the **size** of the pieces. The numerator tells you **how many** pieces.\n\nWhen the denominators are the same, the pieces are the same size. So:\n\n- **Add or subtract the numerators.**\n- **Keep the denominator the same.**\n\nThink of it like this: 2 bananas + 3 bananas = 5 bananas. In the same way, 2 sevenths + 3 sevenths = 5 sevenths.\n\n## Adding\n\n**Example:** 2/7 + 3/7\n\n```\n  2/7 + 3/7\n= (2 + 3)/7\n= 5/7\n```\n\n**Never add the denominators.** 2/7 + 3/7 is **not** 5/14. The pieces are still sevenths.\n\n## Subtracting\n\n**Example:** 7/9 − 4/9 = 3/9\n\nAlways reduce your answer to its lowest terms. HCF of 3 and 9 is 3, so 3/9 = **1/3**.\n\n## When the answer is improper\n\n**Example:** 5/6 + 4/6 = 9/6\n\n9/6 is an improper fraction. Reduce it: 9/6 = 3/2. Then change it to a mixed fraction: 3/2 = **1 1/2**.\n\n## Three fractions\n\nThe same rule works for more than two fractions.\n\n**Example:** 1/8 + 3/8 + 2/8 = 6/8 = **3/4**\n\n## Answers to Before you start\n\n1. 9. 2. 3 2/3."
+    },
+    {
+      "ord": 2,
+      "title": "Fractions with different denominators",
+      "body": "# Fractions with different denominators\n\n## Before you start\n\n1. Find the LCM of 6 and 8.\n2. Which is bigger, 2/3 or 3/4?\n\n## Why we need the same denominator\n\nYou cannot add thirds and quarters straight away, because the pieces are different sizes. First change both fractions so the pieces are the **same size**.\n\n## Steps\n\n1. Find the **LCM** of the denominators. This is called the **lowest common denominator**.\n2. Change each fraction to an equivalent fraction with that denominator.\n3. Add or subtract the numerators. Keep the denominator.\n4. Reduce the answer to lowest terms. Change an improper answer to a mixed fraction.\n\n## Example: adding\n\n1/3 + 1/4\n\n- LCM of 3 and 4 is 12.\n- 1/3 = 4/12 and 1/4 = 3/12.\n\n```\n  1/3 + 1/4\n= 4/12 + 3/12\n= 7/12\n```\n\n## Example: subtracting\n\n5/6 − 3/8\n\n- LCM of 6 and 8 is 24.\n- 5/6 = 20/24 and 3/8 = 9/24.\n\n```\n  5/6 − 3/8\n= 20/24 − 9/24\n= 11/24\n```\n\n## When one denominator fits into the other\n\n1/2 + 3/10. Since 10 is a multiple of 2, the LCM is 10. Only 1/2 needs to change.\n\n1/2 + 3/10 = 5/10 + 3/10 = 8/10 = **4/5**\n\n## Three fractions\n\n1/2 + 1/3 + 1/6. LCM of 2, 3 and 6 is 6.\n\n3/6 + 2/6 + 1/6 = 6/6 = **1**\n\n## A common mistake\n\n1/3 + 1/4 is **not** 2/7. Never add the tops and add the bottoms. Change to the same denominator first.\n\n## Answers to Before you start\n\n1. 24. 2. 3/4 (because 3/4 = 9/12 and 2/3 = 8/12)."
+    },
+    {
+      "ord": 3,
+      "title": "Mixed numbers",
+      "body": "# Mixed numbers\n\n## Before you start\n\n1. Change 2 3/5 to an improper fraction.\n2. Write 0.75 as a fraction in its lowest terms.\n\n## Method 1: whole numbers and fractions separately\n\n**Adding:** 2 1/4 + 1 2/3\n\n- Whole numbers: 2 + 1 = 3\n- Fractions: 1/4 + 2/3 = 3/12 + 8/12 = 11/12\n- Answer: **3 11/12**\n\n**Carrying:** 1 3/4 + 2 1/2\n\n- Whole numbers: 1 + 2 = 3\n- Fractions: 3/4 + 2/4 = 5/4 = 1 1/4\n- Answer: 3 + 1 1/4 = **4 1/4**\n\n**Subtracting:** 5 5/6 − 2 1/3\n\n- Whole numbers: 5 − 2 = 3\n- Fractions: 5/6 − 2/6 = 3/6 = 1/2\n- Answer: **3 1/2**\n\n## Borrowing\n\n4 1/5 − 1 3/5\n\nYou cannot take 3/5 from 1/5. So **borrow 1 whole** from the 4. One whole = 5/5.\n\n4 1/5 = 3 + 1 + 1/5 = 3 + 5/5 + 1/5 = 3 6/5\n\n```\n  3 6/5\n− 1 3/5\n  -----\n  2 3/5\n```\n\n**Answer: 2 3/5**\n\n## Method 2: change to improper fractions\n\nThis method always works, so use it when borrowing looks hard.\n\n3 1/2 − 1 2/3\n\n```\n  7/2 − 5/3\n= 21/6 − 10/6\n= 11/6\n= 1 5/6\n```\n\n## A whole number take away a fraction\n\n3 − 3/4. Borrow 1 whole: 3 = 2 4/4.\n\n2 4/4 − 3/4 = **2 1/4**\n\n## Answers to Before you start\n\n1. 13/5. 2. 3/4."
+    },
+    {
+      "ord": 4,
+      "title": "Word problems on addition and subtraction of fractions",
+      "body": "# Word problems on addition and subtraction of fractions\n\n## Before you start\n\n1. Does the key word \"left\" tell you to add or to subtract?\n2. Find the LCM of 4 and 5.\n\n## Key words\n\n| Key words | Operation |\n|---|---|\n| altogether, total, sum, in all | Add (+) |\n| left, remain, difference, how much more | Subtract (−) |\n\n## The whole is 1\n\nWhen a question talks about parts of **one whole thing** (a farm, a cake, your money), the whole thing is **1**. The rest is **1 take away** the parts you know.\n\n**Example:** Mama Bisi plants 2/5 of her farm with cassava and 1/3 with maize. She plants the rest with yams. What fraction of the farm has yams?\n\n**Step 1:** cassava and maize together: 2/5 + 1/3 = 6/15 + 5/15 = 11/15.\n\n**Step 2:** the whole farm is 1 = 15/15. Yams: 15/15 − 11/15 = **4/15**.\n\n## Example: adding lengths\n\nTunde walks 1 1/2 km to the bus stop. Then the bus takes him 3/4 km to school. How far does he travel in all?\n\n\"In all\" means add: 1 1/2 + 3/4 = 1 2/4 + 3/4 = 1 5/4 = 1 + 1 1/4 = **2 1/4 km**.\n\n## Example: what is left?\n\nA tin had 3 1/4 litres of palm oil. Mama Ngozi used 2 1/3 litres for cooking. How much oil is left?\n\n\"Left\" means subtract. LCM of 4 and 3 is 12.\n\n3 1/4 − 2 1/3 = 3 3/12 − 2 4/12\n\n3/12 is less than 4/12, so borrow: 3 3/12 = 2 15/12.\n\n2 15/12 − 2 4/12 = **11/12 litre**.\n\n## Does it make sense?\n\n- When you add, the answer must be **bigger** than each part.\n- When you take away, the answer must be **smaller** than what you started with.\n- In the palm oil example, 11/12 litre is less than 3 1/4 litres. Sensible.\n\n## Answers to Before you start\n\n1. Subtract. 2. 20."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Find the HCF of 16 and 24.\n2. Arrange 1/2, 2/5 and 3/4 in ascending order.\n\n## Example 1: three fractions\n\nWork out 3/4 + 5/6 − 1/3.\n\nWhen a calculation has only + and −, work from **left to right**.\n\n**Step 1:** LCM of 4, 6 and 3 is 12.\n\n**Step 2:** 3/4 = 9/12, 5/6 = 10/12, 1/3 = 4/12.\n\n**Step 3:** 9/12 + 10/12 − 4/12 = (9 + 10 − 4)/12 = 15/12.\n\n**Step 4:** 15/12 = 1 3/12 = **1 1/4**.\n\n## Example 2: borrowing with different denominators\n\nWork out 6 2/5 − 3 3/4.\n\n**Step 1:** LCM of 5 and 4 is 20. 6 2/5 = 6 8/20 and 3 3/4 = 3 15/20.\n\n**Step 2:** 8/20 is less than 15/20, so borrow 1 whole: 6 8/20 = 5 28/20.\n\n**Step 3:** 5 28/20 − 3 15/20 = **2 13/20**.\n\n**Check with improper fractions:** 32/5 − 15/4 = 128/20 − 75/20 = 53/20 = 2 13/20. Correct.\n\n## Example 3: fraction of money left\n\nEmeka spends 1/4 of his pocket money on transport and 2/5 on food. What fraction of his money is left?\n\n**Step 1:** money spent: 1/4 + 2/5 = 5/20 + 8/20 = 13/20.\n\n**Step 2:** all his money is 1 = 20/20. Left: 20/20 − 13/20 = **7/20**.\n\n## Example 4: rice and beans\n\nAisha bought 2 1/3 kg of rice and 1 5/6 kg of beans.\n\n**(a) What is the total mass?**\n\n2 1/3 + 1 5/6 = 2 2/6 + 1 5/6 = 3 7/6 = 3 + 1 1/6 = **4 1/6 kg**.\n\n**(b) How much more rice than beans did she buy?**\n\n2 2/6 − 1 5/6. Borrow: 2 2/6 = 1 8/6.\n\n1 8/6 − 1 5/6 = 3/6 = **1/2 kg**.\n\n**Check (b):** 1 5/6 + 1/2 = 1 5/6 + 3/6 = 1 8/6 = 2 2/6 = 2 1/3. Correct.\n\n## Answers to Before you start\n\n1. 8. 2. 2/5, 1/2, 3/4."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Work out 3/11 + 5/11.",
+      "options": [
+        "A 8/22",
+        "B 8/11",
+        "C 15/11",
+        "D 2/11"
+      ],
+      "answer": "B",
+      "explanation": "Same denominator: add the numerators and keep the denominator. 3 + 5 = 8, so the answer is 8/11. (8/22 adds the denominators too, which is wrong.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 9/10 − 3/10. Give your answer in its lowest terms.",
+      "options": [
+        "A 3/5",
+        "B 6/20",
+        "C 1 1/5",
+        "D 3/10"
+      ],
+      "answer": "A",
+      "explanation": "9/10 − 3/10 = 6/10. HCF of 6 and 10 is 2, so 6/10 = 3/5. (1 1/5 = 12/10 is what you get if you add instead.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1/2 + 1/4.",
+      "options": [
+        "A 2/6",
+        "B 1/6",
+        "C 3/4",
+        "D 2/4"
+      ],
+      "answer": "C",
+      "explanation": "LCM of 2 and 4 is 4. 1/2 = 2/4. 2/4 + 1/4 = 3/4. (2/6 comes from adding the tops and the bottoms, which is wrong.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 4/7 + 5/7.",
+      "options": [
+        "A 9/14",
+        "B 1 1/7",
+        "C 20/49",
+        "D 1 2/7"
+      ],
+      "answer": "D",
+      "explanation": "4/7 + 5/7 = 9/7. This is improper: 9 ÷ 7 = 1 remainder 2, so 9/7 = 1 2/7.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 2/3 − 1/4.",
+      "options": [
+        "A 1",
+        "B 11/12",
+        "C 1/12",
+        "D 5/12"
+      ],
+      "answer": "D",
+      "explanation": "LCM of 3 and 4 is 12. 2/3 = 8/12 and 1/4 = 3/12. 8/12 − 3/12 = 5/12. (11/12 is the sum. 1 comes from taking the smaller number from the bigger, top and bottom: 2 − 1 = 1 and 4 − 3 = 1, which is wrong.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 3/5 + 3/10.",
+      "options": [
+        "A 9/10",
+        "B 6/15",
+        "C 9/50",
+        "D 6/10"
+      ],
+      "answer": "A",
+      "explanation": "10 is a multiple of 5, so the LCM is 10. 3/5 = 6/10. 6/10 + 3/10 = 9/10.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 2 1/3 + 1 1/2.",
+      "options": [
+        "A 3 2/5",
+        "B 4 5/6",
+        "C 3 1/6",
+        "D 3 5/6"
+      ],
+      "answer": "D",
+      "explanation": "Whole numbers: 2 + 1 = 3. Fractions: 1/3 + 1/2 = 2/6 + 3/6 = 5/6. Answer: 3 5/6. (3 2/5 adds the tops and the bottoms of the fractions.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 5 3/4 − 2 1/4.",
+      "options": [
+        "A 3 1/2",
+        "B 3 1/4",
+        "C 8",
+        "D 2 1/2"
+      ],
+      "answer": "A",
+      "explanation": "Whole numbers: 5 − 2 = 3. Fractions: 3/4 − 1/4 = 2/4 = 1/2. Answer: 3 1/2. (8 is what you get if you add.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 3 − 2/5.",
+      "options": [
+        "A 1/5",
+        "B 3 2/5",
+        "C 2 3/5",
+        "D 2 2/5"
+      ],
+      "answer": "C",
+      "explanation": "Borrow 1 whole from 3: 3 = 2 5/5. Then 2 5/5 − 2/5 = 2 3/5. (3 2/5 adds instead of subtracting.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 4 1/6 − 1 2/3.",
+      "options": [
+        "A 3 1/2",
+        "B 2 1/2",
+        "C 2 1/6",
+        "D 5 5/6"
+      ],
+      "answer": "B",
+      "explanation": "LCM of 6 and 3 is 6: 1 2/3 = 1 4/6. 1/6 is less than 4/6, so borrow: 4 1/6 = 3 7/6. 3 7/6 − 1 4/6 = 2 3/6 = 2 1/2. (3 1/2 comes from taking 1/6 from 4/6 the wrong way round.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi read 1/4 of a storybook on Monday and 1/3 of it on Tuesday. What fraction of the book is left to read?",
+      "options": [
+        "A 7/12",
+        "B 2/7",
+        "C 5/12",
+        "D 5/7"
+      ],
+      "answer": "C",
+      "explanation": "Read so far: 1/4 + 1/3 = 3/12 + 4/12 = 7/12. The whole book is 1 = 12/12. Left: 12/12 − 7/12 = 5/12. (7/12 is the part she has read, not the part left.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima bought 4 1/2 metres of Ankara cloth. She used 2 3/4 metres to make a dress. How much cloth is left?",
+      "options": [
+        "A 2 1/4 m",
+        "B 1 3/4 m",
+        "C 7 1/4 m",
+        "D 1 1/4 m"
+      ],
+      "answer": "B",
+      "explanation": "4 1/2 = 4 2/4. 2/4 is less than 3/4, so borrow: 4 2/4 = 3 6/4. 3 6/4 − 2 3/4 = 1 3/4 m. Check: 2 3/4 + 1 3/4 = 3 6/4 = 4 2/4 = 4 1/2. (2 1/4 takes 2/4 from 3/4 the wrong way round.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Work out 5/8 + 1/6 − 1/4. Show your working.",
+      "answer": "13/24",
+      "explanation": "Work from left to right. LCM of 8, 6 and 4 is 24.\n\n5/8 = 15/24, 1/6 = 4/24, 1/4 = 6/24.\n\n15/24 + 4/24 − 6/24 = (15 + 4 − 6)/24 = 13/24.\n\n13 and 24 have no common factor except 1, so 13/24 is in its lowest terms.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Work out:\n\n(a) 3 2/3 + 2 3/4\n(b) 5 1/4 − 2 5/6",
+      "answer": "(a) 6 5/12\n(b) 2 5/12",
+      "explanation": "(a) Whole numbers: 3 + 2 = 5. Fractions: 2/3 + 3/4 = 8/12 + 9/12 = 17/12 = 1 5/12. Answer: 5 + 1 5/12 = 6 5/12.\n\n(b) LCM of 4 and 6 is 12: 5 3/12 − 2 10/12. 3/12 is less than 10/12, so borrow: 5 3/12 = 4 15/12. 4 15/12 − 2 10/12 = 2 5/12.\n\nCheck (b) with improper fractions: 21/4 − 17/6 = 63/12 − 34/12 = 29/12 = 2 5/12.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "In a school compound in Enugu, 1/2 of the land is used for buildings and 1/5 is used for a football field. The rest is a garden.\n\n(a) What fraction of the land is used for buildings and the football field together?\n(b) What fraction of the land is the garden?",
+      "answer": "(a) 7/10\n(b) 3/10",
+      "explanation": "(a) 'Together' means add: 1/2 + 1/5 = 5/10 + 2/10 = 7/10.\n\n(b) The whole compound is 1 = 10/10. Garden: 10/10 − 7/10 = 3/10.\n\nCheck: 1/2 + 1/5 + 3/10 = 5/10 + 2/10 + 3/10 = 10/10 = 1.",
+      "difficulty": 2
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Work out 2/9 + 5/9.",
+      "options": [
+        "A 7/18",
+        "B 7/9",
+        "C 3/9",
+        "D 10/81"
+      ],
+      "answer": "B",
+      "explanation": "Same denominator: 2 + 5 = 7, so 7/9. (7/18 adds the denominators, which is wrong.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 11/12 − 5/12. Give your answer in its lowest terms.",
+      "options": [
+        "A 1/2",
+        "B 6/24",
+        "C 1 1/3",
+        "D 1/12"
+      ],
+      "answer": "A",
+      "explanation": "11/12 − 5/12 = 6/12. HCF of 6 and 12 is 6, so 6/12 = 1/2. (1 1/3 = 16/12 is the sum.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 2/3 + 1/6.",
+      "options": [
+        "A 3/9",
+        "B 1/3",
+        "C 5/6",
+        "D 3/6"
+      ],
+      "answer": "C",
+      "explanation": "6 is a multiple of 3, so the LCM is 6. 2/3 = 4/6. 4/6 + 1/6 = 5/6. (3/9 adds the tops and the bottoms.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 3/4 − 2/5.",
+      "options": [
+        "A 1",
+        "B 23/20",
+        "C 1/20",
+        "D 7/20"
+      ],
+      "answer": "D",
+      "explanation": "LCM of 4 and 5 is 20. 3/4 = 15/20 and 2/5 = 8/20. 15/20 − 8/20 = 7/20. (23/20 is the sum. 1 comes from taking the smaller number from the bigger, top and bottom: 3 − 2 = 1 and 5 − 4 = 1, which is wrong.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1 3/8 + 2 1/4.",
+      "options": [
+        "A 3 4/12",
+        "B 3 5/8",
+        "C 3 1/8",
+        "D 4 5/8"
+      ],
+      "answer": "B",
+      "explanation": "Whole numbers: 1 + 2 = 3. Fractions: 3/8 + 1/4 = 3/8 + 2/8 = 5/8. Answer: 3 5/8.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 7 5/9 − 4 2/9.",
+      "options": [
+        "A 3 1/3",
+        "B 11 7/9",
+        "C 3 7/9",
+        "D 4 1/3"
+      ],
+      "answer": "A",
+      "explanation": "Whole numbers: 7 − 4 = 3. Fractions: 5/9 − 2/9 = 3/9 = 1/3. Answer: 3 1/3. (11 7/9 is the sum.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 5 − 1 2/7.",
+      "options": [
+        "A 4 2/7",
+        "B 4 5/7",
+        "C 3 5/7",
+        "D 3 2/7"
+      ],
+      "answer": "C",
+      "explanation": "Borrow 1 whole from 5: 5 = 4 7/7. Then 4 7/7 − 1 2/7 = 3 5/7. Check: 1 2/7 + 3 5/7 = 4 7/7 = 5.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 3 1/8 − 1 1/2.",
+      "options": [
+        "A 2 3/8",
+        "B 1 3/8",
+        "C 4 5/8",
+        "D 1 5/8"
+      ],
+      "answer": "D",
+      "explanation": "1 1/2 = 1 4/8. 1/8 is less than 4/8, so borrow: 3 1/8 = 2 9/8. 2 9/8 − 1 4/8 = 1 5/8. (2 3/8 takes 1/8 from 4/8 the wrong way round, and 4 5/8 is the sum.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf spent 2/9 of his pocket money on a pen and 1/2 of it on lunch. What fraction of his pocket money is left?",
+      "options": [
+        "A 5/18",
+        "B 13/18",
+        "C 3/11",
+        "D 8/11"
+      ],
+      "answer": "A",
+      "explanation": "Spent: 2/9 + 1/2 = 4/18 + 9/18 = 13/18. All his money is 1 = 18/18. Left: 18/18 − 13/18 = 5/18. (13/18 is what he spent, not what is left.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi's family used 1 3/5 bags of garri in January and 2 1/6 bags in February. How many bags did they use altogether?",
+      "options": [
+        "A 3 4/11",
+        "B 4 23/30",
+        "C 3 23/30",
+        "D 3 13/30"
+      ],
+      "answer": "C",
+      "explanation": "Whole numbers: 1 + 2 = 3. Fractions: 3/5 + 1/6 = 18/30 + 5/30 = 23/30. Answer: 3 23/30 bags. (3 4/11 adds the tops and the bottoms of the fractions.)",
+      "difficulty": 3
+    }
+  ]
+}

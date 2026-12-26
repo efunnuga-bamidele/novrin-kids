@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 1,
+  "week": 9,
+  "ord": 1,
+  "topic_title": "Multiplication and division of fractions",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Multiplying fractions",
+      "body": "# Multiplying fractions\n\n## Before you start\n\n1. Work out 3/8 + 1/4.\n2. Reduce 12/30 to its lowest terms.\n\n## The rule\n\nTo multiply fractions:\n\n- **Multiply the numerators** (tops).\n- **Multiply the denominators** (bottoms).\n- Reduce the answer to lowest terms.\n\nYou do **not** need the same denominator when you multiply.\n\n**Example:** 2/3 × 4/5\n\n```\n  2/3 × 4/5\n= (2 × 4)/(3 × 5)\n= 8/15\n```\n\n## What does it mean?\n\n1/2 × 1/2 means **half of a half**. If you cut half an orange into two equal parts, each part is 1/4 of the orange. So 1/2 × 1/2 = 1/4.\n\nWhen you multiply by a proper fraction, the answer is **smaller** than the number you started with.\n\n## A whole number times a fraction\n\nWrite the whole number over 1, then multiply.\n\n- 3 × 2/7 = 3/1 × 2/7 = **6/7**\n- 4 × 3/8 = 4/1 × 3/8 = 12/8 = 3/2 = **1 1/2**\n\n## Cancelling first\n\nYou can make the numbers smaller **before** you multiply. Divide a top number and a bottom number by the same common factor. This is called **cancelling**.\n\n**Example:** 3/4 × 8/9\n\n- 3 (top) and 9 (bottom) can both be divided by 3: they become 1 and 3.\n- 8 (top) and 4 (bottom) can both be divided by 4: they become 2 and 1.\n- Now multiply: 1/1 × 2/3 = **2/3**.\n\n**Check without cancelling:** 3 × 8 = 24 and 4 × 9 = 36. 24/36 = 2/3. Same answer, but cancelling kept the numbers small.\n\n**Remember:** always cancel a **top** number with a **bottom** number. Never cancel two top numbers.\n\n## Answers to Before you start\n\n1. 5/8 (3/8 + 2/8). 2. 2/5."
+    },
+    {
+      "ord": 2,
+      "title": "Multiplying mixed numbers and finding a fraction of a quantity",
+      "body": "# Multiplying mixed numbers and finding a fraction of a quantity\n\n## Before you start\n\n1. Change 3 1/4 to an improper fraction.\n2. Work out 5/6 − 1/3.\n\n## Mixed numbers\n\n**Step 1:** change each mixed number to an improper fraction.\n**Step 2:** cancel if you can, then multiply.\n**Step 3:** change an improper answer back to a mixed number.\n\n**Example:** 1 2/5 × 2 1/2\n\n```\n  1 2/5 × 2 1/2\n= 7/5 × 5/2\n= 7/1 × 1/2   (cancel the 5s)\n= 7/2\n= 3 1/2\n```\n\n**Example:** 3 × 1 3/4 = 3/1 × 7/4 = 21/4 = **5 1/4**\n\n## A common mistake\n\nDo **not** multiply the whole numbers and the fractions separately.\n\n1 1/2 × 2 2/3 is **not** 2 2/6. The right way:\n\n1 1/2 × 2 2/3 = 3/2 × 8/3 = 24/6 = **4**\n\n## \"Of\" means multiply\n\nIn fractions, the word **of** means **×**.\n\n- 1/2 of 3/4 = 1/2 × 3/4 = **3/8**\n- 3/4 of 20 = 3/4 × 20/1 = 60/4 = **15**\n\n## A fraction of a quantity\n\nA quick way: **divide by the denominator, then multiply by the numerator.**\n\n**Example:** find 2/5 of ₦1,500.\n\n- 1/5 of ₦1,500 = 1,500 ÷ 5 = ₦300\n- 2/5 of ₦1,500 = 300 × 2 = **₦600**\n\n**Check:** 2/5 is less than 1/2, and ₦600 is less than half of ₦1,500 (₦750). Sensible.\n\n## Answers to Before you start\n\n1. 13/4. 2. 1/2 (5/6 − 2/6 = 3/6)."
+    },
+    {
+      "ord": 3,
+      "title": "Dividing by fractions",
+      "body": "# Dividing by fractions\n\n## Before you start\n\n1. Find the LCM of 3 and 8.\n2. Write 0.5 as a fraction in its lowest terms.\n\n## What does dividing by a fraction mean?\n\n3 ÷ 1/2 asks: **how many halves are there in 3?** Each whole has 2 halves, so 3 wholes have 6 halves. So 3 ÷ 1/2 = 6.\n\nDividing by a proper fraction gives a **bigger** answer.\n\n## Reciprocals\n\nThe **reciprocal** of a fraction is the fraction turned upside down.\n\n| Number | Write as a fraction | Reciprocal |\n|---|---|---|\n| 2/5 | 2/5 | 5/2 |\n| 4 | 4/1 | 1/4 |\n| 1 1/3 | 4/3 | 3/4 |\n\nA number times its reciprocal is always 1. For example, 2/5 × 5/2 = 10/10 = 1.\n\n## The rule\n\nTo divide by a fraction, **multiply by its reciprocal**. Remember it as **keep, change, flip**:\n\n- **Keep** the first fraction.\n- **Change** ÷ to ×.\n- **Flip** the second fraction (use its reciprocal).\n\n**Example:** 3/4 ÷ 3/8\n\n```\n  3/4 ÷ 3/8\n= 3/4 × 8/3\n= 24/12\n= 2\n```\n\n**Check:** 3/4 = 6/8, and 6/8 holds two lots of 3/8. So the answer 2 is right.\n\n## Whole numbers\n\n- 6 ÷ 2/3 = 6/1 × 3/2 = 18/2 = **9**\n- 4/5 ÷ 2 = 4/5 × 1/2 = 4/10 = **2/5**\n\n## Mixed numbers\n\nChange to improper fractions first.\n\n1 3/5 ÷ 2 2/3 = 8/5 ÷ 8/3 = 8/5 × 3/8 = 24/40 = **3/5**\n\n## Be careful\n\nFlip **only the second** fraction (the one you are dividing by). Never flip the first one.\n\n## Answers to Before you start\n\n1. 24. 2. 1/2."
+    },
+    {
+      "ord": 4,
+      "title": "Word problems",
+      "body": "# Word problems\n\n## Before you start\n\n1. Change 3/5 to a percentage.\n2. Work out 2 1/2 + 1 1/4.\n\n## Key words\n\n| Key words | Operation |\n|---|---|\n| of, times, each (to find a total) | Multiply (×) |\n| how many … in, shared equally, each gets | Divide (÷) |\n\n## Example: a fraction of an amount\n\nMama Fatima has a 25 kg bag of beans. She sells 3/5 of it. How many kilograms does she sell?\n\n\"3/5 of\" means multiply. 1/5 of 25 = 5, so 3/5 of 25 = 5 × 3 = **15 kg**.\n\n## Example: many equal parts\n\nEach bottle holds 3/4 litre of zobo. How much zobo is in 6 bottles?\n\n6 × 3/4 = 18/4 = 4 2/4 = **4 1/2 litres**.\n\n## Example: how many fit?\n\nHow many 1/4 kg packets of groundnuts can be made from 3 1/2 kg?\n\n\"How many … in\" means divide:\n\n3 1/2 ÷ 1/4 = 7/2 × 4/1 = 28/2 = **14 packets**.\n\n## Example: sharing a fraction\n\n3/4 of a cake is shared equally among 3 children. What fraction of the whole cake does each child get?\n\n3/4 ÷ 3 = 3/4 × 1/3 = 3/12 = **1/4**.\n\n## Does it make sense?\n\n- Taking a fraction **of** an amount gives **less** than the amount.\n- Dividing by a proper fraction gives **more** than you started with. In the groundnut example, 14 is more than 3 1/2. Sensible.\n\n## Answers to Before you start\n\n1. 60% (3/5 = 60/100). 2. 3 3/4."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Work out 4/5 − 1/2.\n2. Which is greater, 5/8 or 3/5?\n\n## Example 1: multiplying mixed numbers\n\nWork out 2 2/5 × 1 7/8.\n\n**Step 1:** improper fractions: 12/5 × 15/8.\n\n**Step 2:** cancel. 12 and 8 share the factor 4: they become 3 and 2. 15 and 5 share the factor 5: they become 3 and 1.\n\n**Step 3:** 3/1 × 3/2 = 9/2.\n\n**Step 4:** 9/2 = **4 1/2**.\n\n**Check without cancelling:** 12 × 15 = 180 and 5 × 8 = 40. 180/40 = 9/2 = 4 1/2. Correct.\n\n## Example 2: dividing mixed numbers\n\nWork out 4 1/2 ÷ 1 4/5.\n\n**Step 1:** improper fractions: 9/2 ÷ 9/5.\n\n**Step 2:** keep, change, flip: 9/2 × 5/9.\n\n**Step 3:** cancel the 9s: 1/2 × 5/1 = 5/2.\n\n**Step 4:** 5/2 = **2 1/2**.\n\n## Example 3: money in two steps\n\nMusa had ₦12,000. He spent 1/3 of it on books. He then spent 1/4 of the money that was left on transport. How much did he have at the end?\n\n**Step 1:** books: 1/3 of 12,000 = 12,000 ÷ 3 = ₦4,000.\n\n**Step 2:** left after books: 12,000 − 4,000 = ₦8,000.\n\n**Step 3:** transport: 1/4 of 8,000 = 8,000 ÷ 4 = ₦2,000.\n\n**Step 4:** at the end: 8,000 − 2,000 = **₦6,000**.\n\n## Example 4: cutting cloth\n\nA tailor in Kano has 7 1/2 m of cloth. Each shirt needs 1 1/4 m. How many shirts can she make?\n\n**Step 1:** \"How many … in\" means divide: 7 1/2 ÷ 1 1/4.\n\n**Step 2:** improper fractions: 15/2 ÷ 5/4.\n\n**Step 3:** keep, change, flip: 15/2 × 4/5.\n\n**Step 4:** cancel 15 and 5 by 5, and 4 and 2 by 2: 3/1 × 2/1 = **6 shirts**.\n\n**Check:** 6 × 1 1/4 = 6 × 5/4 = 30/4 = 7 1/2. Correct.\n\n## Answers to Before you start\n\n1. 3/10 (8/10 − 5/10). 2. 5/8 (5 × 5 = 25 is more than 8 × 3 = 24)."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Work out 2/5 × 3/7.",
+      "options": [
+        "A 6/35",
+        "B 5/12",
+        "C 14/15",
+        "D 6/12"
+      ],
+      "answer": "A",
+      "explanation": "Multiply the tops: 2 × 3 = 6. Multiply the bottoms: 5 × 7 = 35. Answer: 6/35. (5/12 adds instead of multiplying, and 14/15 flips the second fraction as if dividing.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the reciprocal of 3/8?",
+      "options": [
+        "A 3/8",
+        "B 1/8",
+        "C 5/8",
+        "D 8/3"
+      ],
+      "answer": "D",
+      "explanation": "The reciprocal is the fraction turned upside down: 3/8 becomes 8/3. Check: 3/8 × 8/3 = 24/24 = 1.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find 1/4 of 28.",
+      "options": [
+        "A 112",
+        "B 24",
+        "C 7",
+        "D 4"
+      ],
+      "answer": "C",
+      "explanation": "'Of' means multiply: 1/4 × 28 = 28 ÷ 4 = 7. (112 is 28 × 4, which multiplies by the wrong number.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 5 × 2/11.",
+      "options": [
+        "A 10/55",
+        "B 7/11",
+        "C 10/11",
+        "D 2/55"
+      ],
+      "answer": "C",
+      "explanation": "Write 5 as 5/1. 5/1 × 2/11 = 10/11. (10/55 multiplies the bottom by 5 as well, which is wrong.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 5/6 × 9/10. Give your answer in its lowest terms.",
+      "options": [
+        "A 3/4",
+        "B 14/16",
+        "C 45/6",
+        "D 25/27"
+      ],
+      "answer": "A",
+      "explanation": "Cancel 5 and 10 by 5 (1 and 2), and 9 and 6 by 3 (3 and 2). Then 1/2 × 3/2 = 3/4. Check: 45/60 = 3/4. (25/27 flips the second fraction as if dividing.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 2/3 ÷ 4/9.",
+      "options": [
+        "A 8/27",
+        "B 2/3",
+        "C 1 1/2",
+        "D 6/13"
+      ],
+      "answer": "C",
+      "explanation": "Keep, change, flip: 2/3 × 9/4 = 18/12 = 3/2 = 1 1/2. (8/27 multiplies without flipping, and 2/3 flips the first fraction instead of the second.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 8 ÷ 2/3.",
+      "options": [
+        "A 5 1/3",
+        "B 12",
+        "C 24",
+        "D 1/12"
+      ],
+      "answer": "B",
+      "explanation": "8/1 × 3/2 = 24/2 = 12. Dividing by a proper fraction gives a bigger answer, so 12 makes sense. (5 1/3 = 8 × 2/3 multiplies instead of dividing.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 1 1/3 × 2 1/4.",
+      "options": [
+        "A 2 1/12",
+        "B 3",
+        "C 3 7/12",
+        "D 12"
+      ],
+      "answer": "B",
+      "explanation": "Improper fractions: 4/3 × 9/4. Cancel the 4s, and 9 with 3 by 3: 1/1 × 3/1 = 3. (2 1/12 multiplies the whole numbers and the fractions separately, and 3 7/12 adds them.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Find 3/5 of ₦2,000.",
+      "options": [
+        "A ₦400",
+        "B ₦1,000",
+        "C ₦3,333",
+        "D ₦1,200"
+      ],
+      "answer": "D",
+      "explanation": "1/5 of 2,000 = 2,000 ÷ 5 = 400. 3/5 of 2,000 = 400 × 3 = ₦1,200. (₦400 is only 1/5.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 3 3/4 ÷ 1 1/2.",
+      "options": [
+        "A 2 1/2",
+        "B 5 5/8",
+        "C 2 1/4",
+        "D 3 3/8"
+      ],
+      "answer": "A",
+      "explanation": "Improper fractions: 15/4 ÷ 3/2. Keep, change, flip: 15/4 × 2/3. Cancel 15 and 3 by 3, and 2 and 4 by 2: 5/2 × 1/1 = 5/2 = 2 1/2. (5 5/8 multiplies instead of dividing.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "How many 3/8-litre cups can be filled from 6 litres of kunu?",
+      "options": [
+        "A 2 1/4",
+        "B 18",
+        "C 48",
+        "D 16"
+      ],
+      "answer": "D",
+      "explanation": "'How many … in' means divide: 6 ÷ 3/8 = 6/1 × 8/3 = 48/3 = 16 cups. (2 1/4 = 6 × 3/8 multiplies instead of dividing.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi had ₦9,000. She spent 2/3 of it on a school bag. How much money does she have left?",
+      "options": [
+        "A ₦6,000",
+        "B ₦3,000",
+        "C ₦4,500",
+        "D ₦1,000"
+      ],
+      "answer": "B",
+      "explanation": "Bag: 2/3 of 9,000 = (9,000 ÷ 3) × 2 = 3,000 × 2 = ₦6,000. Left: 9,000 − 6,000 = ₦3,000. (₦6,000 is what she spent, not what is left.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Work out:\n\n(a) 4/9 × 3/10\n(b) 1 1/5 × 3 1/3",
+      "answer": "(a) 2/15\n(b) 4",
+      "explanation": "(a) Cancel 4 and 10 by 2 (2 and 5), and 3 and 9 by 3 (1 and 3): 2/3 × 1/5 = 2/15. Check: 12/90 = 2/15.\n\n(b) Improper fractions: 6/5 × 10/3. Cancel 6 and 3 by 3 (2 and 1), and 10 and 5 by 5 (2 and 1): 2/1 × 2/1 = 4.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Work out:\n\n(a) 7/8 ÷ 7/12\n(b) 2 2/3 ÷ 4",
+      "answer": "(a) 1 1/2\n(b) 2/3",
+      "explanation": "(a) Keep, change, flip: 7/8 × 12/7. Cancel the 7s: 12/8 = 3/2 = 1 1/2.\n\n(b) 2 2/3 = 8/3, and 4 = 4/1, whose reciprocal is 1/4. 8/3 × 1/4 = 8/12 = 2/3.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "A school in Ibadan has 840 pupils. 3/7 of them are in JSS1. 1/3 of the JSS1 pupils walk to school.\n\n(a) How many pupils are in JSS1?\n(b) How many JSS1 pupils walk to school?",
+      "answer": "(a) 360\n(b) 120",
+      "explanation": "(a) 3/7 of 840: 840 ÷ 7 = 120, and 120 × 3 = 360 pupils.\n\n(b) 1/3 of 360: 360 ÷ 3 = 120 pupils.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Work out 3/4 × 5/7.",
+      "options": [
+        "A 8/11",
+        "B 15/28",
+        "C 21/20",
+        "D 15/11"
+      ],
+      "answer": "B",
+      "explanation": "Tops: 3 × 5 = 15. Bottoms: 4 × 7 = 28. Answer: 15/28. (8/11 adds instead of multiplying, and 21/20 flips the second fraction.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "What is the reciprocal of 2 1/2?",
+      "options": [
+        "A 5/2",
+        "B 1/2",
+        "C 2/5",
+        "D 4"
+      ],
+      "answer": "C",
+      "explanation": "First write it as an improper fraction: 2 1/2 = 5/2. Turn it upside down: 2/5. Check: 5/2 × 2/5 = 10/10 = 1.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Find 2/9 of 45.",
+      "options": [
+        "A 10",
+        "B 5",
+        "C 90",
+        "D 20"
+      ],
+      "answer": "A",
+      "explanation": "1/9 of 45 = 45 ÷ 9 = 5. 2/9 of 45 = 5 × 2 = 10. (5 is only 1/9 of 45.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 7/12 × 4/21. Give your answer in its lowest terms.",
+      "options": [
+        "A 11/33",
+        "B 1/3",
+        "C 49/16",
+        "D 1/9"
+      ],
+      "answer": "D",
+      "explanation": "Cancel 7 and 21 by 7 (1 and 3), and 4 and 12 by 4 (1 and 3): 1/3 × 1/3 = 1/9. Check: 28/252 = 1/9. (49/16 flips the second fraction as if dividing.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 5/6 ÷ 2/9.",
+      "options": [
+        "A 5/27",
+        "B 3 3/4",
+        "C 4/15",
+        "D 3 1/4"
+      ],
+      "answer": "B",
+      "explanation": "Keep, change, flip: 5/6 × 9/2 = 45/12 = 15/4 = 3 3/4. (5/27 multiplies without flipping, and 4/15 flips the first fraction instead of the second.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 10 ÷ 5/6.",
+      "options": [
+        "A 12",
+        "B 8 1/3",
+        "C 60",
+        "D 2"
+      ],
+      "answer": "A",
+      "explanation": "10/1 × 6/5 = 60/5 = 12. (8 1/3 = 10 × 5/6 multiplies instead of dividing.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 2 1/2 × 1 3/5.",
+      "options": [
+        "A 2 3/10",
+        "B 3",
+        "C 4",
+        "D 4 1/10"
+      ],
+      "answer": "C",
+      "explanation": "Improper fractions: 5/2 × 8/5. Cancel the 5s, and 8 with 2 by 2: 1/1 × 4/1 = 4. (2 3/10 multiplies the whole numbers and fractions separately, and 4 1/10 adds them.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Work out 4 2/3 ÷ 1 1/6.",
+      "options": [
+        "A 5 4/9",
+        "B 1/4",
+        "C 3 1/2",
+        "D 4"
+      ],
+      "answer": "D",
+      "explanation": "Improper fractions: 14/3 ÷ 7/6. Keep, change, flip: 14/3 × 6/7. Cancel 14 and 7 by 7 (2 and 1), and 6 and 3 by 3 (2 and 1): 2/1 × 2/1 = 4. (5 4/9 multiplies instead of dividing, and 1/4 flips the first fraction.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "There are 45 pupils in a class. 2/5 of them are boys. How many girls are in the class?",
+      "options": [
+        "A 18",
+        "B 27",
+        "C 9",
+        "D 25"
+      ],
+      "answer": "B",
+      "explanation": "Boys: 2/5 of 45 = (45 ÷ 5) × 2 = 9 × 2 = 18. Girls: 45 − 18 = 27. (18 is the number of boys.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A tailor needs 1 3/8 m of cloth to sew one kaftan. How much cloth does she need for 6 kaftans?",
+      "options": [
+        "A 6 3/8 m",
+        "B 4 4/11 m",
+        "C 8 1/4 m",
+        "D 7 3/8 m"
+      ],
+      "answer": "C",
+      "explanation": "6 × 1 3/8 = 6/1 × 11/8 = 66/8 = 33/4 = 8 1/4 m. (4 4/11 divides instead of multiplying, and 7 3/8 adds 6.)",
+      "difficulty": 3
+    }
+  ]
+}
