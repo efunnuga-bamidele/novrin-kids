@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 4,
+  "ord": 1,
+  "topic_title": "Basic computer hardware I: input and output devices",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Input devices",
+      "body": "# Input devices\n\n## Before you start\n\n1. What is the main work of a computer technician?\n2. In which generation of computers was the microprocessor first used?\n\n## What is hardware?\n\n**Hardware** means the parts of a computer that you can see and touch, such as the screen, the keyboard and the parts inside the case.\n\n## How a computer works: input, process, output\n\nA computer works in three main steps:\n\n1. **Input**: data or instructions are put into the computer.\n2. **Process**: the computer works on the data.\n3. **Output**: the computer gives out the result (information).\n\n**Example:** Aisha types 25 + 17 into the calculator on a computer (input). The computer adds the numbers (process). It shows 42 on the screen (output).\n\n## Input devices\n\nAn **input device** is hardware used to put data or instructions into a computer.\n\n### Keyboard\n\n- Has keys for letters, numbers and symbols. It is used to type words and numbers.\n- Most keyboards are **QWERTY** keyboards: the first six letters on the top row of letter keys are Q, W, E, R, T, Y.\n\n| Key | What it does |\n|---|---|\n| Space bar | Puts a space between words |\n| Enter | Starts a new line or confirms a choice |\n| Backspace | Deletes the character to the left of the cursor |\n| Shift | Held down to type a capital letter |\n\nThe **cursor** is the small blinking line that shows where the next letter will appear.\n\n### Mouse\n\n- A **pointing device**: as you move it on the table, an arrow called the **pointer** moves on the screen.\n- **Click**: press and release the left button once, to choose something.\n- **Double-click**: press the left button twice quickly, to open something.\n- **Right-click**: press the right button once, to show a short menu of choices.\n- **Scroll wheel**: roll it to move up or down a page.\n\n### Scanner\n\n- Copies printed pages and photos into the computer as **files**. (A file is one piece of saved work, such as a letter, a photo or a song, kept under a name.)\n- **Example:** a school office scans a pupil's birth certificate to keep a copy on the computer.\n\n### Microphone\n\n- Takes in sound, such as your voice, and changes it into digital form (0s and 1s).\n- Used for voice notes, video calls and recording songs.\n\n## Other input devices\n\n- **Webcam**: a small camera that takes in pictures and video.\n- **Touch screen**: you touch the screen to give instructions, as on a phone.\n\n## Answers to Before you start\n\n1. Repairs and looks after computers and phones. 2. The fourth generation."
+    },
+    {
+      "ord": 2,
+      "title": "Output devices",
+      "body": "# Output devices\n\n## Before you start\n\n1. What is an input device?\n2. What happens when you right-click with a mouse?\n\n## What is an output device?\n\nAn **output device** is hardware that gives out the results from a computer (by showing, printing or playing them) so that people can see or hear them.\n\n## Monitor\n\n- The **monitor** (screen) shows words, pictures and videos.\n- Old monitors were big and box-shaped. Most monitors today are thin and flat.\n- Work you see on a screen is called a **soft copy**: you cannot hold it in your hand.\n\n## Printer\n\n- A **printer** puts words and pictures from the computer onto paper.\n- The printed paper is called a **hard copy**: you can hold it, carry it and keep it in a file.\n\n| Printer | How it prints | Good for |\n|---|---|---|\n| Inkjet | Sprays tiny drops of liquid ink | Homes and colour photos |\n| Laser | Uses a fine powder called toner | Offices that print many pages fast |\n| Dot-matrix | Small pins hit an inked ribbon | Older offices; it is noisy |\n\n## Speaker\n\n- A **speaker** gives out sound: music, voices and warning beeps.\n- **Headphones** and **earphones** also give out sound, but only the person wearing them hears it.\n\n## Soft copy and hard copy\n\n| Soft copy | Hard copy |\n|---|---|\n| Seen on a screen | Printed on paper |\n| Cannot be touched | Can be touched and carried |\n| Example: a report shown on the monitor | Example: a printed report card |\n\n## A device that does both\n\nA **touch screen** is both an input and an output device. It shows pictures (output), and you touch it to give instructions (input). Phones, tablets and many POS terminals have touch screens.\n\n## Input or output?\n\n| Device | Kind |\n|---|---|\n| Keyboard, mouse, scanner, microphone | Input |\n| Monitor, printer, speaker | Output |\n| Touch screen | Both |\n\n## Answers to Before you start\n\n1. Hardware used to put data or instructions into a computer. 2. A short menu of choices appears."
+    },
+    {
+      "ord": 3,
+      "title": "The processing unit and the system unit",
+      "body": "# The processing unit and the system unit\n\n## Before you start\n\n1. What is a hard copy?\n2. Name one device that is both an input and an output device.\n\n## The central processing unit (CPU)\n\n- **CPU** stands for **Central Processing Unit**.\n- The CPU **processes** data: it carries out instructions and does calculations. It is called the **brain** of the computer.\n- The CPU is a **microprocessor**: one small chip. (You met microprocessors in the history of computers.)\n- Data from an input device goes to the CPU. The CPU works on it and sends the result to an output device.\n\n## Main parts of the CPU\n\n| Part | What it does |\n|---|---|\n| Arithmetic and Logic Unit (ALU) | Does calculations (add, subtract, multiply, divide) and comparisons, such as 'is 9 bigger than 5?' |\n| Control Unit (CU) | Directs the other parts of the computer: tells them what to do and when, like a traffic warden |\n\n**Note:** some textbooks add a third part, the **memory unit**, which holds the data and instructions the CPU is using at that moment. If your school book lists three parts, learn all three.\n\n## The system unit\n\nThe **system unit** is the box (case) that holds the main parts of a desktop computer. Input and output devices are joined to it with cables.\n\nParts inside the system unit:\n\n- **Motherboard**: the main circuit board. The CPU and other parts are fixed to it, and it links them so they can work together.\n- **CPU**: fixed on the motherboard, with a fan or metal cooler on top.\n- **Power supply unit**: changes the electricity from the wall socket into the form the parts need.\n- **Fans**: keep the parts cool, because they get hot while working.\n- **Storage drive**: keeps your work when the computer is switched off. (You will learn about storage next week.)\n\nOn the outside of the system unit are the **power button** and the **ports**. A port is a socket where a cable or device is plugged in. A common one is the **USB port**.\n\n## A common mistake\n\nMany people call the whole system unit 'the CPU'. This is wrong. The CPU is only one chip **inside** the system unit.\n\n## Peripherals\n\nDevices joined to the system unit from outside, such as the keyboard, mouse, monitor, printer and speakers, are called **peripherals**.\n\n## Laptops and phones\n\nA laptop has no separate system unit: the motherboard, CPU and other parts are under its keyboard. In a phone or tablet, all the parts are inside one thin case.\n\n## Answers to Before you start\n\n1. A printout on paper that can be touched and carried. 2. A touch screen."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What does the motherboard do?\n2. Why is it wrong to call the system unit 'the CPU'?\n\n## Example 1: sorting devices\n\n**Question:** Sort these devices into input devices and output devices: printer, microphone, monitor, scanner, speaker, keyboard.\n\n**How to answer:** For each device ask: does it put data **into** the computer, or give results **out** of it? Then make two lists.\n\n**Model answer:**\n\n| Input devices | Output devices |\n|---|---|\n| Microphone | Printer |\n| Scanner | Monitor |\n| Keyboard | Speaker |\n\n## Example 2: input, process, output in a story\n\n**Question:** Bisi types a letter to her aunt on the keyboard. She reads it on the screen, then prints it.\n\n(a) Name the input device she uses.\n(b) Which part of the computer works on what she types?\n(c) Name the two output devices she uses, and say which one gives a hard copy.\n\n**How to answer:** Follow the three steps in order: input, process, output. Pick out each device from the story.\n\n**Model answer:**\n\n(a) The keyboard.\n\n(b) The CPU (central processing unit).\n\n(c) The monitor and the printer. The printer gives the hard copy.\n\n## Example 3: a three-part question on the system unit\n\n**Question:** (a) What does CPU stand for? (b) Name the two main parts of the CPU and state the work of each. (c) Name two other parts found inside the system unit.\n\n**How to answer:** Label each part (a), (b), (c). In part (b), give each part of the CPU its own work.\n\n**Model answer:**\n\n(a) Central Processing Unit.\n\n(b) The Arithmetic and Logic Unit (ALU) does calculations and comparisons. The Control Unit (CU) directs the other parts of the computer, telling them what to do and when.\n\n(c) The motherboard and the power supply unit. (Fans or the storage drive are also correct.)\n\n## Answers to Before you start\n\n1. It is the main circuit board: the CPU and other parts are fixed to it, and it links them so they can work together. 2. The CPU is only one chip inside the system unit."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which of these is an input device?",
+      "options": [
+        "A Printer",
+        "B Speaker",
+        "C Keyboard",
+        "D Monitor"
+      ],
+      "answer": "C",
+      "explanation": "A keyboard puts letters and numbers into the computer, so it is an input device. A printer, a speaker and a monitor give results out, so they are output devices.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which output device gives out sound?",
+      "options": [
+        "A Speaker",
+        "B Scanner",
+        "C Mouse",
+        "D Microphone"
+      ],
+      "answer": "A",
+      "explanation": "A speaker plays sound out of the computer. A microphone also deals with sound, but it takes sound in, so it is an input device.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "CPU stands for",
+      "options": [
+        "A Computer Printing Unit",
+        "B Central Processing Unit",
+        "C Central Power Unit",
+        "D Control Program Unit"
+      ],
+      "answer": "B",
+      "explanation": "CPU means Central Processing Unit: the part that processes (works on) data.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The parts of a computer that you can see and touch are called",
+      "options": [
+        "A data",
+        "B programs",
+        "C information",
+        "D hardware"
+      ],
+      "answer": "D",
+      "explanation": "Hardware is the physical parts of a computer, such as the keyboard, the screen and the parts inside the case. Programs are instructions, which cannot be touched.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Work printed on paper from a computer is called a",
+      "options": [
+        "A hard copy",
+        "B soft copy",
+        "C cursor",
+        "D port"
+      ],
+      "answer": "A",
+      "explanation": "Printed work can be held and carried, so it is a hard copy. Work seen only on a screen is a soft copy.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "To open something on the screen with a mouse, you usually",
+      "options": [
+        "A right-click it once",
+        "B roll the scroll wheel",
+        "C double-click it with the left button",
+        "D lift the mouse off the table"
+      ],
+      "answer": "C",
+      "explanation": "Pressing the left button twice quickly (double-clicking) opens something. A right-click only shows a short menu of choices, and the scroll wheel moves up or down a page.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of the CPU does calculations and comparisons?",
+      "options": [
+        "A Control Unit",
+        "B Arithmetic and Logic Unit",
+        "C Power supply unit",
+        "D Motherboard"
+      ],
+      "answer": "B",
+      "explanation": "The Arithmetic and Logic Unit (ALU) adds, subtracts, multiplies, divides and compares. The Control Unit directs the other parts. The power supply unit and the motherboard are not parts of the CPU.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which printer uses a fine powder called toner and suits offices that print many pages fast?",
+      "options": [
+        "A Inkjet printer",
+        "B Dot-matrix printer",
+        "C Scanner",
+        "D Laser printer"
+      ],
+      "answer": "D",
+      "explanation": "A laser printer uses toner and prints many pages quickly. An inkjet printer sprays liquid ink, a dot-matrix printer uses pins and a ribbon, and a scanner is not a printer at all.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "The main circuit board inside the system unit, to which the CPU is fixed, is the",
+      "options": [
+        "A keyboard",
+        "B motherboard",
+        "C monitor",
+        "D port"
+      ],
+      "answer": "B",
+      "explanation": "The motherboard is the main circuit board. It holds the CPU and links the other parts so they can work together.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is both an input device and an output device?",
+      "options": [
+        "A Touch screen",
+        "B Printer",
+        "C Microphone",
+        "D Scanner"
+      ],
+      "answer": "A",
+      "explanation": "A touch screen shows pictures (output) and takes in your touches as instructions (input). A printer is output only; a microphone and a scanner are input only.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka points to the box under his desk and says, 'That is the CPU.' Why is he wrong?",
+      "options": [
+        "A The box is the monitor",
+        "B The CPU is the keyboard",
+        "C The box is a printer",
+        "D The CPU is only a chip inside that box, which is the system unit"
+      ],
+      "answer": "D",
+      "explanation": "The box is the system unit. The CPU is one small chip inside it, fixed on the motherboard. Calling the whole box 'the CPU' is a common mistake.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi types 12 × 3 into a computer's calculator, the computer works it out, and 36 appears on the screen. Showing 36 on the screen is the",
+      "options": [
+        "A input step",
+        "B process step",
+        "C output step",
+        "D typing step"
+      ],
+      "answer": "C",
+      "explanation": "Typing 12 × 3 is input, working it out is the process, and giving out the result (36 on the screen) is output.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "List two input devices and two output devices. State the use of one input device and one output device.",
+      "answer": "Input devices: keyboard and mouse. Output devices: monitor and printer.\nUse: the keyboard is used to type letters and numbers into the computer; the printer puts words and pictures onto paper.",
+      "explanation": "Any two correct input devices (keyboard, mouse, scanner, microphone, webcam) and any two correct output devices (monitor, printer, speaker, headphones) are accepted. Each use must match its device: for example, a scanner copies printed pages into the computer, and a speaker gives out sound.",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a system unit?\n(b) Name three parts found inside it.",
+      "answer": "(a) The system unit is the box (case) that holds the main parts of a desktop computer.\n(b) The motherboard, the CPU and the power supply unit.",
+      "explanation": "(a) The key idea is the case that holds the main parts, with the input and output devices joined to it.\n\n(b) Any three of: motherboard, CPU, power supply unit, fans, storage drive. The monitor and keyboard are outside it, so they do not count.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Explain the difference between a soft copy and a hard copy. Name the output device that gives each one.",
+      "answer": "A soft copy is work seen on a screen; it cannot be touched. It is given by the monitor. A hard copy is work printed on paper; it can be touched and carried. It is given by the printer.",
+      "explanation": "First explain each one, then match it to its device. The word 'hard' reminds you that you can hold it; 'soft' work exists only on the screen.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Yusuf speaks into a device so that the computer can type the words he says. Which device takes in his voice?",
+      "options": [
+        "A Speaker",
+        "B Printer",
+        "C Microphone",
+        "D Monitor"
+      ],
+      "answer": "C",
+      "explanation": "A microphone takes in sound and changes it into digital form, so it is the input device here. A speaker gives sound out.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi's grandmother has an old printed photo of her wedding day. Which device can copy it into the computer so it can be shared with relatives?",
+      "options": [
+        "A Scanner",
+        "B Speaker",
+        "C Monitor",
+        "D Microphone"
+      ],
+      "answer": "A",
+      "explanation": "A scanner copies printed pages and photos into the computer as files. A monitor only shows things on the screen.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma typed 'Lagoss' by mistake and the cursor is just after the last letter. Which key removes the extra s?",
+      "options": [
+        "A Enter",
+        "B Space bar",
+        "C Shift",
+        "D Backspace"
+      ],
+      "answer": "D",
+      "explanation": "Backspace deletes the character to the left of the cursor, which is the extra s. Enter starts a new line, the space bar adds a space and Shift is for capital letters.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima's teacher joins four devices to a computer: a keyboard, a speaker, a scanner and a mouse. Which one is an output device?",
+      "options": [
+        "A Keyboard",
+        "B Speaker",
+        "C Scanner",
+        "D Mouse"
+      ],
+      "answer": "B",
+      "explanation": "A speaker gives out sound, so it is an output device. The keyboard, scanner and mouse all put data into the computer.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A secondary school needs to print 600 copies of an examination timetable quickly. Which printer is best?",
+      "options": [
+        "A Laser printer",
+        "B Webcam",
+        "C Inkjet printer made for a few photos at home",
+        "D Microphone"
+      ],
+      "answer": "A",
+      "explanation": "A laser printer prints many pages fast, which suits a big job. An inkjet printer is better for small jobs and colour photos, and a webcam and a microphone are not printers.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which part of the CPU tells the other parts of the computer what to do and when?",
+      "options": [
+        "A Arithmetic and Logic Unit",
+        "B Control Unit",
+        "C Motherboard",
+        "D Fan"
+      ],
+      "answer": "B",
+      "explanation": "The Control Unit directs the other parts. The Arithmetic and Logic Unit does calculations and comparisons. The motherboard and fan are not parts of the CPU.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa sees a small fan spinning inside the system unit of a school computer. What is it for?",
+      "options": [
+        "A To keep the parts cool",
+        "B To print pages",
+        "C To take in sound",
+        "D To show pictures"
+      ],
+      "answer": "A",
+      "explanation": "The parts inside get hot while they work, and the fans keep them cool. Printing, taking in sound and showing pictures are the work of other devices.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A webcam, a scanner and two speakers are joined to a system unit from outside. Together they are called",
+      "options": [
+        "A motherboards",
+        "B peripherals",
+        "C processors",
+        "D power supplies"
+      ],
+      "answer": "B",
+      "explanation": "Devices joined to the system unit from outside are peripherals. The motherboard, processor and power supply are parts inside the system unit.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "At a bus park, a ticket machine has a touch screen. It shows the fare, and Tunde taps 'Buy' on the screen. Here the touch screen works as",
+      "options": [
+        "A an output device only",
+        "B an input device only",
+        "C both an input and an output device",
+        "D a printer"
+      ],
+      "answer": "C",
+      "explanation": "Showing the fare is output, and taking in Tunde's tap is input, so the touch screen is both.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Hauwa clicks 'Print' to get her class timetable on paper. In which order does the computer work?",
+      "options": [
+        "A Output, process, input",
+        "B Process, input, output",
+        "C Input, output, process",
+        "D Input, process, output"
+      ],
+      "answer": "D",
+      "explanation": "Her click is the input, the CPU then processes the job, and the printed timetable is the output. A computer always works input, then process, then output.",
+      "difficulty": 3
+    }
+  ]
+}

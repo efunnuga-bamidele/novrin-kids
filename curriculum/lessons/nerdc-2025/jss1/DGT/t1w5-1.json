@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 5,
+  "ord": 1,
+  "topic_title": "Basic computer hardware II: storage units",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Units of storage: bits and bytes",
+      "body": "# Units of storage: bits and bytes\n\n## Before you start\n\n1. What does CPU stand for?\n2. Is a printer an input device or an output device?\n\n## What is storage?\n\n**Storage** means keeping data and files in a device so that they can be used again later, even after the device is switched off.\n\n## The bit\n\n- Remember: inside a digital device, all information is changed into numbers made of only two digits, **0 and 1**.\n- One 0 or one 1 is called a **bit**. Bit is short for **bi**nary digi**t**. (*Binary* means made of two.)\n- The bit is the **smallest** unit of data.\n\n## The byte\n\n- **8 bits = 1 byte**.\n- One byte can store one **character**: one letter, digit or symbol, such as A, 7 or ?.\n- So the word KANO, which has 4 characters, needs 4 bytes.\n- 4 bits make a **nibble** (half a byte).\n\n## Bigger units\n\nMost files are much bigger than a few bytes, so we use bigger units. In computing, each unit is **1,024** times the one before it. (1,024 is ten 2s multiplied together: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.)\n\n| Unit | Short form | Size |\n|---|---|---|\n| Kilobyte | KB | 1,024 bytes |\n| Megabyte | MB | 1,024 KB |\n| Gigabyte | GB | 1,024 MB |\n| Terabyte | TB | 1,024 GB |\n\nNote: some phone makers and adverts round 1,024 to 1,000. In this course we use 1,024.\n\nFrom smallest to biggest: **bit, nibble, byte, KB, MB, GB, TB**.\n\n## Changing from one unit to another\n\n- From a **bigger** unit to a **smaller** unit, **multiply**: by 1,024, or by 8 to change bytes to bits.\n- From a **smaller** unit to a **bigger** unit, **divide**: by 1,024, or by 8 to change bits to bytes.\n\n**Example 1:** 2 KB = 2 × 1,024 = **2,048 bytes**.\n\n**Example 2:** 16 bits = 16 ÷ 8 = **2 bytes**.\n\n## How big are everyday files?\n\n| File | Usual size |\n|---|---|\n| A short typed note | A few KB |\n| A photo taken with a phone | A few MB |\n| A song | A few MB |\n| A full film | Often more than 1 GB |\n\n## Answers to Before you start\n\n1. Central Processing Unit. 2. An output device."
+    },
+    {
+      "ord": 2,
+      "title": "Storage devices",
+      "body": "# Storage devices\n\n## Before you start\n\n1. How many bits make one byte?\n2. How many megabytes make one gigabyte?\n\n## What is a storage device?\n\nA **storage device** is hardware that keeps data and files, even when the power is off. The amount of data it can hold is called its **capacity**. Capacity is measured in units such as GB and TB.\n\n## Hard drive\n\n- Also called a **hard disk drive**. It is found inside the system unit or the laptop, and it is the computer's main store for files and programs.\n- It stores data with magnetism on round metal plates (disks) that spin very fast.\n- It has a large capacity, often 500 GB, 1 TB or more.\n- A newer kind of drive, the **solid state drive (SSD)**, has no moving parts. It is faster and is less easily damaged if the computer is dropped.\n\n## Flash drive\n\n- A small storage device that plugs into a **USB port**. It is also called a USB drive, pen drive or thumb drive.\n- It fits in a pocket, so it is good for carrying files from one computer to another.\n- Common capacities: 16 GB, 32 GB and 64 GB.\n\n## Memory card\n\n- A thin, small card used in phones, digital cameras and tablets. A common type is the **SD card**. A smaller type, the **microSD card**, is used in many phones.\n- It adds extra space for photos, videos and songs.\n- A **card reader** lets a computer open the files on a memory card.\n\n## Cloud storage\n\n- **Cloud storage** means keeping your files on a company's computers over the internet, instead of on your own device. (The **internet** is the worldwide network that links computers.)\n- Examples: Google Drive, OneDrive, iCloud and Dropbox.\n- Good points: you can open your files on any device that has internet, and they are not lost if your phone is lost.\n- Problems: you need internet, which costs money for data, and free space is limited.\n\n## Comparing storage devices\n\n| Device | Where it is | Easy to carry? | Needs internet? |\n|---|---|---|---|\n| Hard drive | Inside the computer | No | No |\n| Flash drive | Plugged into a USB port | Yes | No |\n| Memory card | Inside a phone or camera | Yes | No |\n| Cloud storage | On the internet | Nothing to carry | Yes |\n\nOlder computers also used **CDs** and **DVDs**: round, shiny discs read by a laser.\n\n## Answers to Before you start\n\n1. 8 bits. 2. 1,024 MB."
+    },
+    {
+      "ord": 3,
+      "title": "Choosing and caring for storage",
+      "body": "# Choosing and caring for storage\n\n## Before you start\n\n1. Which storage device plugs into a USB port and fits in a pocket?\n2. What do you need in order to open files kept in cloud storage?\n\n## Choosing a storage device\n\nAsk these questions:\n\n1. **Capacity:** how much must I store? Videos need far more space than typed notes.\n2. **Carrying:** must I move my files from place to place? A flash drive or a memory card is easy to carry.\n3. **Fit:** will it work with my device? Many phones take a microSD card; desktop computers have USB ports for flash drives.\n4. **Cost:** a bigger capacity usually costs more money.\n5. **Internet:** cloud storage is useful only if you can get on the internet easily.\n6. **Safety:** very important files should be kept in two places.\n\n**Example:** Fatima wants to take her class project from home to the school computer room, and the school has no internet. A flash drive is the best choice: it is small, it plugs into a USB port and it needs no internet.\n\n## Backup\n\nA **backup** is a second copy of your files kept in another place. If one device is lost or damaged, you still have your files.\n\n**Example:** keep your school work on the family laptop and a copy in cloud storage.\n\n## Caring for storage devices\n\n- Keep them away from **water** and **heat**. Do not leave a flash drive in the sun or in a hot car.\n- Keep hard drives away from strong **magnets**, which can damage the data.\n- Do not drop or shake a computer while it is working, especially one with a spinning hard drive.\n- Before pulling out a flash drive or memory card, use the computer's **Eject** (safely remove) option. Pulling it out while files are being copied can damage them.\n- Keep flash drives and memory cards in their covers or cases, away from dust, and do not bend memory cards.\n- Scan a flash drive with an **antivirus** before opening its files. A **virus** is a harmful program that can damage files and spread from one device to another. An antivirus is a program that finds and removes viruses.\n- Protect your cloud storage with a strong **password** (a secret word or code that only you know), and never share it.\n\n## Answers to Before you start\n\n1. A flash drive. 2. An internet connection."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is a backup?\n2. Why should you keep a hard drive away from strong magnets?\n\n## Example 1: bigger unit to smaller unit\n\n**Question:** Change 3 GB to MB.\n\n**Step 1:** GB is bigger than MB, so **multiply**.\n\n**Step 2:** 1 GB = 1,024 MB.\n\n```\n3 GB = 3 × 1,024 MB\n     = 3,072 MB\n```\n\n**Answer:** 3,072 MB.\n\n## Example 2: smaller unit to bigger unit\n\n**Question:** Change 5,120 KB to MB.\n\n**Step 1:** KB is smaller than MB, so **divide**.\n\n**Step 2:** 1 MB = 1,024 KB.\n\n```\n5,120 KB = 5,120 ÷ 1,024 MB\n         = 5 MB\n```\n\n**Answer:** 5 MB.\n\n## Example 3: how many bits for a word?\n\n**Question:** How many bits are needed to store the word ABUJA?\n\n**Step 1:** Count the characters: A, B, U, J, A = 5 characters, so 5 bytes.\n\n**Step 2:** Change bytes to bits: multiply by 8.\n\n```\n5 bytes = 5 × 8 bits\n        = 40 bits\n```\n\n**Answer:** 40 bits.\n\n## Example 4: how many files will fit?\n\n**Question:** A memory card holds 2 GB. Each photo is 4 MB. How many photos can it hold?\n\n**Step 1:** Put both sizes in the same unit (MB): 2 GB = 2 × 1,024 = 2,048 MB.\n\n**Step 2:** Divide the space by the size of one photo.\n\n```\n2,048 ÷ 4 = 512\n```\n\n**Answer:** 512 photos.\n\n## Example 5: choosing storage (model answer)\n\n**Question:** Emeka takes many photos at weddings in Onitsha with his camera.\n\n(a) Which storage device should he buy to add space to his camera?\n(b) Suggest one way to keep his photos safe if the camera is stolen.\n\n**Model answer:**\n\n(a) A memory card (for example an SD card), because cameras take memory cards.\n\n(b) Make a backup: copy the photos to cloud storage or to the hard drive of a computer.\n\n## Answers to Before you start\n\n1. A second copy of your files kept in another place. 2. Strong magnets can damage the data on it."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "The smallest unit of data is the",
+      "options": [
+        "A byte",
+        "B kilobyte",
+        "C bit",
+        "D gigabyte"
+      ],
+      "answer": "C",
+      "explanation": "A bit (one 0 or one 1) is the smallest unit. A byte is 8 bits, and a kilobyte and a gigabyte are much bigger.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How many bits make one byte?",
+      "options": [
+        "A 8",
+        "B 4",
+        "C 2",
+        "D 1,024"
+      ],
+      "answer": "A",
+      "explanation": "8 bits = 1 byte. 4 bits make a nibble, and 1,024 is used for the bigger units such as KB and MB.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which storage device is a thin, small card used in phones and cameras?",
+      "options": [
+        "A Hard drive",
+        "B Memory card",
+        "C Monitor",
+        "D Flash drive"
+      ],
+      "answer": "B",
+      "explanation": "A memory card (such as an SD or microSD card) goes into phones and cameras. A flash drive plugs into a USB port, and a monitor is not a storage device.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Keeping your files on a company's computers over the internet is called",
+      "options": [
+        "A a memory card",
+        "B a hard drive",
+        "C a nibble",
+        "D cloud storage"
+      ],
+      "answer": "D",
+      "explanation": "Cloud storage keeps files on a company's computers that you reach over the internet, for example Google Drive.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How many bytes are in 4 KB?",
+      "options": [
+        "A 32",
+        "B 512",
+        "C 4,096",
+        "D 1,028"
+      ],
+      "answer": "C",
+      "explanation": "KB is bigger than a byte, so multiply: 4 × 1,024 = 4,096 bytes. 1,028 comes from adding 4 + 1,024 instead of multiplying.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "32 bits is the same as",
+      "options": [
+        "A 4 bytes",
+        "B 256 bytes",
+        "C 8 bytes",
+        "D 32 bytes"
+      ],
+      "answer": "A",
+      "explanation": "Bits are smaller than bytes, so divide by 8: 32 ÷ 8 = 4 bytes. 256 comes from multiplying by 8 instead of dividing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Change 8,192 MB to GB.",
+      "options": [
+        "A 8,388,608 GB",
+        "B 8 GB",
+        "C 80 GB",
+        "D 16 GB"
+      ],
+      "answer": "B",
+      "explanation": "MB is smaller than GB, so divide by 1,024: 8,192 ÷ 1,024 = 8 GB. 8,388,608 comes from multiplying instead of dividing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which list is arranged from the smallest unit to the biggest?",
+      "options": [
+        "A GB, MB, KB, byte",
+        "B byte, KB, MB, GB",
+        "C KB, byte, GB, MB",
+        "D MB, KB, GB, byte"
+      ],
+      "answer": "B",
+      "explanation": "Each unit is 1,024 times the one before it: byte, then KB, then MB, then GB. Option A is the right units but from biggest to smallest.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is a good way to care for a flash drive?",
+      "options": [
+        "A Leave it in the sun",
+        "B Pull it out while files are being copied",
+        "C Use the Eject option before removing it",
+        "D Wash it in water"
+      ],
+      "answer": "C",
+      "explanation": "Ejecting safely stops files from being damaged. Heat, water and pulling it out while copying can all damage the drive or its files.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma's phone is full of photos. She wants more space inside the phone itself, and she has no internet. Which is the best choice?",
+      "options": [
+        "A Cloud storage",
+        "B A bigger monitor",
+        "C A laser printer",
+        "D A microSD memory card"
+      ],
+      "answer": "D",
+      "explanation": "Many phones take microSD cards, which add space inside the phone without internet. Cloud storage needs internet, and a monitor and a printer do not store files.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Why is cloud storage helpful if a phone is stolen?",
+      "options": [
+        "A The files are kept on the internet, so they can be opened on another device",
+        "B It makes the phone faster",
+        "C It works without internet",
+        "D It makes the phone cheaper"
+      ],
+      "answer": "A",
+      "explanation": "Files in cloud storage are on a company's computers, not only on the phone, so they are not lost with the phone. Cloud storage needs internet, so option C is false.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "How many bits are needed to store the word OYO?",
+      "options": [
+        "A 3",
+        "B 8",
+        "C 11",
+        "D 24"
+      ],
+      "answer": "D",
+      "explanation": "OYO has 3 characters, so it needs 3 bytes. Then 3 × 8 = 24 bits. 11 comes from adding 3 + 8 instead of multiplying.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Name four storage devices and state one place or device where each is used.",
+      "answer": "1. Hard drive: inside a computer's system unit or a laptop.\n2. Flash drive: plugged into the USB port of a computer.\n3. Memory card: inside a phone or a digital camera.\n4. Cloud storage: on a company's computers, reached over the internet.",
+      "explanation": "Any four correct devices with a matching place are accepted. Others: solid state drive (inside a computer), CD or DVD (in older computers).",
+      "difficulty": 1
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Change 6 MB to KB.\n(b) A memory card holds 1 GB. Each song is 8 MB. How many songs can it hold?",
+      "answer": "(a) 6 MB = 6 × 1,024 KB = 6,144 KB.\n(b) 1 GB = 1,024 MB. 1,024 ÷ 8 = 128 songs.",
+      "explanation": "(a) MB is bigger than KB, so multiply by 1,024.\n\n(b) First put both sizes in MB. Then divide the space on the card by the size of one song.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is a backup?\n(b) State three ways of caring for storage devices.",
+      "answer": "(a) A backup is a second copy of your files kept in another place, so that they are not lost if one device is lost or damaged.\n(b) Keep them away from water and heat; use the Eject option before pulling out a flash drive; keep hard drives away from strong magnets.",
+      "explanation": "(a) The key idea is a second copy in a different place.\n\n(b) Any three different correct ways are accepted. Others: do not drop a working computer; keep flash drives and memory cards in their cases; scan flash drives with an antivirus; protect cloud storage with a strong password.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Which storage device is usually inside the system unit and holds the computer's main files and programs?",
+      "options": [
+        "A Hard drive",
+        "B Memory card",
+        "C Flash drive",
+        "D Speaker"
+      ],
+      "answer": "A",
+      "explanation": "The hard drive is the computer's main store and sits inside the system unit. Memory cards and flash drives are small, removable devices, and a speaker is an output device.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "One byte can store one",
+      "options": [
+        "A character",
+        "B photo",
+        "C song",
+        "D film"
+      ],
+      "answer": "A",
+      "explanation": "One byte holds one character (a letter, digit or symbol). Photos and songs need megabytes, and a film can need gigabytes.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Half a byte is called a",
+      "options": [
+        "A kilobyte",
+        "B nibble",
+        "C megabyte",
+        "D gigabyte"
+      ],
+      "answer": "B",
+      "explanation": "4 bits make a nibble. Kilobytes, megabytes and gigabytes are much bigger than a byte.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "A typed letter is saved as a 7 KB file. What is its size in bytes?",
+      "options": [
+        "A 1,031",
+        "B 7,168",
+        "C 146",
+        "D 896"
+      ],
+      "answer": "B",
+      "explanation": "KB is bigger than a byte, so multiply: 7 × 1,024 = 7,168 bytes. 1,031 comes from adding 7 + 1,024 instead of multiplying.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A secret code is made of 56 bits. How many bytes is that?",
+      "options": [
+        "A 448 bytes",
+        "B 64 bytes",
+        "C 7 bytes",
+        "D 48 bytes"
+      ],
+      "answer": "C",
+      "explanation": "Bits are smaller than bytes, so divide by 8: 56 ÷ 8 = 7 bytes. 448 comes from multiplying by 8 instead of dividing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A film on a laptop is 10,240 MB. What is its size in GB?",
+      "options": [
+        "A 10 GB",
+        "B 100 GB",
+        "C 1,024 GB",
+        "D 10,485,760 GB"
+      ],
+      "answer": "A",
+      "explanation": "MB is smaller than GB, so divide by 1,024: 10,240 ÷ 1,024 = 10 GB. 10,485,760 comes from multiplying instead of dividing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Before pulling a flash drive out of a computer, you should",
+      "options": [
+        "A switch off the monitor",
+        "B shake the flash drive",
+        "C pull it out as fast as you can",
+        "D use the computer's Eject (safely remove) option"
+      ],
+      "answer": "D",
+      "explanation": "Ejecting first makes sure no file is still being copied, so files are not damaged. Shaking it or pulling it out quickly can damage the files.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi's laptop sometimes breaks down. Which plan best protects her school project?",
+      "options": [
+        "A Keep only one copy, on the laptop",
+        "B Keep a backup copy on a flash drive or in cloud storage",
+        "C Delete the project after typing it",
+        "D Keep the laptop next to a strong magnet"
+      ],
+      "answer": "B",
+      "explanation": "A backup is a second copy in another place, so the project is safe even if the laptop fails. Magnets can damage hard drives.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A tablet has 768 MB of free space. Each short video is 12 MB. How many videos can it hold?",
+      "options": [
+        "A 9,216",
+        "B 780",
+        "C 64",
+        "D 756"
+      ],
+      "answer": "C",
+      "explanation": "Both sizes are already in MB, so divide: 768 ÷ 12 = 64 videos. 9,216 comes from multiplying, 780 from adding and 756 from subtracting.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A video maker in Enugu needs to keep 3 TB of films on one device in her studio. Which device can hold them all?",
+      "options": [
+        "A A 16 GB memory card",
+        "B A 32 GB flash drive",
+        "C A 64 GB phone",
+        "D A 4 TB hard drive"
+      ],
+      "answer": "D",
+      "explanation": "A terabyte is 1,024 GB, so 3 TB is far more than 16, 32 or 64 GB. Only the 4 TB hard drive has enough capacity.",
+      "difficulty": 3
+    }
+  ]
+}
