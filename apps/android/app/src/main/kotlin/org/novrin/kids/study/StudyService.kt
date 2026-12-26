@@ -86,7 +86,14 @@ class StudyService : Service() {
     companion object {
         private const val TAG = "NovrinStudy"
 
-        /** The study content cache, in no-backup app storage. */
-        fun cache(context: Context) = StudyCache(PrivateFile(File(context.noBackupFilesDir, "study/content.json")))
+        /** The study content cache, in no-backup app storage, with the lessons bundled in the app's assets. */
+        fun cache(context: Context) = StudyCache(
+            PrivateFile(File(context.noBackupFilesDir, "study/content.json")),
+            openBundle = { context.assets.open(BUNDLE_ASSET) },
+            log = { Log.i(TAG, it) },
+        )
+
+        /** apps/study-bundle/study-lessons.json, packaged as an asset by app/build.gradle.kts. */
+        const val BUNDLE_ASSET = "study-lessons.json"
     }
 }

@@ -15,6 +15,7 @@ import kotlinx.serialization.json.put
 import org.novrin.kids.sync.Backend
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 
 /** One text file, behind an interface so tests can keep it in memory. */
 interface TextFile {
@@ -45,13 +46,20 @@ class PrivateFile(private val file: File) : TextFile {
 }
 
 /**
- * The approved study content of the enrolled child, cached for Novrin Study (docs/specs/STUDY_APP.md §6): the class,
- * the chosen subjects, the approved topics, lessons and questions of that class, and the child's topic progress.
+ * The study content of the enrolled child, cached for Novrin Study (docs/specs/STUDY_APP.md §6): the class, the chosen
+ * subjects, the topics of that class with their lessons and questions, and the child's topic progress. Topics, subjects
+ * and progress come from the server; lessons and questions come from the bundle in the app ([openBundle], read once
+ * per refresh; STUDY_APP.md "Bundled lessons"), joined by [StudyBundle.join].
  *
- * [refresh] runs during sync. The cache is replaced only when every fetch succeeded, so a failure keeps the last good
+ * [refresh] runs during sync, off the main thread. The cache is replaced only when every fetch succeeded, so a failure keeps the last good
  * copy. Topic-test answers live only here, in app-private storage; Novrin Study never receives them.
  */
-class StudyCache(private val file: TextFile) {
+class StudyCache(
+    private val file: TextFile,
+    /** Opens `study-lessons.json`; closed by the caller. */
+    private val openBundle: () -> InputStream,
+    private val log: (String) -> Unit = {},
+) {
     /** The cached content, or null before the first successful refresh. */
     fun load(): StudyContent? = file.read()?.let {
         try { StudyContent(Json.parseToJsonElement(it).jsonObject) } catch (e: RuntimeException) { null }
@@ -59,7 +67,7 @@ class StudyCache(private val file: TextFile) {
 
     /**
      * Refreshes when due, at most every [REFRESH_MS], so Wi-Fi's minute-by-minute rules fetch does not re-download every
-     * lesson: only on an unmetered network ([unmetered] false: no request at all; progress still uploads through the
+     * topic: only on an unmetered network ([unmetered] false: no request at all; progress still uploads through the
      * queue), and then at once when the cache is empty (no topics), belongs to another child, or the child's enrolment or
      * class changed (two small requests tell). Returns whether it refreshed. Throws as [refresh].
      */
@@ -111,23 +119,16 @@ class StudyCache(private val file: TextFile) {
                 .firstOrNull()?.text("resumption")
         }
         val subjectIds = subjects.mapNotNull { it.text("id") }
-        val topics = chunked(subjectIds) { ids ->
-            paged(backend, "/rest/v1/topic?subject_id=in.(${ids.joinToString(",")})&status=eq.approved" +
+        // Every topic row, whatever its status: the lessons themselves ship in the app (StudyBundle).
+        val serverTopics = chunked(subjectIds) { ids ->
+            paged(backend, "/rest/v1/topic?subject_id=in.(${ids.joinToString(",")})" +
                 "&select=id,subject_id,term,week,ord,title&order=term,week,ord,id")
         }
-        val topicIds = topics.mapNotNull { it.text("id") }
-        val lessons = chunked(topicIds) { ids ->
-            paged(backend, "/rest/v1/lesson?topic_id=in.(${ids.joinToString(",")})&status=eq.approved" +
-                "&select=id,topic_id,ord,title,body&order=topic_id,ord,id")
-        }
-        // Practice first, then the test, each in the author's order (ord), id breaking ties so it is stable across syncs.
-        val questions = chunked(topicIds) { ids ->
-            paged(backend, "/rest/v1/question?topic_id=in.(${ids.joinToString(",")})&status=eq.approved" +
-                "&select=id,topic_id,kind,body,options,answer,explanation,is_topic_test,ord&order=is_topic_test,ord,id")
-        }
+        val joined = StudyBundle.join(subjects, serverTopics, openBundle().use { StudyBundle.topics(it, classLevel) })
+        if (joined.unmatched.isNotEmpty()) log("bundled topics without a server topic row, left out: ${joined.unmatched.joinToString()}")
         val progress = rows(backend.rest("GET", "/rest/v1/topic_progress?enrolment_id=eq.$enrolmentId" +
             "&select=topic_id,minutes,best_score,mastered_at"))
-        write(meta, firstName, classLevel, enrolmentId, term1Start, subjects, topics, lessons, questions, progress)
+        write(meta, firstName, classLevel, enrolmentId, term1Start, subjects, joined.topics, joined.lessons, joined.questions, progress)
     }
 
     /**
@@ -187,7 +188,7 @@ class StudyCache(private val file: TextFile) {
         const val IDS_PER_REQUEST = 50
         /** The longest a cache is kept before a refresh (on an unmetered network). */
         const val REFRESH_MS = 6 * 60 * 60 * 1000L
-        /** How often a cache with no topics (none approved yet) is fetched again. */
+        /** How often a cache with no topics (no server topic matches the bundle yet) is fetched again. */
         const val EMPTY_REFRESH_MS = 15 * 60 * 1000L
 
         /** One lock for every cache write in the process (sync refresh and study service), so neither overwrites the other's. */

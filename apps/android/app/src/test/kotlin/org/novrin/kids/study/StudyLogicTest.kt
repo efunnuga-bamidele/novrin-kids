@@ -43,7 +43,7 @@ class StudyLogicTest {
     private val settings = Settings(MemoryStore())
     private val logic = logic(file)
 
-    private fun logic(f: TextFile) = StudyLogic(StudyCache(f), settings, { now }, { p, r -> queued += p to r }, { 0.5 }, { credited += it },
+    private fun logic(f: TextFile) = StudyLogic(StudyCache(f, { error("no bundle in this test") }), settings, { now }, { p, r -> queued += p to r }, { 0.5 }, { credited += it },
         { "child-1" }, { "device-1" }, { blocked }, { "id-${++ids}" })
 
     private fun session(l: StudyLogic = logic, topic: String = "t1"): String =
@@ -78,17 +78,12 @@ class StudyLogicTest {
         assertFalse(Regex("\"answer\":\"C\"").containsMatchIn(json), json)
     }
 
-    @Test fun `practice is graded and queues an attempt row`() {
+    // Bundled question ids are not rows of `question`: an attempt row would fail in the upload queue forever.
+    @Test fun `practice is graded and queues no attempt row`() {
         val sid = StudyContract.json.parseToJsonElement(ok(Op.START_SESSION, """{"topicId":"t1"}""")).jsonObject.getValue("sessionId").jsonPrimitive.content
         val r = ok(Op.RECORD_ATTEMPT, """{"sessionId":"$sid","questionId":"p1","chosen":"b"}""")
         assertTrue(r.contains("\"correct\":true"), r)
-        val (path, row) = queued.single()
-        assertEquals(StudyLogic.ATTEMPT, path)
-        assertEquals("p1", row.text("question_id"))
-        assertEquals("e1", row.text("enrolment_id"))
-        assertEquals("child-1", row.text("child_id"))
-        assertEquals("device-1", row.text("device_id"))
-        assertEquals(true, row.bool("correct"))
+        assertTrue(queued.isEmpty(), queued.toString())
     }
 
     @Test fun `a passed test after 20 minutes earns 10 at 0_5, queues its rows and cannot be submitted twice`() {
@@ -97,7 +92,7 @@ class StudyLogicTest {
         val r = StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), ok(Op.SUBMIT_TEST, """{"sessionId":"$sid","answers":${answers(6)}}"""))
         assertEquals(SubmitTestResponse(60, true, 20), r) // 10 earned + the first-mastery bonus of 10
         assertEquals(listOf(20), credited)
-        assertEquals(10, queued.count { it.first == StudyLogic.ATTEMPT })
+        assertEquals(setOf(StudyLogic.STUDY_SESSION, StudyLogic.RECORD_TOPIC_PROGRESS), queued.map { it.first }.toSet())
         val session = queued.single { it.first == StudyLogic.STUDY_SESSION }.second
         assertEquals(20, session.int("active_minutes"))
         assertEquals(60, session.int("quiz_score"))
@@ -154,7 +149,7 @@ class StudyLogicTest {
         http.on("GET", "/rest/v1/child", 200, """[{"id":"c","name":"Tolu Ade","current_class_level":"JSS1"}]""")
         http.on("GET", "/rest/v1/enrolment", 200, """[{"id":"e2","class_level":"JSS1","session":"2026/2027"}]""")
         http.on("GET", "/rest/v1/child_subject", 503, "down")
-        val cache = StudyCache(file)
+        val cache = StudyCache(file, { bundle(bundledTopic("JSS1", "MTH", 1, 1, 1)).byteInputStream() })
         val backend = Backend(FakeHttp.BASE, "pk", http, { now }, settings)
         assertTrue(runCatching { cache.refresh(backend, "c") }.isFailure)
         assertEquals(content, file.text)
@@ -162,15 +157,14 @@ class StudyLogicTest {
         http.on("GET", "/rest/v1/subject", 200, """[{"id":"s1","code":"MTH","name":"Mathematics"},{"id":"s2","code":"ENG","name":"English"}]""")
         http.on("GET", "/rest/v1/term_calendar", 200, """[{"resumption":"2026-09-14"}]""")
         http.on("GET", "/rest/v1/topic?", 200, """[{"id":"t9","subject_id":"s1","term":1,"week":1,"ord":1,"title":"Whole numbers"}]""")
-        http.on("GET", "/rest/v1/lesson", 200, "[]")
-        http.on("GET", "/rest/v1/question", 200, "[]")
         http.on("GET", "/rest/v1/topic_progress", 200, "[]")
         cache.refresh(backend, "c")
         val c = cache.load()!!
         assertEquals(listOf("Tolu", "e2", "2026-09-14"), listOf(c.firstName, c.enrolmentId, c.term1Start))
         assertEquals(listOf("MTH"), c.subjects.map { it.text("code") })
         assertEquals(listOf("t9"), c.topics.map { it.text("id") })
-        assertTrue(http.paths("GET").any { it.startsWith("/rest/v1/question?topic_id=in.(t9)&status=eq.approved") && it.endsWith("&limit=1000&offset=0") })
+        assertTrue(http.paths("GET").any { it.startsWith("/rest/v1/topic?subject_id=in.(s1)&select=") && it.endsWith("&limit=1000&offset=0") })
+        assertEquals(listOf("JSS1-MTH-1-1-1-p01", "JSS1-MTH-1-1-1-t01", "JSS1-MTH-1-1-1-t02"), c.questions.map { it.text("id") })
     }
 
     @Test fun `a refresh between start and submit does not change the test being graded`() {
@@ -181,7 +175,7 @@ class StudyLogicTest {
         check(file.text!!.contains("\"q11\""))
         now = start + 20 * 60_000L
         assertEquals(100, submit(sid, 10).score)
-        assertEquals((1..10).map { "q$it" }, queued.filter { it.first == StudyLogic.ATTEMPT }.map { it.second.text("question_id") })
+        assertTrue(queued.none { it.first == "/rest/v1/attempt" })
     }
 
     @Test fun `a pinned test question gone from the cache is refused and credits nothing`() {
@@ -304,5 +298,33 @@ class StudyLogicTest {
         assertFalse(StudyLogic.studyBlocked("""[{"app_categories":{"org.novrin.study":"study","com.game":"blocked"}}]"""))
         assertFalse(StudyLogic.studyBlocked(null))
         assertFalse(StudyLogic.studyBlocked("not json"))
+    }
+
+    @Test fun `a topic test of bundled string ids is pinned and graded`() {
+        val settings = Settings(MemoryStore()).apply { deviceEmail = "d@devices.novrin.invalid"; devicePassword = "pw" }
+        val http = FakeHttp()
+        http.on("POST", "/auth/v1/token?grant_type=password", 200, """{"access_token":"at","refresh_token":"rt","expires_in":3600}""")
+        http.on("GET", "/rest/v1/child", 200, """[{"id":"c","name":"Tolu Ade","current_class_level":"JSS1"}]""")
+        http.on("GET", "/rest/v1/enrolment", 200, """[{"id":"e2","class_level":"JSS1","session":"2026/2027"}]""")
+        http.on("GET", "/rest/v1/child_subject", 200, """[{"subject_id":"s1"}]""")
+        http.on("GET", "/rest/v1/subject", 200, """[{"id":"s1","code":"MTH","name":"Mathematics"}]""")
+        http.on("GET", "/rest/v1/term_calendar", 200, "[]")
+        http.on("GET", "/rest/v1/topic?", 200, """[{"id":"t9","subject_id":"s1","term":1,"week":1,"ord":1,"title":"Whole numbers"}]""")
+        http.on("GET", "/rest/v1/topic_progress", 200, "[]")
+        val f = MemoryFile()
+        StudyCache(f, { bundle(bundledTopic("JSS1", "MTH", 1, 1, 1)).byteInputStream() }).refresh(Backend(FakeHttp.BASE, "pk", http, { now }, settings), "c")
+        val l = logic(f)
+        val t = StudyContract.json.decodeFromString(TopicResponse.serializer(), l.handle(Op.TOPIC, """{"topicId":"t9"}""").json!!)
+        assertEquals(listOf("JSS1-MTH-1-1-1-t01", "JSS1-MTH-1-1-1-t02"), t.test.map { it.id })
+        val sid = session(l, "t9")
+        assertEquals(true, StudyContract.json.parseToJsonElement(l.handle(Op.RECORD_ATTEMPT,
+            """{"sessionId":"$sid","questionId":"JSS1-MTH-1-1-1-p01","chosen":"B"}""").json!!).jsonObject.getValue("correct").jsonPrimitive.content.toBoolean())
+        now += 20 * 60_000L
+        val r = StudyContract.json.decodeFromString(SubmitTestResponse.serializer(), l.handle(Op.SUBMIT_TEST,
+            """{"sessionId":"$sid","answers":[{"questionId":"JSS1-MTH-1-1-1-t01","chosen":"C"},{"questionId":"JSS1-MTH-1-1-1-t02","chosen":"A"}]}""").json!!)
+        assertEquals(50, r.score)
+        assertEquals(false, r.mastered)
+        assertEquals(setOf(StudyLogic.STUDY_SESSION, StudyLogic.RECORD_TOPIC_PROGRESS), queued.map { it.first }.toSet())
+        assertEquals("t9", queued.single { it.first == StudyLogic.RECORD_TOPIC_PROGRESS }.second.text("p_topic"))
     }
 }

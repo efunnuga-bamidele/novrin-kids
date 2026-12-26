@@ -198,7 +198,7 @@ data class StartSessionResponse(val sessionId: String)
 @Serializable
 data class RecordAttemptRequest(val sessionId: String, val questionId: String, val chosen: String)
 
-/** Whether the practice answer was right, the right letter, and why. The service queues an `attempt` row. */
+/** Whether the practice answer was right, the right letter, and why. */
 @Serializable
 data class RecordAttemptResponse(val correct: Boolean, val answer: String, val explanation: String)
 

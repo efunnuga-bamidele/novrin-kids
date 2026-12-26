@@ -5,6 +5,7 @@ on:
     paths:
       - 'apps/android/**'
       - 'shared/**'
+      - 'apps/study-bundle/**'
       - '.github/workflows/android.yml'
       - 'scripts/android-release-assets.sh'
       - 'scripts/android-parent-release-asset.sh'
@@ -16,6 +17,7 @@ on:
     paths:
       - 'apps/android/**'
       - 'shared/**'
+      - 'apps/study-bundle/**'
       - '.github/workflows/android.yml'
       - 'scripts/android-release-assets.sh'
       - 'scripts/android-parent-release-asset.sh'

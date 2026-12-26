@@ -52,6 +52,10 @@ android {
         }
     }
 
+    // The Novrin Study lessons ship in the app (docs/specs/STUDY_APP.md "Bundled lessons"): study-lessons.json is
+    // packaged from apps/study-bundle as it is, not copied.
+    sourceSets["main"].assets.srcDir(rootProject.layout.projectDirectory.dir("../study-bundle"))
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -69,6 +73,9 @@ android {
             val testVectorsDir = rootProject.layout.projectDirectory.dir("../../shared/test-vectors")
             test.systemProperty("novrin.testVectorsDir", testVectorsDir.asFile.absolutePath)
             test.inputs.dir(testVectorsDir).withPropertyName("testVectors").withPathSensitivity(PathSensitivity.RELATIVE)
+            val studyBundle = rootProject.layout.projectDirectory.file("../study-bundle/study-lessons.json")
+            test.systemProperty("novrin.studyBundle", studyBundle.asFile.absolutePath)
+            test.inputs.file(studyBundle).withPropertyName("studyBundle").withPathSensitivity(PathSensitivity.RELATIVE)
             test.testLogging {
                 events("passed", "skipped", "failed")
                 exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

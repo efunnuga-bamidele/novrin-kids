@@ -68,7 +68,11 @@ class StudyLogic(
     private val cache: StudyCache,
     private val settings: Settings,
     private val clock: Clock,
-    /** Records to upload: (PostgREST path, body). A path under `/rest/v1/rpc/` is a function call. Called once per record. */
+    /**
+     * Records to upload: (PostgREST path, body). A path under `/rest/v1/rpc/` is a function call. Called once per record.
+     * Never an `attempt` (or `review_card`) row: their question_id references `question`, and the bundled questions
+     * (string ids, STUDY_APP.md "Bundled lessons") are not in it, so such a row would fail in the queue forever.
+     */
     private val enqueue: (path: String, body: JsonObject) -> Unit,
     /** The child's earn rate from the cached rules (SHARED_RULES §2). */
     private val earnRate: () -> Double,
@@ -184,7 +188,6 @@ class StudyLogic(
         if (q.text("kind") != Kind.OBJECTIVE) throw StudyRefused("not an objective question")
         val answer = q.text("answer") ?: ""
         val correct = req.chosen.trim().uppercase() == answer.trim().uppercase()
-        enqueue(ATTEMPT, attemptRow(c, req.questionId, correct))
         s.practiced = true
         return RecordAttemptResponse(correct, answer, q.text("explanation") ?: "")
     }
@@ -228,7 +231,6 @@ class StudyLogic(
         settings.studyLastCreditEnd = submittedAt.toEpochMilli()
         if (mastered) settings.addStudyPassedTopic(today, s.topicId)
         if (bonus > 0) settings.studyMasteryPaid = settings.studyMasteryPaid + s.topicId
-        test.forEach { q -> enqueue(ATTEMPT, attemptRow(c, q.text("id")!!, (chosen[q.text("id")]?.trim()?.uppercase()) == q.text("answer")?.trim()?.uppercase())) }
         val subjectId = findTopic(c, s.topicId).text("subject_id")
         enqueue(STUDY_SESSION, buildJsonObject {
             put("id", newId()); put("child_id", childId()); put("subject_id", subjectId); put("device_id", deviceId())
@@ -259,11 +261,6 @@ class StudyLogic(
         return ReportProblemResponse(true)
     }
 
-    private fun attemptRow(c: StudyContent, questionId: String, correct: Boolean) = buildJsonObject {
-        put("id", newId()); put("child_id", childId()); put("enrolment_id", c.enrolmentId); put("question_id", questionId)
-        put("correct", correct); put("answered_at", iso(now())); put("device_id", deviceId())
-    }
-
     private fun now(): Instant = Instant.ofEpochMilli(clock.nowMillis())
 
     private fun iso(i: Instant) = i.truncatedTo(ChronoUnit.SECONDS).toString()
@@ -273,7 +270,6 @@ class StudyLogic(
     private fun <T> encode(serializer: KSerializer<T>, value: T): String = StudyContract.json.encodeToString(serializer, value)
 
     companion object {
-        const val ATTEMPT = "/rest/v1/attempt"
         const val STUDY_SESSION = "/rest/v1/study_session"
         const val RECORD_TOPIC_PROGRESS = "/rest/v1/rpc/record_topic_progress"
         const val REQUEST = "/rest/v1/request"
