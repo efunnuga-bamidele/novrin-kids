@@ -16,8 +16,14 @@ If data is short, download the laptop file once and copy it to the other laptop 
 4. Put it on your home screen: in Chrome tap the **⋮** menu, then **Install app** (on some phones it says
    **Add to Home screen**). A green **A** icon called **Novrin** appears; open it from there, like any app.
 
-If someone else (for example the other parent) set up the family already, ask them to add you instead of making
-a new family.
+If someone else (for example the other parent) set up the family already, don't make a new family. Instead:
+
+1. The parent who set it up opens **Settings → Invite a parent** and taps **Create invite code**, then sends you the
+   8-digit code (**Copy message to send** puts it in a message for WhatsApp or SMS). It works once, within 24 hours.
+2. You open Novrin Parent and sign in with **your own** email (not theirs: one email is one account).
+3. On the first screen, under **Join a family**, type the code and your name, then tap **Join the family**.
+
+You both then see and manage all the children.
 
 ### Novrin Parent on an Android tablet or phone
 

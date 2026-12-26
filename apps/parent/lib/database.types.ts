@@ -61,6 +61,8 @@ export type Database = {
       create_enrolment_code: { Args: { p_child_id: string; p_platform: string }; Returns: { device_id: string; code: string; expires_at: string }[] };
       renew_enrolment_code: { Args: { p_device_id: string }; Returns: { code: string; expires_at: string }[] };
       next_sms_counter: { Args: { p_device_id: string }; Returns: number };
+      create_parent_invite: { Args: Record<string, never>; Returns: { code: string; expires_at: string }[] };
+      join_family: { Args: { p_code: string; p_parent_name: string }; Returns: string };
     };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
