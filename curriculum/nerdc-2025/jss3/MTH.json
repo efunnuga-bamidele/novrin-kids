@@ -1,0 +1,496 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS3",
+  "subject_code": "MTH",
+  "subject_name": "Mathematics",
+  "status": "draft",
+  "sources": [
+    "https://schemeofwork.com/jss3-scheme-of-work-unified/",
+    "https://syllabus.ng/jss3-scheme-of-work/math/",
+    "https://schoolings.org/scheme-of-work-for-mathematics-jss-3-first-term-2nd-term-and-3rd-term/",
+    "https://schemeofwork.com/mathematics-scheme-of-work-jss3-lagos-state/"
+  ],
+  "notes": "Topics follow the Lagos unified and federal JSS3 schemes as summarised in search results (binary numbers, word problems, compound interest, proportion, change of subject, simultaneous equations, similar shapes, trigonometry, construction, statistics). JSS1 already introduced binary numbers, so JSS3 extends to other bases and operations. Standard form, rates and foreign exchange, locus, arcs and sectors, bearings and variation were added by me from the usual JSS3 syllabus. Term 3 weeks 10-11 are BECE practice (my addition). Pages could not be opened from this session (the education sites were blocked by the network); topics were drafted from search-result summaries of the schemes listed in sources plus the long-standing Nigerian JSS3 (Basic 9) schemes, so this file is less verified than JSS1/JSS2. Week order and subtopics are my own judgement. Not verified against NERDC-2025 or the child's school scheme.",
+  "terms": [
+    {
+      "term": 1,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Number bases II: converting between bases",
+              "subtopics": [
+                "Converting base ten numbers to base two, five and eight",
+                "Converting other bases to base ten",
+                "Binary numbers in computers"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Number bases III: operations in other bases",
+              "subtopics": [
+                "Addition and subtraction in base two",
+                "Multiplication in base two",
+                "Word problems on number bases"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Word problems and numerical expressions",
+              "subtopics": [
+                "Translating word problems into numerical expressions",
+                "Expressions with brackets and fractions",
+                "Order of operations (BODMAS) in long expressions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Commercial arithmetic III: compound interest",
+              "subtopics": [
+                "Meaning of compound interest",
+                "Calculating compound interest year by year",
+                "Comparing simple and compound interest"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Direct proportion",
+              "subtopics": [
+                "Meaning of direct proportion",
+                "The unitary method",
+                "Direct proportion problems with cost and distance"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Inverse proportion",
+              "subtopics": [
+                "Meaning of inverse proportion",
+                "Workers, time and speed problems",
+                "Graphs of direct and inverse proportion"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Rates and foreign exchange",
+              "subtopics": [
+                "Rates such as speed and fuel consumption",
+                "Converting between Naira and other currencies",
+                "Rates in daily life (electricity units, data bundles)"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Numbers in standard form",
+              "subtopics": [
+                "Writing large and small numbers in standard form",
+                "Operations with numbers in standard form",
+                "Significant figures and standard form"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Expansion of algebraic expressions",
+              "subtopics": [
+                "Product of two binomials",
+                "Squares of binomials",
+                "Expansions with negative terms"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Factorisation of algebraic expressions",
+              "subtopics": [
+                "Common factors and factorisation by grouping",
+                "Difference of two squares",
+                "Factorising simple quadratic expressions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 2,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Change of subject of formulae",
+              "subtopics": [
+                "Rearranging formulae with addition and multiplication",
+                "Formulae with squares and square roots",
+                "Substitution after changing the subject"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Equations with fractions",
+              "subtopics": [
+                "Clearing fractions using the LCM",
+                "Equations with algebraic fractions",
+                "Word problems leading to equations with fractions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Simultaneous linear equations I",
+              "subtopics": [
+                "Meaning of simultaneous equations",
+                "Elimination method",
+                "Substitution method"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Simultaneous linear equations II",
+              "subtopics": [
+                "Graphical method",
+                "Word problems in everyday life",
+                "Checking solutions"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Graphs of linear equations",
+              "subtopics": [
+                "Tables of values",
+                "Plotting straight-line graphs",
+                "Gradient and intercept (simple)"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Similar shapes",
+              "subtopics": [
+                "Similar triangles",
+                "Scale factor and ratio of sides",
+                "Areas and volumes of similar shapes (simple)"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Trigonometric ratios",
+              "subtopics": [
+                "Sine, cosine and tangent in right-angled triangles",
+                "Using tables or a calculator",
+                "Finding missing sides and angles"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Angles of elevation and depression",
+              "subtopics": [
+                "Meaning of angles of elevation and depression",
+                "Heights of buildings and trees",
+                "Word problems with diagrams"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Construction II: angles and lines",
+              "subtopics": [
+                "Bisecting lines and angles",
+                "Constructing angles of 90, 60, 45 and 30 degrees",
+                "Constructing parallel and perpendicular lines"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Construction III: triangles and quadrilaterals",
+              "subtopics": [
+                "Constructing triangles from given sides and angles",
+                "Constructing quadrilaterals",
+                "Measuring the constructed figures"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "term": 3,
+      "weeks": [
+        {
+          "week": 1,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Statistics III: data presentation",
+              "subtopics": [
+                "Grouped frequency tables",
+                "Histograms and frequency polygons",
+                "Interpreting charts and tables"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Measures of central tendency",
+              "subtopics": [
+                "Mean, median, mode and range of raw data",
+                "Averages from frequency tables",
+                "Choosing the best average"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Probability III",
+              "subtopics": [
+                "Probability of single events",
+                "Outcomes of two events in a table",
+                "Probability in real life"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Variation",
+              "subtopics": [
+                "Direct variation with a constant",
+                "Inverse variation",
+                "Joint variation (simple)"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Prisms and pyramids",
+              "subtopics": [
+                "Nets of prisms and pyramids",
+                "Surface area of prisms and pyramids",
+                "Volume of prisms and pyramids"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "midterm_break",
+          "topics": []
+        },
+        {
+          "week": 7,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Circles: arcs and sectors",
+              "subtopics": [
+                "Parts of a circle",
+                "Length of an arc",
+                "Area and perimeter of a sector"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Bearings and distances",
+              "subtopics": [
+                "Compass directions",
+                "Three-figure bearings",
+                "Scale drawing with bearings"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "Locus of points",
+              "subtopics": [
+                "Meaning of locus",
+                "Locus of points from a point, two points and two lines",
+                "Constructing simple loci"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: number and algebra",
+              "subtopics": [
+                "Mixed questions on number and numeration",
+                "Mixed questions on algebraic processes",
+                "Exam techniques and time management"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "kind": "lesson",
+          "topics": [
+            {
+              "title": "BECE practice: geometry, mensuration and statistics",
+              "subtopics": [
+                "Mixed questions on geometry and mensuration",
+                "Mixed questions on statistics and probability",
+                "Reviewing common mistakes"
+              ]
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "kind": "revision",
+          "topics": []
+        },
+        {
+          "week": 13,
+          "kind": "exam",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

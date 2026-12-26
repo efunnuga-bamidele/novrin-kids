@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CUR = 'NERDC-2025';
-const CLASSES = ['JSS1', 'JSS2'];
+const CLASSES = ['JSS1', 'JSS2', 'JSS3'];
 const outDir = path.join(root, 'supabase/seed/nerdc-2025');
 fs.mkdirSync(outDir, { recursive: true });
 
