@@ -10,7 +10,7 @@
     {
       "ord": 1,
       "title": "Significant figures in calculations",
-      "body": "# Significant figures in calculations\n\n## Before you start\n\n1. Round 3,486 to the nearest hundred.\n2. Write 0.75 as a percentage.\n\n## What are significant figures?\n\n**Significant figures** (s.f.) are the digits in a number that tell us its size and how exact it is.\n\nThe **first significant figure** is the first digit from the left that is **not zero**.\n\n- In 4,573 the first significant figure is 4.\n- In 0.0068 the first significant figure is 6.\n\n## Rules for counting significant figures\n\n| Number | s.f. | Reason |\n|---|---|---|\n| 4,573 | 4 | Every non-zero digit counts |\n| 3,042 | 4 | A zero **between** non-zero digits counts |\n| 0.0068 | 2 | Zeros at the **front** of a decimal do not count |\n| 2.50 | 3 | A zero at the **end** of a decimal counts |\n\n**Zeros at the end of a whole number**, like the zeros in 5,000, usually only hold the place value. In this course we do not count them unless a question says so. So 5,000 has 1 s.f.\n\n## Rounding to significant figures\n\n1. Count the significant figures you need, starting from the first non-zero digit.\n2. Look at the **next** digit.\n3. If it is **5 or more**, add 1 to the last digit you keep. If it is **less than 5**, leave it.\n4. In a whole number, fill the places after it with zeros so the number keeps its size.\n\n**Examples**\n\n- 47,862 to 2 s.f.: keep 4 and 7. The next digit is 8, so round up: **48,000**.\n- 0.003619 to 2 s.f.: keep 3 and 6. The next digit is 1, so leave it: **0.0036**.\n- 6.0954 to 3 s.f.: keep 6, 0 and 9. The next digit is 5, so round up: **6.10**. Keep the final 0, because it shows the answer has 3 s.f.\n\n## Significant figures in calculations\n\n**Rule: work out the full answer first. Round only at the end.**\n\n**Example:** A table top is 4.3 m long and 2.7 m wide. Find its area to 2 s.f.\n\n4.3 × 2.7 = 11.61, so the area is **12 m²** (2 s.f.).\n\n## Why you should not round too early\n\nWork out 2.46 × 3.54 to 2 s.f.\n\n- **Correct way:** 2.46 × 3.54 = 8.7084, which is **8.7** (2 s.f.).\n- **Wrong way:** round first to 2.5 × 3.5 = 8.75, which gives 8.8. This is wrong.\n\nRounding in the middle of a calculation adds small errors, and they can change your final answer.\n\nIf a question does not say how accurate to be, a common choice is **3 significant figures**.\n\n## Answers to Before you start\n\n1. 3,500. 2. 75%."
+      "body": "# Significant figures in calculations\n\n## Before you start\n\n1. Round 3,486 to the nearest hundred.\n2. Write 0.75 as a percentage.\n\n## What are significant figures?\n\n**Significant figures** (s.f.) are the digits in a number that tell us its size and how exact it is.\n\nThe **first significant figure** is the first digit from the left that is **not zero**.\n\n- In 4,573 the first significant figure is 4.\n- In 0.0068 the first significant figure is 6.\n\n## Rules for counting significant figures\n\n| Number | s.f. | Reason |\n|---|---|---|\n| 4,573 | 4 | Every non-zero digit counts |\n| 3,042 | 4 | A zero **between** non-zero digits counts |\n| 0.0068 | 2 | Zeros at the **front** of a decimal do not count |\n| 2.50 | 3 | A zero at the **end** of a decimal counts |\n\n**Zeros at the end of a whole number**, like the zeros in 5,000, usually only hold the place value. In this course we do not count them unless a question says so. So 5,000 has 1 s.f. When you round to a stated number of significant figures, the zeros you keep do count. For example, 10.08 to 2 s.f. is 10, and here both digits are significant.\n\n## Rounding to significant figures\n\n1. Count the significant figures you need, starting from the first non-zero digit.\n2. Look at the **next** digit.\n3. If it is **5 or more**, add 1 to the last digit you keep. If it is **less than 5**, leave it.\n4. In a whole number, fill the places after it with zeros so the number keeps its size.\n\n**Examples**\n\n- 47,862 to 2 s.f.: keep 4 and 7. The next digit is 8, so round up: **48,000**.\n- 0.003619 to 2 s.f.: keep 3 and 6. The next digit is 1, so leave it: **0.0036**.\n- 6.0954 to 3 s.f.: keep 6, 0 and 9. The next digit is 5, so round up: **6.10**. Keep the final 0, because it shows the answer has 3 s.f.\n\n## Significant figures in calculations\n\n**Rule: work out the full answer first. Round only at the end.**\n\n**Example:** A table top is 4.3 m long and 2.7 m wide. Find its area to 2 s.f.\n\n4.3 × 2.7 = 11.61, so the area is **12 m²** (2 s.f.).\n\n## Why you should not round too early\n\nWork out 2.46 × 3.54 to 2 s.f.\n\n- **Correct way:** 2.46 × 3.54 = 8.7084, which is **8.7** (2 s.f.).\n- **Wrong way:** round first to 2.5 × 3.5 = 8.75, which gives 8.8. This is wrong.\n\nRounding in the middle of a calculation adds small errors, and they can change your final answer.\n\nIf a question does not say how accurate to be, a common choice is **3 significant figures**.\n\n## Answers to Before you start\n\n1. 3,500. 2. 75%."
     },
     {
       "ord": 2,
@@ -262,15 +262,15 @@
     },
     {
       "kind": "objective",
-      "body": "Work out 5.6 × 1.8 and give the answer correct to 2 significant figures.",
+      "body": "Work out 5.6 × 2.3 and give the answer correct to 2 significant figures.",
       "options": [
-        "A 10.1",
-        "B 10",
+        "A 12.9",
+        "B 13",
         "C 12",
-        "D 11"
+        "D 14"
       ],
       "answer": "B",
-      "explanation": "Full answer first: 5.6 × 1.8 = 10.08. Keep 1 and 0. The next digit is 0, so leave it: 10. (12 comes from rounding too early: 6 × 2.)",
+      "explanation": "Full answer first: 5.6 × 2.3 = 12.88. Keep 1 and 2. The next digit is 8, so round up: 13. (12.9 is 3 s.f., and 12 comes from rounding too early: 6 × 2.)",
       "difficulty": 2
     },
     {
