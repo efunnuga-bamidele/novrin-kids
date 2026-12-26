@@ -84,6 +84,14 @@ class RequestsRepositoryTest {
         assertEquals(2, server.requestCount)
     }
 
+    @Test fun `marking a content report as dealt with sends nothing`() {
+        server.enqueue(ok("""[{"id":"p1"}]"""))
+        server.enqueue(ok("""[{"child_id":"c1","kind":"content_report","detail":{"note":"wrong answer"}}]"""))
+        assertEquals(Decision(Requests.DEALT_WITH, false), repo().decide("r1", approve = true))
+        assertEquals(emptyList<Any>(), sent)
+        assertEquals(2, server.requestCount)
+    }
+
     @Test fun `a request already decided changes nothing`() {
         server.enqueue(ok("""[{"id":"p1"}]"""))
         server.enqueue(ok("[]"))

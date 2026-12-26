@@ -31,13 +31,13 @@ export function topicBlock(d) {
   }
   const key = `${d.class_level} ${d.subject_code} term ${d.term} week ${d.week} topic ${d.ord}`;
   const questions = [
-    ...d.practice.map((qn) => [qn, false]),
-    ...d.topic_test.map((qn) => [qn, true]),
+    ...d.practice.map((qn, i) => [qn, false, i + 1]),
+    ...d.topic_test.map((qn, i) => [qn, true, i + 101]),
   ];
   const lessonRows = d.lessons.map((l) => `(tid, ${l.ord}, ${q(l.title)}, ${q(l.body)}, 'draft')`);
-  const questionRows = questions.map(([qn, isTest]) =>
+  const questionRows = questions.map(([qn, isTest, ord]) =>
     `(tid, ${q(qn.kind)}, ${q(qn.body)}, ${qn.kind === 'objective' ? `${q(JSON.stringify(qn.options))}::jsonb` : 'null'}, ` +
-    `${q(qn.answer)}, ${q(qn.explanation)}, ${qn.difficulty ?? 2}, ${isTest}, 'draft')`);
+    `${q(qn.answer)}, ${q(qn.explanation)}, ${qn.difficulty ?? 2}, ${isTest}, 'draft', ${ord})`);
   const body =
     `declare tid uuid; db_title text;\nbegin\n` +
     `  select t.id, t.title into tid, db_title from public.topic t join public.subject s on s.id = t.subject_id\n` +
@@ -52,7 +52,7 @@ export function topicBlock(d) {
     `  delete from public.lesson where topic_id = tid and status in ('draft', 'rejected');\n` +
     `  delete from public.question where topic_id = tid and status in ('draft', 'rejected');\n` +
     `  insert into public.lesson (topic_id, ord, title, body, status) values\n  ${lessonRows.join(',\n  ')};\n` +
-    `  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status) values\n` +
+    `  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status, ord) values\n` +
     `  ${questionRows.join(',\n  ')};\nend\n`;
   // A dollar-quote tag that the block's text cannot contain, so no lesson text can end the block early.
   let tag = '$seed$';

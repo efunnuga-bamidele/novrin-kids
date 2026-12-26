@@ -1,6 +1,7 @@
 import "server-only";
 import type { requireParent } from "@/lib/dal";
 import { CURRICULUM_ID } from "@/lib/child-form";
+import { isNotSwitchedOn } from "@/lib/review";
 
 type Client = Awaited<ReturnType<typeof requireParent>>["supabase"];
 
@@ -15,9 +16,13 @@ export async function loadClassesAndSubjects(supabase: Client) {
   return { classLevels: levels.data, subjects: subjects.data };
 }
 
-/** True when this parent may review lessons (parent.can_review, set only by the project owner). */
-export async function loadCanReview(supabase: Client, parentId: string): Promise<boolean> {
+/**
+ * True when this parent may review lessons (parent.can_review, set only by the project owner); null when the database
+ * does not have lesson review yet.
+ */
+export async function loadCanReview(supabase: Client, parentId: string): Promise<boolean | null> {
   const { data, error } = await supabase.from("parent").select("can_review").eq("id", parentId).maybeSingle();
+  if (isNotSwitchedOn(error)) return null;
   if (error) throw new Error(error.message);
   return !!data?.can_review;
 }
@@ -40,7 +45,7 @@ export async function loadReviewRows(supabase: Client, subjectId: string) {
   const questions = [];
   for (let from = 0; ; from += PAGE) {
     const r = await supabase.from("question").select("topic_id, status, is_topic_test").in("topic_id", ids).eq("status", "draft")
-      .order("id").range(from, from + PAGE - 1);
+      .order("is_topic_test").order("ord").order("id").range(from, from + PAGE - 1);
     if (r.error) throw new Error(r.error.message);
     questions.push(...r.data);
     if (r.data.length < PAGE) break;

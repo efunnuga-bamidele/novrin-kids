@@ -59,6 +59,12 @@ test('the seed replaces draft and rejected rows and skips approved topics', () =
   assert.match(sql, /raise notice 'lesson seed: skipped JSS1 MTH term 1 week 1 topic 1: it has approved content'; return;/);
 });
 
+test('each question carries its position: practice from 1, topic test from 101', () => {
+  const sql = topicBlock(topic());
+  assert.deepEqual([...sql.matchAll(/'draft', (\d+)\)/g)].map((m) => Number(m[1])),
+    [...Array.from({ length: 12 }, (_, i) => i + 1), ...Array.from({ length: 10 }, (_, i) => i + 101)]);
+});
+
 test('class codes that are not plain class codes are rejected', () => {
   for (const cl of ['jss1', 'JSS4', "JSS1'; select 1; --", 'JSS1\n', '../JSS1', '', undefined]) {
     assert.throws(() => topicBlock(topic({ class_level: cl })), /class_level/, String(cl));

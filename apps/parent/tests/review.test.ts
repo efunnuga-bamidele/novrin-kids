@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCounts, isCorrectOption, parseReview, reviewErrorText, reviewHref, summariseTopics, topicState } from "@/lib/review";
+import { describeCounts, isCorrectOption, parseReview, reviewErrorText, reviewHref, summariseTopics, topicState, isNotSwitchedOn } from "@/lib/review";
 import { contentReport, decidedLabel, describeDetail, kindLabel } from "@/lib/requests";
 import { noticeFor } from "@/lib/notices";
 
@@ -109,5 +109,12 @@ describe("content_report requests", () => {
     expect(noticeFor("dealt_with")?.text).toBe("Marked as dealt with.");
     expect(noticeFor("topic_approved")?.error).toBe(false);
     expect(noticeFor("topic_rejected")?.error).toBe(false);
+  });
+});
+
+describe("isNotSwitchedOn", () => {
+  it("is true only for an undefined column or a missing function", () => {
+    for (const code of ["42703", "PGRST202", "42883"]) expect(isNotSwitchedOn({ code })).toBe(true);
+    for (const error of [{ code: "42501" }, { code: "P0001" }, {}, null]) expect(isNotSwitchedOn(error)).toBe(false);
   });
 });

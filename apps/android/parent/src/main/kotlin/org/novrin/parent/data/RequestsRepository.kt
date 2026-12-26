@@ -83,6 +83,8 @@ class RequestsRepository(
         when {
             row == null -> Decision(Requests.ALREADY, false)
             !approve -> Decision(Requests.DENIED, false)
+            // "This looks wrong": nothing to send; approving only marks it as dealt with.
+            row.kind == "content_report" -> Decision(Requests.DEALT_WITH, false)
             else -> {
                 val cmd = Requests.approvalCommand(row.kind, row.detail)
                 val already = Requests.sentTo(row.detail)

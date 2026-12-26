@@ -8,7 +8,7 @@ import { loadCanReview } from "@/lib/queries";
 import { UUID_RE } from "@/lib/requests";
 import { describeCounts, isCorrectOption, reviewHref, topicState } from "@/lib/review";
 import { ActionForm } from "@/components/ActionForm";
-import { NotReviewer } from "../NotReviewer";
+import { NotReviewer, NotSwitchedOn } from "../NotReviewer";
 import { reviewTopic } from "../actions";
 
 type Params = PageProps<"/review/[topicId]">;
@@ -31,13 +31,14 @@ async function ReviewTopic({ params, searchParams }: { params: Params["params"];
   const cls = one(sp.class);
   const subjectId = one(sp.subject);
   const back = <Link href={reviewHref(cls, subjectId)} className="back">‹ Back to review</Link>;
-  if (!(await loadCanReview(supabase, parent.id))) return <>{back}<h1>Review lessons</h1><NotReviewer /></>;
+  const can = await loadCanReview(supabase, parent.id);
+  if (!can) return <>{back}<h1>Review lessons</h1>{can === null ? <NotSwitchedOn /> : <NotReviewer />}</>;
 
   const [topic, lessons, questions] = await Promise.all([
     supabase.from("topic").select("id, subject_id, term, week, title").eq("id", topicId).maybeSingle(),
     supabase.from("lesson").select("id, ord, title, body, status, review_note").eq("topic_id", topicId).order("ord"),
     supabase.from("question").select("id, kind, body, options, answer, explanation, is_topic_test, status")
-      .eq("topic_id", topicId).order("id"),
+      .eq("topic_id", topicId).order("is_topic_test").order("ord").order("id"),
   ]);
   if (topic.error) throw new Error(topic.error.message);
   if (lessons.error) throw new Error(lessons.error.message);

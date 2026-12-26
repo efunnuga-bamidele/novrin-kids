@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { requireParent } from "@/lib/dal";
 import type { ActionState } from "@/components/ActionForm";
-import { parseReview, reviewErrorText, reviewHref } from "@/lib/review";
+import { NOT_SWITCHED_ON, isNotSwitchedOn, parseReview, reviewErrorText, reviewHref } from "@/lib/review";
 
 /**
  * Approves or rejects every draft lesson and question of a topic at once (review_topic, which checks the parent is a
@@ -14,6 +14,6 @@ export async function reviewTopic(_prev: ActionState, form: FormData): Promise<A
   const { supabase } = await requireParent();
   const { topicId, decision, note } = parsed.ok;
   const { error } = await supabase.rpc("review_topic", { p_topic: topicId, p_decision: decision, p_note: note });
-  if (error) return { errors: { form: reviewErrorText(error.message) } };
+  if (error) return { errors: { form: isNotSwitchedOn(error) ? NOT_SWITCHED_ON : reviewErrorText(error.message) } };
   redirect(reviewHref(String(form.get("class") ?? ""), String(form.get("subject") ?? ""), `topic_${decision}`));
 }

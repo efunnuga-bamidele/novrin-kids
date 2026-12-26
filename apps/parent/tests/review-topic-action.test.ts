@@ -32,4 +32,10 @@ describe("reviewTopic", () => {
     expect(state.errors?.form).toContain("It has 8 practice questions");
     expect(redirect).not.toHaveBeenCalled();
   });
+
+  it("says review is not switched on when the database has no review_topic yet", async () => {
+    rpc.mockResolvedValue({ error: { code: "PGRST202", message: "Could not find the function public.review_topic" } });
+    const state = await reviewTopic({}, form({ topic: ID, decision: "approved" }));
+    expect(state.errors?.form).toBe("Lesson review is not switched on yet.");
+  });
 });

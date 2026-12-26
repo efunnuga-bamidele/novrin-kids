@@ -264,19 +264,19 @@ A state government''s budget is ₦845,600,000,000. Write the amount in words.
 **Step 2:** 845 → eight hundred and forty-five billion; 600 → six hundred million; the last two groups are 000, so we skip them.
 
 **Answer:** eight hundred and forty-five billion, six hundred million naira.', 'draft');
-  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status) values
-  (tid, 'objective', 'How many zeros are in one million (1,000,000)?', '["A 5","B 6","C 7","D 9"]'::jsonb, 'B', 'One million is written 1,000,000. Count the zeros: there are 6.', 1, false, 'draft'),
-  (tid, 'objective', 'Which of these is one billion written in figures?', '["A 1,000,000","B 100,000,000","C 1,000,000,000","D 1,000,000,000,000"]'::jsonb, 'C', 'One billion has 9 zeros: 1,000,000,000. 1,000,000 is one million, 100,000,000 is one hundred million and 1,000,000,000,000 is one trillion.', 1, false, 'draft'),
-  (tid, 'objective', 'What is the value of the digit 5 in 3,527,104?', '["A 500,000","B 50,000","C 5,000","D 5,000,000"]'::jsonb, 'A', 'Group the digits: 3 | 527 | 104. The 5 is the first digit of the thousands group, so its place is hundred thousands. There are 5 digits to its right, so its value is 500,000.', 1, false, 'draft'),
-  (tid, 'objective', 'How is 4,060,000 written in words?', '["A Four million, six hundred thousand","B Four million, sixty thousand","C Four thousand and sixty","D Forty million, sixty thousand"]'::jsonb, 'B', 'Group the digits: 4 | 060 | 000. 4 → four million; 060 → sixty thousand; 000 is skipped. So it is four million, sixty thousand. ''Six hundred thousand'' would be 4,600,000.', 1, false, 'draft'),
-  (tid, 'objective', 'Write ''seven million, forty thousand and nine'' in figures.', '["A 7,400,009","B 7,040,900","C 7,004,009","D 7,040,009"]'::jsonb, 'D', 'Millions group: 7. Thousands group: forty → 040. Units group: nine → 009. So the number is 7,040,009. Remember that every group after the first must have 3 digits.', 2, false, 'draft'),
-  (tid, 'objective', 'Which digit is in the ten millions place in 862,415,093?', '["A 8","B 2","C 6","D 4"]'::jsonb, 'C', 'Group the digits: 862 | 415 | 093. The millions group is 862: 8 is hundred millions, 6 is ten millions and 2 is millions. So the answer is 6.', 2, false, 'draft'),
-  (tid, 'objective', 'Which is the expanded form of 2,305,040?', '["A 2,000,000 + 300,000 + 5,000 + 40","B 2,000,000 + 30,000 + 5,000 + 40","C 2,000,000 + 300,000 + 50,000 + 400","D 200,000 + 30,000 + 500 + 4"]'::jsonb, 'A', 'Group: 2 | 305 | 040. The values are 2 → 2,000,000; 3 → 300,000; 0 → nothing; 5 → 5,000; 0 → nothing; 4 → 40; 0 → nothing. So 2,305,040 = 2,000,000 + 300,000 + 5,000 + 40.', 2, false, 'draft'),
-  (tid, 'objective', 'How many thousands make one million?', '["A 10","B 100","C 10,000","D 1,000"]'::jsonb, 'D', '1,000 × 1,000 = 1,000,000. So one thousand thousands make one million.', 2, false, 'draft'),
-  (tid, 'objective', 'What number is 1 more than 9,999,999?', '["A 99,999,999","B 1,000,000","C 100,000,000","D 10,000,000"]'::jsonb, 'D', '9,999,999 + 1: every 9 turns into 0 and a 1 is carried to a new place on the left. The answer is 10,000,000 (ten million).', 2, false, 'draft'),
-  (tid, 'objective', 'The government plans to spend ₦2,045,000,000,000 on new roads. How is this amount written in words?', '["A Two trillion, four hundred and fifty billion naira","B Two trillion, forty-five billion naira","C Two billion, forty-five million naira","D Twenty trillion, forty-five billion naira"]'::jsonb, 'B', 'Group: 2 | 045 | 000 | 000 | 000. There are five groups, so the first group is trillions. 2 → two trillion; 045 → forty-five billion; the other groups are 000. So it is two trillion, forty-five billion naira.', 3, false, 'draft'),
-  (tid, 'objective', 'In 7,474,000, what is the difference between the values of the two 4s?', '["A 0","B 360,000","C 396,000","D 400,000"]'::jsonb, 'C', 'Group: 7 | 474 | 000. The first 4 is in the hundred thousands place: value 400,000. The second 4 is in the thousands place: value 4,000. Difference = 400,000 − 4,000 = 396,000.', 3, false, 'draft'),
-  (tid, 'objective', 'Using each of the digits 3, 0, 7, 1, 5, 9 and 2 exactly once, what is the largest number you can make?', '["A 9,753,210","B 9,753,201","C 1,023,579","D 9,573,210"]'::jsonb, 'A', 'To make the largest number, put the biggest digit in the highest place, then the next biggest, and so on: 9, 7, 5, 3, 2, 1, 0. This gives 9,753,210. In 9,753,201 the 0 and 1 are in the wrong order, and 9,573,210 has 5 before 7.', 3, false, 'draft'),
+  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status, ord) values
+  (tid, 'objective', 'How many zeros are in one million (1,000,000)?', '["A 5","B 6","C 7","D 9"]'::jsonb, 'B', 'One million is written 1,000,000. Count the zeros: there are 6.', 1, false, 'draft', 1),
+  (tid, 'objective', 'Which of these is one billion written in figures?', '["A 1,000,000","B 100,000,000","C 1,000,000,000","D 1,000,000,000,000"]'::jsonb, 'C', 'One billion has 9 zeros: 1,000,000,000. 1,000,000 is one million, 100,000,000 is one hundred million and 1,000,000,000,000 is one trillion.', 1, false, 'draft', 2),
+  (tid, 'objective', 'What is the value of the digit 5 in 3,527,104?', '["A 500,000","B 50,000","C 5,000","D 5,000,000"]'::jsonb, 'A', 'Group the digits: 3 | 527 | 104. The 5 is the first digit of the thousands group, so its place is hundred thousands. There are 5 digits to its right, so its value is 500,000.', 1, false, 'draft', 3),
+  (tid, 'objective', 'How is 4,060,000 written in words?', '["A Four million, six hundred thousand","B Four million, sixty thousand","C Four thousand and sixty","D Forty million, sixty thousand"]'::jsonb, 'B', 'Group the digits: 4 | 060 | 000. 4 → four million; 060 → sixty thousand; 000 is skipped. So it is four million, sixty thousand. ''Six hundred thousand'' would be 4,600,000.', 1, false, 'draft', 4),
+  (tid, 'objective', 'Write ''seven million, forty thousand and nine'' in figures.', '["A 7,400,009","B 7,040,900","C 7,004,009","D 7,040,009"]'::jsonb, 'D', 'Millions group: 7. Thousands group: forty → 040. Units group: nine → 009. So the number is 7,040,009. Remember that every group after the first must have 3 digits.', 2, false, 'draft', 5),
+  (tid, 'objective', 'Which digit is in the ten millions place in 862,415,093?', '["A 8","B 2","C 6","D 4"]'::jsonb, 'C', 'Group the digits: 862 | 415 | 093. The millions group is 862: 8 is hundred millions, 6 is ten millions and 2 is millions. So the answer is 6.', 2, false, 'draft', 6),
+  (tid, 'objective', 'Which is the expanded form of 2,305,040?', '["A 2,000,000 + 300,000 + 5,000 + 40","B 2,000,000 + 30,000 + 5,000 + 40","C 2,000,000 + 300,000 + 50,000 + 400","D 200,000 + 30,000 + 500 + 4"]'::jsonb, 'A', 'Group: 2 | 305 | 040. The values are 2 → 2,000,000; 3 → 300,000; 0 → nothing; 5 → 5,000; 0 → nothing; 4 → 40; 0 → nothing. So 2,305,040 = 2,000,000 + 300,000 + 5,000 + 40.', 2, false, 'draft', 7),
+  (tid, 'objective', 'How many thousands make one million?', '["A 10","B 100","C 10,000","D 1,000"]'::jsonb, 'D', '1,000 × 1,000 = 1,000,000. So one thousand thousands make one million.', 2, false, 'draft', 8),
+  (tid, 'objective', 'What number is 1 more than 9,999,999?', '["A 99,999,999","B 1,000,000","C 100,000,000","D 10,000,000"]'::jsonb, 'D', '9,999,999 + 1: every 9 turns into 0 and a 1 is carried to a new place on the left. The answer is 10,000,000 (ten million).', 2, false, 'draft', 9),
+  (tid, 'objective', 'The government plans to spend ₦2,045,000,000,000 on new roads. How is this amount written in words?', '["A Two trillion, four hundred and fifty billion naira","B Two trillion, forty-five billion naira","C Two billion, forty-five million naira","D Twenty trillion, forty-five billion naira"]'::jsonb, 'B', 'Group: 2 | 045 | 000 | 000 | 000. There are five groups, so the first group is trillions. 2 → two trillion; 045 → forty-five billion; the other groups are 000. So it is two trillion, forty-five billion naira.', 3, false, 'draft', 10),
+  (tid, 'objective', 'In 7,474,000, what is the difference between the values of the two 4s?', '["A 0","B 360,000","C 396,000","D 400,000"]'::jsonb, 'C', 'Group: 7 | 474 | 000. The first 4 is in the hundred thousands place: value 400,000. The second 4 is in the thousands place: value 4,000. Difference = 400,000 − 4,000 = 396,000.', 3, false, 'draft', 11),
+  (tid, 'objective', 'Using each of the digits 3, 0, 7, 1, 5, 9 and 2 exactly once, what is the largest number you can make?', '["A 9,753,210","B 9,753,201","C 1,023,579","D 9,573,210"]'::jsonb, 'A', 'To make the largest number, put the biggest digit in the highest place, then the next biggest, and so on: 9, 7, 5, 3, 2, 1, 0. This gives 9,753,210. In 9,753,201 the 0 and 1 are in the wrong order, and 9,573,210 has 5 before 7.', 3, false, 'draft', 12),
   (tid, 'theory', 'Write 15,000,708,230 in words.', null, 'fifteen billion, seven hundred and eight thousand, two hundred and thirty', 'Group the digits: 15 | 000 | 708 | 230. There are four groups, so the first is billions.
 
 - 15 → fifteen billion
@@ -284,14 +284,14 @@ A state government''s budget is ₦845,600,000,000. Write the amount in words.
 - 708 → seven hundred and eight thousand
 - 230 → two hundred and thirty
 
-So the answer is: fifteen billion, seven hundred and eight thousand, two hundred and thirty.', 2, false, 'draft'),
+So the answer is: fifteen billion, seven hundred and eight thousand, two hundred and thirty.', 2, false, 'draft', 13),
   (tid, 'theory', 'Write ''nine hundred and six million, twelve thousand and fifty'' in figures.', null, '906,012,050', 'The biggest period is millions, so we need three groups: millions, thousands and units.
 
 - Millions: nine hundred and six → 906
 - Thousands: twelve → 012
 - Units: fifty → 050
 
-So the number is 906,012,050.', 2, false, 'draft'),
+So the number is 906,012,050.', 2, false, 'draft', 14),
   (tid, 'theory', 'A market women''s association in Onitsha saved ₦6,281,945.
 
 (a) Write the amount in words.
@@ -300,17 +300,17 @@ So the number is 906,012,050.', 2, false, 'draft'),
 
 (a) 6 → six million; 281 → two hundred and eighty-one thousand; 945 → nine hundred and forty-five. Add ''naira'' at the end.
 
-(b) The 8 is the middle digit of the thousands group, so its place is ten thousands. There are 4 digits to its right (1, 9, 4, 5), so its value is 8 followed by 4 zeros: 80,000.', 3, false, 'draft'),
-  (tid, 'objective', 'How many zeros are in one trillion?', '["A 9","B 10","C 12","D 15"]'::jsonb, 'C', 'One trillion is 1,000,000,000,000. It has four groups of three zeros: 4 × 3 = 12 zeros.', 1, true, 'draft'),
-  (tid, 'objective', 'What is the value of the digit 9 in 4,193,520?', '["A 90,000","B 9,000","C 900,000","D 900"]'::jsonb, 'A', 'Group: 4 | 193 | 520. The 9 is the middle digit of the thousands group, so its place is ten thousands. Value = 90,000.', 1, true, 'draft'),
-  (tid, 'objective', 'Write ''twelve million, three hundred thousand'' in figures.', '["A 12,030,000","B 1,230,000","C 12,300,000","D 120,300,000"]'::jsonb, 'C', 'Millions group: 12. Thousands group: three hundred → 300. Units group: 000. So the number is 12,300,000.', 1, true, 'draft'),
-  (tid, 'objective', 'How is 50,050,500 written in words?', '["A Fifty million, five hundred thousand and fifty","B Five million, fifty thousand, five hundred","C Fifty million, five thousand, five hundred","D Fifty million, fifty thousand, five hundred"]'::jsonb, 'D', 'Group: 50 | 050 | 500. 50 → fifty million; 050 → fifty thousand; 500 → five hundred. So it is fifty million, fifty thousand, five hundred.', 2, true, 'draft'),
-  (tid, 'objective', 'In 7,384,615,002, what is the place of the digit 3?', '["A Hundred millions","B Ten millions","C Billions","D Hundred thousands"]'::jsonb, 'A', 'Group: 7 | 384 | 615 | 002. The groups are billions, millions, thousands, units. The 3 is the first digit of the millions group, so its place is hundred millions.', 2, true, 'draft'),
-  (tid, 'objective', '1,000 millions make', '["A one hundred million","B one billion","C ten billion","D one trillion"]'::jsonb, 'B', '1,000 × 1,000,000 = 1,000,000,000, which is one billion.', 1, true, 'draft'),
-  (tid, 'objective', 'What number is 10,000 more than 3,995,000?', '["A 3,996,000","B 4,095,000","C 4,005,000","D 13,995,000"]'::jsonb, 'C', '3,995,000 + 10,000 = 4,005,000. Think of it as 3,995 thousands + 10 thousands = 4,005 thousands. 3,996,000 adds only 1,000, and 4,095,000 adds 100,000.', 2, true, 'draft'),
-  (tid, 'objective', 'Which of these numbers is the smallest?', '["A 1,099,999","B 1,100,000","C 1,010,000","D 1,009,999"]'::jsonb, 'D', 'All four numbers have 1 million. Compare the next places: 1,099,999 and 1,100,000 have 99 thousand and 100 thousand after the million, compared with 10 thousand and 9 thousand. So 1,009,999 is the smallest.', 2, true, 'draft'),
-  (tid, 'objective', 'Which number is 60,000,000 + 400,000 + 3,000 + 20 + 7?', '["A 64,327","B 60,403,027","C 60,430,027","D 6,403,027"]'::jsonb, 'B', 'Put each value in its place: 6 ten millions, 0 millions, 4 hundred thousands, 0 ten thousands, 3 thousands, 0 hundreds, 2 tens, 7 units. This gives 60,403,027.', 3, true, 'draft'),
-  (tid, 'objective', 'Using each of the digits 4, 0, 7, 2, 9 and 1 exactly once, what is the smallest 6-digit number you can make?', '["A 102,479","B 120,479","C 124,079","D 974,210"]'::jsonb, 'A', 'A 6-digit number cannot start with 0, so start with the smallest non-zero digit, 1. Then use the other digits from smallest to biggest: 0, 2, 4, 7, 9. This gives 102,479.', 3, true, 'draft');
+(b) The 8 is the middle digit of the thousands group, so its place is ten thousands. There are 4 digits to its right (1, 9, 4, 5), so its value is 8 followed by 4 zeros: 80,000.', 3, false, 'draft', 15),
+  (tid, 'objective', 'How many zeros are in one trillion?', '["A 9","B 10","C 12","D 15"]'::jsonb, 'C', 'One trillion is 1,000,000,000,000. It has four groups of three zeros: 4 × 3 = 12 zeros.', 1, true, 'draft', 101),
+  (tid, 'objective', 'What is the value of the digit 9 in 4,193,520?', '["A 90,000","B 9,000","C 900,000","D 900"]'::jsonb, 'A', 'Group: 4 | 193 | 520. The 9 is the middle digit of the thousands group, so its place is ten thousands. Value = 90,000.', 1, true, 'draft', 102),
+  (tid, 'objective', 'Write ''twelve million, three hundred thousand'' in figures.', '["A 12,030,000","B 1,230,000","C 12,300,000","D 120,300,000"]'::jsonb, 'C', 'Millions group: 12. Thousands group: three hundred → 300. Units group: 000. So the number is 12,300,000.', 1, true, 'draft', 103),
+  (tid, 'objective', 'How is 50,050,500 written in words?', '["A Fifty million, five hundred thousand and fifty","B Five million, fifty thousand, five hundred","C Fifty million, five thousand, five hundred","D Fifty million, fifty thousand, five hundred"]'::jsonb, 'D', 'Group: 50 | 050 | 500. 50 → fifty million; 050 → fifty thousand; 500 → five hundred. So it is fifty million, fifty thousand, five hundred.', 2, true, 'draft', 104),
+  (tid, 'objective', 'In 7,384,615,002, what is the place of the digit 3?', '["A Hundred millions","B Ten millions","C Billions","D Hundred thousands"]'::jsonb, 'A', 'Group: 7 | 384 | 615 | 002. The groups are billions, millions, thousands, units. The 3 is the first digit of the millions group, so its place is hundred millions.', 2, true, 'draft', 105),
+  (tid, 'objective', '1,000 millions make', '["A one hundred million","B one billion","C ten billion","D one trillion"]'::jsonb, 'B', '1,000 × 1,000,000 = 1,000,000,000, which is one billion.', 1, true, 'draft', 106),
+  (tid, 'objective', 'What number is 10,000 more than 3,995,000?', '["A 3,996,000","B 4,095,000","C 4,005,000","D 13,995,000"]'::jsonb, 'C', '3,995,000 + 10,000 = 4,005,000. Think of it as 3,995 thousands + 10 thousands = 4,005 thousands. 3,996,000 adds only 1,000, and 4,095,000 adds 100,000.', 2, true, 'draft', 107),
+  (tid, 'objective', 'Which of these numbers is the smallest?', '["A 1,099,999","B 1,100,000","C 1,010,000","D 1,009,999"]'::jsonb, 'D', 'All four numbers have 1 million. Compare the next places: 1,099,999 and 1,100,000 have 99 thousand and 100 thousand after the million, compared with 10 thousand and 9 thousand. So 1,009,999 is the smallest.', 2, true, 'draft', 108),
+  (tid, 'objective', 'Which number is 60,000,000 + 400,000 + 3,000 + 20 + 7?', '["A 64,327","B 60,403,027","C 60,430,027","D 6,403,027"]'::jsonb, 'B', 'Put each value in its place: 6 ten millions, 0 millions, 4 hundred thousands, 0 ten thousands, 3 thousands, 0 hundreds, 2 tens, 7 units. This gives 60,403,027.', 3, true, 'draft', 109),
+  (tid, 'objective', 'Using each of the digits 4, 0, 7, 2, 9 and 1 exactly once, what is the smallest 6-digit number you can make?', '["A 102,479","B 120,479","C 124,079","D 974,210"]'::jsonb, 'A', 'A 6-digit number cannot start with 0, so start with the smallest non-zero digit, 1. Then use the other digits from smallest to biggest: 0, 2, 4, 7, 9. This gives 102,479.', 3, true, 'draft', 110);
 end
 $seed$;
 
@@ -585,19 +585,19 @@ Find the missing number: 1,600,000; 800,000; 400,000; ___; 100,000.
 ## Answers to Before you start
 
 1. 100 kobo. 2. 500 kobo.', 'draft');
-  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status) values
-  (tid, 'objective', 'How many kobo are in ₦1?', '["A 10","B 100","C 1,000","D 50"]'::jsonb, 'B', '₦1 = 100 kobo.', 1, false, 'draft'),
-  (tid, 'objective', 'Change ₦45 to kobo.', '["A 450k","B 45,000k","C 4,500k","D 4.5k"]'::jsonb, 'C', 'To change naira to kobo, multiply by 100: 45 × 100 = 4,500k.', 1, false, 'draft'),
-  (tid, 'objective', 'A school has 1,248 boys and 1,375 girls. How many pupils are in the school altogether?', '["A 2,623","B 2,513","C 127","D 2,723"]'::jsonb, 'A', '''Altogether'' means add: 1,248 + 1,375 = 2,623. (127 is the difference, not the total.)', 1, false, 'draft'),
-  (tid, 'objective', 'What is the next number in the pattern: 200,000; 400,000; 600,000; ___?', '["A 1,000,000","B 700,000","C 6,000,000","D 800,000"]'::jsonb, 'D', 'Each number is 200,000 more than the one before. 600,000 + 200,000 = 800,000.', 1, false, 'draft'),
-  (tid, 'objective', 'A farmer harvested 125,600 oranges and sold 98,750 of them. How many oranges were left?', '["A 224,350","B 26,850","C 27,950","D 36,850"]'::jsonb, 'B', '''Left'' means subtract: 125,600 − 98,750 = 26,850. Check: 98,750 + 26,850 = 125,600. (224,350 is what you get if you add by mistake.)', 2, false, 'draft'),
-  (tid, 'objective', 'Change 356,000 kobo to naira.', '["A ₦35,600","B ₦356","C ₦3,560","D ₦35.60"]'::jsonb, 'C', 'To change kobo to naira, divide by 100: 356,000 ÷ 100 = ₦3,560.', 2, false, 'draft'),
-  (tid, 'objective', 'A bag of rice costs ₦72,500. What is the cost of 8 bags?', '["A ₦580,000","B ₦560,000","C ₦5,800,000","D ₦80,500"]'::jsonb, 'A', 'Multiply: 72,500 × 8. 70,000 × 8 = 560,000 and 2,500 × 8 = 20,000. 560,000 + 20,000 = ₦580,000. (₦80,500 is 72,500 + 8,000, which is adding instead of multiplying.)', 2, false, 'draft'),
-  (tid, 'objective', '₦2,400,000 is shared equally among 8 women in a cooperative in Ibadan. How much does each woman get?', '["A ₦3,000,000","B ₦30,000","C ₦240,000","D ₦300,000"]'::jsonb, 'D', '''Shared equally'' means divide: 2,400,000 ÷ 8 = 300,000. 2,400 thousand ÷ 8 = 300 thousand. Check: 300,000 × 8 = 2,400,000. Each woman must get less than the whole amount, so ₦3,000,000 cannot be right.', 2, false, 'draft'),
-  (tid, 'objective', 'Find the missing number: 5,000,000 − ___ = 3,250,000', '["A 2,750,000","B 1,750,000","C 8,250,000","D 1,250,000"]'::jsonb, 'B', 'Use the opposite operation: 5,000,000 − 3,250,000 = 1,750,000. Check: 5,000,000 − 1,750,000 = 3,250,000.', 2, false, 'draft'),
-  (tid, 'objective', 'Ngozi had ₦10,000. She bought jollof rice for ₦2,750.50 and a drink for ₦600. How much did she have left?', '["A ₦7,249.50","B ₦6,750.50","C ₦6,649.50","D ₦6,650.50"]'::jsonb, 'C', 'Step 1: total spent = 2,750.50 + 600.00 = ₦3,350.50. Step 2: 10,000.00 − 3,350.50 = ₦6,649.50. Check: 3,350.50 + 6,649.50 = 10,000.00. (₦7,249.50 is what you get if you forget the drink.)', 3, false, 'draft'),
-  (tid, 'objective', 'In the pattern 3; 30; 300; 3,000; …, what is the 7th number?', '["A 3,000,000","B 300,000","C 30,000,000","D 30,000"]'::jsonb, 'A', 'Each number is 10 times the one before. 1st: 3, 2nd: 30, 3rd: 300, 4th: 3,000, 5th: 30,000, 6th: 300,000, 7th: 3,000,000.', 3, false, 'draft'),
-  (tid, 'objective', 'Emeka pays ₦400 for each keke trip. He makes 2 trips every school day, 5 days a week. How much does he spend on keke in 4 weeks?', '["A ₦8,000","B ₦4,000","C ₦1,600","D ₦16,000"]'::jsonb, 'D', 'One day: 400 × 2 = ₦800. One week: 800 × 5 = ₦4,000. Four weeks: 4,000 × 4 = ₦16,000.', 3, false, 'draft'),
+  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status, ord) values
+  (tid, 'objective', 'How many kobo are in ₦1?', '["A 10","B 100","C 1,000","D 50"]'::jsonb, 'B', '₦1 = 100 kobo.', 1, false, 'draft', 1),
+  (tid, 'objective', 'Change ₦45 to kobo.', '["A 450k","B 45,000k","C 4,500k","D 4.5k"]'::jsonb, 'C', 'To change naira to kobo, multiply by 100: 45 × 100 = 4,500k.', 1, false, 'draft', 2),
+  (tid, 'objective', 'A school has 1,248 boys and 1,375 girls. How many pupils are in the school altogether?', '["A 2,623","B 2,513","C 127","D 2,723"]'::jsonb, 'A', '''Altogether'' means add: 1,248 + 1,375 = 2,623. (127 is the difference, not the total.)', 1, false, 'draft', 3),
+  (tid, 'objective', 'What is the next number in the pattern: 200,000; 400,000; 600,000; ___?', '["A 1,000,000","B 700,000","C 6,000,000","D 800,000"]'::jsonb, 'D', 'Each number is 200,000 more than the one before. 600,000 + 200,000 = 800,000.', 1, false, 'draft', 4),
+  (tid, 'objective', 'A farmer harvested 125,600 oranges and sold 98,750 of them. How many oranges were left?', '["A 224,350","B 26,850","C 27,950","D 36,850"]'::jsonb, 'B', '''Left'' means subtract: 125,600 − 98,750 = 26,850. Check: 98,750 + 26,850 = 125,600. (224,350 is what you get if you add by mistake.)', 2, false, 'draft', 5),
+  (tid, 'objective', 'Change 356,000 kobo to naira.', '["A ₦35,600","B ₦356","C ₦3,560","D ₦35.60"]'::jsonb, 'C', 'To change kobo to naira, divide by 100: 356,000 ÷ 100 = ₦3,560.', 2, false, 'draft', 6),
+  (tid, 'objective', 'A bag of rice costs ₦72,500. What is the cost of 8 bags?', '["A ₦580,000","B ₦560,000","C ₦5,800,000","D ₦80,500"]'::jsonb, 'A', 'Multiply: 72,500 × 8. 70,000 × 8 = 560,000 and 2,500 × 8 = 20,000. 560,000 + 20,000 = ₦580,000. (₦80,500 is 72,500 + 8,000, which is adding instead of multiplying.)', 2, false, 'draft', 7),
+  (tid, 'objective', '₦2,400,000 is shared equally among 8 women in a cooperative in Ibadan. How much does each woman get?', '["A ₦3,000,000","B ₦30,000","C ₦240,000","D ₦300,000"]'::jsonb, 'D', '''Shared equally'' means divide: 2,400,000 ÷ 8 = 300,000. 2,400 thousand ÷ 8 = 300 thousand. Check: 300,000 × 8 = 2,400,000. Each woman must get less than the whole amount, so ₦3,000,000 cannot be right.', 2, false, 'draft', 8),
+  (tid, 'objective', 'Find the missing number: 5,000,000 − ___ = 3,250,000', '["A 2,750,000","B 1,750,000","C 8,250,000","D 1,250,000"]'::jsonb, 'B', 'Use the opposite operation: 5,000,000 − 3,250,000 = 1,750,000. Check: 5,000,000 − 1,750,000 = 3,250,000.', 2, false, 'draft', 9),
+  (tid, 'objective', 'Ngozi had ₦10,000. She bought jollof rice for ₦2,750.50 and a drink for ₦600. How much did she have left?', '["A ₦7,249.50","B ₦6,750.50","C ₦6,649.50","D ₦6,650.50"]'::jsonb, 'C', 'Step 1: total spent = 2,750.50 + 600.00 = ₦3,350.50. Step 2: 10,000.00 − 3,350.50 = ₦6,649.50. Check: 3,350.50 + 6,649.50 = 10,000.00. (₦7,249.50 is what you get if you forget the drink.)', 3, false, 'draft', 10),
+  (tid, 'objective', 'In the pattern 3; 30; 300; 3,000; …, what is the 7th number?', '["A 3,000,000","B 300,000","C 30,000,000","D 30,000"]'::jsonb, 'A', 'Each number is 10 times the one before. 1st: 3, 2nd: 30, 3rd: 300, 4th: 3,000, 5th: 30,000, 6th: 300,000, 7th: 3,000,000.', 3, false, 'draft', 11),
+  (tid, 'objective', 'Emeka pays ₦400 for each keke trip. He makes 2 trips every school day, 5 days a week. How much does he spend on keke in 4 weeks?', '["A ₦8,000","B ₦4,000","C ₦1,600","D ₦16,000"]'::jsonb, 'D', 'One day: 400 × 2 = ₦800. One week: 800 × 5 = ₦4,000. Four weeks: 4,000 × 4 = ₦16,000.', 3, false, 'draft', 12),
   (tid, 'theory', 'A company made a profit of ₦4,750,000 in 2025 and ₦3,895,500 in 2024.
 
 (a) What was the total profit for the two years?
@@ -606,31 +606,31 @@ Find the missing number: 1,600,000; 800,000; 400,000; ___; 100,000.
 
 (b) ''How much more'' means subtract: 4,750,000 − 3,895,500 = 854,500.
 
-Check (b): 3,895,500 + 854,500 = 4,750,000.', 2, false, 'draft'),
+Check (b): 3,895,500 + 854,500 = 4,750,000.', 2, false, 'draft', 13),
   (tid, 'theory', 'Fatima buys 4 exercise books at ₦350.50 each and a pen for ₦150. She pays with a ₦2,000 note. How much change does she get?', null, '₦448.00', 'Step 1: books: 350.50 × 4 = ₦1,402.00 (350 × 4 = 1,400 and 50k × 4 = 200k = ₦2).
 
 Step 2: total: 1,402.00 + 150.00 = ₦1,552.00.
 
 Step 3: change: 2,000.00 − 1,552.00 = ₦448.00.
 
-Check: 1,552 + 448 = 2,000.', 2, false, 'draft'),
+Check: 1,552 + 448 = 2,000.', 2, false, 'draft', 14),
   (tid, 'theory', 'Find the missing number and the next number in this pattern:
 
 1,500,000; 3,000,000; 6,000,000; ___; 24,000,000; ___', null, 'Missing number: 12,000,000. Next number: 48,000,000.', 'Look at the change: 1,500,000 × 2 = 3,000,000 and 3,000,000 × 2 = 6,000,000. The rule is ''multiply by 2''.
 
 Missing number: 6,000,000 × 2 = 12,000,000. Check: 12,000,000 × 2 = 24,000,000, which matches the next number.
 
-Next number: 24,000,000 × 2 = 48,000,000.', 3, false, 'draft'),
-  (tid, 'objective', '₦9 is the same as', '["A 90 kobo","B 900 kobo","C 9,000 kobo","D 9 kobo"]'::jsonb, 'B', 'Multiply naira by 100 to get kobo: 9 × 100 = 900 kobo.', 1, true, 'draft'),
-  (tid, 'objective', '3,040 kobo is the same as', '["A ₦304","B ₦3.04","C ₦30.40","D ₦3,040"]'::jsonb, 'C', 'Divide kobo by 100 to get naira: 3,040 ÷ 100 = 30.40, so ₦30.40.', 1, true, 'draft'),
-  (tid, 'objective', 'A stadium has 45,000 seats. 38,675 fans came to a match. How many seats were empty?', '["A 6,325","B 7,325","C 6,435","D 83,675"]'::jsonb, 'A', 'Subtract: 45,000 − 38,675 = 6,325. Check: 38,675 + 6,325 = 45,000.', 1, true, 'draft'),
-  (tid, 'objective', 'What is the next number: 1,000,000; 900,000; 800,000; ___?', '["A 600,000","B 790,000","C 750,000","D 700,000"]'::jsonb, 'D', 'Each number is 100,000 less than the one before. 800,000 − 100,000 = 700,000.', 1, true, 'draft'),
-  (tid, 'objective', 'A trader sells 25 crates of eggs for ₦4,800 each. How much does she receive in all?', '["A ₦12,000","B ₦120,000","C ₦100,000","D ₦1,200,000"]'::jsonb, 'B', 'Multiply: 4,800 × 25. 4,800 × 100 = 480,000, and 25 is a quarter of 100, so 480,000 ÷ 4 = ₦120,000.', 2, true, 'draft'),
-  (tid, 'objective', 'Chidi had ₦5,000 and spent ₦3,275.50. How much did he have left?', '["A ₦2,724.50","B ₦1,725.50","C ₦1,775.50","D ₦1,724.50"]'::jsonb, 'D', '5,000.00 − 3,275.50 = 1,724.50. Check: 3,275.50 + 1,724.50 = 5,000.00.', 2, true, 'draft'),
-  (tid, 'objective', '₦9,000,000 is shared equally among 4 schools. How much does each school get?', '["A ₦2,250,000","B ₦2,500,000","C ₦3,000,000","D ₦225,000"]'::jsonb, 'A', 'Divide: 9,000,000 ÷ 4 = 2,250,000. Check: 2,250,000 × 4 = 9,000,000. (₦3,000,000 would be sharing among 3 schools.)', 2, true, 'draft'),
-  (tid, 'objective', 'Find the missing number: 2,400,000 + ___ = 5,000,000', '["A 3,600,000","B 2,600,000","C 7,400,000","D 2,400,000"]'::jsonb, 'B', 'Use the opposite operation: 5,000,000 − 2,400,000 = 2,600,000. Check: 2,400,000 + 2,600,000 = 5,000,000.', 2, true, 'draft'),
-  (tid, 'objective', 'What is the next number: 5,000; 10,000; 20,000; 40,000; ___?', '["A 60,000","B 50,000","C 80,000","D 400,000"]'::jsonb, 'C', 'Each number is 2 times the one before (the gaps are 5,000, 10,000, 20,000, so it is not adding the same amount). 40,000 × 2 = 80,000.', 3, true, 'draft'),
-  (tid, 'objective', 'Tunde saves ₦250 every day and his sister saves ₦300 every day. How much do they save together in 30 days?', '["A ₦7,500","B ₦9,000","C ₦1,650","D ₦16,500"]'::jsonb, 'D', 'Together they save 250 + 300 = ₦550 each day. In 30 days: 550 × 30 = ₦16,500. (₦7,500 is only Tunde''s savings and ₦9,000 is only his sister''s.)', 3, true, 'draft');
+Next number: 24,000,000 × 2 = 48,000,000.', 3, false, 'draft', 15),
+  (tid, 'objective', '₦9 is the same as', '["A 90 kobo","B 900 kobo","C 9,000 kobo","D 9 kobo"]'::jsonb, 'B', 'Multiply naira by 100 to get kobo: 9 × 100 = 900 kobo.', 1, true, 'draft', 101),
+  (tid, 'objective', '3,040 kobo is the same as', '["A ₦304","B ₦3.04","C ₦30.40","D ₦3,040"]'::jsonb, 'C', 'Divide kobo by 100 to get naira: 3,040 ÷ 100 = 30.40, so ₦30.40.', 1, true, 'draft', 102),
+  (tid, 'objective', 'A stadium has 45,000 seats. 38,675 fans came to a match. How many seats were empty?', '["A 6,325","B 7,325","C 6,435","D 83,675"]'::jsonb, 'A', 'Subtract: 45,000 − 38,675 = 6,325. Check: 38,675 + 6,325 = 45,000.', 1, true, 'draft', 103),
+  (tid, 'objective', 'What is the next number: 1,000,000; 900,000; 800,000; ___?', '["A 600,000","B 790,000","C 750,000","D 700,000"]'::jsonb, 'D', 'Each number is 100,000 less than the one before. 800,000 − 100,000 = 700,000.', 1, true, 'draft', 104),
+  (tid, 'objective', 'A trader sells 25 crates of eggs for ₦4,800 each. How much does she receive in all?', '["A ₦12,000","B ₦120,000","C ₦100,000","D ₦1,200,000"]'::jsonb, 'B', 'Multiply: 4,800 × 25. 4,800 × 100 = 480,000, and 25 is a quarter of 100, so 480,000 ÷ 4 = ₦120,000.', 2, true, 'draft', 105),
+  (tid, 'objective', 'Chidi had ₦5,000 and spent ₦3,275.50. How much did he have left?', '["A ₦2,724.50","B ₦1,725.50","C ₦1,775.50","D ₦1,724.50"]'::jsonb, 'D', '5,000.00 − 3,275.50 = 1,724.50. Check: 3,275.50 + 1,724.50 = 5,000.00.', 2, true, 'draft', 106),
+  (tid, 'objective', '₦9,000,000 is shared equally among 4 schools. How much does each school get?', '["A ₦2,250,000","B ₦2,500,000","C ₦3,000,000","D ₦225,000"]'::jsonb, 'A', 'Divide: 9,000,000 ÷ 4 = 2,250,000. Check: 2,250,000 × 4 = 9,000,000. (₦3,000,000 would be sharing among 3 schools.)', 2, true, 'draft', 107),
+  (tid, 'objective', 'Find the missing number: 2,400,000 + ___ = 5,000,000', '["A 3,600,000","B 2,600,000","C 7,400,000","D 2,400,000"]'::jsonb, 'B', 'Use the opposite operation: 5,000,000 − 2,400,000 = 2,600,000. Check: 2,400,000 + 2,600,000 = 5,000,000.', 2, true, 'draft', 108),
+  (tid, 'objective', 'What is the next number: 5,000; 10,000; 20,000; 40,000; ___?', '["A 60,000","B 50,000","C 80,000","D 400,000"]'::jsonb, 'C', 'Each number is 2 times the one before (the gaps are 5,000, 10,000, 20,000, so it is not adding the same amount). 40,000 × 2 = 80,000.', 3, true, 'draft', 109),
+  (tid, 'objective', 'Tunde saves ₦250 every day and his sister saves ₦300 every day. How much do they save together in 30 days?', '["A ₦7,500","B ₦9,000","C ₦1,650","D ₦16,500"]'::jsonb, 'D', 'Together they save 250 + 300 = ₦550 each day. In 30 days: 550 × 30 = ₦16,500. (₦7,500 is only Tunde''s savings and ₦9,000 is only his sister''s.)', 3, true, 'draft', 110);
 end
 $seed$;
 
@@ -943,19 +943,19 @@ A teacher has 42 pencils and 56 erasers. She wants to share them so that every p
 ## Answers to Before you start
 
 1. LCM. 2. 5.', 'draft');
-  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status) values
-  (tid, 'objective', 'Which of these numbers is a multiple of 7?', '["A 17","B 27","C 35","D 47"]'::jsonb, 'C', '35 = 7 × 5, so 35 is in the 7 times table. 17, 27 and 47 all end in 7 but they are not in the 7 times table (7 × 2 = 14, 7 × 3 = 21, 7 × 4 = 28, 7 × 6 = 42, 7 × 7 = 49).', 1, false, 'draft'),
-  (tid, 'objective', 'What are all the factors of 15?', '["A 1, 3, 5, 15","B 1, 5, 15","C 3, 5","D 1, 3, 5, 10, 15"]'::jsonb, 'A', 'Factor pairs of 15: 1 × 15 and 3 × 5. So the factors are 1, 3, 5 and 15. 10 is not a factor because 15 ÷ 10 has a remainder.', 1, false, 'draft'),
-  (tid, 'objective', 'What is the LCM of 3 and 5?', '["A 8","B 15","C 1","D 30"]'::jsonb, 'B', 'Multiples of 5: 5, 10, 15. Is 15 a multiple of 3? Yes. So LCM = 15. (30 is a common multiple, but not the lowest.)', 1, false, 'draft'),
-  (tid, 'objective', 'What is the HCF of 12 and 18?', '["A 3","B 2","C 36","D 6"]'::jsonb, 'D', 'Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. Common factors: 1, 2, 3, 6. The highest is 6. (36 is the LCM, not the HCF.)', 1, false, 'draft'),
-  (tid, 'objective', 'What is the LCM of 6 and 8?', '["A 48","B 24","C 2","D 14"]'::jsonb, 'B', 'Multiples of 8: 8, 16, 24. Is 8 a multiple of 6? No. 16? No. 24? Yes (6 × 4 = 24). So LCM = 24. (48 = 6 × 8 is a common multiple, but not the lowest. 2 is the HCF.)', 2, false, 'draft'),
-  (tid, 'objective', 'What is the HCF of 36 and 48?', '["A 6","B 4","C 12","D 144"]'::jsonb, 'C', '36 = 2 × 2 × 3 × 3 and 48 = 2 × 2 × 2 × 2 × 3. Shared primes: 2, 2 and 3. HCF = 2 × 2 × 3 = 12.', 2, false, 'draft'),
-  (tid, 'objective', 'Which of these shows 60 as a product of prime factors?', '["A 2 × 3 × 10","B 2 × 2 × 3 × 5","C 4 × 15","D 2 × 2 × 15"]'::jsonb, 'B', 'Divide by primes: 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. So 60 = 2 × 2 × 3 × 5. The other answers multiply to 60 but contain numbers that are not prime (10, 4, 15).', 2, false, 'draft'),
-  (tid, 'objective', 'What is the LCM of 4, 6 and 9?', '["A 36","B 72","C 216","D 18"]'::jsonb, 'A', 'Multiples of 9: 9, 18, 27, 36. Check each: 18 ÷ 4 has a remainder, 27 ÷ 4 has a remainder, 36 ÷ 4 = 9 and 36 ÷ 6 = 6. So LCM = 36.', 2, false, 'draft'),
-  (tid, 'objective', 'The HCF of two numbers is 5 and their LCM is 60. One of the numbers is 15. What is the other number?', '["A 4","B 12","C 20","D 300"]'::jsonb, 'C', 'Other number = (LCM × HCF) ÷ known number = (60 × 5) ÷ 15 = 300 ÷ 15 = 20. Check: HCF of 15 and 20 is 5 and LCM is 60.', 2, false, 'draft'),
-  (tid, 'objective', 'Two traffic lights in Ikeja change every 40 seconds and every 60 seconds. They changed together just now. After how many seconds will they next change together?', '["A 20 seconds","B 100 seconds","C 2,400 seconds","D 120 seconds"]'::jsonb, 'D', '''Next … together'' means LCM. Multiples of 60: 60, 120. 60 ÷ 40 has a remainder, but 120 ÷ 40 = 3. So LCM = 120 seconds (2 minutes). (20 is the HCF, and 2,400 = 40 × 60 is a common multiple but not the lowest.)', 3, false, 'draft'),
-  (tid, 'objective', 'A trader has 72 tubers of yam and 108 mangoes. She puts them into heaps so that every heap has the same number of yams and the same number of mangoes, with nothing left over. What is the greatest number of heaps she can make?', '["A 36","B 18","C 12","D 216"]'::jsonb, 'A', '''Greatest number'' and ''nothing left over'' means HCF. 72 = 2 × 2 × 2 × 3 × 3 and 108 = 2 × 2 × 3 × 3 × 3. Shared primes: 2, 2, 3, 3. HCF = 2 × 2 × 3 × 3 = 36. Each heap has 2 yams and 3 mangoes.', 3, false, 'draft'),
-  (tid, 'objective', 'What is the smallest number that can be divided by 8, 12 and 15 with no remainder?', '["A 60","B 240","C 1,440","D 120"]'::jsonb, 'D', '''Smallest number divided by all of them'' means LCM. 8 = 2 × 2 × 2, 12 = 2 × 2 × 3, 15 = 3 × 5. Take 2 three times, 3 once and 5 once: 2 × 2 × 2 × 3 × 5 = 120. (60 cannot be divided by 8 exactly. 240 works but is not the smallest.)', 3, false, 'draft'),
+  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status, ord) values
+  (tid, 'objective', 'Which of these numbers is a multiple of 7?', '["A 17","B 27","C 35","D 47"]'::jsonb, 'C', '35 = 7 × 5, so 35 is in the 7 times table. 17, 27 and 47 all end in 7 but they are not in the 7 times table (7 × 2 = 14, 7 × 3 = 21, 7 × 4 = 28, 7 × 6 = 42, 7 × 7 = 49).', 1, false, 'draft', 1),
+  (tid, 'objective', 'What are all the factors of 15?', '["A 1, 3, 5, 15","B 1, 5, 15","C 3, 5","D 1, 3, 5, 10, 15"]'::jsonb, 'A', 'Factor pairs of 15: 1 × 15 and 3 × 5. So the factors are 1, 3, 5 and 15. 10 is not a factor because 15 ÷ 10 has a remainder.', 1, false, 'draft', 2),
+  (tid, 'objective', 'What is the LCM of 3 and 5?', '["A 8","B 15","C 1","D 30"]'::jsonb, 'B', 'Multiples of 5: 5, 10, 15. Is 15 a multiple of 3? Yes. So LCM = 15. (30 is a common multiple, but not the lowest.)', 1, false, 'draft', 3),
+  (tid, 'objective', 'What is the HCF of 12 and 18?', '["A 3","B 2","C 36","D 6"]'::jsonb, 'D', 'Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. Common factors: 1, 2, 3, 6. The highest is 6. (36 is the LCM, not the HCF.)', 1, false, 'draft', 4),
+  (tid, 'objective', 'What is the LCM of 6 and 8?', '["A 48","B 24","C 2","D 14"]'::jsonb, 'B', 'Multiples of 8: 8, 16, 24. Is 8 a multiple of 6? No. 16? No. 24? Yes (6 × 4 = 24). So LCM = 24. (48 = 6 × 8 is a common multiple, but not the lowest. 2 is the HCF.)', 2, false, 'draft', 5),
+  (tid, 'objective', 'What is the HCF of 36 and 48?', '["A 6","B 4","C 12","D 144"]'::jsonb, 'C', '36 = 2 × 2 × 3 × 3 and 48 = 2 × 2 × 2 × 2 × 3. Shared primes: 2, 2 and 3. HCF = 2 × 2 × 3 = 12.', 2, false, 'draft', 6),
+  (tid, 'objective', 'Which of these shows 60 as a product of prime factors?', '["A 2 × 3 × 10","B 2 × 2 × 3 × 5","C 4 × 15","D 2 × 2 × 15"]'::jsonb, 'B', 'Divide by primes: 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1. So 60 = 2 × 2 × 3 × 5. The other answers multiply to 60 but contain numbers that are not prime (10, 4, 15).', 2, false, 'draft', 7),
+  (tid, 'objective', 'What is the LCM of 4, 6 and 9?', '["A 36","B 72","C 216","D 18"]'::jsonb, 'A', 'Multiples of 9: 9, 18, 27, 36. Check each: 18 ÷ 4 has a remainder, 27 ÷ 4 has a remainder, 36 ÷ 4 = 9 and 36 ÷ 6 = 6. So LCM = 36.', 2, false, 'draft', 8),
+  (tid, 'objective', 'The HCF of two numbers is 5 and their LCM is 60. One of the numbers is 15. What is the other number?', '["A 4","B 12","C 20","D 300"]'::jsonb, 'C', 'Other number = (LCM × HCF) ÷ known number = (60 × 5) ÷ 15 = 300 ÷ 15 = 20. Check: HCF of 15 and 20 is 5 and LCM is 60.', 2, false, 'draft', 9),
+  (tid, 'objective', 'Two traffic lights in Ikeja change every 40 seconds and every 60 seconds. They changed together just now. After how many seconds will they next change together?', '["A 20 seconds","B 100 seconds","C 2,400 seconds","D 120 seconds"]'::jsonb, 'D', '''Next … together'' means LCM. Multiples of 60: 60, 120. 60 ÷ 40 has a remainder, but 120 ÷ 40 = 3. So LCM = 120 seconds (2 minutes). (20 is the HCF, and 2,400 = 40 × 60 is a common multiple but not the lowest.)', 3, false, 'draft', 10),
+  (tid, 'objective', 'A trader has 72 tubers of yam and 108 mangoes. She puts them into heaps so that every heap has the same number of yams and the same number of mangoes, with nothing left over. What is the greatest number of heaps she can make?', '["A 36","B 18","C 12","D 216"]'::jsonb, 'A', '''Greatest number'' and ''nothing left over'' means HCF. 72 = 2 × 2 × 2 × 3 × 3 and 108 = 2 × 2 × 3 × 3 × 3. Shared primes: 2, 2, 3, 3. HCF = 2 × 2 × 3 × 3 = 36. Each heap has 2 yams and 3 mangoes.', 3, false, 'draft', 11),
+  (tid, 'objective', 'What is the smallest number that can be divided by 8, 12 and 15 with no remainder?', '["A 60","B 240","C 1,440","D 120"]'::jsonb, 'D', '''Smallest number divided by all of them'' means LCM. 8 = 2 × 2 × 2, 12 = 2 × 2 × 3, 15 = 3 × 5. Take 2 three times, 3 once and 5 once: 2 × 2 × 2 × 3 × 5 = 120. (60 cannot be divided by 8 exactly. 240 works but is not the smallest.)', 3, false, 'draft', 12),
   (tid, 'theory', 'Find the HCF and the LCM of 30 and 45 using prime factors. Show your working.', null, 'HCF = 15, LCM = 90', '30 = 2 × 3 × 5
 45 = 3 × 3 × 5
 
@@ -963,14 +963,14 @@ HCF: the shared primes are 3 and 5, so HCF = 3 × 5 = 15.
 
 LCM: take 2 once, 3 twice (from 45) and 5 once: 2 × 3 × 3 × 5 = 90.
 
-Check: 15 × 90 = 1,350 and 30 × 45 = 1,350.', 2, false, 'draft'),
+Check: 15 × 90 = 1,350 and 30 × 45 = 1,350.', 2, false, 'draft', 13),
   (tid, 'theory', 'Three bells in a school in Enugu ring every 6 minutes, 8 minutes and 12 minutes. They all ring together at 8:00 am. At what time will they next ring together?', null, '8:24 am', '''Next … together'' means LCM.
 
 Multiples of 12: 12, 24. 12 ÷ 8 has a remainder, but 24 ÷ 8 = 3 and 24 ÷ 6 = 4.
 
 LCM of 6, 8 and 12 = 24 minutes.
 
-8:00 am + 24 minutes = 8:24 am.', 3, false, 'draft'),
+8:00 am + 24 minutes = 8:24 am.', 3, false, 'draft', 14),
   (tid, 'theory', 'A tailor has two pieces of cloth, 84 m and 126 m long. She cuts both into pieces of the same length, as long as possible, with no waste.
 
 (a) How long is each piece?
@@ -980,17 +980,17 @@ LCM of 6, 8 and 12 = 24 minutes.
 126 = 2 × 3 × 3 × 7
 Shared primes: 2, 3 and 7. HCF = 2 × 3 × 7 = 42 m.
 
-(b) 84 ÷ 42 = 2 pieces and 126 ÷ 42 = 3 pieces. 2 + 3 = 5 pieces.', 3, false, 'draft'),
-  (tid, 'objective', 'Which of these is NOT a factor of 24?', '["A 3","B 6","C 8","D 9"]'::jsonb, 'D', 'Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. 9 is not one of them, because 24 ÷ 9 = 2 remainder 6.', 1, true, 'draft'),
-  (tid, 'objective', 'What is the LCM of 2 and 7?', '["A 9","B 14","C 28","D 5"]'::jsonb, 'B', 'Multiples of 7: 7, 14. 7 is not a multiple of 2, but 14 is. So LCM = 14.', 1, true, 'draft'),
-  (tid, 'objective', 'What is the HCF of 16 and 24?', '["A 4","B 2","C 8","D 48"]'::jsonb, 'C', 'Factors of 16: 1, 2, 4, 8, 16. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. The highest common factor is 8. (48 is the LCM.)', 1, true, 'draft'),
-  (tid, 'objective', 'What is the LCM of 9 and 12?', '["A 36","B 108","C 3","D 72"]'::jsonb, 'A', 'Multiples of 12: 12, 24, 36. 12 and 24 are not multiples of 9, but 36 = 9 × 4. So LCM = 36. (108 = 9 × 12 is a common multiple but not the lowest.)', 2, true, 'draft'),
-  (tid, 'objective', 'Which of these shows 84 as a product of prime factors?', '["A 4 × 21","B 2 × 42","C 2 × 2 × 3 × 7","D 6 × 14"]'::jsonb, 'C', '84 ÷ 2 = 42, 42 ÷ 2 = 21, 21 ÷ 3 = 7, 7 ÷ 7 = 1. So 84 = 2 × 2 × 3 × 7. The other answers contain numbers that are not prime (4, 21, 42, 6, 14).', 2, true, 'draft'),
-  (tid, 'objective', 'What is the HCF of 18, 27 and 45?', '["A 3","B 9","C 135","D 6"]'::jsonb, 'B', '18 = 2 × 3 × 3, 27 = 3 × 3 × 3, 45 = 3 × 3 × 5. All three share 3 × 3 = 9. (6 is not a factor of 27 or 45.)', 2, true, 'draft'),
-  (tid, 'objective', 'The product of two numbers is 180 and their HCF is 6. What is their LCM?', '["A 30","B 174","C 1,080","D 186"]'::jsonb, 'A', 'LCM × HCF = product of the two numbers. So LCM × 6 = 180, and LCM = 180 ÷ 6 = 30.', 3, true, 'draft'),
-  (tid, 'objective', 'Aisha visits her grandmother every 10 days and Fatima visits every 15 days. They both visited today. In how many days will they next visit on the same day?', '["A 5","B 25","C 150","D 30"]'::jsonb, 'D', '''Next … same day'' means LCM. Multiples of 15: 15, 30. 15 is not a multiple of 10, but 30 is. So LCM = 30 days. (5 is the HCF; 25 is 10 + 15.)', 2, true, 'draft'),
-  (tid, 'objective', 'What is the largest number that divides both 45 and 60 with no remainder?', '["A 5","B 15","C 180","D 3"]'::jsonb, 'B', '''Largest number that divides both'' means HCF. 45 = 3 × 3 × 5 and 60 = 2 × 2 × 3 × 5. Shared primes: 3 and 5. HCF = 3 × 5 = 15.', 2, true, 'draft'),
-  (tid, 'objective', 'What is the smallest number of sweets that can be shared equally among 4, 5 or 6 children with none left over?', '["A 120","B 30","C 60","D 15"]'::jsonb, 'C', '''Smallest number'' shared in different ways means LCM. Multiples of 6: 6, 12, …, 60. 60 ÷ 4 = 15 and 60 ÷ 5 = 12, and no smaller multiple of 6 works for both 4 and 5. So LCM = 60. (30 cannot be shared among 4; 120 works but is not the smallest.)', 3, true, 'draft');
+(b) 84 ÷ 42 = 2 pieces and 126 ÷ 42 = 3 pieces. 2 + 3 = 5 pieces.', 3, false, 'draft', 15),
+  (tid, 'objective', 'Which of these is NOT a factor of 24?', '["A 3","B 6","C 8","D 9"]'::jsonb, 'D', 'Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. 9 is not one of them, because 24 ÷ 9 = 2 remainder 6.', 1, true, 'draft', 101),
+  (tid, 'objective', 'What is the LCM of 2 and 7?', '["A 9","B 14","C 28","D 5"]'::jsonb, 'B', 'Multiples of 7: 7, 14. 7 is not a multiple of 2, but 14 is. So LCM = 14.', 1, true, 'draft', 102),
+  (tid, 'objective', 'What is the HCF of 16 and 24?', '["A 4","B 2","C 8","D 48"]'::jsonb, 'C', 'Factors of 16: 1, 2, 4, 8, 16. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. The highest common factor is 8. (48 is the LCM.)', 1, true, 'draft', 103),
+  (tid, 'objective', 'What is the LCM of 9 and 12?', '["A 36","B 108","C 3","D 72"]'::jsonb, 'A', 'Multiples of 12: 12, 24, 36. 12 and 24 are not multiples of 9, but 36 = 9 × 4. So LCM = 36. (108 = 9 × 12 is a common multiple but not the lowest.)', 2, true, 'draft', 104),
+  (tid, 'objective', 'Which of these shows 84 as a product of prime factors?', '["A 4 × 21","B 2 × 42","C 2 × 2 × 3 × 7","D 6 × 14"]'::jsonb, 'C', '84 ÷ 2 = 42, 42 ÷ 2 = 21, 21 ÷ 3 = 7, 7 ÷ 7 = 1. So 84 = 2 × 2 × 3 × 7. The other answers contain numbers that are not prime (4, 21, 42, 6, 14).', 2, true, 'draft', 105),
+  (tid, 'objective', 'What is the HCF of 18, 27 and 45?', '["A 3","B 9","C 135","D 6"]'::jsonb, 'B', '18 = 2 × 3 × 3, 27 = 3 × 3 × 3, 45 = 3 × 3 × 5. All three share 3 × 3 = 9. (6 is not a factor of 27 or 45.)', 2, true, 'draft', 106),
+  (tid, 'objective', 'The product of two numbers is 180 and their HCF is 6. What is their LCM?', '["A 30","B 174","C 1,080","D 186"]'::jsonb, 'A', 'LCM × HCF = product of the two numbers. So LCM × 6 = 180, and LCM = 180 ÷ 6 = 30.', 3, true, 'draft', 107),
+  (tid, 'objective', 'Aisha visits her grandmother every 10 days and Fatima visits every 15 days. They both visited today. In how many days will they next visit on the same day?', '["A 5","B 25","C 150","D 30"]'::jsonb, 'D', '''Next … same day'' means LCM. Multiples of 15: 15, 30. 15 is not a multiple of 10, but 30 is. So LCM = 30 days. (5 is the HCF; 25 is 10 + 15.)', 2, true, 'draft', 108),
+  (tid, 'objective', 'What is the largest number that divides both 45 and 60 with no remainder?', '["A 5","B 15","C 180","D 3"]'::jsonb, 'B', '''Largest number that divides both'' means HCF. 45 = 3 × 3 × 5 and 60 = 2 × 2 × 3 × 5. Shared primes: 3 and 5. HCF = 3 × 5 = 15.', 2, true, 'draft', 109),
+  (tid, 'objective', 'What is the smallest number of sweets that can be shared equally among 4, 5 or 6 children with none left over?', '["A 120","B 30","C 60","D 15"]'::jsonb, 'C', '''Smallest number'' shared in different ways means LCM. Multiples of 6: 6, 12, …, 60. 60 ÷ 4 = 15 and 60 ÷ 5 = 12, and no smaller multiple of 6 works for both 4 and 5. So LCM = 60. (30 cannot be shared among 4; 120 works but is not the smallest.)', 3, true, 'draft', 110);
 end
 $seed$;
 
@@ -1200,19 +1200,19 @@ Mama Tunde has 17 bottles of palm oil. Each bottle holds 1/4 litre. How many lit
 ## Answers to Before you start
 
 1. 3 1/2. 2. 7/4.', 'draft');
-  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status) values
-  (tid, 'objective', 'In the fraction 5/8, what is the denominator?', '["A 5","B 8","C 13","D 3"]'::jsonb, 'B', 'The denominator is the bottom number. In 5/8 it is 8. (5 is the numerator.)', 1, false, 'draft'),
-  (tid, 'objective', 'An orange is cut into 6 equal parts. Fatima eats 1 part. What fraction of the orange did she eat?', '["A 1/6","B 6/1","C 5/6","D 1/5"]'::jsonb, 'A', 'The orange has 6 equal parts (denominator 6) and she ate 1 part (numerator 1). So she ate 1/6. (5/6 is the part that is left.)', 1, false, 'draft'),
-  (tid, 'objective', 'Which of these is a proper fraction?', '["A 9/7","B 4/4","C 3/10","D 2 1/2"]'::jsonb, 'C', 'In a proper fraction the numerator is smaller than the denominator. In 3/10, 3 is smaller than 10. 9/7 and 4/4 are improper; 2 1/2 is mixed.', 1, false, 'draft'),
-  (tid, 'objective', 'Which of these is an improper fraction?', '["A 2/3","B 1 1/4","C 5/6","D 11/8"]'::jsonb, 'D', 'In an improper fraction the numerator is equal to or bigger than the denominator. In 11/8, 11 is bigger than 8.', 1, false, 'draft'),
-  (tid, 'objective', 'Change 13/4 to a mixed fraction.', '["A 4 1/4","B 3 1/4","C 1 3/4","D 3 1/3"]'::jsonb, 'B', '13 ÷ 4 = 3 remainder 1. The whole number is 3, the new numerator is 1 and the denominator stays 4. So 13/4 = 3 1/4.', 2, false, 'draft'),
-  (tid, 'objective', 'Change 2 5/6 to an improper fraction.', '["A 16/6","B 7/6","C 17/6","D 10/6"]'::jsonb, 'C', 'Multiply the whole number by the denominator: 2 × 6 = 12. Add the numerator: 12 + 5 = 17. Keep the denominator: 17/6.', 2, false, 'draft'),
-  (tid, 'objective', 'There are 35 pupils in JSS1A and 16 of them are girls. What fraction of the class are boys?', '["A 16/35","B 19/35","C 19/16","D 16/19"]'::jsonb, 'B', 'Boys = 35 − 16 = 19. The whole class is 35, so the boys are 19/35. (16/35 is the fraction of girls.)', 2, false, 'draft'),
-  (tid, 'objective', 'What is 3/5 of ₦2,000?', '["A ₦1,200","B ₦400","C ₦3,333","D ₦600"]'::jsonb, 'A', 'Divide by the denominator: 2,000 ÷ 5 = 400 (this is 1/5). Multiply by the numerator: 400 × 3 = ₦1,200.', 2, false, 'draft'),
-  (tid, 'objective', 'Which mixed fraction is equal to 31/7?', '["A 3 4/7","B 4 1/7","C 7 3/4","D 4 3/7"]'::jsonb, 'D', '31 ÷ 7 = 4 remainder 3 (because 7 × 4 = 28 and 31 − 28 = 3). So 31/7 = 4 3/7.', 2, false, 'draft'),
-  (tid, 'objective', 'In which list is every fraction greater than 1?', '["A 5/4, 9/10, 7/3","B 4/4, 7/2, 3/8","C 6/5, 8/3, 2 1/4","D 1/9, 9/1, 10/9"]'::jsonb, 'C', 'A fraction is greater than 1 when the numerator is bigger than the denominator, or when it is a mixed fraction. 6/5, 8/3 and 2 1/4 are all greater than 1. The other lists contain 9/10, 4/4 (equal to 1, not greater), 3/8 or 1/9.', 3, false, 'draft'),
-  (tid, 'objective', 'Mama Ngozi used 19 quarter-cups (1/4 cup each) of rice to cook jollof. How many cups is that?', '["A 4 3/4","B 3 3/4","C 4 1/4","D 5 1/4"]'::jsonb, 'A', '19 quarters = 19/4. 19 ÷ 4 = 4 remainder 3. So it is 4 3/4 cups.', 3, false, 'draft'),
-  (tid, 'objective', 'Which improper fraction is equal to 6 2/3?', '["A 12/3","B 8/3","C 18/3","D 20/3"]'::jsonb, 'D', '6 × 3 = 18, then 18 + 2 = 20. So 6 2/3 = 20/3. (12/3 comes from 6 × 2, 8/3 from 6 + 2, and 18/3 forgets to add the 2.)', 3, false, 'draft'),
+  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status, ord) values
+  (tid, 'objective', 'In the fraction 5/8, what is the denominator?', '["A 5","B 8","C 13","D 3"]'::jsonb, 'B', 'The denominator is the bottom number. In 5/8 it is 8. (5 is the numerator.)', 1, false, 'draft', 1),
+  (tid, 'objective', 'An orange is cut into 6 equal parts. Fatima eats 1 part. What fraction of the orange did she eat?', '["A 1/6","B 6/1","C 5/6","D 1/5"]'::jsonb, 'A', 'The orange has 6 equal parts (denominator 6) and she ate 1 part (numerator 1). So she ate 1/6. (5/6 is the part that is left.)', 1, false, 'draft', 2),
+  (tid, 'objective', 'Which of these is a proper fraction?', '["A 9/7","B 4/4","C 3/10","D 2 1/2"]'::jsonb, 'C', 'In a proper fraction the numerator is smaller than the denominator. In 3/10, 3 is smaller than 10. 9/7 and 4/4 are improper; 2 1/2 is mixed.', 1, false, 'draft', 3),
+  (tid, 'objective', 'Which of these is an improper fraction?', '["A 2/3","B 1 1/4","C 5/6","D 11/8"]'::jsonb, 'D', 'In an improper fraction the numerator is equal to or bigger than the denominator. In 11/8, 11 is bigger than 8.', 1, false, 'draft', 4),
+  (tid, 'objective', 'Change 13/4 to a mixed fraction.', '["A 4 1/4","B 3 1/4","C 1 3/4","D 3 1/3"]'::jsonb, 'B', '13 ÷ 4 = 3 remainder 1. The whole number is 3, the new numerator is 1 and the denominator stays 4. So 13/4 = 3 1/4.', 2, false, 'draft', 5),
+  (tid, 'objective', 'Change 2 5/6 to an improper fraction.', '["A 16/6","B 7/6","C 17/6","D 10/6"]'::jsonb, 'C', 'Multiply the whole number by the denominator: 2 × 6 = 12. Add the numerator: 12 + 5 = 17. Keep the denominator: 17/6.', 2, false, 'draft', 6),
+  (tid, 'objective', 'There are 35 pupils in JSS1A and 16 of them are girls. What fraction of the class are boys?', '["A 16/35","B 19/35","C 19/16","D 16/19"]'::jsonb, 'B', 'Boys = 35 − 16 = 19. The whole class is 35, so the boys are 19/35. (16/35 is the fraction of girls.)', 2, false, 'draft', 7),
+  (tid, 'objective', 'What is 3/5 of ₦2,000?', '["A ₦1,200","B ₦400","C ₦3,333","D ₦600"]'::jsonb, 'A', 'Divide by the denominator: 2,000 ÷ 5 = 400 (this is 1/5). Multiply by the numerator: 400 × 3 = ₦1,200.', 2, false, 'draft', 8),
+  (tid, 'objective', 'Which mixed fraction is equal to 31/7?', '["A 3 4/7","B 4 1/7","C 7 3/4","D 4 3/7"]'::jsonb, 'D', '31 ÷ 7 = 4 remainder 3 (because 7 × 4 = 28 and 31 − 28 = 3). So 31/7 = 4 3/7.', 2, false, 'draft', 9),
+  (tid, 'objective', 'In which list is every fraction greater than 1?', '["A 5/4, 9/10, 7/3","B 4/4, 7/2, 3/8","C 6/5, 8/3, 2 1/4","D 1/9, 9/1, 10/9"]'::jsonb, 'C', 'A fraction is greater than 1 when the numerator is bigger than the denominator, or when it is a mixed fraction. 6/5, 8/3 and 2 1/4 are all greater than 1. The other lists contain 9/10, 4/4 (equal to 1, not greater), 3/8 or 1/9.', 3, false, 'draft', 10),
+  (tid, 'objective', 'Mama Ngozi used 19 quarter-cups (1/4 cup each) of rice to cook jollof. How many cups is that?', '["A 4 3/4","B 3 3/4","C 4 1/4","D 5 1/4"]'::jsonb, 'A', '19 quarters = 19/4. 19 ÷ 4 = 4 remainder 3. So it is 4 3/4 cups.', 3, false, 'draft', 11),
+  (tid, 'objective', 'Which improper fraction is equal to 6 2/3?', '["A 12/3","B 8/3","C 18/3","D 20/3"]'::jsonb, 'D', '6 × 3 = 18, then 18 + 2 = 20. So 6 2/3 = 20/3. (12/3 comes from 6 × 2, 8/3 from 6 + 2, and 18/3 forgets to add the 2.)', 3, false, 'draft', 12),
   (tid, 'theory', 'Sort these fractions into proper, improper and mixed fractions:
 
 7/9, 15/4, 1 1/2, 8/8, 2/11, 5 3/10', null, 'Proper: 7/9, 2/11
@@ -1221,14 +1221,14 @@ Mixed: 1 1/2, 5 3/10', 'Proper fractions have a numerator smaller than the denom
 
 Improper fractions have a numerator equal to or bigger than the denominator: 15/4 and 8/8 (8/8 equals 1).
 
-Mixed fractions have a whole number and a proper fraction: 1 1/2 and 5 3/10.', 2, false, 'draft'),
+Mixed fractions have a whole number and a proper fraction: 1 1/2 and 5 3/10.', 2, false, 'draft', 13),
   (tid, 'theory', '(a) Change 47/6 to a mixed fraction.
 (b) Change 7 4/9 to an improper fraction.', null, '(a) 7 5/6
 (b) 67/9', '(a) 47 ÷ 6 = 7 remainder 5 (6 × 7 = 42 and 47 − 42 = 5). So 47/6 = 7 5/6.
 
 (b) 7 × 9 = 63, then 63 + 4 = 67. So 7 4/9 = 67/9.
 
-Check (b): 67 ÷ 9 = 7 remainder 4.', 2, false, 'draft'),
+Check (b): 67 ÷ 9 = 7 remainder 4.', 2, false, 'draft', 14),
   (tid, 'theory', 'Tunde had ₦4,800. He spent 3/8 of it on a football.
 
 (a) How much did the football cost?
@@ -1239,17 +1239,17 @@ Check (b): 67 ÷ 9 = 7 remainder 4.', 2, false, 'draft'),
 
 (b) He spent 3 of the 8 equal parts, so 8 − 3 = 5 parts are left: 5/8.
 
-(c) 600 × 5 = ₦3,000. Check: 1,800 + 3,000 = 4,800.', 3, false, 'draft'),
-  (tid, 'objective', 'The top number of a fraction is called the', '["A denominator","B numerator","C quotient","D remainder"]'::jsonb, 'B', 'The top number is the numerator. The bottom number is the denominator.', 1, true, 'draft'),
-  (tid, 'objective', 'A mixed fraction is made up of', '["A a whole number and a proper fraction","B a fraction whose top is bigger than its bottom","C a fraction that is less than 1","D a whole number only"]'::jsonb, 'A', 'A mixed fraction such as 2 1/2 has a whole number (2) and a proper fraction (1/2). A fraction whose top is bigger than its bottom is an improper fraction.', 1, true, 'draft'),
-  (tid, 'objective', 'Tunde wrote four fractions on the board. Which one is an improper fraction?', '["A 3/8","B 1 2/5","C 12/7","D 6/11"]'::jsonb, 'C', 'In 12/7 the numerator (12) is bigger than the denominator (7), so it is improper. 3/8 and 6/11 are proper; 1 2/5 is mixed.', 1, true, 'draft'),
-  (tid, 'objective', 'A cake is cut into 12 equal pieces and 5 pieces are eaten. What fraction of the cake is left?', '["A 5/12","B 12/7","C 5/7","D 7/12"]'::jsonb, 'D', 'Pieces left = 12 − 5 = 7. The whole cake has 12 pieces, so 7/12 is left. (5/12 is the part eaten.)', 1, true, 'draft'),
-  (tid, 'objective', 'Change 22/5 to a mixed fraction.', '["A 4 2/5","B 2 4/5","C 5 2/4","D 4 1/5"]'::jsonb, 'A', '22 ÷ 5 = 4 remainder 2. So 22/5 = 4 2/5.', 2, true, 'draft'),
-  (tid, 'objective', 'Change 3 3/4 to an improper fraction.', '["A 13/4","B 9/4","C 6/4","D 15/4"]'::jsonb, 'D', '3 × 4 = 12, then 12 + 3 = 15. So 3 3/4 = 15/4. (13/4 comes from 3 × 3 + 4, which uses the wrong numbers.)', 2, true, 'draft'),
-  (tid, 'objective', 'What is 2/5 of 45 oranges?', '["A 9","B 18","C 27","D 90"]'::jsonb, 'B', '45 ÷ 5 = 9 (this is 1/5). 9 × 2 = 18 oranges. (27 is 3/5 of 45.)', 2, true, 'draft'),
-  (tid, 'objective', 'Which of these fractions is equal to 1?', '["A 9/9","B 9/10","C 1/9","D 10/9"]'::jsonb, 'A', 'When the numerator and denominator are the same, the fraction equals 1 whole: 9/9 = 1.', 2, true, 'draft'),
-  (tid, 'objective', 'Change 41/9 to a mixed fraction.', '["A 5 4/9","B 4 4/9","C 4 5/9","D 9 4/5"]'::jsonb, 'C', '41 ÷ 9 = 4 remainder 5 (9 × 4 = 36 and 41 − 36 = 5). So 41/9 = 4 5/9.', 3, true, 'draft'),
-  (tid, 'objective', 'Which of these improper fractions is greater than 3?', '["A 11/4","B 9/3","C 5/2","D 7/2"]'::jsonb, 'D', 'Change each to a mixed fraction or whole number: 11/4 = 2 3/4, 9/3 = 3 (equal to 3, not greater), 5/2 = 2 1/2, 7/2 = 3 1/2. Only 7/2 is greater than 3.', 3, true, 'draft');
+(c) 600 × 5 = ₦3,000. Check: 1,800 + 3,000 = 4,800.', 3, false, 'draft', 15),
+  (tid, 'objective', 'The top number of a fraction is called the', '["A denominator","B numerator","C quotient","D remainder"]'::jsonb, 'B', 'The top number is the numerator. The bottom number is the denominator.', 1, true, 'draft', 101),
+  (tid, 'objective', 'A mixed fraction is made up of', '["A a whole number and a proper fraction","B a fraction whose top is bigger than its bottom","C a fraction that is less than 1","D a whole number only"]'::jsonb, 'A', 'A mixed fraction such as 2 1/2 has a whole number (2) and a proper fraction (1/2). A fraction whose top is bigger than its bottom is an improper fraction.', 1, true, 'draft', 102),
+  (tid, 'objective', 'Tunde wrote four fractions on the board. Which one is an improper fraction?', '["A 3/8","B 1 2/5","C 12/7","D 6/11"]'::jsonb, 'C', 'In 12/7 the numerator (12) is bigger than the denominator (7), so it is improper. 3/8 and 6/11 are proper; 1 2/5 is mixed.', 1, true, 'draft', 103),
+  (tid, 'objective', 'A cake is cut into 12 equal pieces and 5 pieces are eaten. What fraction of the cake is left?', '["A 5/12","B 12/7","C 5/7","D 7/12"]'::jsonb, 'D', 'Pieces left = 12 − 5 = 7. The whole cake has 12 pieces, so 7/12 is left. (5/12 is the part eaten.)', 1, true, 'draft', 104),
+  (tid, 'objective', 'Change 22/5 to a mixed fraction.', '["A 4 2/5","B 2 4/5","C 5 2/4","D 4 1/5"]'::jsonb, 'A', '22 ÷ 5 = 4 remainder 2. So 22/5 = 4 2/5.', 2, true, 'draft', 105),
+  (tid, 'objective', 'Change 3 3/4 to an improper fraction.', '["A 13/4","B 9/4","C 6/4","D 15/4"]'::jsonb, 'D', '3 × 4 = 12, then 12 + 3 = 15. So 3 3/4 = 15/4. (13/4 comes from 3 × 3 + 4, which uses the wrong numbers.)', 2, true, 'draft', 106),
+  (tid, 'objective', 'What is 2/5 of 45 oranges?', '["A 9","B 18","C 27","D 90"]'::jsonb, 'B', '45 ÷ 5 = 9 (this is 1/5). 9 × 2 = 18 oranges. (27 is 3/5 of 45.)', 2, true, 'draft', 107),
+  (tid, 'objective', 'Which of these fractions is equal to 1?', '["A 9/9","B 9/10","C 1/9","D 10/9"]'::jsonb, 'A', 'When the numerator and denominator are the same, the fraction equals 1 whole: 9/9 = 1.', 2, true, 'draft', 108),
+  (tid, 'objective', 'Change 41/9 to a mixed fraction.', '["A 5 4/9","B 4 4/9","C 4 5/9","D 9 4/5"]'::jsonb, 'C', '41 ÷ 9 = 4 remainder 5 (9 × 4 = 36 and 41 − 36 = 5). So 41/9 = 4 5/9.', 3, true, 'draft', 109),
+  (tid, 'objective', 'Which of these improper fractions is greater than 3?', '["A 11/4","B 9/3","C 5/2","D 7/2"]'::jsonb, 'D', 'Change each to a mixed fraction or whole number: 11/4 = 2 3/4, 9/3 = 3 (equal to 3, not greater), 5/2 = 2 1/2, 7/2 = 3 1/2. Only 7/2 is greater than 3.', 3, true, 'draft', 110);
 end
 $seed$;
 
@@ -1444,19 +1444,19 @@ Aisha got 21 out of 28 marks in a test. Write her score as a fraction in lowest 
 ## Answers to Before you start
 
 1. 3/4. 2. 10.', 'draft');
-  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status) values
-  (tid, 'objective', 'Which fraction is equivalent to 1/2?', '["A 2/3","B 3/6","C 1/4","D 2/1"]'::jsonb, 'B', 'Multiply top and bottom of 1/2 by 3: (1 × 3)/(2 × 3) = 3/6.', 1, false, 'draft'),
-  (tid, 'objective', 'Fill in the missing number: 1/4 = ?/12', '["A 3","B 4","C 8","D 9"]'::jsonb, 'A', '4 × 3 = 12, so multiply the top by 3 as well: 1 × 3 = 3. So 1/4 = 3/12. (9 comes from adding 8 to the top instead of multiplying.)', 1, false, 'draft'),
-  (tid, 'objective', 'Reduce 10/15 to its lowest terms.', '["A 5/3","B 1/5","C 2/3","D 2/5"]'::jsonb, 'C', 'The HCF of 10 and 15 is 5. 10 ÷ 5 = 2 and 15 ÷ 5 = 3. So 10/15 = 2/3.', 1, false, 'draft'),
-  (tid, 'objective', 'Which fraction is NOT equivalent to 2/5?', '["A 4/10","B 6/15","C 8/20","D 6/10"]'::jsonb, 'D', '4/10, 6/15 and 8/20 all reduce to 2/5. But 6/10 reduces to 3/5 (divide by 2), so it is not equivalent to 2/5.', 1, false, 'draft'),
-  (tid, 'objective', 'What is 18/24 in its lowest terms?', '["A 9/12","B 6/8","C 2/3","D 3/4"]'::jsonb, 'D', 'The HCF of 18 and 24 is 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4, so 18/24 = 3/4. 9/12 and 6/8 are equal to 3/4 but they are not in lowest terms, because they can still be divided by 3 and 2.', 2, false, 'draft'),
-  (tid, 'objective', 'Fill in the missing number: 3/7 = 15/?', '["A 19","B 35","C 21","D 45"]'::jsonb, 'B', '3 × 5 = 15, so the top was multiplied by 5. Do the same to the bottom: 7 × 5 = 35. (19 comes from adding 12 instead of multiplying.)', 2, false, 'draft'),
-  (tid, 'objective', 'Which pair of fractions are equivalent?', '["A 3/4 and 9/16","B 2/3 and 10/15","C 5/8 and 8/5","D 4/9 and 8/27"]'::jsonb, 'B', 'Cross-multiply 2/3 and 10/15: 2 × 15 = 30 and 3 × 10 = 30, so they are equivalent. For 3/4 and 9/16: 3 × 16 = 48 but 4 × 9 = 36, not equal. For 4/9 and 8/27: 4 × 27 = 108 but 9 × 8 = 72, not equal.', 2, false, 'draft'),
-  (tid, 'objective', 'A crate holds 30 eggs. Aisha buys 1/3 of a crate. How many eggs does she buy?', '["A 3","B 20","C 10","D 90"]'::jsonb, 'C', '1/3 of 30 = 30 ÷ 3 = 10 eggs. So 1/3 of the crate is the same as 10/30. (20 eggs would be 2/3 of the crate.)', 2, false, 'draft'),
-  (tid, 'objective', 'Fill in the missing number: 4/? = 20/45', '["A 9","B 5","C 41","D 11"]'::jsonb, 'A', '20 ÷ 5 = 4, so the top was divided by 5. Do the same to the bottom: 45 ÷ 5 = 9. So 4/9 = 20/45.', 2, false, 'draft'),
-  (tid, 'objective', 'Emeka scored 16 out of 20 in Mathematics and 20 out of 25 in English. Which statement is true?', '["A He did better in Mathematics","B He did better in English","C He did equally well in both","D It is impossible to compare"]'::jsonb, 'C', 'Mathematics: 16/20. HCF is 4, so 16/20 = 4/5. English: 20/25. HCF is 5, so 20/25 = 4/5. Both scores equal 4/5, so he did equally well in both.', 3, false, 'draft'),
-  (tid, 'objective', 'Tunde buys 2/5 of a 50 kg bag of rice. How many kilograms does he buy?', '["A 20 kg","B 10 kg","C 25 kg","D 40 kg"]'::jsonb, 'A', '50 ÷ 5 = 10 kg (this is 1/5). 10 × 2 = 20 kg. So 2/5 of the bag = 20/50 of the bag = 20 kg.', 3, false, 'draft'),
-  (tid, 'objective', 'Ngozi ate 3/12 of a cake and Fatima ate 2/8 of the same cake. Which statement is correct?', '["A Ngozi ate more","B Fatima ate more","C Together they ate 5/20 of the cake","D They ate the same amount"]'::jsonb, 'D', '3/12 = 1/4 (divide by 3) and 2/8 = 1/4 (divide by 2). So they ate the same amount. Together, two quarters make a half, so they ate 1/2, not 5/20; you must not add the tops and the bottoms.', 3, false, 'draft'),
+  insert into public.question (topic_id, kind, body, options, answer, explanation, difficulty, is_topic_test, status, ord) values
+  (tid, 'objective', 'Which fraction is equivalent to 1/2?', '["A 2/3","B 3/6","C 1/4","D 2/1"]'::jsonb, 'B', 'Multiply top and bottom of 1/2 by 3: (1 × 3)/(2 × 3) = 3/6.', 1, false, 'draft', 1),
+  (tid, 'objective', 'Fill in the missing number: 1/4 = ?/12', '["A 3","B 4","C 8","D 9"]'::jsonb, 'A', '4 × 3 = 12, so multiply the top by 3 as well: 1 × 3 = 3. So 1/4 = 3/12. (9 comes from adding 8 to the top instead of multiplying.)', 1, false, 'draft', 2),
+  (tid, 'objective', 'Reduce 10/15 to its lowest terms.', '["A 5/3","B 1/5","C 2/3","D 2/5"]'::jsonb, 'C', 'The HCF of 10 and 15 is 5. 10 ÷ 5 = 2 and 15 ÷ 5 = 3. So 10/15 = 2/3.', 1, false, 'draft', 3),
+  (tid, 'objective', 'Which fraction is NOT equivalent to 2/5?', '["A 4/10","B 6/15","C 8/20","D 6/10"]'::jsonb, 'D', '4/10, 6/15 and 8/20 all reduce to 2/5. But 6/10 reduces to 3/5 (divide by 2), so it is not equivalent to 2/5.', 1, false, 'draft', 4),
+  (tid, 'objective', 'What is 18/24 in its lowest terms?', '["A 9/12","B 6/8","C 2/3","D 3/4"]'::jsonb, 'D', 'The HCF of 18 and 24 is 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4, so 18/24 = 3/4. 9/12 and 6/8 are equal to 3/4 but they are not in lowest terms, because they can still be divided by 3 and 2.', 2, false, 'draft', 5),
+  (tid, 'objective', 'Fill in the missing number: 3/7 = 15/?', '["A 19","B 35","C 21","D 45"]'::jsonb, 'B', '3 × 5 = 15, so the top was multiplied by 5. Do the same to the bottom: 7 × 5 = 35. (19 comes from adding 12 instead of multiplying.)', 2, false, 'draft', 6),
+  (tid, 'objective', 'Which pair of fractions are equivalent?', '["A 3/4 and 9/16","B 2/3 and 10/15","C 5/8 and 8/5","D 4/9 and 8/27"]'::jsonb, 'B', 'Cross-multiply 2/3 and 10/15: 2 × 15 = 30 and 3 × 10 = 30, so they are equivalent. For 3/4 and 9/16: 3 × 16 = 48 but 4 × 9 = 36, not equal. For 4/9 and 8/27: 4 × 27 = 108 but 9 × 8 = 72, not equal.', 2, false, 'draft', 7),
+  (tid, 'objective', 'A crate holds 30 eggs. Aisha buys 1/3 of a crate. How many eggs does she buy?', '["A 3","B 20","C 10","D 90"]'::jsonb, 'C', '1/3 of 30 = 30 ÷ 3 = 10 eggs. So 1/3 of the crate is the same as 10/30. (20 eggs would be 2/3 of the crate.)', 2, false, 'draft', 8),
+  (tid, 'objective', 'Fill in the missing number: 4/? = 20/45', '["A 9","B 5","C 41","D 11"]'::jsonb, 'A', '20 ÷ 5 = 4, so the top was divided by 5. Do the same to the bottom: 45 ÷ 5 = 9. So 4/9 = 20/45.', 2, false, 'draft', 9),
+  (tid, 'objective', 'Emeka scored 16 out of 20 in Mathematics and 20 out of 25 in English. Which statement is true?', '["A He did better in Mathematics","B He did better in English","C He did equally well in both","D It is impossible to compare"]'::jsonb, 'C', 'Mathematics: 16/20. HCF is 4, so 16/20 = 4/5. English: 20/25. HCF is 5, so 20/25 = 4/5. Both scores equal 4/5, so he did equally well in both.', 3, false, 'draft', 10),
+  (tid, 'objective', 'Tunde buys 2/5 of a 50 kg bag of rice. How many kilograms does he buy?', '["A 20 kg","B 10 kg","C 25 kg","D 40 kg"]'::jsonb, 'A', '50 ÷ 5 = 10 kg (this is 1/5). 10 × 2 = 20 kg. So 2/5 of the bag = 20/50 of the bag = 20 kg.', 3, false, 'draft', 11),
+  (tid, 'objective', 'Ngozi ate 3/12 of a cake and Fatima ate 2/8 of the same cake. Which statement is correct?', '["A Ngozi ate more","B Fatima ate more","C Together they ate 5/20 of the cake","D They ate the same amount"]'::jsonb, 'D', '3/12 = 1/4 (divide by 3) and 2/8 = 1/4 (divide by 2). So they ate the same amount. Together, two quarters make a half, so they ate 1/2, not 5/20; you must not add the tops and the bottoms.', 3, false, 'draft', 12),
   (tid, 'theory', 'Write four fractions that are equivalent to 3/5.', null, 'For example: 6/10, 9/15, 12/20, 15/25', 'Multiply the top and bottom of 3/5 by the same number:
 
 - × 2: 6/10
@@ -1464,30 +1464,30 @@ Aisha got 21 out of 28 marks in a test. Write her score as a fraction in lowest 
 - × 4: 12/20
 - × 5: 15/25
 
-Any fraction made this way is correct, for example 30/50.', 2, false, 'draft'),
+Any fraction made this way is correct, for example 30/50.', 2, false, 'draft', 13),
   (tid, 'theory', 'Reduce each fraction to its lowest terms. Show your working.
 
 (a) 24/36
 (b) 45/60', null, '(a) 2/3
 (b) 3/4', '(a) The HCF of 24 and 36 is 12. 24 ÷ 12 = 2 and 36 ÷ 12 = 3. So 24/36 = 2/3.
 
-(b) The HCF of 45 and 60 is 15. 45 ÷ 15 = 3 and 60 ÷ 15 = 4. So 45/60 = 3/4.', 2, false, 'draft'),
+(b) The HCF of 45 and 60 is 15. 45 ÷ 15 = 3 and 60 ÷ 15 = 4. So 45/60 = 3/4.', 2, false, 'draft', 14),
   (tid, 'theory', 'A trader has a crate of 30 eggs. She sells 1/2 of the crate to Ngozi and 1/5 of the crate to Tunde.
 
 (a) How many eggs did each of them buy?
 (b) What fraction of the crate is left? Give your answer in lowest terms.', null, '(a) Ngozi: 15 eggs, Tunde: 6 eggs
 (b) 3/10', '(a) Ngozi: 30 ÷ 2 = 15 eggs. Tunde: 30 ÷ 5 = 6 eggs.
 
-(b) Eggs sold = 15 + 6 = 21. Eggs left = 30 − 21 = 9. As a fraction of the crate: 9/30. The HCF of 9 and 30 is 3, so 9/30 = 3/10.', 3, false, 'draft'),
-  (tid, 'objective', 'Equivalent fractions are fractions that', '["A have the same numerator","B have the same value","C have the same denominator","D are improper"]'::jsonb, 'B', 'Equivalent fractions have the same value even though the numbers look different, for example 1/2 and 2/4.', 1, true, 'draft'),
-  (tid, 'objective', 'Fill in the missing number: 2/3 = ?/9', '["A 6","B 3","C 8","D 18"]'::jsonb, 'A', '3 × 3 = 9, so multiply the top by 3 as well: 2 × 3 = 6. So 2/3 = 6/9. (8 comes from adding 6 to the top instead of multiplying.)', 1, true, 'draft'),
-  (tid, 'objective', 'Reduce 12/16 to its lowest terms.', '["A 6/8","B 4/3","C 3/4","D 2/4"]'::jsonb, 'C', 'The HCF of 12 and 16 is 4. 12 ÷ 4 = 3 and 16 ÷ 4 = 4. So 12/16 = 3/4. (6/8 is equal but not in lowest terms.)', 1, true, 'draft'),
-  (tid, 'objective', 'Which fraction is equivalent to 5/6?', '["A 10/18","B 15/18","C 6/5","D 25/36"]'::jsonb, 'B', 'Multiply top and bottom of 5/6 by 3: 15/18. (10/18 multiplies only the bottom by 3, and 25/36 multiplies top and bottom by different numbers.)', 2, true, 'draft'),
-  (tid, 'objective', 'Fill in the missing number: 7/8 = 28/?', '["A 29","B 56","C 35","D 32"]'::jsonb, 'D', '7 × 4 = 28, so multiply the bottom by 4 as well: 8 × 4 = 32. (29 comes from adding 21 instead of multiplying.)', 2, true, 'draft'),
-  (tid, 'objective', 'What is 30/45 in its lowest terms?', '["A 6/9","B 10/15","C 2/3","D 3/2"]'::jsonb, 'C', 'The HCF of 30 and 45 is 15. 30 ÷ 15 = 2 and 45 ÷ 15 = 3. So 30/45 = 2/3. (6/9 and 10/15 are equal to 2/3 but not in lowest terms.)', 2, true, 'draft'),
-  (tid, 'objective', 'Fatima buys 3/5 of a 25 kg bag of garri. How many kilograms does she buy?', '["A 15 kg","B 5 kg","C 10 kg","D 20 kg"]'::jsonb, 'A', '25 ÷ 5 = 5 kg (this is 1/5). 5 × 3 = 15 kg.', 2, true, 'draft'),
-  (tid, 'objective', 'Which fraction is NOT equivalent to 3/4?', '["A 6/8","B 9/12","C 12/16","D 15/25"]'::jsonb, 'D', '6/8, 9/12 and 12/16 all reduce to 3/4. 15/25 reduces to 3/5 (divide by 5), so it is not equivalent to 3/4.', 2, true, 'draft'),
-  (tid, 'objective', 'Chidi got 14 out of 20 marks in a quiz. What is his score as a fraction in lowest terms?', '["A 2/5","B 3/5","C 7/10","D 10/7"]'::jsonb, 'C', '14/20. The HCF of 14 and 20 is 2. 14 ÷ 2 = 7 and 20 ÷ 2 = 10. So 14/20 = 7/10.', 3, true, 'draft'),
-  (tid, 'objective', 'Tunde buys 1/6 of a crate of 30 eggs and Aisha buys 5/30 of a crate of 30 eggs. Which statement is true?', '["A Each of them bought 5 eggs","B Tunde bought 6 eggs and Aisha bought 5 eggs","C Each of them bought 6 eggs","D Tunde bought 5 eggs and Aisha bought 25 eggs"]'::jsonb, 'A', 'A crate has 30 eggs. Tunde: 30 ÷ 6 = 5 eggs. Aisha: 5/30 of 30 = 5 eggs. 1/6 = 5/30, so each of them bought 5 eggs.', 3, true, 'draft');
+(b) Eggs sold = 15 + 6 = 21. Eggs left = 30 − 21 = 9. As a fraction of the crate: 9/30. The HCF of 9 and 30 is 3, so 9/30 = 3/10.', 3, false, 'draft', 15),
+  (tid, 'objective', 'Equivalent fractions are fractions that', '["A have the same numerator","B have the same value","C have the same denominator","D are improper"]'::jsonb, 'B', 'Equivalent fractions have the same value even though the numbers look different, for example 1/2 and 2/4.', 1, true, 'draft', 101),
+  (tid, 'objective', 'Fill in the missing number: 2/3 = ?/9', '["A 6","B 3","C 8","D 18"]'::jsonb, 'A', '3 × 3 = 9, so multiply the top by 3 as well: 2 × 3 = 6. So 2/3 = 6/9. (8 comes from adding 6 to the top instead of multiplying.)', 1, true, 'draft', 102),
+  (tid, 'objective', 'Reduce 12/16 to its lowest terms.', '["A 6/8","B 4/3","C 3/4","D 2/4"]'::jsonb, 'C', 'The HCF of 12 and 16 is 4. 12 ÷ 4 = 3 and 16 ÷ 4 = 4. So 12/16 = 3/4. (6/8 is equal but not in lowest terms.)', 1, true, 'draft', 103),
+  (tid, 'objective', 'Which fraction is equivalent to 5/6?', '["A 10/18","B 15/18","C 6/5","D 25/36"]'::jsonb, 'B', 'Multiply top and bottom of 5/6 by 3: 15/18. (10/18 multiplies only the bottom by 3, and 25/36 multiplies top and bottom by different numbers.)', 2, true, 'draft', 104),
+  (tid, 'objective', 'Fill in the missing number: 7/8 = 28/?', '["A 29","B 56","C 35","D 32"]'::jsonb, 'D', '7 × 4 = 28, so multiply the bottom by 4 as well: 8 × 4 = 32. (29 comes from adding 21 instead of multiplying.)', 2, true, 'draft', 105),
+  (tid, 'objective', 'What is 30/45 in its lowest terms?', '["A 6/9","B 10/15","C 2/3","D 3/2"]'::jsonb, 'C', 'The HCF of 30 and 45 is 15. 30 ÷ 15 = 2 and 45 ÷ 15 = 3. So 30/45 = 2/3. (6/9 and 10/15 are equal to 2/3 but not in lowest terms.)', 2, true, 'draft', 106),
+  (tid, 'objective', 'Fatima buys 3/5 of a 25 kg bag of garri. How many kilograms does she buy?', '["A 15 kg","B 5 kg","C 10 kg","D 20 kg"]'::jsonb, 'A', '25 ÷ 5 = 5 kg (this is 1/5). 5 × 3 = 15 kg.', 2, true, 'draft', 107),
+  (tid, 'objective', 'Which fraction is NOT equivalent to 3/4?', '["A 6/8","B 9/12","C 12/16","D 15/25"]'::jsonb, 'D', '6/8, 9/12 and 12/16 all reduce to 3/4. 15/25 reduces to 3/5 (divide by 5), so it is not equivalent to 3/4.', 2, true, 'draft', 108),
+  (tid, 'objective', 'Chidi got 14 out of 20 marks in a quiz. What is his score as a fraction in lowest terms?', '["A 2/5","B 3/5","C 7/10","D 10/7"]'::jsonb, 'C', '14/20. The HCF of 14 and 20 is 2. 14 ÷ 2 = 7 and 20 ÷ 2 = 10. So 14/20 = 7/10.', 3, true, 'draft', 109),
+  (tid, 'objective', 'Tunde buys 1/6 of a crate of 30 eggs and Aisha buys 5/30 of a crate of 30 eggs. Which statement is true?', '["A Each of them bought 5 eggs","B Tunde bought 6 eggs and Aisha bought 5 eggs","C Each of them bought 6 eggs","D Tunde bought 5 eggs and Aisha bought 25 eggs"]'::jsonb, 'A', 'A crate has 30 eggs. Tunde: 30 ÷ 6 = 5 eggs. Aisha: 5/30 of 30 = 5 eggs. 1/6 = 5/30, so each of them bought 5 eggs.', 3, true, 'draft', 110);
 end
 $seed$;

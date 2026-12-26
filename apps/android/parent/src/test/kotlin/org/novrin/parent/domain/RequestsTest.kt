@@ -43,6 +43,15 @@ class RequestsTest {
         assertEquals(null, Requests.approvalCommand("skip_topic", detail("""{"topic":"Fractions"}""")))
     }
 
+    @Test fun `a content report shows the child's note, sends no command and is marked as dealt with`() {
+        val d = detail("""{"topic_id":"123e4567-e89b-12d3-a456-426614174000","note":"wrong answer"}""")
+        assertEquals("This looks wrong", Devices.kindLabel("content_report"))
+        assertEquals("“wrong answer”", Requests.describeDetail("content_report", d))
+        assertEquals(null, Requests.approvalCommand("content_report", d))
+        assertEquals("Dealt with", Requests.decidedLabel("content_report", "approved"))
+        assertEquals("Denied", Requests.decidedLabel("more_time", "denied"))
+    }
+
     @Test fun `reads sent_to, ignoring anything that is not a device id string`() {
         assertEquals(listOf("d1", "d2"), Requests.sentTo(detail("""{"sent_to":["d1",3,null,"d2"]}""")))
         assertEquals(emptyList<String>(), Requests.sentTo(detail("""{"sent_to":"d1"}""")))

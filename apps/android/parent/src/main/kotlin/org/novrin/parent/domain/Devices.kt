@@ -12,6 +12,7 @@ object Devices {
         "skip_topic" to "Skip a topic",
         "more_data" to "More mobile data",
         "reply_whatsapp" to "Reply on WhatsApp",
+        "content_report" to "This looks wrong",
     )
 
     fun kindLabel(kind: String) = REQUEST_KIND_LABELS[kind] ?: kind

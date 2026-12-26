@@ -5,7 +5,7 @@ import { loadCanReview, loadClassesAndSubjects, loadReviewRows } from "@/lib/que
 import { describeCounts, reviewHref, summariseTopics } from "@/lib/review";
 import { ChevronIcon } from "@/components/icons";
 import { Notice } from "@/components/Notice";
-import { NotReviewer } from "./NotReviewer";
+import { NotReviewer, NotSwitchedOn } from "./NotReviewer";
 
 export default function ReviewPage({ searchParams }: PageProps<"/review">) {
   return (
@@ -21,7 +21,9 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 async function Review({ searchParams }: { searchParams: PageProps<"/review">["searchParams"] }) {
   const sp = await searchParams;
   const { supabase, parent } = await requireParent();
-  if (!(await loadCanReview(supabase, parent.id))) return <NotReviewer />;
+  const can = await loadCanReview(supabase, parent.id);
+  if (can === null) return <NotSwitchedOn />;
+  if (!can) return <NotReviewer />;
   const { classLevels, subjects } = await loadClassesAndSubjects(supabase);
 
   const cls = classLevels.find((c) => c.code === one(sp.class))?.code;

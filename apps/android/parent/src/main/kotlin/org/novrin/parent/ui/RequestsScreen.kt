@@ -88,8 +88,11 @@ fun RequestsScreen(requests: RequestsState) {
                     if (detail.isNotEmpty()) Text(detail)
                     val busy = s.deciding != null
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Button({ requests.decide(r.id, approve = true) }, Modifier.weight(1f).height(52.dp), enabled = !busy) { Text("Approve") }
-                        OutlinedButton({ requests.decide(r.id, approve = false) }, Modifier.weight(1f).height(52.dp), enabled = !busy) { Text("Deny") }
+                        val report = r.kind == "content_report"
+                        Button({ requests.decide(r.id, approve = true) }, Modifier.weight(1f).height(52.dp), enabled = !busy) {
+                            Text(if (report) "Mark as dealt with" else "Approve")
+                        }
+                        if (!report) OutlinedButton({ requests.decide(r.id, approve = false) }, Modifier.weight(1f).height(52.dp), enabled = !busy) { Text("Deny") }
                     }
                 }
             }
@@ -114,7 +117,7 @@ fun RequestsScreen(requests: RequestsState) {
                                 val approved = r.status == "approved"
                                 val (fg, bg) = toneColors(if (approved) Devices.Tone.OK else Devices.Tone.MUTED)
                                 Text(
-                                    if (approved) "Approved" else "Denied", color = fg, style = MaterialTheme.typography.labelLarge,
+                                    Requests.decidedLabel(r.kind, r.status), color = fg, style = MaterialTheme.typography.labelLarge,
                                     modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(bg).padding(horizontal = 10.dp, vertical = 4.dp),
                                 )
                             }

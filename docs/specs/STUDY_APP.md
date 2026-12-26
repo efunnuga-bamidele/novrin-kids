@@ -96,6 +96,7 @@ Existing tables, unchanged in shape:
    topic, rejecting sets the topic back to draft; approved and rejected rows never change). The lesson
    seed skips topics with approved content and otherwise replaces a topic's draft and rejected rows.
 4. `request.kind` gains `'content_report'` so "This looks wrong" reaches the parent's Requests page.
+5. `question.ord` keeps the lesson file's order: practice questions 1..n, topic-test questions 101..110.
 
 Nothing is removed and no existing row changes.
 

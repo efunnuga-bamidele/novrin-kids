@@ -78,10 +78,18 @@ object Requests {
         return parts.joinToString(" · ")
     }
 
+    /** A content report needs no answer for the child, so it is only marked as dealt with (stored as approved). */
+    fun decidedLabel(kind: String, status: String) = when {
+        kind == "content_report" -> "Dealt with"
+        status == "approved" -> "Approved"
+        else -> "Denied"
+    }
+
     // The website's notices (lib/notices.ts) for the Requests page.
     const val APPROVED = "Approved."
     const val NOTHING_TO_SEND = "Approved, but there was nothing to send to the phone."
     const val DENIED = "Denied."
+    const val DEALT_WITH = "Marked as dealt with."
     const val ALREADY = "That request was already decided."
     const val SEND_FAILED = "Could not send the extra time or data to the devices, so the request is still waiting. Please try again."
     const val SEND_FAILED_INSTALL = "Could not send the approval to the phone, so the request is still waiting. Please try again."

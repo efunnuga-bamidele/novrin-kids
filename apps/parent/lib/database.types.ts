@@ -27,6 +27,7 @@ export type Database = {
       question: Table<{
         id: string; topic_id: string; kind: string; body: string; options: string[] | null; answer: string; explanation: string | null;
         difficulty: number; is_topic_test: boolean; status: string; review_note: string | null;
+        ord: number;
       }>;
       device: Table<
         { id: string; child_id: string; auth_user_id: string | null; platform: string; model: string | null; push_token: string | null; owner_status: string; last_seen: string | null; battery: number | null; protected: boolean | null; created_at: string },

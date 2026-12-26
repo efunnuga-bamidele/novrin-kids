@@ -80,6 +80,14 @@ export function parseReview(form: FormData): { ok: ReviewDecision } | { errors: 
   return { ok: { topicId, decision, note: note || null } };
 }
 
+export const NOT_SWITCHED_ON = "Lesson review is not switched on yet.";
+
+/**
+ * True when the database does not have the review migration yet: undefined column (42703) or missing function
+ * (PGRST202 from PostgREST, 42883 from Postgres).
+ */
+export const isNotSwitchedOn = (error: { code?: string } | null) => ["42703", "PGRST202", "42883"].includes(error?.code ?? "");
+
 /** review_topic's error in plain words. */
 export function reviewErrorText(message: string): string {
   const m = /has (\d+) practice questions .* and (\d+) topic test questions/.exec(message);

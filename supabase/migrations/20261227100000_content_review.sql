@@ -34,6 +34,8 @@ grant execute on function private.is_reviewer() to authenticated;
 -- 2. The reason for a rejection.
 alter table public.lesson   add column review_note text;
 alter table public.question add column review_note text;
+-- The question's position in the lesson file: practice 1..n, topic test 101..110 (set by the lesson seed).
+alter table public.question add column ord smallint not null default 0;
 
 -- 3. Reviewers read every lesson and question, whatever its status. Status and review_note change only
 --    through review_topic below: there are still no update policies on these tables.
