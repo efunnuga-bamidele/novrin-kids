@@ -10,6 +10,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 import org.novrin.kids.sync.Backend
 import java.io.File
@@ -49,19 +50,47 @@ class StudyCache(private val file: TextFile) {
     }
 
     /**
+     * Refreshes when due, at most every [REFRESH_MS], so Wi-Fi's minute-by-minute rules fetch does not re-download every
+     * lesson: only on an unmetered network ([unmetered] false: no request at all; progress still uploads through the
+     * queue), and then at once when the cache is empty (no topics), belongs to another child, or the child's enrolment or
+     * class changed (two small requests tell). Returns whether it refreshed. Throws as [refresh].
+     */
+    fun refreshIfDue(backend: Backend, childId: String, unmetered: Boolean, nowMillis: Long): Boolean {
+        if (!unmetered) return false
+        val head = head(backend, childId)
+        if (!isDue(load(), childId, head.enrolment?.text("id"), head.classLevel, nowMillis)) return false
+        refresh(backend, childId, head, nowMillis)
+        return true
+    }
+
+    /**
      * Fetches everything for [childId] and replaces the cache. Throws (keeping the old cache) on any failure: an
      * [IOException] only for the network or an HTTP status, a [RuntimeException] for data it cannot use. A child
      * with no active enrolment gets an empty cache, so a removed class is never served from an old one.
      */
-    fun refresh(backend: Backend, childId: String) {
+    fun refresh(backend: Backend, childId: String, nowMillis: Long = System.currentTimeMillis()) =
+        refresh(backend, childId, head(backend, childId), nowMillis)
+
+    /** The child's first name and class, and the active enrolment (null when none). */
+    private class Head(val firstName: String, val classLevel: String, val enrolment: JsonObject?)
+
+    private fun head(backend: Backend, childId: String): Head {
         val child = rows(backend.rest("GET", "/rest/v1/child?id=eq.$childId&select=id,name,current_class_level")).firstOrNull()
             ?: throw IllegalStateException("child not readable")
         val enrolment = rows(backend.rest("GET", "/rest/v1/enrolment?child_id=eq.$childId&status=eq.active" +
             "&select=id,class_level,session&order=created_at.desc&limit=1")).firstOrNull()
         val classLevel = enrolment?.text("class_level") ?: child.text("current_class_level") ?: ""
         val firstName = (child.text("name") ?: "").trim().split(Regex("\\s+")).first()
+        return Head(firstName, classLevel, enrolment)
+    }
+
+    private fun refresh(backend: Backend, childId: String, head: Head, nowMillis: Long) {
+        val firstName = head.firstName
+        val classLevel = head.classLevel
+        val enrolment = head.enrolment
+        val meta = Meta(childId, nowMillis)
         if (enrolment == null) {
-            write(firstName, classLevel, null, null, emptyList(), emptyList(), emptyList(), emptyList(), emptyList())
+            write(meta, firstName, classLevel, null, null, emptyList(), emptyList(), emptyList(), emptyList(), emptyList())
             return
         }
         val enrolmentId = enrolment.text("id") ?: throw IllegalStateException("enrolment without id")
@@ -90,7 +119,7 @@ class StudyCache(private val file: TextFile) {
         }
         val progress = rows(backend.rest("GET", "/rest/v1/topic_progress?enrolment_id=eq.$enrolmentId" +
             "&select=topic_id,minutes,best_score,mastered_at"))
-        write(firstName, classLevel, enrolmentId, term1Start, subjects, topics, lessons, questions, progress)
+        write(meta, firstName, classLevel, enrolmentId, term1Start, subjects, topics, lessons, questions, progress)
     }
 
     /** Replaces one topic's progress row in the cache (after a topic test), so `topics` shows it before the next sync. */
@@ -101,11 +130,16 @@ class StudyCache(private val file: TextFile) {
         file.write(JsonObject(content.root + ("progress" to JsonArray(progress))).toString())
     }
 
+    /** Who the cache is for and when it was fetched, for [isDue]. */
+    private class Meta(val childId: String, val refreshedAt: Long)
+
     private fun write(
-        firstName: String, classLevel: String, enrolmentId: String?, term1Start: String?, subjects: List<JsonObject>,
+        meta: Meta, firstName: String, classLevel: String, enrolmentId: String?, term1Start: String?, subjects: List<JsonObject>,
         topics: List<JsonObject>, lessons: List<JsonObject>, questions: List<JsonObject>, progress: List<JsonObject>,
     ) {
         val root = buildJsonObject {
+            put("child_id", meta.childId)
+            put("refreshed_at", meta.refreshedAt)
             put("first_name", firstName)
             put("class_level", classLevel)
             put("enrolment_id", enrolmentId)
@@ -138,11 +172,26 @@ class StudyCache(private val file: TextFile) {
     companion object {
         const val PAGE = 1000
         const val IDS_PER_REQUEST = 50
+        /** The longest a cache is kept before a refresh (on an unmetered network). */
+        const val REFRESH_MS = 6 * 60 * 60 * 1000L
+
+        /**
+         * Whether [old] should be fetched again: missing or without topics, for another child, enrolment or class, older
+         * than [REFRESH_MS], or stamped in the future (the clock was set back).
+         */
+        fun isDue(old: StudyContent?, childId: String, enrolmentId: String?, classLevel: String, nowMillis: Long): Boolean {
+            if (old == null || old.topics.isEmpty()) return true
+            if (old.childId != childId || old.enrolmentId != enrolmentId || old.classLevel != classLevel) return true
+            val at = old.refreshedAt ?: return true
+            return nowMillis - at >= REFRESH_MS || nowMillis < at
+        }
     }
 }
 
 /** A read-only view of the cache file. Rows are kept as the server sent them. */
 class StudyContent(val root: JsonObject) {
+    val childId: String? get() = root.text("child_id")
+    val refreshedAt: Long? get() = (root["refreshed_at"] as? JsonPrimitive)?.takeIf { !it.isString }?.longOrNull
     val firstName: String get() = root.text("first_name") ?: ""
     val classLevel: String get() = root.text("class_level") ?: ""
     val enrolmentId: String? get() = root.text("enrolment_id")
