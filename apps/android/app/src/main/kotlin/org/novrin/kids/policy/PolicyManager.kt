@@ -405,7 +405,7 @@ class PolicyManager(
     /** Returns false, changing nothing, when not Device Owner. */
     private fun suspendApps(): Boolean {
         if (!dpm.isDeviceOwner || isReleased()) return false
-        val targets = dpm.launchablePackages() - dpm.alwaysAllowedPackages() - ExemptPackages.PUSH_DELIVERY
+        val targets = dpm.launchablePackages() - dpm.alwaysAllowedPackages()
         val failed = dpm.setPackagesSuspended(targets, true)
         settings.suspendedPackages = settings.suspendedPackages + (targets - failed)
         dpm.lockNow()

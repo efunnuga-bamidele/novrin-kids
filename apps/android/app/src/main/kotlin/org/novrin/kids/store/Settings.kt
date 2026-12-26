@@ -313,14 +313,6 @@ class Settings(private val store: KeyValueStore) {
         get() = store.get(ACCESS_EXPIRES)?.toLong() ?: 0L
         set(value) = store.put(ACCESS_EXPIRES, value.toString())
 
-    /**
-     * This install's Firebase Cloud Messaging token, sent in every heartbeat ([org.novrin.kids.sync.NovrinMessagingService]).
-     * Not cleared by [forgetEnrolment]: it belongs to the install, and a later enrolment reports it again.
-     */
-    var pushToken: String?
-        get() = store.get(PUSH_TOKEN)
-        set(value) = store.put(PUSH_TOKEN, value)
-
     /** A setup code from the QR admin extras, waiting for the sync worker to redeem it. */
     var pendingEnrolCode: String?
         get() = store.get(PENDING_ENROL_CODE)
@@ -542,7 +534,6 @@ class Settings(private val store: KeyValueStore) {
         const val REFRESH_TOKEN = "refresh_token"
         const val ACCESS_EXPIRES = "access_token_expires_at"
         const val PENDING_ENROL_CODE = "pending_enrol_code"
-        const val PUSH_TOKEN = "push_token"
         const val DONE_COMMANDS = "done_command_ids"
         const val MAX_DONE_COMMANDS = 500
         const val TAMPER_EVENTS = "tamper_events"

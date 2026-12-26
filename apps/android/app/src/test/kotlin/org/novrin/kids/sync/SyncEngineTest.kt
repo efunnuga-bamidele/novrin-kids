@@ -107,18 +107,6 @@ class SyncEngineTest {
     }
 
     @Test
-    fun `the heartbeat carries the stored push token, or null when there is none`() {
-        for (token in listOf(null, "fcm-token-1")) {
-            http.requests.clear()
-            settings.pushToken = token
-            engine.cycle()
-            val beat = http.requests.first { it.url.endsWith("/rpc/device_heartbeat") }
-            val sent = Json.parseToJsonElement(beat.body!!).jsonObject.getValue("p_push_token")
-            assertEquals(token?.let { "\"$it\"" } ?: "null", sent.toString(), "token=$token")
-        }
-    }
-
-    @Test
     fun `a tampered command is acked failed and never runs`() {
         val c = signed(id(2), "bonus", extra = mapOf("minutes" to 5))
         queue(json(c.copy(payload = c.payload + ("minutes" to 240))))

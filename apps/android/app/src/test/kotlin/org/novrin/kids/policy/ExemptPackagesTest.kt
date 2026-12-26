@@ -62,15 +62,4 @@ class ExemptPackagesTest {
 
         assertEquals(setOf("com.game"), dpm.suspended)
     }
-
-    @Test
-    fun `LOCK never suspends the push delivery of Play services, even with a launcher icon`() {
-        val dpm = FakeGateway(isDeviceOwner = true).apply {
-            launchable = setOf("org.novrin.kids", "com.google.android.gms", "com.google.android.gsf", "com.game")
-            exempt = ExemptPackages.build(FakeSource())
-        }
-        PolicyManager(dpm, Settings(MemoryStore())).lock()
-
-        assertEquals(setOf("com.game"), dpm.suspended)
-    }
 }

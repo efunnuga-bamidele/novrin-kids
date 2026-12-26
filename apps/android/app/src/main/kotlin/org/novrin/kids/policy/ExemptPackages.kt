@@ -29,13 +29,6 @@ object ExemptPackages {
         "com.transsion.deskclock",
     )
 
-    /**
-     * Play services and the Google services framework deliver the push that wakes the sync (DEVICE_SYNC.md). LOCK
-     * never suspends them, even where they show a launcher icon; the schedule, app controls and data firewall already
-     * leave them alone ([org.novrin.kids.data.DataCandidates.SYSTEM_ESSENTIALS]).
-     */
-    val PUSH_DELIVERY: Set<String> = setOf("com.google.android.gms", "com.google.android.gsf")
-
     fun build(source: PackageSource): Set<String> =
         setOfNotNull(source.self, source.defaultDialer(), source.defaultSms()) +
             source.alarmApps() +

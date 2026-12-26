@@ -10,9 +10,6 @@ work = "2.12.0"
 okhttp = "5.5.1"
 # LGPL-3.0, used unmodified as a library (THIRD_PARTY_NOTICES.md).
 spake2 = "3.0.0"
-# Push wake-ups (DEVICE_SYNC.md); FirebaseApp is set up in code, no google-services plugin.
-firebaseBom = "35.3.0"
-fragment = "1.9.2"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -28,9 +25,6 @@ spake2-android = { module = "com.github.MuntashirAkon.spake2-java:spake2-android
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-mockwebserver = { module = "com.squareup.okhttp3:mockwebserver3", version.ref = "okhttp" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
-firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
-firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
-androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

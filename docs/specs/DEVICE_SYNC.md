@@ -84,7 +84,7 @@ Where the code comes from:
 A device syncs when online: every **60 s on Wi-Fi**, every **15 min on mobile data** (data is scarce), and at once
 after boot, after enrolment and after an `apply_rules` command. Each cycle, in this order:
 
-1. **Heartbeat:** `POST /rest/v1/rpc/device_heartbeat` `{"p_battery": 0-100 | null, "p_push_token": "<FCM token>" | null, "p_protected": true | false | null}` (`p_push_token`: the phone's FCM token, or null when it has none; null keeps the stored one).
+1. **Heartbeat:** `POST /rest/v1/rpc/device_heartbeat` `{"p_battery": 0-100 | null, "p_push_token": null, "p_protected": true | false | null}`.
    `p_protected` (optional) is true when the device's protections are really on: on Android, Device Owner with
    uninstall blocked. A phone set up from a downloaded APK reports false, and the parent app warns that it needs the
    factory-reset setup. null means not reported.
@@ -133,18 +133,6 @@ for a ban (so their rows stay), never Novrin Kids; labels at most 200 characters
 Location, `device_location(device_id, lat, lng, accuracy_m, at)`: written only for a `locate` command (section 4) with
 `POST /rest/v1/device_location?on_conflict=device_id` (`Prefer: resolution=merge-duplicates`); `at` is the fix time,
 ISO 8601 UTC. The phone never logs coordinates. On release the location permissions are handed back.
-
-### 3.6 Push (instant sync)
-
-When a `queued` command is inserted, a database trigger (`private.push_command`, through pg_net) calls the
-`push-device` edge function with `{command_id}` and the shared secret header `x-push-secret` (Vault `push_secret`,
-function secret `PUSH_SECRET`; other callers are refused). If the command is still queued, under 2 minutes old, and its device is
-`active` with a `push_token`, the function sends that token a high-priority FCM data message `{"kind": "sync"}`
-(TTL 120 s, collapse key `sync`). On receiving it the phone runs a sync cycle at once. The push carries no command
-content: the phone still fetches and verifies its signed commands (section 4), so a stray push only causes an extra
-sync. Polling stays as the fallback when push is not set up, the token is missing, or FCM is unreachable. A token FCM
-reports as dead (404, `UNREGISTERED`, invalid token) is cleared; the next heartbeat with a `p_push_token` restores it.
-See `docs/ADR/0002-instant-push.md`.
 
 ## 4. Commands and signatures
 
