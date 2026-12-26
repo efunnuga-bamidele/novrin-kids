@@ -21,9 +21,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) openLink(intent)
-        setContent { NovrinTheme { NovrinApp(vm) } }
+        // Checks for an update in onResume, so on launch and whenever the app comes back to the front.
         updater = Updater(this)
-        updater.checkOnLaunch()
+        setContent { NovrinTheme { NovrinApp(vm, updater) } }
         RequestsWorker.schedule(this)
     }
 

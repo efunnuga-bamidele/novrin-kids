@@ -2,6 +2,16 @@
 
 All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
 
+## v0.4.1 (unreleased)
+
+### Novrin Parent updates
+- Novrin Parent (Android) checks for an update every time it opens or comes back to the front, on any network
+  including mobile data (no Wi-Fi-only rule, no once-a-day limit). Automatic checks are at most one every 10 minutes,
+  to stay under GitHub's limit of 60 unauthenticated requests an hour. Settings has **Check for updates**, which checks
+  at once and says "Checking…", "You have the latest version (vX.Y.Z)", "Update vX.Y.Z available" (then the usual
+  download and install), or "Couldn't check — no internet". The checksum check and Android's install confirmation are
+  unchanged. Checks: `apps/android/parent/src/test/kotlin/org/novrin/parent/update/UpdateLogicTest.kt`.
+
 ## v0.4.0 (unreleased)
 
 ### Parents

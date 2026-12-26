@@ -47,9 +47,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import org.novrin.parent.BuildConfig
 import org.novrin.parent.Links
 import org.novrin.parent.domain.Devices
 import org.novrin.parent.domain.ParentInvite
+import org.novrin.parent.update.UpdateCheck
+import org.novrin.parent.update.Updater
+import org.novrin.parent.update.updateCheckMessage
 
 /** A page from More open on top of the tabs. */
 sealed interface MorePage {
@@ -58,8 +62,8 @@ sealed interface MorePage {
 }
 
 @Composable
-fun MorePageScreen(page: MorePage, back: () -> Unit) = when (page) {
-    is MorePage.Settings -> SettingsScreen(page.state, page.invite, back)
+fun MorePageScreen(page: MorePage, back: () -> Unit, updater: Updater) = when (page) {
+    is MorePage.Settings -> SettingsScreen(page.state, page.invite, updater, back)
     is MorePage.Curriculum -> CurriculumScreen(page.state, back)
 }
 
@@ -91,9 +95,12 @@ private fun LazyListScope.loadingOrError(error: String?, retry: () -> Unit) = it
 
 private val muted @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
-/** The website's Settings page: the family's parents, invite a parent, and parent numbers that may send SMS commands. */
+/**
+ * The website's Settings page: the family's parents, invite a parent, and parent numbers that may send SMS commands;
+ * then this app's version and "Check for updates".
+ */
 @Composable
-fun SettingsScreen(holder: SettingsState, invite: InviteState, back: () -> Unit) {
+fun SettingsScreen(holder: SettingsState, invite: InviteState, updater: Updater, back: () -> Unit) {
     val s by holder.state.collectAsState()
     val inv by invite.state.collectAsState()
     LaunchedEffect(invite) { if (inv.parents == null) invite.refresh() }
@@ -111,6 +118,7 @@ fun SettingsScreen(holder: SettingsState, invite: InviteState, back: () -> Unit)
         val numbers = s.numbers
         if (numbers == null) {
             loadingOrError(s.error) { holder.refresh() }
+            appUpdate(updater)
             return@PageFrame
         }
         parentsAndInvite(inv, invite)
@@ -147,6 +155,27 @@ fun SettingsScreen(holder: SettingsState, invite: InviteState, back: () -> Unit)
                 }
                 Button({ holder.add(phone, canSend) }, Modifier.fillMaxWidth().height(52.dp), enabled = !s.busy && phone.isNotBlank()) {
                     Text(if (s.busy) "Saving…" else "Add number")
+                }
+            }
+        }
+        appUpdate(updater)
+    }
+}
+
+/** Settings' "App": the installed version and "Check for updates", which checks at once and says what it found. */
+private fun LazyListScope.appUpdate(updater: Updater) {
+    item { Text("App", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+    item {
+        val check by updater.check.collectAsState()
+        AppCard {
+            Text("Novrin Parent ${BuildConfig.VERSION_NAME}", fontWeight = FontWeight.SemiBold)
+            updateCheckMessage(check, BuildConfig.VERSION_NAME)?.let { message ->
+                val failed = check == UpdateCheck.NoInternet || check == UpdateCheck.Failed
+                Text(message, color = if (failed) MaterialTheme.colorScheme.error else muted)
+            }
+            if (check != UpdateCheck.Off) {
+                OutlinedButton(updater::checkNow, Modifier.fillMaxWidth().height(52.dp), enabled = check != UpdateCheck.Checking) {
+                    Text("Check for updates")
                 }
             }
         }
