@@ -9,6 +9,7 @@
     <RootNamespace>Novrin.Study</RootNamespace>
     <AssemblyName>Novrin.Study</AssemblyName>
     <ApplicationIcon>..\Novrin.Tray\Assets\novrin-kids.ico</ApplicationIcon>
+    <StartupHookSupport>false</StartupHookSupport>
   </PropertyGroup>
 
   <ItemGroup>

@@ -21,11 +21,13 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     public static readonly TimeSpan MinNotesTime = TimeSpan.FromMinutes(2);
     public const double MaxEarnRate = 2.0;
 
-    private sealed class Session(string id, string topicId, DateTimeOffset startedAt)
+    /// <param name="testIds">The topic test's question ids, in the order served when the session started.</param>
+    private sealed class Session(string id, string topicId, DateTimeOffset startedAt, IReadOnlyList<string> testIds)
     {
         public string Id { get; } = id;
         public string TopicId { get; } = topicId;
         public DateTimeOffset StartedAt { get; } = startedAt;
+        public IReadOnlyList<string> TestIds { get; } = testIds;
         public bool Practiced { get; set; }
     }
 
@@ -82,7 +84,9 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
         if (c.Topics.FirstOrDefault(t => t.Id == topicId) is not { } topic) return Error("not_found");
         // STUDY_APP.md 6.1: one open session per child (the device's child); any other is closed and earns nothing.
         _sessions.Clear();
-        var session = new Session(Guid.NewGuid().ToString(), topic.Id, time.GetUtcNow());
+        // The test is pinned to the questions served now: a cache refresh before the submit cannot change its key or order.
+        var testIds = Questions(c, topic.Id, test: true).Select(q => q.Id).ToList();
+        var session = new Session(Guid.NewGuid().ToString(), topic.Id, time.GetUtcNow(), testIds);
         _sessions.Add(session);
         return new(true, SessionId: session.Id);
     }
@@ -102,7 +106,13 @@ public sealed class StudyService(StudyCache cache, AgentEngine engine, TimeProvi
     private StudyResponse SubmitTest(StudyContent c, StudyRequest request)
     {
         if (FindSession(request.SessionId) is not { } session) return Error("no_session");
-        var test = Questions(c, session.TopicId, test: true).ToList();
+        // Graded against the questions pinned at start_session, in that order; one gone from the cache since is not_found.
+        var test = new List<CachedQuestion>(session.TestIds.Count);
+        foreach (var id in session.TestIds)
+        {
+            if (c.Questions.FirstOrDefault(q => q.Id == id) is not { } question) return Error("not_found");
+            test.Add(question);
+        }
         if (test.Any(q => q.Answer is null)) return Error("not_found");   // a cached question without its answer cannot be graded
         var answers = request.Answers ?? [];
         var now = time.GetUtcNow();

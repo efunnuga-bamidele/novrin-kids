@@ -80,7 +80,8 @@ class StudyLogic(
     private val blocked: () -> Boolean,
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) {
-    private class Session(val topicId: String, val startedAt: Instant) {
+    /** [testIds]: the topic test's question ids as served when the session started; the submit is graded on these. */
+    private class Session(val topicId: String, val startedAt: Instant, val testIds: List<String>) {
         var submitted = false
         var practiced = false
     }
@@ -155,11 +156,13 @@ class StudyLogic(
     }
 
     private fun startSession(req: StartSessionRequest): StartSessionResponse {
-        findTopic(content(), req.topicId)
+        val c = content()
+        findTopic(c, req.topicId)
         // One open session per child (STUDY_APP.md 6.1): the others close and earn nothing.
         sessions.clear()
         val id = newId()
-        sessions[id] = Session(req.topicId, now())
+        // The test is pinned to the questions served now, so a cache refresh before the submit cannot change it.
+        sessions[id] = Session(req.topicId, now(), questions(c, req.topicId, test = true).mapNotNull { it.text("id") })
         return StartSessionResponse(id)
     }
 
@@ -194,7 +197,9 @@ class StudyLogic(
         val today = submittedAt.atZone(DataDecisions.LAGOS).toLocalDate()
         // STUDY_APP.md 6.1: at most MAX_SUBMITS_PER_DAY per topic, so the score cannot find the answer key by trial.
         if (settings.studySubmits(today, s.topicId) >= MAX_SUBMITS_PER_DAY) throw StudyRefused(StudyError.TRY_TOMORROW)
-        val test = questions(c, s.topicId, test = true)
+        // Graded on the questions pinned at startSession; one gone from the cache since cannot be graded.
+        val byId = c.questions.associateBy { it.text("id") }
+        val test = s.testIds.map { byId[it] ?: throw StudyRefused("unknown question") }
         val chosen = req.answers.associate { it.questionId to it.chosen }
         val ids = test.map { it.text("id") }
         if (chosen.keys.any { it !in ids }) throw StudyRefused("bad answers")

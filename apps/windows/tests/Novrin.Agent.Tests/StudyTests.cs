@@ -361,6 +361,35 @@ public class StudyServiceTests
         Assert.Equal("not_found", Submit(_service, session).Error);
         Assert.Equal(30, _engine.Ledger.Balance);
     }
+
+    [Fact]
+    public void A_refresh_between_start_and_submit_does_not_change_the_test_being_graded()
+    {
+        var c = _studyStore.Content!;
+        // q0..q4 answer A, q5..q9 answer B; the child answers in the order served at start_session.
+        c.Questions = c.Questions.Select(q => q.IsTopicTest && q.Ord >= 5 ? q with { Answer = "B" } : q).ToList();
+        string session = Start();
+        // The cache refresh reverses the test order and adds a question.
+        c.Questions = [.. c.Questions.Select(q => q.IsTopicTest ? q with { Ord = 9 - q.Ord } : q),
+            new CachedQuestion("q10", "t1", "mcq", "Test 10", ["a", "b", "c", "d"], "C", "Secret 10", true, 10)];
+        _time.Now = T0.AddMinutes(20);
+        var answers = Enumerable.Range(0, 10).Select(i => (string?)(i < 5 ? "A" : "B")).ToList();
+        var r = _service.Handle(new("submit_test", SessionId: session, Answers: answers));
+        Assert.True(r.Ok, r.Error);
+        Assert.Equal(100, r.Score);
+        Assert.Equal(Enumerable.Range(0, 10).Select(i => $"q{i}"), _cache.Pending().Where(u => u.Table == "attempt").Select(u => u.Row.GetProperty("question_id").GetString()));
+    }
+
+    [Fact]
+    public void A_pinned_test_question_gone_from_the_cache_is_not_found()
+    {
+        string session = Start();
+        var c = _studyStore.Content!;
+        c.Questions = c.Questions.Where(q => q.Id != "q4").ToList();
+        _time.Now = T0.AddMinutes(20);
+        Assert.Equal("not_found", Submit(_service, session).Error);
+        Assert.Equal(30, _engine.Ledger.Balance);
+    }
 }
 
 public class StudySyncTests
