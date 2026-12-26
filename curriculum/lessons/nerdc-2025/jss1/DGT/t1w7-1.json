@@ -1,0 +1,347 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "DGT",
+  "term": 1,
+  "week": 7,
+  "ord": 1,
+  "topic_title": "Basic software concepts",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "System software and operating systems",
+      "body": "# System software and operating systems\n\n## Before you start\n\n1. What does CPU stand for?\n2. What is a program?\n\n## Hardware and software\n\nA computer has two parts that work together:\n\n- **Hardware** is the physical part of a computer that you can see and touch, such as the keyboard, mouse, monitor and system unit.\n- **Software** is the set of programs (instructions) that tell the hardware what to do. You cannot touch software, but you can see its work on the screen.\n\nHardware without software cannot do any useful work, and software needs hardware to run on. Each needs the other.\n\n## Two main types of software\n\n| Type | What it does | Example |\n|---|---|---|\n| System software | Runs and looks after the computer itself | Windows |\n| Application software | Helps the user do a particular task | Microsoft Word |\n\nIn this lesson we study system software. Application software comes in the next lesson.\n\n## System software\n\n**System software** controls the hardware and gives other programs a place to run. It works in the background, between the hardware and the user. System software includes:\n\n- the **operating system**, the most important one;\n- **utility programs**, which look after the computer (you will meet them in lesson 3);\n- **device drivers**: small programs that let the operating system work with a particular device, such as a printer or a webcam.\n\n## The operating system\n\nThe **operating system (OS)** is the main system software that controls the whole computer. It is the first main program to start when you switch on a computer or phone. (You will learn how a computer starts up in the next topic.) Every computer, laptop, tablet and smartphone needs an operating system.\n\n| Devices | Operating system | Made by |\n|---|---|---|\n| Computers and laptops | Windows | Microsoft |\n| Apple computers | macOS | Apple |\n| Computers and laptops | Linux (for example Ubuntu) | Programmers around the world |\n| Many smartphones and tablets | Android | Google |\n| iPhones and iPads | iOS | Apple |\n\n## Functions of an operating system\n\n1. **Controls hardware.** It makes the keyboard, mouse, screen, printer and storage devices work together.\n2. **Manages files and folders.** It lets you create, name, copy, move, save and delete files. A **folder** is a named place that holds files, like a file jacket in an office.\n3. **Runs application programs.** It opens programs such as Microsoft Word, keeps them running and closes them.\n4. **Provides a user interface.** This is the way you give the computer instructions (see below).\n5. **Keeps the computer secure.** It lets you set passwords and user accounts so that other people cannot use your files.\n\n## User interface\n\nThe **user interface** is the part of the operating system that you see and use to give the computer instructions. There are two main kinds:\n\n- **Graphical user interface (GUI):** you click or tap **icons** (small pictures), **menus** and **windows** with a mouse or your finger. Windows, macOS, Android and iOS all use a GUI. It is easy for beginners.\n- **Command line interface (CLI):** you type instructions, called **commands**, with the keyboard. It is harder to learn, but some experts use it to work quickly.\n\n## Answers to Before you start\n\n1. Central Processing Unit. 2. A set of instructions that tells a computer or phone what to do."
+    },
+    {
+      "ord": 2,
+      "title": "Application software",
+      "body": "# Application software\n\n## Before you start\n\n1. Name one operating system used on computers.\n2. Is a printer an input device or an output device?\n\n## What is application software?\n\n**Application software** is software that helps the user carry out a particular task, such as typing a letter, doing calculations, drawing, playing music or chatting with friends. Application programs are often called **apps**, especially on phones.\n\nApplication software needs an operating system to run. You cannot open Microsoft Word on a computer that has no operating system.\n\n## Common types of application software\n\n| Type | Used for | Example |\n|---|---|---|\n| Word processor | Typing letters, notes and reports | Microsoft Word |\n| Spreadsheet | Tables of numbers and calculations | Microsoft Excel |\n| Presentation | Making slides to show an audience | Microsoft PowerPoint |\n| Graphics | Drawing and editing pictures | Microsoft Paint, CorelDRAW |\n| Web browser | Opening websites | Google Chrome, Mozilla Firefox |\n| Media player | Playing music and videos | VLC media player |\n| Messaging | Messages, voice notes and calls | WhatsApp |\n\n## Ready-made and custom-made software\n\n- **Ready-made (off-the-shelf) software** is made for many people to buy or download and use. Microsoft Word and WhatsApp are ready-made.\n- **Custom-made (tailor-made) software** is written specially for one person or organisation to meet its own needs. For example, a hospital in Enugu pays programmers to write a program that keeps only its own patients' records.\n\n| | Ready-made | Custom-made |\n|---|---|---|\n| Made for | Many users | One person or organisation |\n| Cost | Usually cheaper | Usually costs more |\n| Fits your needs | May not fit exactly | Made to fit exactly |\n| When ready | Ready now | Takes time to write |\n\n## Apps and operating systems\n\nAn app is made for a particular operating system. An app made for Android may not install on an iPhone, which uses iOS. Android phones get apps from the **Google Play Store**, and iPhones get apps from the **App Store**.\n\n## Application software or system software?\n\nAsk: **who is the software working for?**\n\n- If it helps **you** do your own task (write, draw, calculate, chat), it is **application software**.\n- If it runs or looks after the **computer itself**, it is **system software**.\n\n## Answers to Before you start\n\n1. Windows (macOS or Linux are also correct). 2. An output device."
+    },
+    {
+      "ord": 3,
+      "title": "Utility software",
+      "body": "# Utility software\n\n## Before you start\n\n1. What is a computer virus?\n2. Name one storage device you can carry in your pocket.\n\n## What is utility software?\n\n**Utility software** (utility programs) is software that helps to **maintain, protect and organise** a computer. Utilities keep the computer healthy and running well. Because they look after the computer itself, textbooks group utility software under **system software**.\n\nSome utilities come with the operating system. Others are bought or downloaded.\n\n## Common utility programs\n\n| Utility | What it does | Example |\n|---|---|---|\n| Antivirus | Finds and removes viruses and other harmful programs | Microsoft Defender, Avast |\n| File compression | Makes files smaller so they use less space | WinZip, 7-Zip |\n| Backup | Makes a spare copy of your files on another storage device | File History (Windows) |\n| Disk cleanup | Deletes unwanted files to free up space | Disk Cleanup (Windows) |\n| File manager | Finds, copies, moves, renames and deletes files and folders | File Explorer (Windows) |\n\n## More about the main utilities\n\n### Antivirus\n\nAn antivirus checks (**scans**) files for viruses and removes them. It must be **updated** often, because new viruses appear all the time. Scan every flash drive before you open its files.\n\n### File compression\n\nA compression tool squeezes one or more files into a smaller file, often ending in **.zip**. A smaller file takes less storage space and is quicker to send. Before you use the files again, you **extract** (unzip) them. Compression works best on documents; photos and videos usually get only a little smaller.\n\n### Backup\n\nA **backup** is a spare copy of your files kept on another storage device, such as a flash drive or an external hard disk. If a laptop is stolen or a file is deleted by mistake, you can get your work back from the backup. Back up important files regularly.\n\n### Disk cleanup\n\nPrograms make **temporary files**: files they need for a short time only. Over time these fill up storage. Disk cleanup finds and deletes them, together with files in the Recycle Bin, so there is more free space.\n\n## Application software or utility software?\n\n| Application software | Utility software |\n|---|---|\n| Helps the user do their own work | Helps look after the computer |\n| Example: typing an essay in Microsoft Word | Example: scanning for viruses with an antivirus |\n\n## Answers to Before you start\n\n1. A harmful program that can damage files and spread from one device to another. 2. A flash drive."
+    },
+    {
+      "ord": 4,
+      "title": "Free and proprietary software",
+      "body": "# Free and proprietary software\n\n## Before you start\n\n1. Who is called the father of the computer?\n2. What does an antivirus program do?\n\n## Two new words\n\n- **Licence:** permission from the owner of software that says how you may use it.\n- **Source code:** the instructions a programmer writes, in a form that people can read and change. The computer turns source code into a program it can run.\n\n## Proprietary software\n\n**Proprietary software** (also called **commercial software**) is owned by a company or a person. The owner keeps the source code **secret**. Usually you must **buy a licence** to use it, and you may not copy it, change it or give it to other people.\n\nExamples: Microsoft Windows, Microsoft Office (Word, Excel and PowerPoint), macOS, Adobe Photoshop, CorelDRAW.\n\n## Free and open-source software\n\n**Free and open-source software (FOSS)** can be used, studied, changed and shared by anyone. Its source code is **open** for everyone to see. It is usually free of charge, and many programmers around the world work together to improve it.\n\nHere the word 'free' means **freedom** to use, study, change and share the software, not only 'no price'.\n\nExamples: Linux (for example Ubuntu), LibreOffice (a set of programs for typing, spreadsheets and slides, like Microsoft Office), Mozilla Firefox, VLC media player, GIMP (for editing pictures).\n\n## Freeware and shareware\n\n- **Freeware** costs nothing to use, but its source code is kept secret and you may not change it. Examples: Adobe Acrobat Reader (for opening PDF documents) and Google Chrome.\n- **Shareware** can be tried free for a short time, called a **trial period**. After that you must pay to keep using it or to get all its features. Example: WinZip.\n\n## Comparing the types\n\n| Type | Price | Source code | Can you change it? |\n|---|---|---|---|\n| Proprietary | Usually paid | Secret | No |\n| Open-source | Usually free | Open | Yes |\n| Freeware | Free | Secret | No |\n| Shareware | Free trial, then pay | Secret | No |\n\n## Advantages and disadvantages\n\n**Proprietary software**\n\n- Advantages: the company gives help and regular updates; it is widely used in offices.\n- Disadvantages: it costs money; you cannot change it; you usually need a licence for each computer.\n\n**Open-source software**\n\n- Advantages: it is usually free; it can be changed to fit your needs; anyone can check its source code.\n- Disadvantages: help usually comes from groups of users, not from one company; a file made with a proprietary program may not look exactly the same when opened.\n\n## Software piracy\n\nCopying, sharing or selling proprietary software without a licence is called **software piracy**. It is against the law in Nigeria and in most countries. Pirated copies may also carry viruses. If you cannot afford proprietary software, use a free, legal choice such as LibreOffice.\n\n## Answers to Before you start\n\n1. Charles Babbage. 2. It finds and removes viruses and other harmful programs."
+    },
+    {
+      "ord": 5,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. What is the difference between hardware and software?\n2. Give one example of open-source software.\n\n## How to answer theory questions\n\n- Look at the **command word**: *define* (give the meaning), *state* or *list* (give short points), *explain* (say why or how), *classify* (put into groups).\n- Give exactly the number of points asked for, one point per line.\n- Add an example where you can. Examples show you understand.\n\n## Example 1: definition and functions\n\n**Question:** (a) What is an operating system? (b) State four functions of an operating system.\n\n**Model answer:**\n\n(a) An operating system is the main system software that controls the whole computer and lets application programs run on it. Examples are Windows and Android.\n\n(b)\n1. It controls hardware such as the keyboard, screen and printer.\n2. It manages files and folders.\n3. It opens and runs application programs.\n4. It provides a user interface, for example icons and menus.\n\n**Why this answer is good:** part (a) gives the meaning and two examples. Part (b) gives four clear points, as the question asks, each in a short sentence.\n\n## Example 2: classifying software\n\n**Question:** Classify each of these as system software, application software or utility software: (a) iOS (b) Microsoft Excel (c) 7-Zip (d) VLC media player (e) a printer driver.\n\n**Model answer:**\n\n| Software | Type | Reason |\n|---|---|---|\n| iOS | System software | It is the operating system of iPhones |\n| Microsoft Excel | Application software | It helps the user do calculations |\n| 7-Zip | Utility software | It compresses files to save space |\n| VLC media player | Application software | It helps the user play music and videos |\n| Printer driver | System software | It lets the OS work with the printer |\n\n**Why this answer is good:** each answer has a short reason. Ask 'who is it working for?': the user (application) or the computer itself (system or utility).\n\n## Example 3: a case study\n\n**Question:** Mrs Okafor runs a small business centre in Onitsha with 4 computers. She types and prints documents for customers. She cannot afford to buy Microsoft Office for all 4 computers. Her nephew offers to copy Microsoft Office from his own computer onto them for free.\n\n(a) Is Microsoft Office proprietary or open-source software?\n(b) Should Mrs Okafor accept her nephew's offer? Give two reasons.\n(c) Suggest a legal choice and give one advantage of it.\n\n**Model answer:**\n\n(a) Proprietary software. It is owned by Microsoft and needs a licence.\n\n(b) No. First, copying proprietary software without a licence is software piracy, which is against the law. Second, pirated copies may carry viruses that can damage her customers' files.\n\n(c) She can use LibreOffice, which is free and open-source. One advantage is that it costs nothing, so she can install it legally on all 4 computers.\n\n**Why this answer is good:** it names the type of software, gives two different reasons (the law and safety), and suggests a real solution.\n\n## Answers to Before you start\n\n1. Hardware is the physical part of a computer that you can touch; software is the programs that tell the hardware what to do. 2. Linux (LibreOffice, Mozilla Firefox, VLC media player or GIMP are also correct)."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Which of these is software?",
+      "options": [
+        "A Keyboard",
+        "B Monitor",
+        "C Microsoft Word",
+        "D Flash drive"
+      ],
+      "answer": "C",
+      "explanation": "Software is a program that tells the hardware what to do. Microsoft Word is a program. The keyboard, monitor and flash drive are hardware: you can touch them.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "The main system software that starts when a computer is switched on and controls the whole computer is the",
+      "options": [
+        "A operating system",
+        "B word processor",
+        "C antivirus",
+        "D web browser"
+      ],
+      "answer": "A",
+      "explanation": "The operating system is the main system software that controls the whole computer. A word processor and a web browser are application software, and an antivirus is a utility.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is an operating system for smartphones and tablets?",
+      "options": [
+        "A Microsoft Excel",
+        "B Android",
+        "C Microsoft Paint",
+        "D WinZip"
+      ],
+      "answer": "B",
+      "explanation": "Android, made by Google, is the operating system on many smartphones and tablets. Excel and Paint are application software, and WinZip is a file compression utility.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Microsoft PowerPoint is used mainly to",
+      "options": [
+        "A remove viruses from a computer",
+        "B control the keyboard and the printer",
+        "C make files smaller",
+        "D make slides to show an audience"
+      ],
+      "answer": "D",
+      "explanation": "PowerPoint is presentation software, a kind of application software for making slides. Removing viruses is the work of an antivirus, controlling hardware is the work of the operating system, and making files smaller is the work of a compression tool.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is NOT a function of an operating system?",
+      "options": [
+        "A Managing files and folders",
+        "B Writing the words of a school essay",
+        "C Controlling hardware such as the printer",
+        "D Starting and running application programs"
+      ],
+      "answer": "B",
+      "explanation": "The operating system manages files, controls hardware and runs programs. Writing an essay is a task the user does with a word processor such as Microsoft Word, which is application software.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Tunde's laptop says the storage is almost full. Most of the space is taken by temporary files that programs no longer need. Which utility should he use?",
+      "options": [
+        "A File compression tool",
+        "B Antivirus",
+        "C Spreadsheet",
+        "D Disk cleanup"
+      ],
+      "answer": "D",
+      "explanation": "Disk cleanup finds and deletes unwanted files such as temporary files, which frees up space. An antivirus removes viruses, compression only makes files smaller, and a spreadsheet is application software.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A small program that lets the operating system work with a particular device, such as a new printer, is called a",
+      "options": [
+        "A device driver",
+        "B spreadsheet",
+        "C shareware",
+        "D web browser"
+      ],
+      "answer": "A",
+      "explanation": "A device driver is system software that lets the operating system work with one device, such as a printer or webcam. A spreadsheet and a web browser are application software, and shareware is a way software is sold.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Software whose source code is open, so that anyone may use, study, change and share it, is called",
+      "options": [
+        "A proprietary software",
+        "B shareware",
+        "C open-source software",
+        "D freeware"
+      ],
+      "answer": "C",
+      "explanation": "Open-source software has open source code that anyone may change and share. Proprietary software, shareware and freeware all keep their source code secret.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is proprietary software?",
+      "options": [
+        "A LibreOffice",
+        "B Linux",
+        "C VLC media player",
+        "D Microsoft Windows"
+      ],
+      "answer": "D",
+      "explanation": "Microsoft Windows is owned by Microsoft, its source code is secret and you need a licence to use it, so it is proprietary. LibreOffice, Linux and VLC media player are free and open-source software.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Bisi downloads a program that she can use free for 30 days. After that, it asks her to pay to keep using it. This type of software is",
+      "options": [
+        "A open-source software",
+        "B shareware",
+        "C freeware",
+        "D system software"
+      ],
+      "answer": "B",
+      "explanation": "Software you try free for a trial period and then pay for is shareware. Freeware stays free all the time, and open-source software can be used, changed and shared freely.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which statement about freeware is correct?",
+      "options": [
+        "A Anyone may change its source code",
+        "B You must pay for it after a trial period",
+        "C It costs nothing, but its source code is kept secret",
+        "D It is another name for an operating system"
+      ],
+      "answer": "C",
+      "explanation": "Freeware is free of charge, but the owner keeps the source code secret, so you cannot change it. Changing the source code is allowed only for open-source software, and paying after a trial is shareware.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Emeka copies his uncle's paid Microsoft Office and installs it on the five computers in his shop without buying licences. What is this?",
+      "options": [
+        "A Software piracy, which is against the law",
+        "B Allowed, because Microsoft Office is open-source",
+        "C Allowed, because he did not sell the copies",
+        "D A backup of Microsoft Office"
+      ],
+      "answer": "A",
+      "explanation": "Microsoft Office is proprietary software, so each copy needs a licence. Copying it without licences is software piracy, even if the copies are not sold. A backup is a spare copy of your own files, not copies put on other computers.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) What is an operating system?\n(b) State three functions of an operating system.",
+      "answer": "(a) An operating system is the main system software that controls the whole computer and lets application programs run, for example Windows or Android.\n(b) Any three of: it controls hardware such as the keyboard, screen and printer; it manages files and folders; it opens and runs application programs; it provides a user interface such as icons and menus; it keeps the computer secure with passwords and user accounts.",
+      "explanation": "Part (a) needs the meaning: main system software that controls the computer. An example makes the answer stronger.\n\nPart (b) asks for three functions, so give three separate points, each in a short sentence.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Classify each of these as system software, application software or utility software:\n\n(a) Microsoft Excel\n(b) Windows\n(c) An antivirus\n(d) WhatsApp",
+      "answer": "(a) Application software\n(b) System software (operating system)\n(c) Utility software\n(d) Application software",
+      "explanation": "Ask 'who is the software working for?'\n\n(a) Excel helps the user do calculations, so it is application software.\n\n(b) Windows is an operating system, which controls the whole computer, so it is system software.\n\n(c) An antivirus protects the computer from viruses, so it is utility software.\n\n(d) WhatsApp helps the user send messages, so it is application software.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Give two differences between proprietary software and open-source software. Name one example of each.",
+      "answer": "Differences (any two):\n1. Proprietary software usually has to be paid for; open-source software is usually free.\n2. The source code of proprietary software is secret; the source code of open-source software is open for everyone to see.\n3. You may not change or share proprietary software; you may change and share open-source software.\n\nExamples: proprietary: Microsoft Windows (or Microsoft Office, macOS, Adobe Photoshop, CorelDRAW). Open-source: Linux (or LibreOffice, Mozilla Firefox, VLC media player, GIMP).",
+      "explanation": "Compare the two types on the same point each time: price, source code, and whether you may change or share it. Each difference should mention both types.\n\nThen give one correct example of each type.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Yusuf lists four things that came with his new computer. Which one is NOT hardware?",
+      "options": [
+        "A Mouse",
+        "B Antivirus",
+        "C System unit",
+        "D Speaker"
+      ],
+      "answer": "B",
+      "explanation": "An antivirus is a program (software); you cannot touch it. The mouse, the system unit and the speaker are physical parts you can touch, so they are hardware.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi's father uses an Apple laptop. Which operating system does it most likely use?",
+      "options": [
+        "A Microsoft Word",
+        "B Google Chrome",
+        "C Microsoft Defender",
+        "D macOS"
+      ],
+      "answer": "D",
+      "explanation": "macOS is the operating system made by Apple for its computers. Microsoft Word and Google Chrome are application software, and Microsoft Defender is an antivirus utility.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Aisha wants to add up the scores of 40 pupils arranged in rows and columns. Which application software is best for this?",
+      "options": [
+        "A A spreadsheet such as Microsoft Excel",
+        "B A presentation program such as Microsoft PowerPoint",
+        "C A media player such as VLC media player",
+        "D An antivirus such as Avast"
+      ],
+      "answer": "A",
+      "explanation": "A spreadsheet is used for tables of numbers and calculations. PowerPoint makes slides, VLC plays music and videos, and Avast is an antivirus utility, not application software.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi works on her tablet by tapping small pictures and choosing from menus. What kind of user interface is this?",
+      "options": [
+        "A Command line interface",
+        "B Device driver",
+        "C Graphical user interface",
+        "D Source code"
+      ],
+      "answer": "C",
+      "explanation": "A graphical user interface (GUI) lets you tap or click icons, menus and windows. A command line interface needs typed commands. A device driver and source code are not user interfaces.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma has a folder of class notes that is too big to fit on her flash drive. She wants to turn it into one smaller file. Which utility should she use?",
+      "options": [
+        "A File compression tool",
+        "B Disk cleanup",
+        "C Device driver",
+        "D Word processor"
+      ],
+      "answer": "A",
+      "explanation": "A file compression tool squeezes files into one smaller file (often a .zip file), and documents compress well. Disk cleanup deletes unwanted files, a device driver works with hardware, and a word processor is for typing.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these best describes utility software?",
+      "options": [
+        "A Software used to type letters and reports",
+        "B Software that anyone may change and share",
+        "C Software that helps maintain, protect and organise the computer",
+        "D The physical parts inside the system unit"
+      ],
+      "answer": "C",
+      "explanation": "Utility software looks after the computer: it maintains, protects and organises it. Typing letters is application software, software anyone may change is open-source, and physical parts are hardware.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A school in Kano pays a programmer to write a program used only for recording its own pupils' results. This program is",
+      "options": [
+        "A ready-made (off-the-shelf) software",
+        "B custom-made (tailor-made) software",
+        "C an operating system",
+        "D a utility program"
+      ],
+      "answer": "B",
+      "explanation": "Software written specially for one organisation to meet its own needs is custom-made. Ready-made software is made for many users. The program helps the school with a task, so it is not an operating system or a utility.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Fatima needs picture-editing software that is free and whose source code she is allowed to change. Which should she choose?",
+      "options": [
+        "A Adobe Photoshop",
+        "B CorelDRAW",
+        "C Adobe Acrobat Reader",
+        "D GIMP"
+      ],
+      "answer": "D",
+      "explanation": "GIMP is free and open-source picture-editing software, so its source code may be changed. Adobe Photoshop and CorelDRAW are proprietary, and Adobe Acrobat Reader is freeware for opening PDF documents, with secret source code.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Musa's office uses accounting software that must be paid for with a licence, and only the company that made it can see and change its source code. This software is",
+      "options": [
+        "A proprietary software",
+        "B open-source software",
+        "C freeware",
+        "D shareware"
+      ],
+      "answer": "A",
+      "explanation": "Software owned by a company, with secret source code and a paid licence, is proprietary. Open-source software has open source code, freeware costs nothing, and shareware is first tried free for a trial period.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "In 'free and open-source software', what does the word 'free' mean?",
+      "options": [
+        "A Only that you pay nothing for it",
+        "B Freedom to use, study, change and share the software",
+        "C That you may use it free for a short trial period",
+        "D That the software has no source code"
+      ],
+      "answer": "B",
+      "explanation": "In open-source software, 'free' means freedom: anyone may use, study, change and share it. It is not only about price (freeware also costs nothing but cannot be changed). A free trial describes shareware, and all programs have source code.",
+      "difficulty": 3
+    }
+  ]
+}
