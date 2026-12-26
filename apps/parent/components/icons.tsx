@@ -29,6 +29,7 @@ export const SignOutIcon = (p: P) => <Icon {...p}><path d="M15 4h3a2 2 0 0 1 2 2
 export const ShieldIcon = (p: P) => <Icon {...p}><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z" /></Icon>;
 export const ClockIcon = (p: P) => <Icon {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>;
 export const MailIcon = (p: P) => <Icon {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></Icon>;
+export const CheckIcon = (p: P) => <Icon {...p}><path d="M9 11.5 11.5 14 16 9.5" /><rect x="3.5" y="3.5" width="17" height="17" rx="3" /></Icon>;
 
 /** The app icon (public/icons/icon.svg) inline, so the header and sign-in page need no extra download. */
 export function BrandMark({ size = 32 }: { size?: number }) {

@@ -24,6 +24,8 @@ export async function decideRequest(form: FormData): Promise<void> {
   if (error) redirect("/requests?notice=error");
   if (!row) redirect("/requests?notice=already");
   if (d.status === "denied") redirect("/requests?notice=denied");
+  // "This looks wrong": nothing to send; approving only marks it as dealt with.
+  if (row.kind === "content_report") redirect("/requests?notice=dealt_with");
 
   const cmd = approvalCommand(row.kind, row.detail);
   const already = sentTo(row.detail);

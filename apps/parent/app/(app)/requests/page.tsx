@@ -1,6 +1,7 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { requireParent } from "@/lib/dal";
-import { describeDetail, kindLabel, timeAgo } from "@/lib/requests";
+import { contentReport, decidedLabel, describeDetail, kindLabel, timeAgo } from "@/lib/requests";
 import { SubmitButton } from "@/components/ActionForm";
 import { Notice } from "@/components/Notice";
 import { decideRequest } from "./actions";
@@ -27,6 +28,12 @@ async function Requests({ searchParams }: { searchParams: PageProps<"/requests">
   if (pending.error) throw new Error(pending.error.message);
   if (decided.error) throw new Error(decided.error.message);
   const name = new Map(children.data.map((c) => [c.id, c.name]));
+  // Titles of the topics that "This looks wrong" reports point at.
+  const topicIds = [...new Set([...pending.data, ...decided.data].filter((r) => r.kind === "content_report")
+    .map((r) => contentReport(r.detail).topicId).filter((id): id is string => !!id))];
+  const topics = topicIds.length ? await supabase.from("topic").select("id, title").in("id", topicIds) : null;
+  if (topics?.error) throw new Error(topics.error.message);
+  const topicTitle = new Map((topics?.data ?? []).map((t) => [t.id, t.title]));
   const now = new Date();
 
   return (
@@ -47,10 +54,15 @@ async function Requests({ searchParams }: { searchParams: PageProps<"/requests">
               <span className="time">{timeAgo(r.created_at, now)}</span>
             </div>
             {detail && <p className="request-detail">{detail}</p>}
+            {r.kind === "content_report" && <ReportTopic topicId={contentReport(r.detail).topicId} title={topicTitle} />}
             <form action={decideRequest} className="split">
               <input type="hidden" name="id" value={r.id} />
-              <SubmitButton name="decision" value="approve" label="Approve" />
-              <SubmitButton name="decision" value="deny" label="Deny" className="btn secondary" />
+              {r.kind === "content_report" ? <SubmitButton name="decision" value="approve" label="Mark as dealt with" /> : (
+                <>
+                  <SubmitButton name="decision" value="approve" label="Approve" />
+                  <SubmitButton name="decision" value="deny" label="Deny" className="btn secondary" />
+                </>
+              )}
             </form>
           </section>
         );
@@ -70,12 +82,22 @@ async function Requests({ searchParams }: { searchParams: PageProps<"/requests">
                     {r.decided_at ? `, decided ${timeAgo(r.decided_at, now)}` : ""}
                   </span>
                 </span>
-                <span className={r.status === "approved" ? "status ok" : "status muted"}>{r.status === "approved" ? "Approved" : "Denied"}</span>
+                <span className={r.status === "approved" ? "status ok" : "status muted"}>{decidedLabel(r.kind, r.status)}</span>
               </li>
             );
           })}
         </ul>
       )}
     </>
+  );
+}
+
+/** Which topic a "This looks wrong" report is about, with a link to see it on the Review page. */
+function ReportTopic({ topicId, title }: { topicId: string | null; title: Map<string, string> }) {
+  if (!topicId) return null;
+  return (
+    <p>
+      {title.get(topicId) ?? "The topic"}: <Link href={`/review/${topicId}`}>see the lesson</Link>
+    </p>
   );
 }

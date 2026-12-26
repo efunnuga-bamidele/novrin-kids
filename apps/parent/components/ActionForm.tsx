@@ -6,18 +6,19 @@ import { useFormStatus } from "react-dom";
 export type ActionState = { errors?: Record<string, string> };
 
 /** A small form whose server action either redirects (success) or returns field errors, shown under the fields. */
-export function ActionForm({ action, submitLabel, children, className = "card" }: {
+export function ActionForm({ action, submitLabel, children, className = "card", submitClassName }: {
   action: (prev: ActionState, form: FormData) => Promise<ActionState>;
   submitLabel: string;
   children: ReactNode;
   className?: string;
+  submitClassName?: string;
 }) {
   const [state, formAction] = useActionState(action, {});
   return (
     <form action={formAction} className={className}>
       {children}
       {Object.entries(state.errors ?? {}).map(([k, msg]) => <p key={k} className="error">{msg}</p>)}
-      <p><SubmitButton label={submitLabel} /></p>
+      <p><SubmitButton label={submitLabel} className={submitClassName} /></p>
     </form>
   );
 }

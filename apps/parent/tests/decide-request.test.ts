@@ -47,6 +47,13 @@ describe("decideRequest", () => {
     expect(updates.at(-1)).toEqual({ status: "pending", decided_by: null, decided_at: null, detail: { minutes: 30, sent_to: [] } });
   });
 
+  it("marking a content report as dealt with sends nothing to the phones", async () => {
+    decided = { child_id: "c1", kind: "content_report", detail: { topic_id: "t1", note: "wrong answer" } };
+    await expect(decideRequest(form())).rejects.toThrow("REDIRECT /requests?notice=dealt_with");
+    expect(issue).not.toHaveBeenCalled();
+    expect(updates).toHaveLength(1);
+  });
+
   it("keeps the approval when the bonus was queued", async () => {
     await expect(decideRequest(form())).rejects.toThrow("REDIRECT /requests?notice=approved");
     expect(issue.mock.calls[0].slice(0, 4)).toEqual([supabase, ["c1"], "bonus", { minutes: 30 }]);

@@ -1,7 +1,7 @@
 // Pure helpers for the Requests page. No I/O, so it is unit-tested (tests/requests.test.ts).
 import { isPackageName } from "@/lib/commands";
 
-export const REQUEST_KINDS = ["more_time", "install_app", "skip_topic", "more_data", "reply_whatsapp"] as const;
+export const REQUEST_KINDS = ["more_time", "install_app", "skip_topic", "more_data", "reply_whatsapp", "content_report"] as const;
 export type RequestKind = (typeof REQUEST_KINDS)[number];
 
 export const REQUEST_KIND_LABELS: Record<RequestKind, string> = {
@@ -10,6 +10,7 @@ export const REQUEST_KIND_LABELS: Record<RequestKind, string> = {
   skip_topic: "Skip a topic",
   more_data: "More mobile data",
   reply_whatsapp: "Reply on WhatsApp",
+  content_report: "This looks wrong",
 };
 
 export const kindLabel = (kind: string) => REQUEST_KIND_LABELS[kind as RequestKind] ?? kind;
@@ -88,6 +89,19 @@ export function describeDetail(kind: string, detail: Detail | null): string {
   if (note) parts.push(`“${note}”`);
   return parts.join(" · ");
 }
+
+/**
+ * "This looks wrong" from Novrin Study: detail.topic_id, detail.question_id (optional) and the child's detail.note.
+ * Ids that are not uuids are dropped, so they never reach a link.
+ */
+export function contentReport(detail: Detail | null): { topicId: string | null; questionId: string | null; note: string | null } {
+  const id = (v: unknown) => (typeof v === "string" && UUID_RE.test(v) ? v : null);
+  return { topicId: id(detail?.topic_id), questionId: id(detail?.question_id), note: str(detail?.note) };
+}
+
+/** A content report needs no answer for the child, so it is only marked as dealt with (stored as approved). */
+export const decidedLabel = (kind: string, status: string) =>
+  kind === "content_report" ? "Dealt with" : status === "approved" ? "Approved" : "Denied";
 
 /** "just now", "5 min ago", "3 h ago", "2 days ago". */
 export function timeAgo(iso: string, now: Date): string {

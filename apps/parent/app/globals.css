@@ -362,3 +362,20 @@ ol.steps li[aria-current=step]::before { background: var(--brand); border-color:
 .msg-more:has(details[open]) .msg-preview { display: none; }
 .msg-more details[open] .more-label,
 .msg-more details:not([open]) .less-label { display: none; }
+
+/* Review: a lesson as the child will see it, and its questions with the right answer marked. */
+textarea {
+  width: 100%; min-height: 6rem; padding: .7rem .875rem; font: inherit; font-size: var(--fs-base); color: var(--fg);
+  background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-sm); resize: vertical;
+}
+textarea:focus { outline: none; border-color: var(--brand); box-shadow: var(--ring); }
+.lesson-body { overflow-wrap: anywhere; }
+.lesson-body table { border-collapse: collapse; width: 100%; margin: var(--s-3) 0; font-size: .9375rem; }
+.lesson-body th, .lesson-body td { border: 1px solid var(--line); padding: var(--s-1) var(--s-2); text-align: left; }
+.lesson-body th { background: var(--surface-2); }
+.lesson-body > :first-child { margin-top: 0; }
+.lesson-body > :last-child { margin-bottom: 0; }
+ol.options { list-style: none; padding: 0; margin: var(--s-2) 0; }
+ol.options li { padding: var(--s-1) var(--s-2); border: 1px solid var(--line); border-radius: var(--r-sm); }
+ol.options li.correct { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); font-weight: 600; }
+.explanation { margin: var(--s-2) 0 0; padding: var(--s-2) var(--s-3); background: var(--surface-2); border-radius: var(--r-sm); font-size: .9375rem; }
