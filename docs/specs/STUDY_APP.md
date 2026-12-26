@@ -1,6 +1,6 @@
 # Novrin Study — design (v0.5.0)
 
-*Proposed 26 December 2026. Decision record: `docs/ADR/0001-novrin-study-separate-app.md`.*
+*Approved 26 December 2026 (Windows version added at the parent's request). Decision record: `docs/ADR/0001-novrin-study-separate-app.md`.*
 
 ## 1. Scope of the first version
 
@@ -11,7 +11,7 @@
 | Parent approves or rejects each topic on the website | Editing lesson text on the website (edits come back through the repo) |
 | "This looks wrong" from the child to the parent | Explain-it recordings, audio |
 | Earned fun time from passed topic tests (SHARED_RULES §2) | Focus mode that locks other apps during a session |
-| Phones (Android) | Windows study window, KG2 |
+| Phones (Android) **and Windows laptops** | KG2 |
 
 **Content size:** 3 classes × 11 subjects × 5 weeks = 165 lesson weeks; English has 2 topics a week, so
 **180 topics**. Each topic: short notes, 2 worked examples, 15 practice questions (12 objective, 3 short
@@ -101,13 +101,38 @@ Bound service `org.novrin.kids.study.StudyService`, permission `org.novrin.kids.
 | `apiVersion()` | `1` |
 | `profile()` | first name, class level, chosen subject codes, term-1 start date |
 | `topics(subjectCode)` | approved topics for the child's class: id, term, week, title, mastered, best score |
-| `topic(topicId)` | approved lessons and questions of one topic (answers included; offline) |
-| `recordAttempt(questionId, correct, seconds)` | queued `attempt` row |
-| `finishSession(subjectCode, topicId, activeMinutes, testScore)` | queued `study_session`, `topic_progress` update; returns earned minutes (§2 rules) |
+| `topic(topicId)` | approved lessons and practice questions (with answers and explanations) and the topic-test questions **without answers** |
+| `startSession(topicId)` | session id; the service notes the start time itself |
+| `recordAttempt(sessionId, questionId, chosen)` | practice: returns correct/explanation; queued `attempt` row |
+| `submitTest(sessionId, answers[10])` | **the service grades** against answers only it holds; queued `attempt` rows, `study_session`, `topic_progress`; returns score, mastered, earned minutes (§2) |
 | `reportProblem(topicId, questionId?, note)` | queued `request` of kind `content_report` |
 
 Novrin Kids caches approved content in its own Room database so everything works offline; it refreshes
-on each sync.
+on each sync. Active minutes are measured by the service between `startSession` and `submitTest` (capped
+at 60 per session), never taken from the client, so neither score nor time can be made up by the study app.
+
+## 6a. Windows version
+
+Same design, same contract, on the parts the laptop already has:
+
+| Android | Windows |
+|---|---|
+| Novrin Kids (Device Owner) | Novrin Agent (Windows service, LocalSystem), already has the device account and sync |
+| Novrin Study app | **Novrin Study** (`apps/windows/src/Novrin.Study`, WPF, .NET 10), installed in `Program Files\Novrin` with the agent and updated by the existing self-update (same zip, same SHA-256 check) |
+| Bound service + signature permission | Named pipe `NovrinStudy` (messages up to 1 MB). The agent accepts a client only if its process image is the installed `Novrin.Study.exe` under `Program Files\Novrin`, which a standard user cannot change |
+| Content cache in Room (app-private) | Cache in `ProgramData\Novrin\study` with a SYSTEM/Administrators-only ACL, so topic-test answers cannot be read by the child |
+| Study app always allowed in study modes | `ProcessPolicy` treats `Novrin.Study.exe` as a Study app; closed by bedtime and parent lock like everything else |
+
+The tray menu gets **Study**, which opens Novrin Study full screen. Lessons are rendered from markdown
+with Markdig into a WPF FlowDocument (no browser engine needed).
+
+Shared rules for grading, mastery (≥ 60%) and earned minutes go into `docs/specs/SHARED_RULES.md` §2 with
+new test vectors in `shared/test-vectors/study.json`, checked by the Kotlin rules module, `Novrin.Rules`
+and the reference verifier, so phone and laptop always agree.
+
+Known limit: a determined child could tamper with the running Novrin Study process on Windows (same user).
+Because grading and timing happen in the agent, that can at most fake *practice* feedback, not scores or
+earned time.
 
 ## 7. File tree (new and changed)
 
@@ -118,6 +143,11 @@ apps/android/study/                     NEW  Novrin Study (Compose)
   src/test/...                          quiz scoring, mastery, earned-minute display
 apps/android/app/.../study/             NEW  StudyService, ContentCache (Room), StudyInstaller
 apps/android/settings.gradle.kts        include(":study")
+apps/windows/src/Novrin.Study/          NEW  Novrin Study for Windows (WPF)
+apps/windows/src/Novrin.Agent.Core/Study*.cs  NEW  study pipe protocol, content cache, grading
+apps/windows/src/Novrin.Agent/StudyWorker.cs  NEW  NovrinStudy pipe server with caller check
+apps/windows/install/                   CHANGED  installs Novrin.Study.exe; tray menu entry
+shared/test-vectors/study.json          NEW  grading / mastery / earned-minute vectors
 apps/parent/app/(app)/review/           NEW  topic review page (approve / reject with note)
 curriculum/nerdc-2025/jss3/*.json       NEW  JSS3 topic lists
 curriculum/lessons/nerdc-2025/**        NEW  180 topic files
@@ -136,7 +166,7 @@ docs/ADR/0001-novrin-study-separate-app.md, PROJECT_STATE.md, CHANGELOG.md
    for you to look at.
 3. Migration (after your approval) and the website Review page.
 4. Novrin Kids: StudyService, content cache, installing and protecting Novrin Study.
-5. Novrin Study app screens.
+5. Novrin Study app screens on Android, and the Windows agent study pipe and Novrin Study for Windows, built side by side.
 6. The remaining lessons, one class and subject at a time, each checked by a fresh reviewer.
 7. One release (v0.5.0) when everything above is tested.
 
@@ -146,5 +176,8 @@ docs/ADR/0001-novrin-study-separate-app.md, PROJECT_STATE.md, CHANGELOG.md
 - Novrin Study works with no internet once Novrin Kids has synced once.
 - A topic test ≥ 60% marks the topic mastered and adds earned minutes; < 60% adds none.
 - The child cannot uninstall Novrin Study; an app with another signature cannot call the service.
+- On Windows, a program other than the installed `Novrin.Study.exe` is refused by the `NovrinStudy` pipe, and
+  the child's account cannot read the study cache.
+- Phone and laptop give the same score, mastery and earned minutes for the shared test vectors.
 - The parent can approve or reject a whole topic in one tap and sees "This looks wrong" reports.
 - All 180 topic files pass `check-lessons.mjs`, and each subject has had a fresh content review.

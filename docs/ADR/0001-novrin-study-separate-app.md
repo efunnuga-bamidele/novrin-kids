@@ -1,6 +1,6 @@
 # ADR 0001: Novrin Study is a separate Android app, fed and guarded by Novrin Kids
 
-*Status: proposed, 26 December 2026. Waiting for the parent's approval.*
+*Status: accepted, 26 December 2026.*
 
 ## Context
 
@@ -27,6 +27,10 @@ touching the control app, which runs as Device Owner on phones that cannot be fa
 5. **Content lives in the database tables that already exist** (`topic`, `lesson`, `question`). It is
    drafted in the repo as JSON, turned into seed SQL by a script (as the topic lists are today), and loaded
    with status `draft`. Children's devices can only read `approved` rows (current row-level security).
+
+6. **Windows gets the same design**: a Novrin Study WPF app that talks only to the Novrin Agent service
+   over a `NovrinStudy` named pipe which accepts only the installed executable. Grading and session timing
+   happen in the service on both platforms, never in the study app.
 
 ## Consequences
 
