@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 2,
+  "week": 2,
+  "ord": 1,
+  "topic_title": "Approximation: operations and everyday use",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Approximating sums and differences",
+      "body": "# Approximating sums and differences\n\n## Before you start\n\n1. Round 3,862 to the nearest hundred.\n2. Round 0.0471 to 1 significant figure.\n\n## Why approximate a calculation?\n\nAn approximate answer is quick to work out in your head. It helps you to:\n\n- get a rough answer fast, for example in the market;\n- **check** an exact answer. If the exact answer is far from the approximate one, look for a mistake.\n\n## The method\n\n1. **Round each number** to the degree of accuracy you are told (for example, the nearest hundred).\n2. **Add or subtract** the rounded numbers.\n3. Write the answer with **≈**, because it is approximate.\n\n## Approximating a sum\n\n**Example:** Approximate 4,872 + 3,149 by rounding each number to the nearest hundred.\n\n- 4,872 ≈ 4,900\n- 3,149 ≈ 3,100\n- 4,900 + 3,100 = 8,000\n\nSo 4,872 + 3,149 ≈ **8,000**. The exact answer is 8,021, which is very close.\n\n## Approximating a difference\n\n**Example:** Approximate 7,315 − 2,688 by rounding each number to the nearest hundred.\n\n- 7,315 ≈ 7,300\n- 2,688 ≈ 2,700\n- 7,300 − 2,700 = 4,600\n\nSo 7,315 − 2,688 ≈ **4,600**. The exact answer is 4,627.\n\n## With decimals\n\n**Example:** Approximate 12.8 + 6.3 by rounding each number to the nearest whole number.\n\n12.8 ≈ 13 and 6.3 ≈ 6, so 12.8 + 6.3 ≈ 13 + 6 = **19**. The exact answer is 19.1.\n\n## Round first, then calculate\n\nTo approximate a calculation, round the numbers **before** you add or subtract. Some questions say \"work it out exactly, then give your answer to the nearest hundred\". Then you do the opposite: calculate first, then round the answer. Read the question carefully.\n\n## Answers to Before you start\n\n1. 3,900. 2. 0.05."
+    },
+    {
+      "ord": 2,
+      "title": "Approximating products and quotients",
+      "body": "# Approximating products and quotients\n\n## Before you start\n\n1. Approximate 598 + 213 by rounding each number to the nearest hundred.\n2. How many significant figures does 0.305 have?\n\n## Round to 1 significant figure\n\nFor multiplication and division, we usually round each number to **1 significant figure**. This gives numbers like 400, 50 or 3,000, which are easy to work with.\n\n## Multiplying numbers that end in zeros\n\nMultiply the front digits, then write all the zeros from both numbers at the end.\n\n- 400 × 50: 4 × 5 = 20. There are 3 zeros in all, so **20,000**.\n- 30 × 200: 3 × 2 = 6. There are 3 zeros, so **6,000**.\n\n## Approximating a product\n\n**Example:** Approximate 387 × 52.\n\n- 387 ≈ 400 (1 s.f.)\n- 52 ≈ 50 (1 s.f.)\n- 400 × 50 = 20,000\n\nSo 387 × 52 ≈ **20,000**. The exact answer is 20,124.\n\n**Example with decimals:** 4.9 × 21.3 ≈ 5 × 20 = **100**. The exact answer is 104.37.\n\n## Dividing numbers that end in zeros\n\nTake the same number of zeros away from both numbers first. The answer does not change.\n\n- 6,000 ÷ 30 = 600 ÷ 3 = **200** (one zero taken from each).\n- 8,000 ÷ 400 = 80 ÷ 4 = **20** (two zeros taken from each).\n\n## Approximating a quotient\n\n**Example:** Approximate 6,215 ÷ 29.\n\n- 6,215 ≈ 6,000 (1 s.f.)\n- 29 ≈ 30 (1 s.f.)\n- 6,000 ÷ 30 = 200\n\nSo 6,215 ÷ 29 ≈ **200**. The exact answer is a little more than 214.\n\n## Checking an answer\n\nEmeka worked out 48 × 31 and got 14,880.\n\nApproximate: 48 × 31 ≈ 50 × 30 = 1,500. His answer is about **10 times too big**, so he made a mistake. The correct answer is 1,488, which is close to 1,500.\n\n## Answers to Before you start\n\n1. 600 + 200 = 800. 2. 3 significant figures (3, 0 and 5)."
+    },
+    {
+      "ord": 3,
+      "title": "Approximation in everyday problems",
+      "body": "# Approximation in everyday problems\n\n## Before you start\n\n1. Approximate 712 × 19 by rounding each number to 1 significant figure.\n2. Round ₦4,850 to the nearest ₦1,000.\n\n## Shopping in the market\n\nMama Chidi buys tomatoes for ₦1,950, a tuber of yam for ₦2,850 and rice for ₦4,100. About how much does she spend?\n\nRound each price to the nearest ₦1,000: ₦2,000 + ₦3,000 + ₦4,000 = **₦9,000**.\n\nThe exact total is ₦8,900, so the approximation is good.\n\n## Is my money enough?\n\nWhen you check if you have enough money, **round prices up**. Then the real total cannot be more than your approximation.\n\nAisha has ₦5,000. She wants exercise books for ₦1,450, a mathematical set for ₦2,300 and a pen for ₦280.\n\nRound each price **up** to the next ₦100: ₦1,500 + ₦2,300 + ₦300 = ₦4,100. This is less than ₦5,000, so she has **enough**. (The exact total is ₦4,030.)\n\n## Buying many of the same item\n\nA teacher buys 21 bottles of water at ₦295 each.\n\nApproximate: 21 × 295 ≈ 20 × 300 = **₦6,000**. (The exact cost is ₦6,195.)\n\n## Sharing money\n\nA class of 19 pupils shares the cost of a party, ₦61,500, equally. About how much does each pupil pay?\n\n61,500 ÷ 19 ≈ 60,000 ÷ 20 = 6,000 ÷ 2 = **₦3,000** each.\n\n## Rounding up or down in real life\n\nSometimes the situation decides whether to round up or down.\n\n**Round up:** 130 pupils go on a trip. Each bus carries 18 pupils. 18 × 7 = 126, so 7 buses leave 4 pupils behind. You need **8 buses**.\n\n**Round down:** Bisi has ₦5,000. Notebooks cost ₦600 each. 600 × 8 = ₦4,800 and 600 × 9 = ₦5,400. She can buy only **8 notebooks**; she cannot buy part of a notebook.\n\n## Choose a sensible accuracy\n\n- Prices in the market: to the nearest ₦10, ₦50 or ₦100.\n- Big amounts such as school fees or a car: to the nearest ₦1,000 or more.\n- Travel time by bus or keke: to the nearest 5 minutes.\n\n## Answers to Before you start\n\n1. 700 × 20 = 14,000. 2. ₦5,000."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. Approximate 4.9 × 21.3 by rounding each number to 1 significant figure.\n2. Why do we round prices **up** when checking if we have enough money?\n\n## Example 1: add and subtract\n\nApproximate 5,826 + 2,391 − 1,707 by rounding each number to the nearest hundred. Then find the exact answer.\n\n**Step 1:** Round: 5,826 ≈ 5,800; 2,391 ≈ 2,400; 1,707 ≈ 1,700.\n\n**Step 2:** 5,800 + 2,400 = 8,200, then 8,200 − 1,700 = **6,500**.\n\n**Step 3 (exact):** 5,826 + 2,391 = 8,217, then 8,217 − 1,707 = 6,510.\n\nThe approximation, 6,500, is very close to the exact answer.\n\n## Example 2: checking a product\n\nFatima worked out 692 × 38 and got 262,960. Is her answer sensible?\n\n**Step 1:** Round to 1 s.f.: 692 ≈ 700 and 38 ≈ 40.\n\n**Step 2:** 700 × 40: 7 × 4 = 28, add 3 zeros: 28,000.\n\n**Step 3:** Her answer, 262,960, is about 10 times bigger than 28,000, so it is **not sensible**. The exact answer is 26,296.\n\n## Example 3: a quotient\n\nApproximate 8,140 ÷ 41.\n\n**Step 1:** Round to 1 s.f.: 8,140 ≈ 8,000 and 41 ≈ 40.\n\n**Step 2:** 8,000 ÷ 40 = 800 ÷ 4 = **200**.\n\nThe exact answer is a little less than 199, so the approximation is good.\n\n## Example 4: a school party\n\nA teacher in Kaduna buys 32 bottles of drink at ₦390 each and 12 packs of chin-chin at ₦610 each. She has ₦20,000. Is it enough?\n\n**Step 1 (approximate):** 32 × 390 ≈ 30 × 400 = ₦12,000 and 12 × 610 ≈ 10 × 600 = ₦6,000. Total ≈ ₦18,000.\n\n**Step 2:** ₦18,000 is close to ₦20,000, and we rounded some numbers down. So we must work it out exactly to be sure.\n\n**Step 3 (exact):** 32 × 390 = ₦12,480 and 12 × 610 = ₦7,320. Total = ₦19,800.\n\n**Answer:** Yes, ₦20,000 is enough, with ₦200 left. When the approximation is close to the money you have, always work it out exactly.\n\n## Example 5: how many buses?\n\n250 pupils are going on an excursion. Each bus carries 45 pupils. How many buses are needed?\n\n**Step 1:** 45 × 5 = 225, so 5 buses carry 225 pupils and leave 250 − 225 = 25 behind.\n\n**Step 2:** The 25 pupils need one more bus. Round **up**: **6 buses**.\n\n## Answers to Before you start\n\n1. 5 × 20 = 100. 2. So that the real total cannot be more than our approximate total."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Approximate 389 + 212 by rounding each number to the nearest hundred.",
+      "options": [
+        "A 500",
+        "B 600",
+        "C 700",
+        "D 590"
+      ],
+      "answer": "B",
+      "explanation": "389 ≈ 400 and 212 ≈ 200. 400 + 200 = 600.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Approximate 9,120 − 3,890 by rounding each number to the nearest thousand.",
+      "options": [
+        "A 6,000",
+        "B 4,000",
+        "C 13,000",
+        "D 5,000"
+      ],
+      "answer": "D",
+      "explanation": "9,120 ≈ 9,000 and 3,890 ≈ 4,000. 9,000 − 4,000 = 5,000. (6,000 comes from rounding 3,890 down to 3,000, and 13,000 from adding.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate 62 × 19.",
+      "options": [
+        "A 1,200",
+        "B 120",
+        "C 1,300",
+        "D 12,000"
+      ],
+      "answer": "A",
+      "explanation": "62 ≈ 60 and 19 ≈ 20. 6 × 2 = 12, and there are 2 zeros, so 60 × 20 = 1,200.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate 4,980 ÷ 49.",
+      "options": [
+        "A 10",
+        "B 1,000",
+        "C 100",
+        "D 50"
+      ],
+      "answer": "C",
+      "explanation": "4,980 ≈ 5,000 and 49 ≈ 50. 5,000 ÷ 50 = 500 ÷ 5 = 100.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Approximate 7.8 + 3.4 + 11.6 by rounding each number to the nearest whole number.",
+      "options": [
+        "A 22",
+        "B 24",
+        "C 23",
+        "D 21"
+      ],
+      "answer": "C",
+      "explanation": "7.8 ≈ 8, 3.4 ≈ 3 and 11.6 ≈ 12. 8 + 3 + 12 = 23. (24 comes from wrongly rounding 3.4 up to 4.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Ifeoma buys a bag of garri for ₦3,850 and beans for ₦4,320. Round each price to the nearest ₦1,000 to approximate the total.",
+      "options": [
+        "A ₦8,000",
+        "B ₦7,000",
+        "C ₦9,000",
+        "D ₦7,500"
+      ],
+      "answer": "A",
+      "explanation": "₦3,850 ≈ ₦4,000 and ₦4,320 ≈ ₦4,000. ₦4,000 + ₦4,000 = ₦8,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate 298 × 31.",
+      "options": [
+        "A 900",
+        "B 9,000",
+        "C 90,000",
+        "D 9,300"
+      ],
+      "answer": "B",
+      "explanation": "298 ≈ 300 and 31 ≈ 30. 3 × 3 = 9, with 2 zeros: 9,000. (9,300 is 300 × 31, where 31 was not rounded.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "₦39,600 is shared equally among 21 pupils. Round each number to 1 significant figure to find about how much each pupil gets.",
+      "options": [
+        "A ₦200",
+        "B ₦20,000",
+        "C ₦1,800",
+        "D ₦2,000"
+      ],
+      "answer": "D",
+      "explanation": "₦39,600 ≈ ₦40,000 and 21 ≈ 20. 40,000 ÷ 20 = 4,000 ÷ 2 = ₦2,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A bus carries 14 passengers. What is the smallest number of buses needed to carry 100 passengers?",
+      "options": [
+        "A 8",
+        "B 7",
+        "C 6",
+        "D 9"
+      ],
+      "answer": "A",
+      "explanation": "14 × 7 = 98, so 7 buses leave 2 passengers behind. They need one more bus: 8 buses. (Here we must round up.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Chidi worked out 41 × 59 and got 24,190. Which statement is true?",
+      "options": [
+        "A His answer is about right.",
+        "B His answer is about 10 times too big.",
+        "C His answer is about 10 times too small.",
+        "D His answer is about 100 times too big."
+      ],
+      "answer": "B",
+      "explanation": "41 × 59 ≈ 40 × 60 = 2,400. 24,190 is about 10 times 2,400, so his answer is about 10 times too big. (The correct answer is 2,419.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Yusuf has ₦2,000. Notebooks cost ₦350 each. What is the greatest number of notebooks he can buy?",
+      "options": [
+        "A 6",
+        "B 4",
+        "C 7",
+        "D 5"
+      ],
+      "answer": "D",
+      "explanation": "350 × 5 = ₦1,750 and 350 × 6 = ₦2,100. ₦2,100 is more than ₦2,000, so he can buy only 5. (Here we must round down.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate (612 × 48) ÷ 29.",
+      "options": [
+        "A 100",
+        "B 10,000",
+        "C 1,000",
+        "D 1,200"
+      ],
+      "answer": "C",
+      "explanation": "612 ≈ 600, 48 ≈ 50 and 29 ≈ 30. 600 × 50 = 30,000. Then 30,000 ÷ 30 = 3,000 ÷ 3 = 1,000.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "(a) Approximate 6,742 + 2,519 − 3,286 by rounding each number to the nearest hundred.\n(b) Work out the exact answer.\n(c) How far is your approximation from the exact answer?",
+      "answer": "(a) 5,900\n(b) 5,975\n(c) 75",
+      "explanation": "(a) 6,742 ≈ 6,700; 2,519 ≈ 2,500; 3,286 ≈ 3,300. 6,700 + 2,500 = 9,200, then 9,200 − 3,300 = 5,900.\n\n(b) 6,742 + 2,519 = 9,261, then 9,261 − 3,286 = 5,975.\n\n(c) 5,975 − 5,900 = 75.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Bisi has ₦10,000. She wants to buy shoes for ₦4,650, a bag for ₦3,480 and socks for ₦790.\n\n(a) Round each price to the nearest ₦100 and approximate the total.\n(b) Find the exact total and her change.",
+      "answer": "(a) ₦9,000\n(b) Total ₦8,920; change ₦1,080",
+      "explanation": "(a) ₦4,650 ≈ ₦4,700 (deciding digit 5 rounds up); ₦3,480 ≈ ₦3,500; ₦790 ≈ ₦800. ₦4,700 + ₦3,500 + ₦800 = ₦9,000, which is less than ₦10,000.\n\n(b) 4,650 + 3,480 = 8,130, then 8,130 + 790 = ₦8,920. Change: 10,000 − 8,920 = ₦1,080.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "340 pupils from a school in Abeokuta are going on an excursion to Olumo Rock. Each bus carries 48 pupils.\n\n(a) How many buses are needed?\n(b) Each bus costs ₦38,500. Approximate the total cost by rounding ₦38,500 to 1 significant figure.\n(c) Find the exact total cost.",
+      "answer": "(a) 8 buses\n(b) About ₦320,000\n(c) ₦308,000",
+      "explanation": "(a) 48 × 7 = 336, so 7 buses leave 340 − 336 = 4 pupils behind. They need one more bus: 8 buses.\n\n(b) ₦38,500 ≈ ₦40,000. 8 × 40,000 = ₦320,000.\n\n(c) 8 × 38,500 = ₦308,000.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Approximate 512 + 279 by rounding each number to the nearest hundred.",
+      "options": [
+        "A 700",
+        "B 750",
+        "C 800",
+        "D 900"
+      ],
+      "answer": "C",
+      "explanation": "512 ≈ 500 and 279 ≈ 300. 500 + 300 = 800.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate 83 × 21.",
+      "options": [
+        "A 1,600",
+        "B 160",
+        "C 16,000",
+        "D 1,800"
+      ],
+      "answer": "A",
+      "explanation": "83 ≈ 80 and 21 ≈ 20. 8 × 2 = 16, with 2 zeros: 1,600.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Approximate 8,760 − 4,230 by rounding each number to the nearest thousand.",
+      "options": [
+        "A 4,000",
+        "B 13,000",
+        "C 6,000",
+        "D 5,000"
+      ],
+      "answer": "D",
+      "explanation": "8,760 ≈ 9,000 and 4,230 ≈ 4,000. 9,000 − 4,000 = 5,000. (4,000 comes from rounding 8,760 down to 8,000.)",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate 5,920 ÷ 31.",
+      "options": [
+        "A 20",
+        "B 200",
+        "C 2,000",
+        "D 180"
+      ],
+      "answer": "B",
+      "explanation": "5,920 ≈ 6,000 and 31 ≈ 30. 6,000 ÷ 30 = 600 ÷ 3 = 200.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Halima buys items costing ₦1,920, ₦2,180 and ₦4,950. Round each price to the nearest thousand naira to approximate the total.",
+      "options": [
+        "A ₦9,000",
+        "B ₦8,000",
+        "C ₦10,000",
+        "D ₦11,000"
+      ],
+      "answer": "A",
+      "explanation": "₦1,920 ≈ ₦2,000; ₦2,180 ≈ ₦2,000; ₦4,950 ≈ ₦5,000. ₦2,000 + ₦2,000 + ₦5,000 = ₦9,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A shop sells 19 packs of sachet water at ₦310 each. Round each number to 1 significant figure to approximate the cost.",
+      "options": [
+        "A ₦600",
+        "B ₦60,000",
+        "C ₦6,000",
+        "D ₦6,200"
+      ],
+      "answer": "C",
+      "explanation": "19 ≈ 20 and ₦310 ≈ ₦300. 20 × 300 = ₦6,000. (₦6,200 is 20 × 310, where 310 was not rounded.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Approximate 9.2 × 3.9 by rounding each number to the nearest whole number.",
+      "options": [
+        "A 27",
+        "B 36",
+        "C 40",
+        "D 45"
+      ],
+      "answer": "B",
+      "explanation": "9.2 ≈ 9 and 3.9 ≈ 4. 9 × 4 = 36.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "A boat carries 12 people across a river. What is the smallest number of trips needed to carry 75 people?",
+      "options": [
+        "A 6",
+        "B 8",
+        "C 5",
+        "D 7"
+      ],
+      "answer": "D",
+      "explanation": "12 × 6 = 72, so 6 trips leave 3 people behind. One more trip is needed: 7 trips.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Ngozi has ₦3,000. Pencils cost ₦240 each. What is the greatest number of pencils she can buy?",
+      "options": [
+        "A 12",
+        "B 13",
+        "C 10",
+        "D 15"
+      ],
+      "answer": "A",
+      "explanation": "240 × 12 = ₦2,880 and 240 × 13 = ₦3,120. ₦3,120 is more than ₦3,000, so she can buy 12.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Round each number to 1 significant figure to approximate (397 × 21) ÷ 42.",
+      "options": [
+        "A 20",
+        "B 200",
+        "C 2,000",
+        "D 400"
+      ],
+      "answer": "B",
+      "explanation": "397 ≈ 400, 21 ≈ 20 and 42 ≈ 40. 400 × 20 = 8,000. Then 8,000 ÷ 40 = 800 ÷ 4 = 200.",
+      "difficulty": 3
+    }
+  ]
+}

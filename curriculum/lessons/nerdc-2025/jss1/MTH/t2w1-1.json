@@ -1,0 +1,342 @@
+{
+  "curriculum": "NERDC-2025",
+  "class_level": "JSS1",
+  "subject_code": "MTH",
+  "term": 2,
+  "week": 1,
+  "ord": 1,
+  "topic_title": "Approximation",
+  "lessons": [
+    {
+      "ord": 1,
+      "title": "Degree of accuracy",
+      "body": "# Degree of accuracy\n\n## Before you start\n\n1. Estimate 498 + 302 by changing each number to an easy number.\n2. What does the sign ≈ mean?\n\n## Exact and approximate numbers\n\nSome numbers are **exact**. You can count them, and the answer is always the same.\n\n- There are 7 days in a week.\n- Ngozi counted 43 pupils in her class this morning.\n\nOther numbers are **approximate**. They are close to the true value, but not exactly it.\n\n- About 30,000 fans watched a football match in Lagos.\n- A keke trip from the market to school takes about 15 minutes.\n- Mama Bisi weighed a bag of beans and got 25 kg. Scales are never perfect, so every measurement is a little bit approximate.\n\n## What is approximation?\n\n**Approximation** means writing a number as a nearby, simpler number using fixed rules. Last term you made estimates by choosing easy numbers. Approximation gives you the exact rules for choosing them, so everyone gets the same answer.\n\nWe use the sign **≈** for \"is approximately equal to\". For example, 4,987 ≈ 5,000.\n\n## What is degree of accuracy?\n\nThe **degree of accuracy** tells you how close the approximate number must be to the real number. A question always states it. Here are the ones you will use:\n\n| Degree of accuracy | Example |\n|---|---|\n| to the nearest ten | 4,987 ≈ 4,990 |\n| to the nearest hundred | 4,987 ≈ 5,000 |\n| to the nearest whole number | 12.8 ≈ 13 |\n| to 1 decimal place | 3.46 ≈ 3.5 |\n| to 2 significant figures | 4,987 ≈ 5,000 |\n\nYou will learn how to do each of these in the next two lessons.\n\n## Closer means more accurate\n\nA town has 48,763 people. Look at how close each approximation is:\n\n| Approximation | How far from 48,763 |\n|---|---|\n| 49,000 (nearest thousand) | 237 away |\n| 48,800 (nearest hundred) | 37 away |\n| 48,760 (nearest ten) | 3 away |\n\nThe smaller the unit you round to, the **closer** you are to the true number. We say the answer is **more accurate**.\n\n## Choose a sensible degree of accuracy\n\n- A newspaper may say \"about 49,000 people live in the town\". Nobody needs the exact number.\n- A carpenter making a door measures to the nearest centimetre, not the nearest metre.\n- A trader in the market prices goods to the nearest ₦10 or ₦50, not to the kobo.\n\n## Answers to Before you start\n\n1. 500 + 300 = 800, so 498 + 302 ≈ 800. 2. \"Is approximately equal to\" (is about)."
+    },
+    {
+      "ord": 2,
+      "title": "Rounding to the nearest whole number, ten, hundred and thousand",
+      "body": "# Rounding to the nearest whole number, ten, hundred and thousand\n\n## Before you start\n\n1. What is the value of the digit 6 in 3,654?\n2. \"About 30,000 fans came to the match.\" Is 30,000 an exact or an approximate number?\n\n## The rounding steps\n\nRounding is the most common way to approximate.\n\n1. **Find the rounding digit.** It is the digit in the place you are rounding to (tens, hundreds, and so on).\n2. **Look at the next digit to its right.** Call it the **deciding digit**.\n3. **If the deciding digit is 5 or more**, add 1 to the rounding digit (round **up**).\n4. **If the deciding digit is less than 5** (0, 1, 2, 3 or 4), keep the rounding digit as it is (round **down**).\n5. **Change every digit to the right of the rounding digit to 0.**\n\n## To the nearest ten\n\n- 467: tens digit 6, deciding digit 7 (5 or more). Round up: **470**.\n- 463: tens digit 6, deciding digit 3 (less than 5). Round down: **460**.\n- 465: deciding digit 5. Five rounds **up**: **470**.\n\nOn a number line, 463 is nearer to 460 and 467 is nearer to 470:\n\n```\n460 . . . 463 . . 465 . . 467 . . . 470\n```\n\n## To the nearest hundred\n\n- 3,482: hundreds digit 4, deciding digit 8. Round up: **3,500**.\n- 3,428: hundreds digit 4, deciding digit 2. Round down: **3,400**.\n\n## To the nearest thousand\n\n- 27,509: thousands digit 7, deciding digit 5. Round up: **28,000**.\n- 27,499: thousands digit 7, deciding digit 4. Round down: **27,000**.\n\n## To the nearest whole number\n\nThe rounding digit is the units digit. The deciding digit is the first digit after the point. Drop all the digits after the point.\n\n- 12.7 ≈ **13** (deciding digit 7)\n- 12.3 ≈ **12** (deciding digit 3)\n- ₦149.60 ≈ **₦150** (deciding digit 6)\n\n## When the rounding digit is 9\n\nAdding 1 to 9 gives 10, so you carry 1 to the next place, just like in addition.\n\n- 396 to the nearest ten: tens digit 9, deciding digit 6. 39 tens + 1 ten = 40 tens, so **400**.\n- 9,962 to the nearest hundred: hundreds digit 9, deciding digit 6. 99 hundreds + 1 hundred = 100 hundreds, so **10,000**.\n\n## A common mistake\n\nLook at **only one** deciding digit: the one just to the right of the rounding digit.\n\n2,449 to the nearest hundred is **2,400**, because the deciding digit is 4. Do not round the 9 first and then the 4. That \"chain rounding\" wrongly gives 2,500.\n\n## Answers to Before you start\n\n1. 600 (six hundred). 2. Approximate."
+    },
+    {
+      "ord": 3,
+      "title": "Rounding to decimal places and significant figures",
+      "body": "# Rounding to decimal places and significant figures\n\n## Before you start\n\n1. Round 6,483 to the nearest hundred.\n2. Round 19.6 to the nearest whole number.\n\n## Decimal places\n\nA **decimal** is a number with a point, such as 5.27. The digits after the point show parts of a whole: in 5.27 the 2 is 2 tenths and the 7 is 7 hundredths. You met these with naira and kobo.\n\nThe number of **decimal places** (d.p.) is the number of digits after the point.\n\n- 5.2 has 1 decimal place.\n- 3.47 has 2 decimal places.\n- 0.105 has 3 decimal places.\n\n## Rounding to decimal places\n\nUse the same steps as before. To round to 1 d.p., the rounding digit is the **1st** digit after the point. To round to 2 d.p., it is the **2nd** digit after the point, and so on. Drop every digit after the rounding digit.\n\n**Example:** Round 5.2768.\n\n- To 1 d.p.: rounding digit 2, deciding digit 7. Round up: **5.3**.\n- To 2 d.p.: rounding digit 7, deciding digit 6. Round up: **5.28**.\n- To 3 d.p.: rounding digit 6, deciding digit 8. Round up: **5.277**.\n\n**Keep the zero.** 4.97 to 1 d.p.: rounding digit 9, deciding digit 7. 9 + 1 = 10, so carry: the answer is **5.0**. Write 5.0, not 5, because the question asked for 1 decimal place.\n\n## Significant figures\n\nThe **significant figures** (s.f.) of a number are its important digits. Count them like this:\n\n1. **Start at the first digit that is not zero.** That is the 1st significant figure.\n2. **Zeros between other digits count.** 4,075 has 4 significant figures.\n3. **Zeros at the start of a decimal never count.** 0.0036 has 2 significant figures (3 and 6).\n\n| Number | 1st s.f. | 2nd s.f. | 3rd s.f. |\n|---|---|---|---|\n| 48,763 | 4 | 8 | 7 |\n| 3,047 | 3 | 0 | 4 |\n| 0.04382 | 4 | 3 | 8 |\n\n## Rounding to significant figures\n\nUse the same steps. The rounding digit is the last significant figure you want to keep.\n\n- 48,763 to 2 s.f.: keep 4 and 8, deciding digit 7. Round up to 49, then fill with zeros: **49,000**.\n- 48,763 to 1 s.f.: keep 4, deciding digit 8: **50,000**.\n- 3,047 to 3 s.f.: keep 3, 0, 4, deciding digit 7: **3,050**.\n- 0.04382 to 2 s.f.: keep 4 and 3, deciding digit 8: **0.044**.\n- 0.04382 to 1 s.f.: keep 4, deciding digit 3: **0.04**.\n\n**Do not lose the size of the number.** 48,763 to 2 s.f. is 49,000, not 49. The zeros keep the 4 in the ten thousands place.\n\n## Decimal places or significant figures?\n\nRead the question carefully. They can give different answers:\n\n| Number | To 2 d.p. | To 2 s.f. |\n|---|---|---|\n| 0.04382 | 0.04 | 0.044 |\n| 6.284 | 6.28 | 6.3 |\n\n## Answers to Before you start\n\n1. 6,500. 2. 20."
+    },
+    {
+      "ord": 4,
+      "title": "Worked examples",
+      "body": "# Worked examples\n\n## Before you start\n\n1. How many significant figures does 0.0036 have?\n2. Round 4.97 to 1 decimal place.\n\n## Example 1: a big crowd\n\nA stadium in Enugu had 36,857 fans at a match. Round this number to (a) the nearest ten, (b) the nearest hundred, (c) the nearest thousand, (d) 1 significant figure.\n\n**(a)** Tens digit 5, deciding digit 7 (5 or more). Round up: **36,860**.\n\n**(b)** Hundreds digit 8, deciding digit 5 (5 rounds up): **36,900**.\n\n**(c)** Thousands digit 6, deciding digit 8. Round up: **37,000**.\n\n**(d)** The 1st significant figure is 3, deciding digit 6. Round up to 4 and fill with zeros: **40,000**.\n\n**Check:** each answer gets less accurate as the unit gets bigger: 36,860 is only 3 away, but 40,000 is 3,143 away.\n\n## Example 2: a reading on a scale\n\nIfeoma's scale shows a bag of rice as 7.0596 kg. Round this to (a) the nearest whole number, (b) 1 d.p., (c) 2 d.p., (d) 3 d.p.\n\n**(a)** Units digit 7, deciding digit 0 (less than 5): **7 kg**.\n\n**(b)** Rounding digit 0, deciding digit 5. Round up: **7.1 kg**.\n\n**(c)** Rounding digit 5, deciding digit 9. Round up: **7.06 kg**.\n\n**(d)** Rounding digit 9, deciding digit 6. 9 + 1 = 10, so write 0 and carry 1 to the 5, which becomes 6: **7.060 kg**. Keep the last 0 to show 3 decimal places.\n\n## Example 3: a very small number\n\nRound 0.006507 to (a) 2 significant figures, (b) 3 significant figures.\n\n**Step 1:** The zeros at the start do not count. The significant figures are 6, 5, 0, 7.\n\n**(a)** Keep 6 and 5. Deciding digit 0 (less than 5): **0.0065**.\n\n**(b)** Keep 6, 5, 0. Deciding digit 7. Round up the 0 to 1: **0.00651**.\n\n## Example 4: profit in naira\n\nA trader in Onitsha made a profit of ₦287,450. Write this (a) to the nearest ₦1,000, (b) to 2 significant figures.\n\n**(a)** Thousands digit 7, deciding digit 4 (less than 5). Round down: **₦287,000**.\n\n**(b)** Keep 2 and 8. Deciding digit 7. Round 28 up to 29 and fill with zeros: **₦290,000**.\n\n## Answers to Before you start\n\n1. 2 significant figures (3 and 6). 2. 5.0."
+    }
+  ],
+  "practice": [
+    {
+      "kind": "objective",
+      "body": "Round 74 to the nearest ten.",
+      "options": [
+        "A 70",
+        "B 80",
+        "C 75",
+        "D 100"
+      ],
+      "answer": "A",
+      "explanation": "Tens digit 7, deciding digit 4. 4 is less than 5, so round down: 70.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 2,650 to the nearest hundred.",
+      "options": [
+        "A 2,600",
+        "B 2,000",
+        "C 2,700",
+        "D 3,000"
+      ],
+      "answer": "C",
+      "explanation": "Hundreds digit 6, deciding digit 5. 5 rounds up, so 6 becomes 7: 2,700.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How many decimal places does 12.405 have?",
+      "options": [
+        "A 2",
+        "B 3",
+        "C 5",
+        "D 1"
+      ],
+      "answer": "B",
+      "explanation": "Decimal places are the digits after the point: 4, 0 and 5. That is 3 decimal places.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Which of these is an approximate number?",
+      "options": [
+        "A There are 7 days in a week.",
+        "B A goat has 4 legs.",
+        "C There are 12 months in a year.",
+        "D About 15,000 people watched the match."
+      ],
+      "answer": "D",
+      "explanation": "The word 'about' shows the crowd was not counted exactly. The other three are exact numbers that never change.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 18,472 to the nearest thousand.",
+      "options": [
+        "A 19,000",
+        "B 18,000",
+        "C 18,500",
+        "D 20,000"
+      ],
+      "answer": "B",
+      "explanation": "Thousands digit 8, deciding digit 4. 4 is less than 5, so round down: 18,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 9.65 to the nearest whole number.",
+      "options": [
+        "A 10",
+        "B 9",
+        "C 9.7",
+        "D 9.6"
+      ],
+      "answer": "A",
+      "explanation": "Units digit 9, deciding digit 6 (the first digit after the point). Round up: 9 + 1 = 10. (9.7 is the answer to 1 decimal place, not to the nearest whole number.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 3.1849 to 2 decimal places.",
+      "options": [
+        "A 3.19",
+        "B 3.2",
+        "C 3.185",
+        "D 3.18"
+      ],
+      "answer": "D",
+      "explanation": "Rounding digit 8 (2nd after the point), deciding digit 4. 4 is less than 5, so keep 8: 3.18. (3.19 comes from wrongly rounding the 9 first, then the 4.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How many significant figures does 0.00704 have?",
+      "options": [
+        "A 5",
+        "B 6",
+        "C 3",
+        "D 2"
+      ],
+      "answer": "C",
+      "explanation": "Zeros at the start of a decimal do not count. Start at 7: the digits 7, 0, 4 are significant. The 0 between 7 and 4 counts. So 3 significant figures.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 6,382 to 1 significant figure.",
+      "options": [
+        "A 6",
+        "B 6,400",
+        "C 7,000",
+        "D 6,000"
+      ],
+      "answer": "D",
+      "explanation": "The 1st significant figure is 6, deciding digit 3. Round down and fill with zeros: 6,000. (6 loses the size of the number.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 5.996 to 2 decimal places.",
+      "options": [
+        "A 6.00",
+        "B 5.99",
+        "C 6.0",
+        "D 5.90"
+      ],
+      "answer": "A",
+      "explanation": "Rounding digit 9 (2nd after the point), deciding digit 6. Round up: 5.99 + 0.01 = 6.00. Keep both zeros to show 2 decimal places. (6.0 has only 1 decimal place.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Round 0.05273 to 2 significant figures.",
+      "options": [
+        "A 0.05",
+        "B 0.053",
+        "C 0.0527",
+        "D 0.52"
+      ],
+      "answer": "B",
+      "explanation": "Start at the first non-zero digit, 5. Keep 5 and 2; the deciding digit is 7, so 2 becomes 3: 0.053. (0.05 is 2 decimal places, not 2 significant figures.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "A whole number rounded to the nearest ten is 80. Which of these could the number be?",
+      "options": [
+        "A 74",
+        "B 86",
+        "C 77",
+        "D 85"
+      ],
+      "answer": "C",
+      "explanation": "77 rounds up to 80 (deciding digit 7). 74 rounds down to 70. 86 and 85 round up to 90.",
+      "difficulty": 3
+    },
+    {
+      "kind": "theory",
+      "body": "Round 47,358 to:\n\n(a) the nearest ten\n(b) the nearest hundred\n(c) the nearest thousand",
+      "answer": "(a) 47,360\n(b) 47,400\n(c) 47,000",
+      "explanation": "(a) Tens digit 5, deciding digit 8. Round up: 47,360.\n\n(b) Hundreds digit 3, deciding digit 5. 5 rounds up: 47,400.\n\n(c) Thousands digit 7, deciding digit 3. Round down: 47,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Write 2.7083 correct to:\n\n(a) 1 decimal place\n(b) 2 decimal places\n(c) 4 significant figures",
+      "answer": "(a) 2.7\n(b) 2.71\n(c) 2.708",
+      "explanation": "(a) Rounding digit 7, deciding digit 0. Round down: 2.7.\n\n(b) Rounding digit 0, deciding digit 8. Round up the 0 to 1: 2.71.\n\n(c) The significant figures are 2, 7, 0, 8, 3. Keep 2, 7, 0, 8; the deciding digit is 3, so round down: 2.708.",
+      "difficulty": 2
+    },
+    {
+      "kind": "theory",
+      "body": "Ngozi says 0.0408 has 4 significant figures.\n\n(a) Is she right? Explain.\n(b) Round 0.0408 to 2 significant figures.",
+      "answer": "(a) No. It has 3 significant figures.\n(b) 0.041",
+      "explanation": "(a) Zeros at the start of a decimal do not count, so we start at 4. The significant figures are 4, 0 and 8 (the 0 between 4 and 8 counts). That is 3, not 4.\n\n(b) Keep 4 and 0. The deciding digit is 8, so the 0 becomes 1: 0.041.",
+      "difficulty": 3
+    }
+  ],
+  "topic_test": [
+    {
+      "kind": "objective",
+      "body": "Round 53 to the nearest ten.",
+      "options": [
+        "A 60",
+        "B 50",
+        "C 55",
+        "D 100"
+      ],
+      "answer": "B",
+      "explanation": "Tens digit 5, deciding digit 3. 3 is less than 5, so round down: 50.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 7,816 to the nearest thousand.",
+      "options": [
+        "A 7,000",
+        "B 7,800",
+        "C 8,000",
+        "D 7,900"
+      ],
+      "answer": "C",
+      "explanation": "Thousands digit 7, deciding digit 8. Round up: 8,000.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "How many decimal places does 0.36 have?",
+      "options": [
+        "A 1",
+        "B 3",
+        "C 36",
+        "D 2"
+      ],
+      "answer": "D",
+      "explanation": "There are two digits after the point, 3 and 6, so 2 decimal places.",
+      "difficulty": 1
+    },
+    {
+      "kind": "objective",
+      "body": "Round 4,953 to the nearest hundred.",
+      "options": [
+        "A 5,000",
+        "B 4,900",
+        "C 4,950",
+        "D 4,000"
+      ],
+      "answer": "A",
+      "explanation": "Hundreds digit 9, deciding digit 5. Round up: 49 hundreds + 1 hundred = 50 hundreds = 5,000.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 26.48 to the nearest whole number.",
+      "options": [
+        "A 27",
+        "B 26.5",
+        "C 26",
+        "D 30"
+      ],
+      "answer": "C",
+      "explanation": "Units digit 6, deciding digit 4 (the first digit after the point). Round down: 26. (27 comes from wrongly rounding 8 first, then 4.)",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 0.8361 to 2 decimal places.",
+      "options": [
+        "A 0.84",
+        "B 0.83",
+        "C 0.836",
+        "D 0.8"
+      ],
+      "answer": "A",
+      "explanation": "Rounding digit 3 (2nd after the point), deciding digit 6. Round up: 0.84.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "How many significant figures does 5,009 have?",
+      "options": [
+        "A 1",
+        "B 4",
+        "C 2",
+        "D 3"
+      ],
+      "answer": "B",
+      "explanation": "Zeros between other digits count. 5, 0, 0, 9 are all significant: 4 significant figures.",
+      "difficulty": 2
+    },
+    {
+      "kind": "objective",
+      "body": "Round 72,640 to 2 significant figures.",
+      "options": [
+        "A 73",
+        "B 72,000",
+        "C 72,600",
+        "D 73,000"
+      ],
+      "answer": "D",
+      "explanation": "Keep 7 and 2. The deciding digit is 6, so 72 becomes 73. Fill with zeros: 73,000. (73 loses the size of the number.)",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Round 0.0009852 to 3 significant figures.",
+      "options": [
+        "A 0.000985",
+        "B 0.00099",
+        "C 0.001",
+        "D 0.000986"
+      ],
+      "answer": "A",
+      "explanation": "The first non-zero digit is 9. Keep 9, 8, 5; the deciding digit is 2, so round down: 0.000985.",
+      "difficulty": 3
+    },
+    {
+      "kind": "objective",
+      "body": "Musa's calculator shows 899.97. Round this to 1 decimal place.",
+      "options": [
+        "A 899.9",
+        "B 900.0",
+        "C 890.0",
+        "D 899.10"
+      ],
+      "answer": "B",
+      "explanation": "Rounding digit 9 (1st after the point), deciding digit 7. Round up: 899.9 + 0.1 = 900.0. Keep the 0 after the point to show 1 decimal place.",
+      "difficulty": 3
+    }
+  ]
+}
