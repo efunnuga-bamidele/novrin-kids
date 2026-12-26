@@ -241,15 +241,15 @@
     },
     {
       "kind": "objective",
-      "body": "Garba took goods from a wholesaler and will pay for them next month. To the wholesaler, Garba is a",
+      "body": "Mama Nkechi sold a sewing machine to Mr Ade, and he will pay her next month. To Mr Ade, Mama Nkechi is a",
       "options": [
-        "A creditor",
-        "B debtor",
+        "A debtor",
+        "B creditor",
         "C stockbroker",
         "D registrar"
       ],
       "answer": "B",
-      "explanation": "A debtor is a person who owes money. Garba owes the wholesaler, so he is the wholesaler's debtor. The wholesaler is Garba's creditor (the one who is owed).",
+      "explanation": "A creditor is a person who is owed money. Mr Ade owes Mama Nkechi, so she is his creditor. Mr Ade is her debtor (the one who owes).",
       "difficulty": 1
     },
     {
