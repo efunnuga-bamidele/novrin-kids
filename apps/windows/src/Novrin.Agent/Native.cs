@@ -110,6 +110,12 @@ internal static class Native
     /// <summary>The Windows session of the process at the other end of a connected pipe, or null.</summary>
     public static int? PipeClientSession(SafePipeHandle pipe) => GetNamedPipeClientSessionId(pipe, out uint id) ? (int)id : null;
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetNamedPipeClientProcessId(SafePipeHandle pipe, out uint processId);
+
+    /// <summary>The process id at the other end of a connected pipe, or null.</summary>
+    public static int? PipeClientProcess(SafePipeHandle pipe) => GetNamedPipeClientProcessId(pipe, out uint id) ? (int)id : null;
+
     public static string? SessionUser(int sessionId)
     {
         if (!WTSQuerySessionInformation(IntPtr.Zero, sessionId, WtsUserName, out var buffer, out _)) return null;

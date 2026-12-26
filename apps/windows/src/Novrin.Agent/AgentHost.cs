@@ -15,11 +15,19 @@ public sealed class AgentHost
     public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Novrin");
     public static string RulesPath => Path.Combine(DataDir, "rules.json");
     public static string SecretsPath => Path.Combine(DataDir, "secrets.json");
+    /// <summary>The study cache and its upload queue (%ProgramData%\Novrin\study), inheriting the data folder's ACL.</summary>
+    public static string StudyDir => Path.Combine(DataDir, "study");
 
     private readonly ILogger<AgentHost> _log;
     private DateTime _rulesStamp;
 
     public AgentEngine Engine { get; }
+
+    /// <summary>Topics, lessons and questions for Novrin Study; refreshed by the sync, read by the study pipe.</summary>
+    public StudyCache Study { get; }
+
+    /// <summary>Answers Novrin Study's pipe requests from <see cref="Study"/>.</summary>
+    public StudyService StudyService { get; }
 
     public AgentHost(ILogger<AgentHost> log)
     {
@@ -29,6 +37,12 @@ public sealed class AgentHost
         Engine = new AgentEngine(LoadRules() ?? new AgentRules(), store.Load<FunLedger>(store.LedgerPath),
             store.Load<List<TimeRequest>>(store.RequestsPath), LoadTotpSecret(), store);
         if (replaced is not null) RecordStartupTamper(store, $"At start: {replaced}");
+        // A folder that cannot be created only stops the study cache from being saved; it stays in memory (StoreError).
+        try { Directory.CreateDirectory(StudyDir); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { _log.LogError(ex, "Could not create {Dir}", StudyDir); }
+        Study = new StudyCache(new StudyFileStore(StudyDir));
+        Study.StoreError += ex => _log.LogWarning(ex, "Could not save the study cache; it stays in memory and is retried");
+        StudyService = new StudyService(Study, Engine, TimeProvider.System);
     }
 
     private void RecordStartupTamper(JsonAgentStore store, string detail)

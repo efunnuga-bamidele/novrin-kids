@@ -35,6 +35,7 @@ public sealed class SystemPaths
     private readonly string[] protectedFiles;
     private readonly string[] assistiveFiles;
     private readonly string[] programFilesRoots;
+    private readonly string studyFile;
 
     /// <param name="windowsDir">%SystemRoot%, e.g. C:\Windows.</param>
     /// <param name="installDir">Novrin's install folder (holds Agent\ and Tray\). Empty strings are ignored.</param>
@@ -58,6 +59,7 @@ public sealed class SystemPaths
             win.Length == 0 ? "" : win + @"\explorer.exe",
             install.Length == 0 ? "" : install + @"\Agent\Novrin.Agent.exe",
             install.Length == 0 ? "" : install + @"\Tray\Novrin.Tray.exe");
+        studyFile = install.Length == 0 ? "" : install + @"\Study\" + StudyProtocol.StudyFileName;
     }
 
     public string WindowsDir { get; }
@@ -121,6 +123,12 @@ public sealed class SystemPaths
         var name = n[(n.LastIndexOf('\\') + 1)..];
         return AssistiveFileNames.Contains(name, StringComparer.OrdinalIgnoreCase) && programFilesRoots.Any(r => IsUnder(r, n));
     }
+
+    /// <summary>
+    /// Whether <paramref name="path"/> is the installed Novrin Study, &lt;install folder&gt;\Study\Novrin.Study.exe, by full
+    /// path only (the same file as <see cref="StudyProtocol.InstalledStudyPath"/>). It is not protected: a lock closes it.
+    /// </summary>
+    public bool IsInstalledStudy(string path) => studyFile.Length > 0 && StudyProtocol.IsInstalledStudy(path, studyFile);
 
     /// <summary>Backslashes, no \\?\ prefix, no empty, "." or ".." segments, no trailing separator.</summary>
     public static string Normalise(string path)
