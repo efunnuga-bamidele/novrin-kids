@@ -44,15 +44,15 @@
     },
     {
       "kind": "objective",
-      "body": "A craftswoman in Ikot Ekpene weaves baskets and mats. Which material is her town well known for working with?",
+      "body": "Awka in Anambra State is well known for which craft?",
       "options": [
-        "A Clay",
-        "B Raffia",
-        "C Leather",
-        "D Brass"
+        "A Raffia weaving",
+        "B Blacksmithing",
+        "C Aso-oke weaving",
+        "D Pottery"
       ],
       "answer": "B",
-      "explanation": "Ikot Ekpene in Akwa Ibom State is known for raffia work. Clay is used in pottery, leather in leatherwork and brass in casting.",
+      "explanation": "Awka is famous for its blacksmiths, who shape iron into tools. Raffia weaving is known in Ikot Ekpene, aso-oke weaving in Iseyin, and pottery in places such as Ilorin and Afikpo.",
       "difficulty": 1
     },
     {
