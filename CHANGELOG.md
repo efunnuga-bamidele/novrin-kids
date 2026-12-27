@@ -24,6 +24,10 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   Novrin Parent's **Check for updates** stays in Settings (v0.4.1).
 - Novrin Kids makes sure its hourly update check is scheduled on every background sync, so phones that block start-up
   broadcasts (Xiaomi without Autostart) still update.
+- Pulling down the status screen again and again no longer uses up GitHub's 60-an-hour limit for the home (which made
+  the hourly update check and Novrin Parent fail on the same Wi-Fi): the pull-down and **Check for updates** share one
+  2-minute cooldown for update checks. The pull-down still checks for the parent's commands at once, every time.
+- Decision records: the invite-a-parent ADR is now `docs/ADR/0003-parent-invite.md` (two ADRs were numbered 0001).
 
 ### Linking a device
 - `enrol-device`: a device that retries its setup within 5 minutes now gets its own sign-in email back, so it can sign
@@ -40,7 +44,7 @@ All notable changes to Novrin. Versions follow the release tags (`vX.Y.Z`).
   once). The other parent signs in with their own email and chooses **Join a family** on the first screen, so both
   see and manage every child. Codes are stored hashed; 5 wrong codes in 15 minutes blocks more tries; a child device's sign-in can never join. Database checks:
   `supabase/tests/parent_invite.sql`. See
-  `docs/ADR/0001-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
+  `docs/ADR/0003-parent-invite.md`. **Needs applying once**: migration `20261226120000_parent_invite.sql`.
 - Novrin Parent (Android): **Invite a parent** in Settings (Share or Copy the code) and **Join a family** on the
   first screen for a parent who has no family yet.
 

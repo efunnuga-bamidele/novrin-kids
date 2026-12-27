@@ -1,4 +1,4 @@
--- Database checks for invite-a-parent (migration 20261226120000_parent_invite.sql, docs/ADR/0001-parent-invite.md).
+-- Database checks for invite-a-parent (migration 20261226120000_parent_invite.sql, docs/ADR/0003-parent-invite.md).
 -- Run on an empty scratch database (it creates Supabase stand-ins for auth and roles), from the repository root:
 --   createdb invtest && psql -X -q -d invtest -f supabase/tests/parent_invite.sql && dropdb invtest
 -- Every check prints "ok ..." or stops with an error. Not covered: parallel calls racing the attempt limit.

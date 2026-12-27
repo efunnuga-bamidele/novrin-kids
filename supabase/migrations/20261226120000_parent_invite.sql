@@ -1,4 +1,4 @@
--- Invite a second parent into a family by one-time code. See docs/ADR/0001-parent-invite.md.
+-- Invite a second parent into a family by one-time code. See docs/ADR/0003-parent-invite.md.
 --
 --   * A parent calls create_parent_invite(): 8 random digits, valid 24 hours, single use. Only the SHA-256 hash is
 --     stored, and a new code replaces the family's previous unused one.

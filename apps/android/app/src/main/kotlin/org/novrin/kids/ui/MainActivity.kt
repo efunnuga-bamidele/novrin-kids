@@ -47,6 +47,7 @@ import org.novrin.kids.sync.Enroller
 import org.novrin.kids.sync.AskResult
 import org.novrin.kids.sync.InstallAsk
 import org.novrin.kids.sync.SyncWorker
+import org.novrin.kids.update.UpdateCheckCooldown
 import org.novrin.kids.update.UpdateWorker
 
 data class Status(
@@ -85,9 +86,6 @@ fun offerPhoneSetup(deviceOwner: Boolean, released: Boolean, accountsWaiting: Bo
 class MainActivity : ComponentActivity() {
     private companion object {
         const val TAG = "NovrinUi"
-        /** A child pressing "Check for updates" again and again must not use up GitHub's hourly limit for the home. */
-        const val MANUAL_CHECK_COOLDOWN_MS = 2 * 60 * 1000L
-        @Volatile var lastManualCheckAt = 0L
         /** A pull-down check stops its spinner after this long; the sync itself goes on when there is a network. */
         const val CHECK_TIMEOUT_MS = 30_000L
     }
@@ -135,11 +133,10 @@ class MainActivity : ComponentActivity() {
 
     /** "Check for updates": one update check now, off the main thread, on any network (as the hourly job). */
     private suspend fun checkUpdate(): SetupResult = try {
-        val now = System.currentTimeMillis()
-        if (now - lastManualCheckAt in 0 until MANUAL_CHECK_COOLDOWN_MS) {
+        // One cooldown with the pull-down: a child must not use up GitHub's hourly limit for the home.
+        if (!UpdateCheckCooldown.shared.tryStart(System.currentTimeMillis())) {
             SetupResult("Checked a moment ago. Try again in a couple of minutes.", ok = false)
         } else {
-            lastManualCheckAt = now
             updateResult(withContext(Dispatchers.IO) { UpdateWorker.check(this@MainActivity) })
         }
     } catch (e: CancellationException) {
@@ -151,7 +148,8 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Pull-down "check now": one sync through WorkManager (joined if one is already running), then the screen is refreshed.
-     * An app-update check starts too ([SyncWorker.checkNow]); the spinner does not wait for it.
+     * An app-update check starts too, unless one started in the last 2 minutes ([SyncWorker.checkNow]); the spinner
+     * does not wait for it.
      */
     private suspend fun checkNow(): CheckResult {
         val startedAt = System.currentTimeMillis()

@@ -34,6 +34,7 @@ import org.novrin.kids.sms.TamperKind
 import org.novrin.kids.store.KeystoreStore
 import org.novrin.kids.store.Settings
 import org.novrin.kids.study.StudyService
+import org.novrin.kids.update.UpdateCheckCooldown
 import org.novrin.kids.update.UpdateWorker
 import org.novrin.kids.update.Updater
 import org.novrin.kids.update.deviceInstallRestriction
@@ -53,7 +54,8 @@ import java.util.concurrent.TimeUnit
  * - every run takes [SyncLock] (inside SyncEngine and Enroller), so overlapping jobs run one after another;
  * - "now" runs after enrolment, boot and setup are plain one-off jobs, not expedited: expedited work on
  *   Android 10 and 11 needs a foreground-service notification.
- * - pulling down the status screen runs one sync now and starts an app-update check ([checkNow]); there is no push.
+ * - pulling down the status screen runs one sync now and starts an app-update check, at most one per 2 minutes
+ *   ([checkNow]); there is no push.
  */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
@@ -213,14 +215,15 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
          * Pull-down "check now" on the status screen: one sync as soon as there is a network; returns when it has ended.
          * KEEP, never REPLACE: a check already waiting or running is joined, not cancelled, and the other sync jobs are
          * left alone ([SyncLock] runs it after one in progress). Also starts an app-update check, which is not waited
-         * for. A released phone starts nothing.
+         * for, unless one was started from this screen in the last two minutes ([UpdateCheckCooldown.shared], shared with
+         * "Check for updates"); the sync itself is never held back. A released phone starts nothing.
          */
         suspend fun checkNow(context: Context) {
             val released = withContext(Dispatchers.IO) {
                 try { Settings(KeystoreStore(context)).released } catch (e: RuntimeException) { false }
             }
             if (released) return
-            UpdateWorker.checkNow(context)
+            startPullDownUpdateCheck(System.currentTimeMillis(), UpdateCheckCooldown.shared) { UpdateWorker.checkNow(context) }
             val wm = WorkManager.getInstance(context)
             wm.enqueueUniqueWork(
                 CHECK, ExistingWorkPolicy.KEEP,
